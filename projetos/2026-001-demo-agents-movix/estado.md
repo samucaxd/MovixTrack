@@ -7,9 +7,9 @@
 
 | Campo | Valor |
 |---|---|
-| Etapa atual | 2 — Pesquisa e estratégia |
+| Etapa atual | 3 — Desenvolvimento criativo |
 | Status | em andamento |
-| Próxima ação | marketing-strategist: strategy.md |
+| Próxima ação | copywriter + art-director em paralelo |
 | Bloqueios | — |
 
 ## Etapas
@@ -17,8 +17,8 @@
 | # | Etapa | Status | Arquivos |
 |---|---|---|---|
 | 1 | Briefing | concluída | `briefing/briefing.md` |
-| 2 | Pesquisa e estratégia | em andamento | `estrategia/research.md`, `estrategia/strategy.md` |
-| 3 | Desenvolvimento criativo | pendente | `criacao/copy.md`, `criacao/creative-concept.md`, `criacao/art-direction.md` |
+| 2 | Pesquisa e estratégia | concluída | `estrategia/research.md`, `estrategia/strategy.md` |
+| 3 | Desenvolvimento criativo | em andamento | `criacao/copy.md`, `criacao/creative-concept.md`, `criacao/art-direction.md` |
 | 4 | Plano de produção | pendente | `production-plan.md` |
 | 5 | Produção | pendente | `producao/` |
 | 6 | QA | pendente | `qualidade/qa-report.md` |
@@ -29,6 +29,7 @@
 | Data | Agente | Tarefa | Resultado |
 |---|---|---|---|
 | 2026-12-08 | brand-researcher | Marca Movix em `marca/` + pesquisa enxuta | Perfil PARCIAL (dados do usuário CONFIRMADO), tom de voz PROVISÓRIO, brandbook 02 com cores/tipografia/ícones; `research.md` com fatos citados do repositório, tradução para leigos e lista do que não afirmar |
+| 2026-12-08 | marketing-strategist | Estratégia | `strategy.md` — metáfora: agência com um diretor como único contato; 4 camadas + 4 fases; carrossel = consulta, motion = visão geral; CTA sem venda; metas PENDENTE |
 
 ## Skills utilizadas
 
@@ -70,3 +71,6 @@
 | 2026-12-08 | Inter Display vem do pacote `fonts-inter` 4.0 do sistema (OFL), copiada para o projeto | Substituta da Lufga, sem arquivo/licença |
 | 2026-12-08 | Skill `orquestracao-criativa`: etapa 2 corrigida para "em sequência" | Contradição apontada pelo brand-researcher |
 | 2026-12-08 | Logos da Movix Track recebidos (4 PNGs) e versionados em `marca/logotipos/movix-track/`; peças usam o logo oficial | Envio do usuário |
+| 2026-12-08 | Quem publica: página da Movix no LinkedIn (HIPÓTESE); peças tratadas como bastidor, sem oferta de serviço | Dúvidas da estratégia — decisão revisável do Creative Director |
+| 2026-12-08 | Exemplo de pedido: tema neutro, fora do Movix Track, marcado como ilustrativo | Recomendação da estratégia |
+| 2026-12-08 | Deixar claro que o Diretor Criativo também é um agente de IA; a única pessoa é quem pede e aprova | Risco apontado pela estratégia |
