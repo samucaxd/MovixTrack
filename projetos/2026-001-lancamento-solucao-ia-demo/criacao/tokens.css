@@ -1,0 +1,256 @@
+/* ==========================================================================
+   Tokens da campanha: "Fila em ordem" (Pulso IA / DemoTech)
+   [DADOS DE DEMONSTRAÇÃO]: DemoTech Soluções e Pulso IA são fictícios.
+   Status: RECOMENDAÇÃO (não aprovada). Direção de CAMPANHA, não identidade
+   oficial da marca (brandbook PENDENTE).
+   Projeto: 2026-001-lancamento-solucao-ia-demo · art-director · 2026-12-08
+   Documentação e contrastes: criacao/art-direction.md
+
+   Regras do sistema:
+     1. Posição = urgência (topo = mais urgente).
+     2. Tracejado (tinta) = sugestão da IA.
+     3. --cor-sinal = SOMENTE decisão humana e CTA.
+
+   Fontes: locais, sem CDN.
+     Inter / Inter Display 4.0: SIL OFL 1.1 (/usr/share/fonts/opentype/inter/)
+     JetBrains Mono 2.304: SIL OFL 1.1 no repositório oficial; o pacote
+     Debian declara Apache-2.0 (/usr/share/fonts/truetype/jetbrains-mono/)
+   Para render portátil (HyperFrames), copie os arquivos usados para
+   producao/recursos/fontes/ e troque url() por caminho relativo.
+   ========================================================================== */
+
+/* ---------- Fontes ---------- */
+@font-face {
+  font-family: "Inter Display";
+  font-weight: 600;
+  font-style: normal;
+  font-display: block;
+  src: local("Inter Display SemiBold"), local("InterDisplay-SemiBold"),
+       url("../producao/recursos/fontes/InterDisplay-SemiBold.otf") format("opentype");
+}
+@font-face {
+  font-family: "Inter Display";
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+  src: local("Inter Display Bold"), local("InterDisplay-Bold"),
+       url("../producao/recursos/fontes/InterDisplay-Bold.otf") format("opentype");
+}
+@font-face {
+  font-family: "Inter";
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+  src: local("Inter Regular"), local("Inter-Regular"),
+       url("../producao/recursos/fontes/Inter-Regular.otf") format("opentype");
+}
+@font-face {
+  font-family: "Inter";
+  font-weight: 500;
+  font-style: normal;
+  font-display: block;
+  src: local("Inter Medium"), local("Inter-Medium"),
+       url("../producao/recursos/fontes/Inter-Medium.otf") format("opentype");
+}
+@font-face {
+  font-family: "Inter";
+  font-weight: 600;
+  font-style: normal;
+  font-display: block;
+  src: local("Inter SemiBold"), local("Inter-SemiBold"),
+       url("../producao/recursos/fontes/Inter-SemiBold.otf") format("opentype");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-weight: 500;
+  font-style: normal;
+  font-display: block;
+  src: local("JetBrains Mono Medium"), local("JetBrainsMono-Medium"),
+       url("../producao/recursos/fontes/JetBrainsMono-Medium.ttf") format("truetype");
+}
+
+:root {
+  /* ---------- Cores: primitivas (HEX; OKLCH no comentário) ---------- */
+  --cor-papel:         #F3F0E8; /* oklch(95.5% 0.011 89.7)  fundo dos estáticos */
+  --cor-superficie:    #FFFFFF; /* oklch(100% 0 0)          corpo das tiras/cartões */
+  --cor-tinta:         #14181D; /* oklch(20.7% 0.012 254.1) texto principal; 15.65:1 no papel */
+  --cor-tinta-2:       #4B525B; /* oklch(43.6% 0.017 254.7) secundário; 6.94:1 no papel */
+  --cor-tinta-3:       #646A72; /* oklch(52.2% 0.015 255.6) terciário; 4.79:1 no papel */
+  --cor-linha:         #D3CEC2; /* oklch(85.2% 0.017 88.0)  bordas e marca-texto (decorativo, 1.38:1) */
+  --cor-sinal:         #E4572E; /* oklch(63.7% 0.184 36.5)  SÓ decisão humana; 3.23:1 no papel (gráfico/texto grande) */
+  --cor-sinal-escuro:  #B23A16; /* oklch(51.9% 0.162 36.2)  texto laranja pequeno; 5.25:1 no papel */
+  --cor-noite:         #0F1317; /* oklch(18.4% 0.010 248.4) fundo do motion */
+  --cor-noite-2:       #1B2128; /* oklch(24.5% 0.016 252.4) tiras no motion */
+  --cor-noite-linha:   #2E3640; /* oklch(33.0% 0.021 254.1) bordas no motion (decorativo) */
+  --cor-papel-suave:   #A9AFB6; /* oklch(75.1% 0.012 252.1) secundário no motion; 8.43:1 na noite */
+
+  /* ---------- Cores: papéis semânticos (modo papel = padrão) ---------- */
+  --cor-fundo:            var(--cor-papel);
+  --cor-texto:            var(--cor-tinta);
+  --cor-texto-2:          var(--cor-tinta-2);
+  --cor-texto-3:          var(--cor-tinta-3);
+  --cor-tira-fundo:       var(--cor-superficie);
+  --cor-tira-borda:       var(--cor-linha);
+  --cor-sugestao:         var(--cor-tinta);       /* tracejado da IA */
+  --cor-marca-texto:      var(--cor-linha);       /* trecho lido pela IA */
+  --cor-urgencia-cheia:   var(--cor-tinta);
+  --cor-urgencia-vazia:   var(--cor-tinta-2);     /* contorno */
+  --cor-decisao:          var(--cor-sinal);       /* contorno sólido + selo "Seu time decide" */
+  --cor-decisao-texto:    var(--cor-tinta);       /* texto sobre laranja: 4.84:1 */
+  --cor-cta-fundo:        var(--cor-sinal);
+  --cor-cta-texto:        var(--cor-tinta);
+  --cor-selecao:          var(--cor-linha);       /* ::selection no preview */
+
+  /* ---------- Tipografia ---------- */
+  --fonte-display: "Inter Display", "Inter", system-ui, sans-serif;
+  --fonte-texto:   "Inter", system-ui, sans-serif;
+  --fonte-dado:    "JetBrains Mono", ui-monospace, monospace; /* só campos de dado do chamado */
+
+  --peso-regular:  400;
+  --peso-medio:    500;
+  --peso-semi:     600;
+  --peso-negrito:  700;
+
+  /* Escala para estáticos (canvas 1080 px). Piso de leitura: 26 px. */
+  --escala-display:    112px; /* Inter Display 700, lh 1.00, -0.035em: capa do carrossel */
+  --escala-display-post: 96px; /* headline do post IG (divide espaço com a linha de apoio) */
+  --escala-titulo:      76px; /* Inter Display 700, lh 1.04, -0.03em */
+  --escala-subtitulo:   48px; /* Inter Display 600, lh 1.12, -0.02em */
+  --escala-corpo:       34px; /* Inter 400, lh 1.38 */
+  --escala-tira:        30px; /* Inter 500, lh 1.20 */
+  --escala-selo:        28px; /* Inter 600 */
+  --escala-dado:        26px; /* JetBrains Mono 500, caixa alta, +0.06em */
+  --escala-rodape:      26px; /* Inter 500 */
+
+  /* Escala para vídeo (canvas 1080x1920) */
+  --escala-video-heroi:   144px; /* 7.5% da altura */
+  --escala-video-titulo:   96px; /* 5.0% */
+  --escala-video-calma:    64px; /* 3.3% */
+  --escala-video-cta:      56px; /* 2.9% */
+  --escala-video-tira:     32px;
+  --escala-video-dado:     26px;
+
+  --entrelinha-display:   1.00;
+  --entrelinha-titulo:    1.04;
+  --entrelinha-subtitulo: 1.12;
+  --entrelinha-corpo:     1.38;
+  --entrelinha-tira:      1.20;
+
+  --tracking-display:   -0.035em;
+  --tracking-titulo:    -0.03em;
+  --tracking-subtitulo: -0.02em;
+  --tracking-dado:       0.06em;
+
+  /* ---------- Espaço e grid (base 8 px) ---------- */
+  --espaco-1:   8px;
+  --espaco-2:  16px;
+  --espaco-3:  24px;
+  --espaco-4:  32px;
+  --espaco-6:  48px;
+  --espaco-8:  64px;
+  --espaco-12: 96px;
+  --grid-colunas: 6;
+  --grid-gutter: 24px;
+
+  /* instagram-feed-retrato 1080x1350 */
+  --feed-margem-topo: 96px;
+  --feed-margem-lateral: 96px;
+  --feed-margem-base: 88px;
+
+  /* linkedin-documento-retrato 1080x1350 */
+  --doc-margem-topo: 104px;
+  --doc-margem-lateral: 90px;
+  --doc-margem-base: 88px;
+  --doc-rodape-y: 1206px;
+
+  /* instagram-reels 1080x1920: zona segura (documentacao/formatos-redes-sociais.md) */
+  --reels-seguro-topo: 288px;
+  --reels-seguro-base: 1248px;
+  --reels-seguro-esq: 120px;
+  --reels-seguro-dir: 888px;
+  --reels-seguro-dir-baixo: 780px; /* abaixo de y 840 */
+  --reels-limite-estreito-y: 840px;
+
+  /* ---------- Componentes ---------- */
+  --tira-altura: 96px;
+  --tira-altura-video: 80px;
+  --tira-padding-x: 28px;
+  --tira-padding-x-video: 24px;
+  --tira-gap: 12px;
+  --tira-borda: 2px;
+  --decisao-borda: 4px;
+  --tracejado-espessura: 2px;
+  --tracejado-traco: 8px;   /* para SVG: stroke-dasharray: 8 6 */
+  --tracejado-vao: 6px;
+  --seta-espessura: 3px;
+  --urgencia-quadrado: 16px;
+  --urgencia-quadrado-video: 14px;
+  --urgencia-gap: 6px;
+
+  /* ---------- Raios ---------- */
+  --raio-tira: 6px;
+  --raio-cartao: 6px;
+  --raio-selo: 4px;
+  --raio-urgencia: 2px;
+
+  /* ---------- Profundidade: só o elemento decidido pelo humano sobe ---------- */
+  --sombra-nenhuma: none;
+  --sombra-decisao: 0 16px 32px -12px rgb(20 24 29 / 0.22);
+  --sombra-decisao-noite: 0 16px 32px -12px rgb(0 0 0 / 0.55);
+
+  /* ---------- Motion: easings (CSS) + nome GSAP correspondente ---------- */
+  --easing-chegada:   cubic-bezier(0.16, 1, 0.3, 1);   /* GSAP expo.out */
+  --easing-reordenar: cubic-bezier(0.45, 0, 0.55, 1);  /* GSAP power2.inOut */
+  --easing-saida:     cubic-bezier(0.32, 0, 0.67, 0);  /* GSAP power3.in */
+  --easing-decisao:   cubic-bezier(0.25, 1, 0.5, 1);   /* GSAP power4.out */
+  --easing-linear:    linear;                          /* GSAP none */
+
+  --easing-gsap-chegada:   "expo.out";
+  --easing-gsap-reordenar: "power2.inOut";
+  --easing-gsap-saida:     "power3.in";
+  --easing-gsap-decisao:   "power4.out";
+  --easing-gsap-linear:    "none";
+
+  /* ---------- Motion: durações ---------- */
+  --duracao-instante:      130ms; /* palavra: blur 6px -> 0 */
+  --duracao-saida:         250ms; /* 40-50% da entrada */
+  --duracao-decisao:       400ms; /* tracejado -> sólido; inundação de cor */
+  --duracao-chegada:       600ms;
+  --duracao-objeto-mundo:  650ms; /* tira vira cartão de resumo */
+  --duracao-reordenar:     700ms; /* cada tira */
+  --atraso-palavra:         67ms;
+  --atraso-tira:            60ms;
+  --blur-entrada-palavra:    6px;
+  --blur-entrada-linha:      8px;
+  --blur-fundo-objeto-mundo: 15px;
+}
+
+/* Modo noite (motion): remapeia só os papéis semânticos. */
+[data-modo="noite"] {
+  --cor-fundo:          var(--cor-noite);
+  --cor-texto:          var(--cor-papel);        /* 16.38:1 */
+  --cor-texto-2:        var(--cor-papel-suave);  /* 8.43:1 */
+  --cor-texto-3:        var(--cor-papel-suave);
+  --cor-tira-fundo:     var(--cor-noite-2);
+  --cor-tira-borda:     var(--cor-noite-linha);
+  --cor-sugestao:       var(--cor-papel);
+  --cor-marca-texto:    var(--cor-noite-linha);  /* papel sobre noite-linha: 10.73:1 */
+  --cor-urgencia-cheia: var(--cor-papel);
+  --cor-urgencia-vazia: var(--cor-papel-suave);
+  --cor-decisao:        var(--cor-sinal);        /* 5.06:1 na noite; 4.40:1 na tira */
+  --cor-decisao-texto:  var(--cor-tinta);
+  --cor-selecao:        var(--cor-noite-linha);
+  --sombra-decisao:     var(--sombra-decisao-noite);
+}
+
+/* Encerramento / lâmina de CTA: o laranja vira o mundo. */
+[data-modo="sinal"] {
+  --cor-fundo:   var(--cor-sinal);
+  --cor-texto:   var(--cor-tinta);               /* 4.84:1 */
+  --cor-texto-2: var(--cor-tinta);               /* sem cinza sobre laranja */
+  --cor-cta-fundo: var(--cor-noite);
+  --cor-cta-texto: var(--cor-papel);             /* 16.38:1 */
+}
+
+/* Superfícies do navegador no preview (craft-floor) */
+::selection { background: var(--cor-selecao); color: var(--cor-texto); }

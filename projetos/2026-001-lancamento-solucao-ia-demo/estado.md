@@ -8,9 +8,9 @@
 
 | Campo | Valor |
 |---|---|
-| Etapa atual | 3 — Desenvolvimento criativo |
+| Etapa atual | 5 — Produção |
 | Status | em andamento |
-| Próxima ação | Harmonizar copy e conceito; montar plano de produção |
+| Próxima ação | Receber peças do graphic-designer e do motion-director; acionar QA |
 | Bloqueios | — |
 
 ## Etapas
@@ -19,9 +19,9 @@
 |---|---|---|---|
 | 1 | Briefing | concluída | `briefing/briefing.md` |
 | 2 | Pesquisa e estratégia | concluída | `estrategia/research.md`, `estrategia/strategy.md` |
-| 3 | Desenvolvimento criativo | em andamento | `criacao/copy.md`, `criacao/roteiro-motion.md`, `criacao/creative-concept.md`, `criacao/art-direction.md`, `criacao/tokens.css` |
-| 4 | Plano de produção | pendente | `production-plan.md` |
-| 5 | Produção | pendente | `producao/` |
+| 3 | Desenvolvimento criativo | concluída | `criacao/copy.md`, `criacao/roteiro-motion.md`, `criacao/creative-concept.md`, `criacao/art-direction.md`, `criacao/tokens.css` |
+| 4 | Plano de produção | concluída | `production-plan.md` |
+| 5 | Produção | em andamento | `producao/` |
 | 6 | QA | pendente | `qualidade/qa-report.md` |
 | 7 | Entrega | pendente | `entrega/relatorio-de-entrega.md` |
 
@@ -31,8 +31,10 @@
 |---|---|---|---|
 | 2026-12-08 | brand-researcher | Pesquisa de contexto de mercado e concorrentes (dados públicos) | `research.md` — fontes primárias, números omitidos, páginas de concorrentes bloqueadas pela rede (achados via trechos de busca) |
 | 2026-12-08 | marketing-strategist | Estratégia, matriz de peças, KPIs | `strategy.md` — ideia central definida; metas PENDENTE |
-| 2026-12-08 | copywriter | Copy das 3 peças + roteiro do motion | em andamento |
-| 2026-12-08 | art-director | Conceito, direção de arte, tokens | em andamento |
+| 2026-12-08 | copywriter | Copy das 3 peças + roteiro do motion | `copy.md`, `roteiro-motion.md` — voz provisória (não aprovada); sem números/claims |
+| 2026-12-08 | art-director | Conceito, direção de arte, tokens | Território "Fila em ordem"; contraste calculado; Blender descartado |
+| 2026-12-08 | graphic-designer (agente nativo) | Post Instagram + carrossel LinkedIn | em andamento |
+| 2026-12-08 | motion-director (agente nativo) | Storyboard + motion vertical 15 s | em andamento |
 
 ## Skills utilizadas
 
@@ -51,6 +53,9 @@
 | `briefing/briefing.md` | 1 | v1 |
 | `estrategia/research.md` | 2 | v1 |
 | `estrategia/strategy.md` | 2 | v1 |
+| `criacao/copy.md`, `criacao/roteiro-motion.md` | 3 | v1 |
+| `criacao/creative-concept.md`, `criacao/art-direction.md`, `criacao/tokens.css` | 3 | v1 |
+| `production-plan.md`, `producao/recursos/LICENCAS.md`, `producao/recursos/fontes/` | 4 | v1 |
 
 ## QA
 
@@ -76,3 +81,7 @@
 | 2026-12-08 | Mercado-alvo Brasil (HIPÓTESE); "humano decide" validado como mensagem; concorrentes não citados nas peças | Lacunas apontadas pela pesquisa |
 | 2026-12-08 | Mensagem do briefing promovida a mensagem-chave da campanha | Validada pela estratégia |
 | 2026-12-08 | Motion sem áudio; sem Blender nesta campanha | Sem trilha licenciada; peça resolvida em 2D/2.5D |
+| 2026-12-08 | Agentes do estúdio passaram a ser tipos nativos do Claude Code; produção acionada por nome | Validação da descoberta das subpastas de `.claude/agents/` |
+| 2026-12-08 | "Pulso IA" do sobretítulo → rodapé; aviso visível de demonstração em todas as peças | Regra de craft (Impeccable) e regra do estúdio |
+| 2026-12-08 | `tokens.css`: `@font-face` trocado de caminhos do sistema para `../producao/recursos/fontes/` (ajuste técnico do Creative Director) | Portabilidade do render |
+| 2026-12-08 | JetBrains Mono registrada como Apache-2.0 (licença do pacote instalado) | Verificação de licença |
