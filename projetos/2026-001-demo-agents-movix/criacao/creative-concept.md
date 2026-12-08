@@ -6,6 +6,13 @@
 > **Todo este documento é `RECOMENDAÇÃO (não aprovada)`** até o usuário aprovar. As cores, as famílias tipográficas e os logos usados são `CONFIRMADO` (dados do usuário); o modo de usá-los é proposta.
 > Os textos citados aqui são **marcadores de posição** para mostrar hierarquia. A copy final é do copywriter (`criacao/copy.md`); onde este documento sugere uma frase, ela vai ao Creative Director como sugestão, não como texto aprovado.
 
+## Histórico de versões
+
+| Versão | Data | O que mudou | Origem |
+|---|---|---|---|
+| v01 | 2026-12-08 | Conceito "O circuito" e desdobramento em carrossel + motion 16:9 | Etapa 3 |
+| v03 | 2026-12-08 | Nova peça 3 no desdobramento: **motion vertical 9:16** (mesmo conceito, recomposto em telas empilhadas; o anel abre e fecha o filme). Coerência entre peças passa a valer para as três. Conceito, territórios e crítica sem mudança. Ajustes de layout do carrossel (lâminas 5, 6, 8) e do horizontal em `art-direction.md` §14 | Pedido do usuário (rodada v03) |
+
 ## Territórios avaliados
 
 Critérios usados (da estratégia e do briefing): (1) um leigo entende sozinho quem é quem e em que ordem; (2) a pessoa aparece no início e no fim, no comando; (3) fica claro que o diretor também é agente de IA; (4) premium, minimalista, tecnológico; (5) zero leitura de "empresa de rastreamento"; (6) executável em HTML/CSS e HyperFrames + GSAP, sem 3D.
@@ -46,8 +53,9 @@ Risco do território B e como o sistema evita: linha + objeto em movimento pode 
 |---|---|---|---|
 | 1 · Carrossel PDF LinkedIn (8 lâminas, compressível para 6) | O anel é montado aos poucos, uma ideia por lâmina: capa (o anel vazio com você no topo) → a ideia (você ↔ diretor-agente) → a equipe (diretor + 4 camadas) → o caminho (o anel completo com as 4 etapas) → a revisão (zoom na etapa 4) → sua parte (a sua linha teal, 5 passos) → regras da casa → fechamento (o anel completo, você aprovando, "Publicar" apagado). Planta de cada lâmina em `art-direction.md`, "Carrossel" | PDF 1080×1350, 4:5 (`linkedin-documento-retrato`), fundo azul-noite, texto vivo em HTML | HTML/CSS + exportação Playwright (skill `design-grafico`). Estático, com texto vetorial nítido no PDF; não precisa de motion nem de 3D |
 | 2 · Motion 16:9 (~45 s, sem áudio) | O mesmo anel em movimento: a câmera começa em você, acompanha o cartão até o diretor, o anel "nasce" do diretor, a câmera percorre as etapas, a revisão gera uma volta curta, o cartão volta ao topo e você aprova. Assinatura com o logo. Linguagem detalhada em `art-direction.md`, "Motion" | MP4 1920×1080 (`video-horizontal-1080p`), 30 fps | HyperFrames + GSAP (skill `motion-design`). É motion 2D vetorial (SVG + HTML), que é o ponto forte da ferramenta. **Blender não se aplica**: nada aqui pede volume, material ou luz física, e 3D encareceria sem ganho de clareza |
+| 3 · Motion vertical 9:16 (~45 s, sem áudio) **(novo, v03)** | A mesma história recomposta para a tela em pé: o anel é o **mapa** que abre (capa no quadro 0) e fecha o filme (o pedido volta para você); no meio, a câmera "entra" no mapa e mostra cada parte em tela própria, uma ideia por tela: a equipe (em árvore, sem linhas cruzadas), texto e visual lado a lado, a revisão com a alça de correção. Frase em cima, objeto grande embaixo, tudo na zona segura das redes. Detalhe em `criacao/storyboard-motion-vertical.md` | MP4 1080×1920 (`linkedin-video-vertical`, `instagram-reels`; serve a `tiktok-video`), 30 fps + capa 1080×1920 | HyperFrames + GSAP, mesmos tokens, glifos e logo do horizontal |
 
-Coerência entre as peças: mesmo anel, mesma geometria (as 5 posições a cada 72°), mesmos glifos, mesmos nomes de etapas e camadas, mesma regra de cor (azul = agentes, teal = você). Quem viu o motion reconhece o carrossel como "o mesmo mapa, parado e detalhado".
+Coerência entre as peças (v03: vale também para o vertical, que usa o mesmo anel na abertura e no fechamento): mesmo anel, mesma geometria (as 5 posições a cada 72°), mesmos glifos, mesmos nomes de etapas e camadas, mesma regra de cor (azul = agentes, teal = você). Quem viu o motion reconhece o carrossel como "o mesmo mapa, parado e detalhado".
 
 ## Conceito de movimento (vídeo)
 

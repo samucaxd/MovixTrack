@@ -93,6 +93,106 @@ Sem trilha. Os acentos visuais caem em: 1,0 (pergunta) · 5,3 (balão) · 8,55 (
   6. Raios saem do diretor para os **grupos** (roteiro: "linhas saem dele para os grupos"), não para os nós.
   7. (v02) Duração **47,2 s**, 1,2 s acima dos ~46 s do roteiro: é o tempo extra de "E decide" (QA item 3), dentro do limite de ~48 s autorizado pelo Creative Director. As cenas 1–4 não mudaram de duração; tudo a partir de 39,5 s foi deslocado em +1,2 s.
 
+## Adendo v03 — escala, grade e espaçamento (art-director, 2026-12-08)
+
+> Status: `RECOMENDAÇÃO (não aprovada)`. **Só layout e escala.** Narrativa, cenas, textos, tempos, curvas e tipos de animação seguem a v02 (tabela "Plano de cenas" acima). Onde este adendo diz uma posição, ela substitui a da tabela "Geometria" v02; o resto continua valendo. A v02 renderizada fica preservada em `entrega/finais/motion-horizontal/`.
+> Base: frames da v02 extraídos em 2, 7, 12, 16, 20, 24,5, 28, 31, 35, 38,5, 41 e 46 s e protótipo do quadro mais denso (cena 4, anel + 4 grupos + cartela + indicador) renderizado com `tokens.css` a 1920×1080 e reduzido a 390 px de largura (vídeo 16:9 no feed do celular). Arquivos de teste fora do repositório.
+
+### Diagnóstico da v02
+
+1. O desenho (anel de raio 260 + grupos) ocupa ~35% da largura, encostado à direita; a coluna de frases (x 192–892) fica quase vazia na maior parte do tempo.
+2. No feed do celular o vídeo aparece com ~390 px de largura (fator ≈ 0,2): blocos de 72 px viram 15 px e glifos de 44 px viram ~9 px; números dos nós (40 px) viram 8 px.
+3. Elementos colados: "Qualidade" a ~20 px do anel; Produção, Criação e Estratégia em fila embaixo, com 30–40 px entre nomes; "AGENTE DE IA" encosta no cartão quando ele passa pelo nó 2; "PESSOA" fica sobre a linha do anel na cena 3.
+4. O balão do pedido é pequeno (texto ~36 px na tela) e o selo fica solto embaixo.
+
+### Grade v03
+
+| Zona | Medida (tela 1920×1080) | Uso |
+|---|---|---|
+| Área de título (90%) | x 96–1824, y 60–1020 | **Todo texto** dentro dela (v02 usava x 160–1760, y 108–972: estreito demais) |
+| Ação segura (93%) | x 67–1853, y 38–1042 | Linhas e objetos podem ir até aqui; nada além |
+| Cantos do player | x < 300 ou x > 1620 com y > 960 | Livres de texto essencial (controles do LinkedIn aparecem ali na pausa) |
+| Faixa do indicador | x 96–700, y 60–156 | Indicador de fase: nó 80 px em (136, 108), número mono 44 px; nome Inter 600 64 px a partir de x 196 |
+| Coluna de texto | x 96–696 (600 px), y 200–760, frases centradas em y 480 | Cartelas. Exceção da v02 mantida: "Texto e visual, ao mesmo tempo." ancorada no topo (y 200) com os cartões embaixo |
+| Diagrama | x 744–1824 | Anel, grupos, pessoa, balão. Folga de 48 px para a coluna de texto |
+| Faixa inferior | y 800–1020, x 600–1824 | Produção e Criação (abaixo do nó 3). Não há cartela abaixo de y 760, por isso Produção pode passar por baixo da coluna de texto |
+
+### Escala mínima v03 (valores em px na tela a 1920×1080, depois da câmera)
+
+| Elemento | v02 | **v03** | No celular (×0,2) |
+|---|---:|---:|---:|
+| Cartela (frase principal) | 72 | **80** (Display 600, lh 1,06, ≤ 3 linhas na coluna de 600 px) | 16 |
+| Pergunta de abertura | 88 | **96** | 19 |
+| Frase final | 120 | 120 | 24 |
+| "Estúdio criativo da Movix" | 48 | 48 (Texto 500, `--cor-texto-2`) | 10 |
+| Nome da fase no indicador | 60 | **64** | 13 |
+| Nó do indicador / número | 72 / 44 | **80 / 44** | 16 / 9 |
+| Nós do anel / número | 64 / 40 | **80 / 44** | 16 / 9 |
+| Nome de grupo | 56 | **52** (Texto 600; aceso `--cor-linha`, apagado `--cor-linha-inativa` a 3,28:1, permitido por ser texto grande) | 10,5 |
+| Bloco de agente / glifo | 72 / 44 | **104 / 60** (raio 28, borda 3) | 21 / 12 |
+| Diretor / glifo | 168 / 96 | 168 / 96 (com 104 nos agentes, a diferença de tamanho continua clara) | 34 / 19 |
+| Pessoa no anel | 132 | **120** (mais o rótulo maior) | 24 |
+| "Você" | 56 | **64** (Texto 600, teal) | 13 |
+| `PESSOA`, `AGENTE DE IA`, `EXEMPLO ILUSTRATIVO` | 48–52 | **44** (mono 500, caixa alta; igual para os três) | 9 (caixa alta) |
+| Texto do balão | 36 | **44** (Texto 500, lh 1,25) | 9 |
+| Rótulos "Texto" / "Visual" | 56 | 56 | 11 |
+| Botões "Aprovar" / "Pedir ajuste" | ~44 | **52** em pílula de 96 px de altura | 10,5 |
+| Pílula "Publicar" (apagada) | ~44 | **52** em pílula de 88 px | 10,5 |
+| Selo de aprovado | 64 | **72** | 14 |
+| Cartão da peça no anel | ~72×92 | **96×120** (balão → cartão: 640×~285 → 96×120) | 19×24 |
+| Pílulas de pergunta/resposta | 76×32 | **120×48** | 24×10 |
+| Traço do anel / chevron | 5 / 12 | **6 / 20** | — |
+
+Regra geral: **nenhum texto abaixo de 44 px; rótulo de leitura ≥ 52 px; cartela ≥ 80 px.** Câmeras só aproximam (escala ≥ 1), então quem cumpre o mínimo na escala 1 cumpre em todas.
+
+### Geometria do mundo v03 (câmera C3, escala 1)
+
+| Elemento | Posição / medida |
+|---|---|
+| Anel | centro **(1290, 500)**, **raio 280**, traço 6; interrompido ±10° em volta dos nós e ±24° em volta da pessoa |
+| Você (0°) | figura 120 px em **(1290, 220)** (y 160–280). Rótulo em **uma linha acima da figura**, centrado em x 1290: "Você" (64 px teal) + `PESSOA` (mono 44, alinhado pela linha de base, 20 px de espaço), y ~64–136. Assim o rótulo nunca cai sobre o anel (problema da v02) |
+| Nós | 1 (1556, 413) · 2 (1455, 727) · 3 (1125, 727) · 4 (1024, 413); círculo 80 px, borda 4 |
+| Diretor | bloco 168 em (1290, 500) + anel externo a 12 px + brilho radial de 1200 px; `AGENTE DE IA` mono 44 `--cor-linha` **abaixo**, topo em y 600 (≥ 32 px acima dos nós 2 e 3; o cartão passa **por fora** do anel, então não encosta mais no rótulo) |
+| **Estratégia** (nó 2) | à **direita** do nó 2: nome em x 1543, y 641–697; blocos (2 × 104, espaço 16) x 1543–1767, y 709–813. 48 px do nó |
+| **Criação** (nó 3) | **abaixo** do nó 3, centrado em x 1125: nome y 815–871; blocos x 1013–1237, y 883–987 |
+| **Produção** (nó 3) | à esquerda de Criação, **64 px** de distância: blocos (3 × 104) x 605–949, nome centrado sobre eles, mesma altura de Criação. Artista 3D com borda tracejada (sem mudança) |
+| **Qualidade** (nó 4) | **acima e à esquerda** do nó 4, fora do anel: bloco x 816–920, y 361–465; nome centrado em x 868, y 293–349. ≥ 48 px do anel (v02: ~20 px) |
+| Raios do diretor | tracejado `3 12`, 3 px, `--cor-linha-inativa`. **Mudança de traçado (mesma animação):** cada raio vai do diretor até o **nó** da fase (por dentro do anel) e continua num trecho curto de 48 px do nó até o grupo. Motivo: o raio direto do diretor até Produção cortava o nó 3. Nunca atravessa rótulo |
+| Cartão no anel | 96×120, raio 16; viaja sobre o traço do anel (MotionPath, como na v02). Quando **para** num nó, estaciona do lado de **fora** do anel, a 24 px do nó, nunca do lado de dentro (na v02 ele encostava em `AGENTE DE IA`) |
+| Cartões "Texto" e "Visual" (tela, cena 3) | 224×280 cada, x 96–320 e 352–576, y 396–676; rótulos 56 px em y 692–752. Cartela da fase em y 200 (2 linhas, até ~370) |
+
+Espaços mínimos (verificar em todo quadro): rótulo ↔ o próprio objeto **16–24 px**; rótulo ↔ qualquer outra linha, nó ou rótulo **40 px**; grupo ↔ grupo **64 px**; grupo ↔ anel/nó **48 px**; coluna de texto ↔ diagrama **48 px**.
+
+### Câmeras v03 (mesmos momentos e curvas da v02; só o enquadramento)
+
+Os valores de escala podem mudar um pouco para cumprir os alvos abaixo. Alvos em **coordenadas de tela**:
+
+| Câmera | Alvo de enquadramento |
+|---|---|
+| **C1** abertura (~1,33) | Pessoa com ~160 px de altura centrada em ~(1290, 520); rótulo "Você · PESSOA" acima (≈ 85 / 59 px). Pergunta de abertura (96 px, 3 linhas) na coluna de texto, centrada em y ~480; "Estúdio criativo da Movix" 32 px abaixo dela |
+| **C2** você + diretor (~1,15) | Pessoa em ~(1580, 250), diretor em ~(1580, 572). **Balão** à esquerda da pessoa, dentro de x 760–1496, y 120–460 na tela (cauda apontando para a pessoa), sem invadir a coluna de texto |
+| **C3** anel inteiro (1,0) | Geometria da tabela acima. Tudo dentro da área de título |
+| **C4** revisão (~1,06) | Nó 4, Qualidade, o cartão nas cantoneiras e a alça até Criação inteiros na tela; a alça tracejada sai do nó 4 e desce **por fora** do anel, pelo lado esquerdo (corredor x ~960–990, ≥ 40 px do anel e do bloco de Qualidade), e termina no nome "Criação" pelo lado esquerdo (ponta em ~x 1010, y 843), sem entrar no vão entre Produção e Criação; volta pelo mesmo corredor; glifo `volta` 48 px no meio da alça. Não cruza raio nem rótulo |
+| **C5** decisão (~1,15) | Pessoa em ~(1450, 300) com o selo; cartão à esquerda da pessoa; pílula "Publicar" entre o cartão e a coluna de texto, a ≥ 48 px de ambos. Botões "Aprovar" e "Pedir ajuste" na **coluna de texto**, abaixo de "E decide:" (x 96, espaço de 24 px entre eles) |
+
+### Balão do pedido (cena 2, pedido de ~10–12 palavras)
+
+- Papel `--cor-papel`, raio 28, largura **640 px** no mundo (≈ 736 na tela em C2), padding 32/36; texto Inter 500 **44 px**, lh 1,25, `--cor-papel-texto`, até **3 linhas** (~26 caracteres por linha; 12 palavras ≈ 70 caracteres).
+- Selo `EXEMPLO ILUSTRATIVO` **dentro do balão**, última linha, alinhado à direita, mono 500 **40 px no mundo** (≈ 46 na tela), `--cor-papel-texto-2`, 12 px abaixo do texto (mesma solução da lâmina 6 do carrossel v03).
+- Altura total ≈ 285 px no mundo. Animação igual à v02 (escala 0,35 → 1 a partir da pessoa; vira o cartão de 96×120 ao chegar no diretor).
+
+### Assinatura (cena 6)
+
+Frase final 120 px centrada em y ~420; logo `logo-preto.png` com **720 px** de largura (≈ 124 px de altura) centrado em x 960, y ~560–684; CTA (variável `cta`) Inter 500 **52 px** `--cor-texto-2`, ≥ 62 px abaixo do logo (0,5 × a altura). Versão sem CTA sem mudança de tempo.
+
+### Checklist do motion-director para a v03
+
+1. Renderizar quadros de inspeção em 2, 7, 12, 16, 20, 24,5, 28, 31, 35, 38,5, 41 e 46 s e reduzir para 390 px: todo texto legível, nada cortado.
+2. Em cada quadro: nenhum texto fora de x 96–1824 / y 60–1020; nenhuma linha atravessando rótulo; espaços mínimos acima.
+3. `hyperframes check` sem erros; `node ferramentas/validar-midia.mjs <arquivo> --formato video-horizontal-1080p`.
+4. Glifo `corrige` não é usado no horizontal (o "quem fez" da cena 4 continua sendo o grupo Criação).
+5. Versionar como `motion-horizontal-v03.mp4` (+ `-sem-cta`) e capa v03; não sobrescrever a v02.
+
 ## Histórico
 
 | Versão | Data | Mudança | Origem |
@@ -103,3 +203,4 @@ Sem trilha. Os acentos visuais caem em: 1,0 (pergunta) · 5,3 (balão) · 8,55 (
 | v02 | 2026-12-08 | **#3 (média):** "E decide: [Aprovar] [Pedir ajuste]" fica 3,2 s na tela (36,5–39,7; v01: 2,0 s); toque em Aprovar 38,3 s, selo 38,55 s. "Publicar?" passa a 39,85–42,2 s, a assinatura a 42,5–47,2 s. Duração total 46,0 → 47,2 s. | QA ciclo 2 |
 | v02 | 2026-12-08 | **#5 (baixa):** textos maiores para celular: indicador de fase (nó 64→72 px, nome 48→60 px), "AGENTE DE IA" (48→52 px), nomes dos grupos (48→56 px), "Você" (48→56 px), `PESSOA` (40→48 px), rótulos Texto/Visual (48→56 px). | QA ciclo 2 |
 | v02 | 2026-12-08 | **#6 (baixa):** CTA vira a variável `cta` em `index.html`; render extra `motion-horizontal-v02-sem-cta.mp4` com `--variables '{"cta":""}'`. Capa v02 gerada de novo (os rótulos da pessoa cresceram). Fonte da v01 preservada em `_versoes/motion-horizontal-v01/`. | QA ciclo 2 |
+| v03 | 2026-12-08 | **Adendo v03 (art-director), só layout e escala:** área de título 90% (x 96–1824, y 60–1020); coluna de texto x 96–696; anel centro (1290, 500), raio 280, traço 6; nós 80 px; blocos 104 px com glifo 60; cartela 80 px, abertura 96, rótulos ≥ 52, mono 44; "Você · PESSOA" numa linha acima da figura; grupos redistribuídos (Estratégia à direita do nó 2, Criação e Produção abaixo do nó 3 com 64 px entre si, Qualidade acima e à esquerda do nó 4, ≥ 48 px do anel); raios passam pelo nó; balão 640 px com texto 44 e selo dentro; logo 720 px. Narrativa, tempos e animações da v02 mantidos. A produção da v03 é do motion-director | Pedido do usuário (rodada v03) |

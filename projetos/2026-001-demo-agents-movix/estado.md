@@ -7,9 +7,9 @@
 
 | Campo | Valor |
 |---|---|
-| Etapa atual | 3 — Desenvolvimento criativo (rodada v03) |
+| Etapa atual | 5 — Produção (rodada v03) |
 | Status | em andamento — ajustes pedidos pelo usuário |
-| Próxima ação | copywriter + art-director (v03) → designer + motion-director → QA |
+| Próxima ação | graphic-designer (carrossel v03) ∥ motion-director (horizontal v03) ∥ motion-director (vertical v01) → QA |
 | Bloqueios | — |
 
 ## Etapas
@@ -39,6 +39,8 @@
 | 2026-12-08 | graphic-designer | Carrossel v02 (#1, #7, #8) | Lâmina 5 simplificada na ordem do ciclo; lâmina 4 com traço simples e texto v02; validado; v01 em `v01/` |
 | 2026-12-08 | motion-director | Motion v02 (#2–#6) | 47,2 s; frases novas; "E decide" 3,2 s; rótulos maiores; versão sem CTA; capa v02; check 0 erros; validado |
 | 2026-12-08 | creative-qa | QA ciclo 2 | 92/100 (carrossel 93 · motion 92), APROVADO; 6 apontamentos BAIXA |
+| 2026-12-08 | copywriter | Copy v03 + roteiro vertical v01 | Lâmina 8 sem CTA; balão da L6: pedido realista sobre o Movix Track (24 palavras, só funções confirmadas); balão curto no horizontal (10 palavras, tempos novos); `roteiro-motion-vertical.md` (45 s, 14 telas, 104 palavras) |
+| 2026-12-08 | art-director | Direção de arte v03 + storyboard vertical | L5 redesenhada como fluxograma (laço "até 2 rodadas", saídas rotuladas, glifo novo `corrige`); L6 balão 768 px com selo dentro; L8 recomposta; adendo de escala do horizontal (anel r280, blocos 104 px, rótulos 52 px, frases 80 px); `storyboard-motion-vertical.md` |
 
 ## Skills utilizadas
 
@@ -98,3 +100,5 @@
 | 2026-12-08 | **Rodada v03 aberta pelo usuário.** Carrossel: (a) tirar a frase de comentário da lâmina 8; (b) redesenhar o diagrama da lâmina 5 ("meio confuso"); (c) exemplo da lâmina 6 com um pedido mais realista. Motion horizontal: melhorar espaçamento e visibilidade. Novo: motion vertical, didático e intuitivo, aproveitando a tela sem apertar conteúdo. v02 preservada | Pedido do usuário |
 | 2026-12-08 | Decisões do CD para a v03: o mesmo exemplo de pedido (realista) nas três peças, encurtado no motion se precisar; exemplo pode citar funções da Movix Track que o usuário confirmou (localização, histórico, rotas, comandos, bloqueio/desbloqueio), sem números nem promessas, e segue com o selo "Exemplo ilustrativo"; legenda do post do carrossel mantém a pergunta para comentários (o pedido foi só sobre a lâmina) — revisável | Coerência entre peças; regra 2 |
 | 2026-12-08 | Motion vertical: 1080×1920, ~45 s, sem áudio (trilha licenciada PENDENTE), mesma narrativa recomposta para 9:16 (não é o horizontal reduzido); validar em `linkedin-video-vertical` e `instagram-reels` (zona segura) — compatível com Reels/TikTok | Canal principal do projeto é o LinkedIn; formatos verticais do validador |
+| 2026-12-08 | Aprovados pelo CD para produção: rótulos da L5 do art-director (11 rótulos, sem número novo além de "85" e "2 rodadas"); balão realista "Quero um carrossel no Instagram apresentando o Movix Track…"; pergunta de abertura do vertical já no quadro 0 (miniatura); ajuste fino: "Confere de novo" colado ao arco de volta na L5 | Revisão dos protótipos |
+| 2026-12-08 | Dois motion-director em paralelo (horizontal e vertical), em pastas separadas | Prazo; sem dependência entre as duas peças |

@@ -12,6 +12,14 @@
    famílias Inter/JetBrains Mono instaladas na máquina; o fallback é
    genérico de propósito, para que uma falha de carregamento apareça.
    Lufga (títulos da marca) está PENDENTE: Inter Display a substitui.
+
+   Histórico:
+   v01 2026-12-08 — tokens iniciais.
+   v03 2026-12-08 — ACRESCENTADOS (nada da v01 foi alterado, a v02 da
+     produção continua válida): escala e grade do motion horizontal v03
+     (--m3-*, --escala-m3-*, --anel-m3-*), motion vertical 9:16 (--v-*,
+     --escala-v-*, --anel-v-*) e medidas das lâminas 5/6/8 v03 (--c5-*,
+     --c6-*). Ver art-direction.md §14 e os storyboards.
    ===================================================================== */
 
 /* ---------- Fontes ---------- */
@@ -176,4 +184,63 @@
   --dur-cor: 400ms;            /* trecho do anel mudando para teal */
   --leitura-base: 500ms;       /* segurar uma frase: 0,5 s + 0,3 s por palavra */
   --leitura-por-palavra: 300ms;
+
+  /* =================== v03 (acréscimos) =================== */
+
+  /* ---------- Carrossel v03 ---------- */
+  --c5-eixo-x: 488px;            /* lâmina 5: eixo peça → revisor → você */
+  --c5-revisor: 120px;           /* bloco do revisor (glifo 68) */
+  --c5-rotulo-no: 36px;          /* Texto 600: "A peça", "Revisor confere e dá nota", "Quem fez corrige", "Você" */
+  --c5-rotulo-ramo: 34px;        /* Texto 600: "Não passou", "Confere de novo", "Passou", "Ainda não passou? Você decide." */
+  --c5-condicao: 30px;           /* Texto 400 --cor-texto-2: "85 ou mais, sem erro grave"; Texto 600: "até 2 rodadas" */
+  --c5-seta-traco: 4px;
+  --c5-tracejado: 10px 10px;     /* laço de correção (azul) e impasse (teal) */
+  --c6-balao-largura: 768px;     /* lâmina 6: x 216–984 */
+  --c6-balao-corpo: 28px;        /* Texto 500, lh 1.36; selo dentro do balão em mono 28px --cor-papel-texto-2 */
+  --c6-balao-entrelinha: 1.36;
+
+  /* ---------- Motion horizontal v03 (1920×1080, mundo em escala 1) ---------- */
+  --m3-titulo-x0: 96px;  --m3-titulo-x1: 1824px;  /* área de título 90% */
+  --m3-titulo-y0: 60px;  --m3-titulo-y1: 1020px;
+  --m3-coluna-texto-x0: 96px; --m3-coluna-texto-x1: 696px; /* cartelas */
+  --m3-diagrama-x0: 744px;
+  --escala-m3-destaque: 120px;  /* frase final */
+  --escala-m3-abertura: 96px;   /* pergunta de abertura */
+  --escala-m3-cartela: 80px;    /* Display 600 · lh 1.06 */
+  --escala-m3-voce: 64px;       /* "Você" (Texto 600, teal) */
+  --escala-m3-indicador: 64px;  /* nome da fase */
+  --escala-m3-rotulo: 52px;     /* grupos, Texto/Visual, botões, "Publicar" */
+  --escala-m3-balao: 44px;      /* Texto 500 · lh 1.25 */
+  --escala-m3-mono: 44px;       /* PESSOA, AGENTE DE IA, EXEMPLO ILUSTRATIVO */
+  --anel-m3-cx: 1290px; --anel-m3-cy: 500px; --anel-m3-r: 280px;
+  --traco-anel-m3: 6px;
+  --no-m3: 80px; --no-m3-numero: 44px;
+  --bloco-m3: 104px; --bloco-m3-glifo: 60px; --raio-bloco-m3: 28px; --gap-bloco-m3: 16px;
+  --diretor-m3: 168px; --diretor-m3-glifo: 96px;
+  --voce-m3: 120px;
+  --esp-m3-rotulo-objeto: 16px;  /* rótulo ↔ o próprio objeto (16–24) */
+  --esp-m3-min: 40px;            /* rótulo ↔ qualquer outro elemento ou linha */
+  --esp-m3-grupos: 64px;         /* grupo ↔ grupo */
+  --esp-m3-anel: 48px;           /* grupo ↔ anel/nó */
+
+  /* ---------- Motion vertical v01 (1080×1920) ---------- */
+  --v-largura: 1080px; --v-altura: 1920px;
+  --v-seguro-x0: 120px; --v-seguro-x1: 888px;    /* formatos.json zona_segura_vertical */
+  --v-seguro-y0: 288px; --v-seguro-y1: 1248px;
+  --v-seguro-x1-baixo: 780px;                    /* abaixo de y 840 */
+  --v-eixo-x: 470px;
+  --v-faixa-texto-y1: 640px; --v-circuito-y0: 664px;
+  --escala-v-destaque: 96px;    /* abertura e frase final */
+  --escala-v-cartela: 80px;     /* Display 600 · lh 1.06 · ≤ 3 linhas */
+  --escala-v-indicador: 48px;
+  --escala-v-voce: 48px;
+  --escala-v-rotulo: 44px;
+  --escala-v-balao: 48px;      /* Texto 500 · lh 1.2 · 4 linhas curtas (roteiro vertical) */
+  --escala-v-mono: 32px;
+  --anel-v-cx: 470px; --anel-v-cy: 1030px; --anel-v-r: 220px;
+  --traco-anel-v: 5px;
+  --no-v: 64px; --no-v-numero: 34px;
+  --bloco-v: 80px; --bloco-v-glifo: 48px;
+  --diretor-v: 128px; --diretor-v-glifo: 72px;
+  --voce-v: 96px;
 }

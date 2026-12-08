@@ -5,6 +5,14 @@
 > Conceito: **"O circuito: começa em você, termina em você"** (`criacao/creative-concept.md`). Tokens: `criacao/tokens.css`.
 > Prova visual de validação (fora do projeto, descartável): uma lâmina do anel e a folha de glifos renderizadas com `tokens.css` em 1080×1350 e reduzidas para 390 px (tela de celular). As fontes carregaram dos arquivos do projeto ("MX Display/Texto/Mono" com status `loaded`). Dois ajustes saíram dessa prova e já estão nas regras abaixo: traço mais grosso nos glifos e raios que não cruzam rótulos.
 
+## Histórico de versões
+
+| Versão | Data | O que mudou | Origem |
+|---|---|---|---|
+| v01 | 2026-12-08 | Direção inicial (paleta, tipografia, grid, glifos, componentes, planta do carrossel, motion) | Etapa 3 |
+| v02 | 2026-12-08 | Sem mudança neste arquivo (ajustes de v02 ficaram na produção e no storyboard) | QA ciclo 1 |
+| v03 | 2026-12-08 | **§14 nova** (rodada v03 do usuário): lâmina 5 redesenhada (fluxo de cima para baixo com bifurcação rotulada, laço "até 2 rodadas", saída de impasse; microtexto vai para o cabeçalho); lâmina 6 com balão largo para pedido de 18–28 palavras e selo dentro do balão; lâmina 8 sem CTA, com anel maior e título em 104 px; glifo novo `corrige` (§5); escala e grade v03 do motion horizontal (resumo; detalhe no adendo v03 de `storyboard-motion-horizontal.md`); grade, zona segura e escala do **motion vertical 9:16** (detalhe em `storyboard-motion-vertical.md`). §7 linhas 5, 6 e 8 apontam para §14. O texto de v01/v02 foi mantido para referência | Pedido do usuário (rodada v03) |
+
 ---
 
 ## 1. Paleta
@@ -198,6 +206,7 @@ Grade **48×48**, `fill="none"`, `stroke="currentColor"`, **`stroke-width="3.5"`
 | `volta` | refazer | `<path d="M36 30a13 13 0 1 1-1.5-13"/><path d="M36 9v8h-8"/>` |
 | `aprovado` | aprovado | `<circle cx="24" cy="24" r="20" fill="currentColor" stroke="none"/><path d="m15 24 6 6 12-12" stroke="var(--cor-sobre-voce)" stroke-width="4"/>` |
 | `chevron` | "siga" (seta do anel, "deslize") | `<path d="m18 12 12 12-12 12"/>` |
+| `corrige` **(novo, v03)** | "quem fez corrige" (folha + caneta). Substitui o glifo `designer` (imagem) no papel de "quem fez" na lâmina 5, que era lido como "imagem" | `<rect x="8" y="6" width="24" height="32" rx="3"/><path d="M14 15h12M14 22h7"/><path d="M27 41 39 29a2.8 2.8 0 0 1 4 4L31 45l-6 1z"/>` — a folha é interrompida sob a caneta (máscara de 3 px em volta do corpo da caneta), para os traços não se embolarem a 56 px. Mesma grade, traço 3,5, cantos redondos. Arquivo a criar pelo `graphic-designer`: `producao/recursos/glifos/corrige.svg` (+ cópia em `assets/glifos/` dos motions) |
 
 Proibido: emoji ou caractere Unicode no lugar de glifo (→, ✓, ★); glifo dentro de círculo como padrão; misturar espessuras de traço.
 
@@ -251,10 +260,10 @@ Ordem e funções da estratégia (8 lâminas; para 6, juntar 4+5 e 6+7). Os text
 | 2 | A ideia: você fala com um diretor, que também é agente | Linha horizontal em y ~800: **Você** (88 px, teal, x ~200) → trecho teal com o balão → **Diretor** (bloco 120, x ~600) → atrás dele, à direita, um leque de 8 blocos pequenos (64 px, borda `--cor-linha-inativa`, glifos `--cor-texto-3`) ligados por raios. Rótulos nas partes: "Você" + `PESSOA`; "Diretor Criativo" + `AGENTE DE IA`; "Especialistas" + `AGENTES DE IA` | Título 72 px ≤ 2 linhas; corpo 36 px ≤ 3 linhas definindo "agente" uma vez | Ícone 44 px |
 | 3 | A equipe | Diretor no alto (bloco 120 à esquerda + rótulo à direita, y 312–432). Uma chave horizontal `--cor-linha` liga o diretor a **4 colunas** (210 px cada, gutter 16), na ordem Estratégia · Criação · Produção · Qualidade (a mesma ordem do processo). Em cada coluna: nome da camada (44 px) e os blocos empilhados (96 px) com o nome embaixo (30 px, ≤ 2 linhas). Produção: Designer, Motion, Artista 3D (tracejado, "quando precisa"). Separadores verticais finos entre colunas | Título ≤ 2 linhas; nota final 36 px, 1 linha ("o diretor escolhe quem entra em cada pedido", copy) | Ícone |
 | 4 | O caminho | **Anel completo** (centro 540, 840; raio 230) com as 4 etapas numeradas e rotuladas, diretor no centro com rótulo, raios tracejados, trechos teal na pessoa. Junto à figura: "pede" à direita e "aprova" à esquerda (30 px teal) | Título ≤ 2 linhas; apoio ≤ 2 linhas | Ícone |
-| 5 | A revisão | Aproximação da Etapa 4: um arco grande do anel (raio ~900, centro fora da lâmina) atravessa a lâmina de baixo-direita para cima-esquerda. O revisor (96 px) está sobre o arco; o cartão entra pelas cantoneiras; a alça tracejada `volta` desce até "quem fez" e retorna; depois do revisor o arco fica **teal** e sobe até a figura "Você" (canto superior esquerdo). Linha tracejada teal do revisor até a pessoa = impasse | Título ≤ 2 linhas; até 3 rótulos curtos nas partes (30 px) | Ícone |
-| 6 | Sua parte (passo a passo) | **A sua linha:** linha vertical teal em x 150, de y ~420 a ~1150, com a figura "Você" no topo e 5 nós teal (44 px, número mono em `--cor-sobre-voce`). Cada passo: verbo 44 px (Display 500) + 1 linha 30–36 px (`--cor-texto-2`). O 5º nó ("Publicar") é **só contorno tracejado** teal e leva a pílula "Publicar" apagada | 5 passos × (verbo ≤ 3 palavras + linha ≤ 8 palavras) | Ícone |
+| 5 | A revisão (**v03: substituída, ver §14.1**) | Aproximação da Etapa 4: um arco grande do anel (raio ~900, centro fora da lâmina) atravessa a lâmina de baixo-direita para cima-esquerda. O revisor (96 px) está sobre o arco; o cartão entra pelas cantoneiras; a alça tracejada `volta` desce até "quem fez" e retorna; depois do revisor o arco fica **teal** e sobe até a figura "Você" (canto superior esquerdo). Linha tracejada teal do revisor até a pessoa = impasse | Título ≤ 2 linhas; até 3 rótulos curtos nas partes (30 px) | Ícone |
+| 6 | Sua parte (passo a passo) (**v03: balão e ritmo, ver §14.2**) | **A sua linha:** linha vertical teal em x 150, de y ~420 a ~1150, com a figura "Você" no topo e 5 nós teal (44 px, número mono em `--cor-sobre-voce`). Cada passo: verbo 44 px (Display 500) + 1 linha 30–36 px (`--cor-texto-2`). O 5º nó ("Publicar") é **só contorno tracejado** teal e leva a pílula "Publicar" apagada | 5 passos × (verbo ≤ 3 palavras + linha ≤ 8 palavras) | Ícone |
 | 7 | Regras da casa (máx. 2) | Duas faixas horizontais. Objeto à esquerda (colunas 1–2), frase à direita (colunas 3–6). Regra 1: pessoa + pílula "Publicar" apagada. Regra 2: cartão de papel com carimbo mono `PENDENTE` (contorno `--cor-papel-texto-2`) | Título ≤ 2 linhas; cada regra ≤ 2 linhas 36 px | Ícone |
-| 8 | Fechamento | Anel completo menor (raio 170, centro 540, 560), cartão **de volta** à pessoa, selo `aprovado` na figura, pílula "Publicar" apagada. Abaixo, frase de fechamento (Display 600, 72 px) e CTA (36 px) | Fechamento ≤ 2 linhas; CTA ≤ 2 linhas | Horizontal, 320 px, canto inferior esquerdo |
+| 8 | Fechamento (**v03: sem CTA, ver §14.3**) | Anel completo menor (raio 170, centro 540, 560), cartão **de volta** à pessoa, selo `aprovado` na figura, pílula "Publicar" apagada. Abaixo, frase de fechamento (Display 600, 72 px) e CTA (36 px) | Fechamento ≤ 2 linhas; CTA ≤ 2 linhas | Horizontal, 320 px, canto inferior esquerdo |
 
 Fundo de todas as lâminas: `--cor-fundo` + brilho radial atrás do diretor quando ele aparece. Sem numeração de página desenhada: o leitor do LinkedIn já mostra a posição.
 
@@ -383,3 +392,153 @@ Nota de execução: o `tokens.css` aponta as fontes como `../producao/recursos/f
 | 4 | Exemplo de pedido: com texto (exige `EXEMPLO ILUSTRATIVO`) ou só linhas simuladas | Copywriter / Creative Director. O sistema comporta os dois |
 | 5 | Licença da JetBrains Mono: o pacote de origem destes arquivos (Debian `fonts-jetbrains-mono` 2.304) declara Apache 2.0; o brandbook cita OFL (outra cópia, no preset do HyperFrames). As duas permitem uso comercial e incorporação | Registrado; sem bloqueio |
 | 6 | Aprovação do sistema (paleta derivada, escala, componentes) para entrar no brandbook `02`/`04` | RECOMENDAÇÃO (não aprovada) |
+
+---
+
+## 14. Rodada v03 (2026-12-08)
+
+Pedido do usuário: lâmina 5 "meio confusa"; lâmina 6 com pedido mais longo e realista; lâmina 8 sem o CTA de comentários; motion horizontal com mais espaço e visibilidade; motion vertical novo. A v02 fica preservada em `entrega/` e em `producao/arquivos-fonte/design/carrossel-linkedin-v02/`. Tudo aqui é `RECOMENDAÇÃO (não aprovada)`.
+
+Método: as três lâminas foram montadas como protótipo descartável (HTML com os `tokens.css`, os `estilos.css` da v02 e as fontes do projeto, render em Chrome headless a 1080×1350 e reduzido a 390 px), fora do repositório. As medidas abaixo saíram desses protótipos, não de estimativa. Os textos do pedido usados no teste eram de enchimento; o texto real é do copywriter.
+
+### 14.1 Lâmina 5 · A revisão (diagrama novo)
+
+**Diagnóstico da v02** (concordo com o do Creative Director): a saída teal para "Você" não tinha rótulo; o laço tracejado cruzava o espaço e voltava para um ponto indefinido; o glifo `designer` (imagem) no "quem fez" era lido como "imagem"; "85" e "duas rodadas" só existiam no texto; o canto inferior direito ficava vazio.
+
+**Ideia:** um fluxograma de leitura única, de cima para baixo, com **um caminho principal reto** (peça → revisor → você) e **um desvio à direita** (o laço de correção), que devolve ao revisor e tem uma saída própria para você. Toda seta tem rótulo e destino visível; nenhuma linha cruza outra; tudo que chega a você é teal.
+
+Esquema (leitura em 3 segundos):
+
+```
+            A peça  [cartão]
+                       │
+ Revisor confere    [REVISOR] ──── Não passou ────▶ [QUEM FEZ]  Quem fez
+       e dá nota       ▲        (↻ até 2 rodadas)       │        corrige
+                       └────── Confere de novo ─────────┤
+        Passou         │ (teal)                         │ (teal tracejado)
+ 85 ou mais,           │                Ainda não passou?│
+ sem erro grave        ▼                   Você decide. │
+            Você   [PESSOA] ◀───────────────────────────┘
+```
+
+#### Cabeçalho (zona de título, y 112–~510)
+
+| Elemento | Texto | Estilo | Posição |
+|---|---|---|---|
+| Título | Nenhuma peça chega a você sem revisão. (sem mudança) | Display 600, 72 px, lh 1,08 | x 96, topo y 112 (2 linhas, até ~y 268) |
+| Apoio | O revisor confere e dá nota. Abaixo de 85 em 100, volta para quem fez. Não passou em duas rodadas? A decisão volta para você. (sem mudança) | Texto 400, 36 px, lh 1,42, `--cor-texto-2` | margem 28 px acima; **medida 888 px nesta lâmina** (em vez de 760) para caber em 3 linhas (y ~300–453). Exceção registrada: ~47 caracteres por linha, ainda confortável |
+| Microtexto | Erro grave reprova, mesmo com nota alta. (sem mudança) | Texto 500, 30 px, lh 1,3, `--cor-texto` | 16 px abaixo do apoio (y ~469–508), 1 linha. **Sai do diagrama** e vira a última linha do cabeçalho: é uma regra da nota, lida junto com "85 em 100", e deixa a coluna de rótulos do diagrama limpa |
+
+#### Diagrama (zona y ~556–1160, dentro de x 96–984)
+
+Eixo principal em **x 488**. Coordenadas no canvas 1080×1350 (o designer pode ajustar ±8 px para alinhar à base de 8).
+
+| # | Objeto | Medida e estilo | Posição | Rótulo (texto · estilo · posição) |
+|---|---|---|---|---|
+| 1 | Cartão da peça (`.papel.cartao`, igual ao da v02) | 72×90, raio 14 | esquerda 452, topo 556 (centro 488, 601) | **A peça** · Texto 600 36 px `--cor-texto` · alinhado à direita, borda direita em x 424, centrado em y 601 |
+| 2 | Seta peça → revisor | sólida, 4 px, `--cor-linha`, ponta de seta no fim | x 488, y 658 → 694 | (sem rótulo próprio: é a entrada; o cartão já está nomeado) |
+| 3 | Bloco do revisor (glifo `revisor`) | **120×120**, raio 30, glifo 68 px, fundo `--cor-superficie-sutil`, borda 2 px `--cor-linha` | esquerda 428, topo 708 (centro 488, 768) | **Revisor confere / e dá nota** (2 linhas, quebra fixa) · Texto 600 36 px · alinhado à direita, borda em x 404, bloco centrado em y 768 (y ~725–811) |
+| 4 | Laço, arco de cima (revisor → quem fez) | tracejado `10 10`, 4 px, `--cor-linha`, ponta de seta no fim | `M562 746 C592 654 800 654 830 746` | **Não passou** · Texto 600 34 px · centrado em x 680, topo y 611 (acima do arco, folga ≥ 40 px) |
+| 5 | Bloco "quem fez" (glifo **`corrige`**, novo) | 96×96, raio 24, glifo 56 px | esquerda 840, topo 720 (centro 888, 768) | **Quem fez / corrige** (2 linhas) · Texto 600 36 px · centrado em x 888, y ~610–696 (acima do bloco, 24 px de folga). Lido em sequência com "Não passou", forma a frase "Não passou → quem fez corrige" |
+| 6 | Laço, arco de baixo (quem fez → revisor) | igual ao 4 | `M830 790 C800 882 592 882 562 790`, ponta de seta entrando no lado direito do revisor | **Confere de novo** · Texto 600 34 px · centrado em x 696, topo y 886 (abaixo do arco) |
+| 7 | Marca "até 2 rodadas" (dentro do laço) | glifo `volta` 40 px em `--cor-texto-2` + texto embaixo, 4 px de espaço | centrado em x 696; glifo em y ~726–762, texto em y ~766–806 | **até 2 rodadas** · Texto 600 30 px `--cor-texto`. É o único lugar do diagrama com número além de "85" |
+| 8 | Seta "Passou" (revisor → você) | **sólida, 4 px, `--cor-voce`**, ponta de seta no fim | x 488, y 842 → 1048 | **Passou** · Texto 600 34 px `--cor-texto` + **85 ou mais, / sem erro grave** · Texto 400 30 px `--cor-texto-2` (2 linhas) · bloco alinhado à direita, borda em x 464, topo y 890 |
+| 9 | Figura "Você" (glifo `voce`) | 96 px, `--cor-voce` | centro (488, 1110) | **Você** · Texto 600 36 px `--cor-voce` · alinhado à direita, borda em x 440, centrado em y 1110 (à esquerda da figura, porque as duas setas chegam por cima e pela direita) |
+| 10 | Saída de impasse (quem fez → você) | **tracejada `10 10`, 4 px, `--cor-voce`**, ponta de seta no fim | `M888 832 V1086 Q888 1110 864 1110 H556` (desce pela direita e entra na figura pela direita) | **Ainda não passou?** · Texto 600 34 px `--cor-texto` + **Você decide.** · Texto 600 34 px `--cor-voce` · alinhado à direita, borda em x 860, topo y 990 (acima do trecho horizontal) |
+| 11 | Ícone do rodapé | 44 px (sem mudança) | x 96, y 1210 | — |
+
+Pontas de seta: `chevron` aberto, 12×16 px, traço 3,5, mesma cor da linha, a 8–12 px do objeto de destino. É a única lâmina em que as setas têm ponta no fim (no anel, o chevron fica no meio do trecho): aqui a pergunta é "para onde vai", e a ponta no destino responde.
+
+Regras que este desenho cumpre:
+
+- **Nenhuma linha cruza outra nem atravessa rótulo.** Folga mínima de 24 px entre rótulo e o próprio objeto e de 40 px entre rótulo e qualquer outra linha.
+- **Cada seta tem rótulo:** Não passou · Confere de novo · Passou · Ainda não passou? Você decide. A seta de entrada (peça → revisor) é nomeada pelo cartão ("A peça").
+- **Teal só para você:** a figura, "Você", "Você decide." e as duas linhas que **chegam** em você (a sólida de "Passou" e a tracejada do impasse). O laço de correção é azul tracejado, como na §6; sem vermelho, sem ícone de erro.
+- **Números no desenho:** só "85" e "2". Os dois agora aparecem no desenho, não só no texto.
+- **Ocupação:** o diagrama vai de x ~130 a ~970 e de y 556 a ~1160; o canto inferior direito recebe a saída de impasse (fim do espaço morto da v02).
+- **Celular (390 px):** o menor texto do diagrama tem 30 px (≈ 10,8 px na tela), o mínimo do sistema para texto essencial. Glifos a 56–68 px.
+
+**Rótulos novos para o copywriter validar (texto exato, na ordem de leitura):**
+
+| # | Rótulo | Palavras | Substitui (v02) |
+|---|---|---:|---|
+| 1 | A peça | 2 | — (novo) |
+| 2 | Revisor confere e dá nota | 5 | "Confere" |
+| 3 | Não passou | 2 | "Aponta o que corrigir" |
+| 4 | Quem fez corrige | 3 | igual |
+| 5 | Confere de novo | 3 | igual |
+| 6 | até 2 rodadas | 3 | — (novo) |
+| 7 | Passou | 1 | — (novo) |
+| 8 | 85 ou mais, sem erro grave | 6 | — (novo) |
+| 9 | Ainda não passou? | 3 | — (novo; a v02 não rotulava a saída) |
+| 10 | Você decide. | 2 | — (novo) |
+| 11 | Você | 1 | igual |
+
+Notas para o copywriter: (a) "até 2 rodadas" usa algarismo porque é rótulo de diagrama; "até duas rodadas" também cabe (o espaço tem ~60 px de sobra) e conversa melhor com o apoio, que escreve "duas rodadas" por extenso. Escolha dele. (b) Se "85 ou mais" parecer seco, "nota 85 ou mais, sem erro grave" cabe nas mesmas 2 linhas. (c) Cada rótulo tem no máximo 6 palavras; mais que isso quebra o desenho.
+
+### 14.2 Lâmina 6 · Sua parte (balão com pedido de 18–28 palavras)
+
+O balão passa de 580 para **768 px de largura** e o selo `EXEMPLO ILUSTRATIVO` passa para **dentro do balão**, como o "rodapé" de uma mensagem. Os passos ganham um ritmo uniforme de 48 px entre blocos e a pílula "Publicar" sobe para a mesma linha do passo 5.
+
+| Elemento | Medida e estilo | Posição |
+|---|---|---|
+| Título | sem mudança | x 96, y 112 |
+| Figura "Você" + linha teal | figura 88 px; linha 4 px de y 330 até o nó 4; tracejado `3 10` do nó 4 ao nó 5 (sem mudança de estilo) | figura centrada em (150, 282) (sobe 30 px) |
+| Nós 1–5 | 44 px (sem mudança) | centros em y **380 · 750 · 902 · 1006 · 1110** (x 150) |
+| Passo 1 | "Peça com suas palavras." Display 500 44 px | topo y 354 |
+| **Balão** | largura **768** (x 216–984), raio 20, padding 26 (topo) / 30 (laterais) / 22 (base); texto Inter **500 28 px, lh 1,36**, `--cor-papel-texto`, medida útil ~708 px (≈ 46 caracteres por linha), `text-wrap: pretty`; cauda igual à v02 (`M218 456 L190 460 L218 488`) | topo **y 432**. Altura: 18–22 palavras ≈ 3 linhas (≈ 206 px, até y ~638); 23–28 palavras ≈ 4 linhas (≈ 244 px, até y ~676) |
+| **Selo** `EXEMPLO ILUSTRATIVO` | Mono 500 **28 px**, caixa alta, `--cor-papel-texto-2` (6,98:1 sobre o papel), alinhado à **direita**, última linha do balão, 10 px abaixo do texto | dentro do balão. Não pode sumir: fica no mesmo objeto que o pedido, a ~10 px dele |
+| Passo 2 | "Responda às perguntas: / no máximo 3 por vez." 44 px, 2 linhas | topo y 724 (≥ 48 px abaixo do balão de 4 linhas) |
+| Passo 3 | 44 px | topo y 876 |
+| Passo 4 | 44 px | topo y 980 |
+| Passo 5 | "Publicar é um pedido à parte." 44 px | topo y 1084 |
+| Pílula "Publicar" (apagada) | igual à v02 | **na linha do passo 5**, x 800, topo y 1082 (antes ficava embaixo, em y 1104) |
+
+Limites: o balão comporta **até 5 linhas** (~33 palavras). Se o texto final der 5 linhas, os passos 2–5 descem 38 px e o espaço entre eles cai de 48 para 40 px; nada passa de y 1140 (o ícone do rodapé fica em y 1210). Não reduzir o corpo do pedido abaixo de 28 px. Com 3 linhas, as posições dos passos **não** sobem: a folga a mais fica entre o balão e o passo 2.
+
+Por que o selo vai para dentro: com o balão maior, o selo solto embaixo ficava longe do pedido e competia com o passo 2. Dentro, ele marca o próprio texto (é o que a regra exige) e lembra a hora de uma mensagem. A regra da §6 ("colada ao balão", em `--cor-texto-3`) vale fora do papel; dentro do papel a cor é `--cor-papel-texto-2`.
+
+Reajuste de ritmo: sim, pequeno. Na v02 os intervalos eram irregulares (passo 2→3 apertado, 3→4 largo). Na v03 todos os blocos ficam a 48–52 px um do outro e o passo 5 continua separado pelo tracejado.
+
+### 14.3 Lâmina 8 · Fechamento sem CTA
+
+Sem a linha de comentário, a lâmina vira um **fechamento espelhado da capa**: anel maior em cima, frase final no tamanho da capa (104 px) embaixo, logo no canto. Isso fecha o buraco e dá à frase o peso que ela merece.
+
+| Elemento | v02 | v03 |
+|---|---|---|
+| Anel | centro (540, ~492), raio 170 | **centro (540, 482), raio 200**, traço 4; nós a 72° (1: 730, 420 · 2: 658, 644 · 3: 422, 644 · 4: 350, 420); trechos 0°→72° e 288°→360° em teal |
+| Diretor | bloco 120 | bloco 120 (sem mudança), centrado em (540, 482); brilho com 760 px de diâmetro |
+| Você | figura 68 | figura **76** em (540, 282); selo `aprovado` 40 px no ombro direito (576, 298) |
+| Cartão com check | 72×90 em (424, 218) | **80×100**, esquerda 404, topo 162 |
+| Pílula "Publicar" | (598, 238) | esquerda 612, topo 184 |
+| Título | Display 600 **72 px**, y 744 | **Display 600 104 px** (`--escala-c-capa`), lh 1,02, 2 linhas ("A palavra / final é **sua**.", "sua" em teal), x 96, **topo y 754** |
+| Apoio | 36 px | 36 px `--cor-texto-2`, 32 px abaixo do título (y ~998–1100), sem mudança de texto |
+| CTA | 36 px, 2 linhas | **removido** |
+| Logo | horizontal 320 px em (96, 1199) | sem mudança. Respiro entre apoio e logo ≈ 99 px |
+
+O espaço vertical ficou: topo do conjunto do anel y ~162; base do anel y 682; título 754–966; apoio 998–1100; logo 1199–1254. Nenhum vão maior que ~100 px. A pergunta para comentários continua só na legenda do post (decisão do CD no estado).
+
+### 14.4 Motion horizontal v03: escala e grade (resumo)
+
+Detalhe completo no adendo v03 de `criacao/storyboard-motion-horizontal.md`. Números principais (mundo a 1920×1080, câmera em escala 1):
+
+- **Área de título 90%:** x 96–1824, y 60–1020 (toda letra dentro). Coluna de texto x 96–696 (600 px); diagrama x 744–1824.
+- **Anel:** centro (1290, 500), **raio 280** (v02: 260), traço 6. Nós 80 px, número mono 44 px.
+- **Blocos de agente 104 px, glifo 60 px** (v02: 72 / 44). Diretor 168 px, glifo 96. Pessoa 120 px no anel.
+- **Texto:** cartela 80 px (abertura 96, frase final 120); rótulos de grupo 52 px; "Você" 64 px; mono 44 px; indicador de fase: nó 80, número 44, nome 64; balão 44 px; botões 52 px. Nada abaixo de 44 px.
+- **Espaços mínimos:** rótulo ↔ o próprio objeto 16–24 px; rótulo ↔ qualquer outra coisa 40 px; grupo ↔ grupo 64 px; grupo ↔ anel ou nó 48 px; coluna de texto ↔ diagrama 48 px.
+
+### 14.5 Motion vertical 9:16 (novo): grade e escala (resumo)
+
+Detalhe completo em `criacao/storyboard-motion-vertical.md`.
+
+| Item | Valor |
+|---|---|
+| Formato | 1080×1920, 30 fps, sem áudio; validar em `linkedin-video-vertical` e `instagram-reels` (também serve a `tiktok-video`) |
+| Zona segura (essencial) | `formatos.json` → `zona_segura_vertical`: **x 120–888, y 288–1248; abaixo de y 840, x ≤ 780** |
+| Fora da zona (y 0–288, y 1248–1920, faixa direita) | só fundo, brilho e vinheta. Nenhum texto, nó, rótulo ou objeto da história. A faixa de baixo fica escura de propósito: é onde a plataforma escreve a legenda e o nome da conta |
+| Eixo dos objetos | x 470 (centro útil entre a margem esquerda e o limite de 780 abaixo de y 840). Texto alinhado à esquerda em x 120 |
+| Faixa de texto | y 288–640: indicador de fase (nó 64, número mono 34, nome 48 px) em y 296–360; cartela a partir de y 384 |
+| Faixa do circuito | y 664–1248 |
+| Escala de texto | destaque (abertura, frase final) 96 px · cartela 80 px (≤ 3 linhas, ≤ 5 palavras por linha) · balão 48 px · rótulo 44 px ("Você" 48) · mono 32 px · botões 44 px. Fator de leitura no celular ≈ 0,36 (o vídeo ocupa a tela toda): 80 px ≈ 29 px na tela; 32 px ≈ 11,5 px |
+| Anel | centro (470, 1030), **raio 220**, traço 5; nós 64 px; diretor 128 px (glifo 72); pessoa 96 px no topo |
