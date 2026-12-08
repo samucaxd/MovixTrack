@@ -6,11 +6,13 @@
 |---|---|---|---|
 | v01 | 2026-12-08 | Versão inicial | — |
 | v02 | 2026-12-08 | **Lâmina 4, texto de apoio, primeira frase:** "Você participa no começo e no fim." → "Você participa no começo, no fim e num impasse." (+2 palavras: o "e" vira vírgula e entra "e num impasse"; apoio passa de 20 para 22 palavras, dentro do limite de ~25). Assim a L4 já anuncia o caso da L5 ("Não passou em duas rodadas? A decisão volta para você."), que fica **sem alteração**. Atualizada também a linha correspondente na "Verificação de fatos". Lâminas 1–3 e 5–8, legendas e roteiro do carrossel: sem mudança. | QA ciclo 1, item 8 |
+| v03 | 2026-12-08 | **Lâmina 8, CTA removido da lâmina.** Saiu a linha **"CTA (10 palavras): Que parte você quer ver em detalhe? Conte nos comentários."** A lâmina fica com título + apoio + assinatura, sem outro CTA. Nota visual da v02 era: "retomar a composição da capa (equipe + você), agora resolvida. CTA com destaque próprio, abaixo do texto de apoio; logo no rodapé." A **legenda do post não muda**: a pergunta para comentários continua lá e passa a ser o único lugar do CTA do carrossel. Ajustados: a nota de contagem (v02: "capa promete o deslize e a lâmina 8 entrega o CTA") e a linha "CTA único por peça" das decisões de redação (v02: "Carrossel: comentar com uma dúvida."). | Pedido do usuário (rodada v03); legenda mantida por decisão do CD ([ES]) |
+| v03 | 2026-12-08 | **Lâmina 6, balão do passo 1:** v02 era **"Quero um carrossel de boas-vindas para quem chega à equipe."** (10 palavras, tema neutro). Passa a ser um pedido realista sobre a Movix Track, com canal, formato, público, objetivo, tom e prazo genérico, só com funções confirmadas em [BR] (ver lâmina 6). Selo "Exemplo ilustrativo" mantido. Atualizados: a decisão de redação do exemplo (v02: "Exemplo de pedido com tema neutro (post/carrossel de boas-vindas para quem chega à equipe), sempre com o selo 'Exemplo ilustrativo' · [ES]; [BR] seção 5"), a decisão "sem falar do produto", a linha do exemplo na "Verificação de fatos" (v02: "Exemplo 'carrossel/post de boas-vindas para quem chega à equipe' · Exemplo ilustrativo, identificado na peça · [ES]; [BR] seção 5") e a lista de afirmações ausentes (v02 citava "produto Movix Track" sem ressalva). | Pedido do usuário (rodada v03); decisão do CD ([ES] 2026-12-08) |
 
-> Projeto: `2026-001-demo-agents-movix` · Agente: copywriter · Skills: `redacao-publicitaria`, `hook-writer`, `carousel-writer`, `linkedin-post-writer` · Data: 2026-12-08 · Versão: **v02** (v01 registrada no histórico acima)
+> Projeto: `2026-001-demo-agents-movix` · Agente: copywriter · Skills: `redacao-publicitaria`, `hook-writer`, `carousel-writer`, `linkedin-post-writer` · Data: 2026-12-08 · Versão: **v03** (v01 e v02 registradas no histórico acima)
 > Tom de voz: `marca/tom-de-voz.md` (status: **PROVISÓRIO**). Todo o texto abaixo é **RECOMENDAÇÃO (voz não aprovada)**: segue a voz provisória (premium, minimalista, frases curtas, "você" no centro) e precisa de aprovação do usuário.
 > Fontes: [BR] `briefing/briefing.md` · [RS] `estrategia/research.md` · [ST] `estrategia/strategy.md` · [ES] `estado.md` (Histórico)
-> Roteiro completo do motion: `criacao/roteiro-motion.md`
+> Roteiro completo do motion: `criacao/roteiro-motion.md` (horizontal 16:9) · `criacao/roteiro-motion-vertical.md` (vertical 9:16, novo na v03)
 
 ## Promessa central
 
@@ -27,11 +29,11 @@ Ideia central da estratégia (frase-guia, não headline): *Você fala com um dir
 | O diretor é dito **agente de IA** de forma explícita; a **única pessoa** é quem pede e aprova | [ES] 2026-12-08; [ST] riscos |
 | **Nomes curtos das 4 fases**, iguais nas duas peças: **Entender · Planejar · Criar · Revisar**. No carrossel, cada nome ganha uma linha de complemento | Ajuste do agrupamento de [ST] ("Entender o pedido", "Pesquisar e planejar", "Criar e produzir", "Revisar e entregar"). Mesma ordem e mesmo conteúdo; nomes de uma palavra cabem no motion sem som e deixam o carrossel mais limpo. Revisável pelo Creative Director |
 | Nome do estúdio: "estúdio criativo da Movix" | [ES] (revisável) |
-| **CTA único por peça.** Carrossel: comentar com uma dúvida. Motion no LinkedIn: ver o carrossel. O "salvar" (CTA secundário de [ST]) ficou de fora para manter um CTA só | Regra de qualidade do estúdio (CTA único) |
+| **CTA único por peça.** Carrossel: comentar com uma dúvida, **só na legenda do post** (v03: a lâmina 8 não tem CTA). Motion no LinkedIn: ver o carrossel. O "salvar" (CTA secundário de [ST]) ficou de fora para manter um CTA só | Regra de qualidade do estúdio (CTA único) |
 | "Você" em sentido explicativo ("imagine que o pedido é seu"); nenhum convite a contratar ou usar o estúdio | [ST] riscos; [ES] (bastidor, sem oferta) |
 | Sem números de tempo, custo, volume ou produtividade. Números de processo só no carrossel, como regra: "até 3 perguntas por vez", "85 de 100", "duas rodadas" | [RS] "O que NÃO afirmar"; [ST] "Quanto detalhe mostrar" |
-| Sem taglines da Movix nem o padrão "Seu ___. Seu controle."; sem falar do produto; sem citar fornecedor da tecnologia | [ES]; [ST] "O que NÃO faremos" |
-| Exemplo de pedido com tema neutro (post/carrossel de boas-vindas para quem chega à equipe), sempre com o selo **"Exemplo ilustrativo"** | [ES]; [BR] seção 5 |
+| Sem taglines da Movix nem o padrão "Seu ___. Seu controle."; sem falar do produto **fora do exemplo de pedido** (v03: a Movix Track aparece só como tema do pedido ilustrativo, sem afirmações sobre ela); sem citar fornecedor da tecnologia | [ES]; [ST] "O que NÃO faremos" |
+| **(v03)** Exemplo de pedido **realista, sobre a própria Movix Track**, escrito como mensagem de quem trabalha no marketing da Movix (canal, formato, público, objetivo, tom e prazo genérico). Usa **só funções confirmadas pelo usuário** (localização, histórico, rotas, comandos, bloqueio/desbloqueio, gestão em um só lugar). Sem números, estatísticas, promessas de resultado, nomes de clientes e sem chamar a Movix de "rastreador". **Sempre com o selo "Exemplo ilustrativo".** O mesmo pedido nas três peças; nos motions, em versão curta | [ES] 2026-12-08 (rodada v03); [BR] seção 4 (dados de marca do usuário) e seção 5 |
 | Assinatura: **logo oficial da Movix Track** (arquivo em `marca/logotipos/movix-track/`, versão conforme a cor do fundo), sem tagline | [ES] 2026-12-08 (substitui o "Movix em texto" de [ST]) |
 
 ---
@@ -117,8 +119,14 @@ Hierarquia sugerida em cada lâmina: **título** > texto de apoio > rótulos. O 
   3. Receba as peças já revisadas.
   4. Aprove ou peça ajustes.
   5. Publicar é um pedido à parte.
-- **Rótulo (balão junto ao passo 1):** "Quero um carrossel de boas-vindas para quem chega à equipe." + selo **Exemplo ilustrativo**
-- **Nota visual:** lista vertical de 5 passos com bastante espaço. O balão do exemplo parece uma mensagem digitada, e o selo "Exemplo ilustrativo" fica legível (não pode sumir no rodapé). O passo 5 visualmente separado dos outros.
+- **Balão junto ao passo 1 (v03):** + selo **Exemplo ilustrativo**
+  - **Principal (24 palavras, ≈ 147 caracteres):** "Quero um carrossel no Instagram apresentando o Movix Track para quem tem carro. Localização, rotas e bloqueio num só lugar. Tom premium, até sexta."
+  - **Alternativa curta (17 palavras, ≈ 98 caracteres):** "Quero um carrossel no Instagram apresentando o Movix Track para quem tem carro. Tom premium, até sexta."
+  - O que o pedido traz: canal (Instagram) · formato (carrossel) · objetivo (apresentar o Movix Track) · público (quem tem carro) · conteúdo (funções confirmadas em [BR]) · tom (premium, a direção da marca em [BR]) · prazo genérico (até sexta). Canal, público, tom e prazo são parte da ilustração, não um pedido real.
+  - Por que a principal: mostra o tipo de detalhe que uma pessoa de marketing manda de verdade e já fala de "gestão em um só lugar", que afasta a leitura de "rastreador" ([BR] seção 4). A alternativa serve se a lâmina ficar apertada: perde as funções, mantém os outros seis elementos.
+  - "Quero um..." mantém o começo do exemplo da v02 e o tom de mensagem (não de briefing formal). Sem "pra"/"pro" para não cair em revisão ortográfica; se o CD quiser mais coloquial, "pro Instagram" é a troca natural.
+  - v02 (substituído): "Quero um carrossel de boas-vindas para quem chega à equipe."
+- **Nota visual:** lista vertical de 5 passos com bastante espaço. O balão do exemplo parece uma mensagem digitada, e o selo "Exemplo ilustrativo" fica legível (não pode sumir no rodapé). O passo 5 visualmente separado dos outros. **v03:** o balão é a exceção à regra de rótulos curtos (1 a 6 palavras): é um texto de exemplo, lido como uma mensagem. Precisa ficar em corpo legível (não microtexto); se não couber com a lista, usar a alternativa curta antes de reduzir o corpo.
 
 #### Lâmina 7 · Regras da casa
 
@@ -132,11 +140,11 @@ Hierarquia sugerida em cada lâmina: **título** > texto de apoio > rótulos. O 
 
 - **Título:** A palavra final é sua.
 - **Apoio (12 palavras):** Você fala com um diretor. Uma equipe de especialistas faz o trabalho.
-- **CTA (10 palavras):** Que parte você quer ver em detalhe? Conte nos comentários.
+- **CTA:** nenhum na lâmina (v03). A pergunta para comentários fica só na legenda do post. *(v02 tinha: "Que parte você quer ver em detalhe? Conte nos comentários.", 10 palavras.)*
 - **Assinatura:** logo oficial da Movix Track (`marca/logotipos/movix-track/logo-branco.png` em fundo escuro ou `logo-preto.png` em fundo claro, conforme o nome do arquivo). Sem tagline.
-- **Nota visual:** retomar a composição da capa (equipe + você), agora resolvida. CTA com destaque próprio, abaixo do texto de apoio; logo no rodapé.
+- **Nota visual (v03):** retomar a composição da capa (equipe + você), agora resolvida. Título e apoio com o espaço que era do CTA; logo no rodapé. A lâmina fecha na ideia central, sem pedido de ação.
 
-Contagem do carrossel: textos de apoio entre 12 e 27 palavras por lâmina (a lâmina 6 passa um pouco das ~25 por ser a lista de passos); uma ideia por lâmina; capa promete o deslize e a lâmina 8 entrega o CTA ([ST], `carousel-writer`).
+Contagem do carrossel: textos de apoio entre 12 e 27 palavras por lâmina (a lâmina 6 passa um pouco das ~25 por ser a lista de passos; o balão do exemplo, de 24 palavras na versão principal, é rótulo à parte); uma ideia por lâmina; a capa promete o deslize e a lâmina 8 fecha na ideia central. **v03:** o CTA do carrossel vive só na legenda do post (pergunta para comentários); nenhuma lâmina pede ação ([ST], `carousel-writer`, pedido do usuário).
 
 Versão compacta em 6 lâminas (se o Creative Director decidir): juntar 4 + 5 (título "O caminho, com revisão no fim") e 6 + 7 (manter os 5 passos e trocar o passo 5 por "Nada é publicado sem a sua autorização."). A copy específica dessa versão fica para uma v02, se pedida.
 
@@ -238,10 +246,10 @@ Passo a passo completo, no carrossel: [LINK PENDENTE]
 | Até duas rodadas de correção; depois, a decisão volta para a pessoa | CONFIRMADO | [RS] F3, F4 |
 | Aprovar não publica; publicar é um pedido à parte; nada publicado ou agendado sem autorização | CONFIRMADO (como regra) | [RS] F3, F5 |
 | Regra de não inventar; o que falta é marcado como pendente | CONFIRMADO (como regra, não como garantia) | [RS] F5 |
-| Exemplo "carrossel/post de boas-vindas para quem chega à equipe" | Exemplo ilustrativo, identificado na peça | [ES]; [BR] seção 5 |
+| (v03) Exemplo de pedido: "Quero um carrossel no Instagram apresentando o Movix Track para quem tem carro. Localização, rotas e bloqueio num só lugar. Tom premium, até sexta." (e as versões curtas dos motions) | Pedido: **Exemplo ilustrativo**, identificado com selo em todas as peças · funções citadas (localização, rotas, bloqueio; "num só lugar" = gestão em um único lugar): CONFIRMADO · "Movix Track" como solução para o consumidor: CONFIRMADO · tom premium: CONFIRMADO como direção da marca · canal, público ("quem tem carro"), objetivo e prazo ("até sexta"): fictícios, parte da ilustração · sem números, promessas, clientes ou "rastreador" | [BR] seção 4 (texto do usuário); [ES] 2026-12-08 (rodada v03) |
 | "A palavra final é sua" / "Quem decide é você" | CONFIRMADO como regra de processo (aprovação e publicação dependem da pessoa) · redação: RECOMENDAÇÃO (não aprovada) | [RS] F3, F5; [ST] ideia central |
 
-Afirmações deliberadamente **ausentes**: tempo, custo, volume, produtividade, resultados, clientes, "autônomo", "sozinho", "nunca erra", "aprende", substituição de pessoas, produto Movix Track, "rastreador", fornecedor da tecnologia ([RS] "O que NÃO afirmar").
+Afirmações deliberadamente **ausentes**: tempo, custo, volume, produtividade, resultados, clientes, "autônomo", "sozinho", "nunca erra", "aprende", substituição de pessoas, afirmações sobre o produto Movix Track (v03: ele aparece só como tema do pedido ilustrativo da lâmina 6, citando funções confirmadas, sem dizer o que ele faz melhor, mais rápido ou com que resultado), "rastreador", fornecedor da tecnologia ([RS] "O que NÃO afirmar").
 
 ## Passe de estilo
 
@@ -261,3 +269,4 @@ Afirmações deliberadamente **ausentes**: tempo, custo, volume, produtividade, 
 3. **"85 em 100" na lâmina 5:** mantido como regra de aprovação, com alternativa sem número pronta. Decisão do Creative Director.
 4. **Nomes das fases** (Entender · Planejar · Criar · Revisar) diferentes dos de [ST]: confirmar.
 5. **Hashtags** no LinkedIn: manter as 2 ou publicar sem.
+6. **(v03) Exemplo da lâmina 6:** o canal escolhido para o pedido fictício é o Instagram (a Movix Track é voltada ao consumidor, [BR]); isso também evita confundir o exemplo com o próprio carrossel do LinkedIn. "Tom premium" vem da direção da marca. Se o CD preferir um tom mais leve no pedido, a troca é "Tom leve, até sexta." (mesma contagem).
