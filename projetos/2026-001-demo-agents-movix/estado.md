@@ -32,6 +32,7 @@
 | 2026-12-08 | marketing-strategist | Estratégia | `strategy.md` — metáfora: agência com um diretor como único contato; 4 camadas + 4 fases; carrossel = consulta, motion = visão geral; CTA sem venda; metas PENDENTE |
 | 2026-12-08 | copywriter | Copy do carrossel + roteiro do motion | `copy.md` (8 lâminas, legendas) e `roteiro-motion.md` (6 cenas, ~46 s, 91 palavras); voz provisória |
 | 2026-12-08 | art-director | Conceito, direção de arte, tokens, fontes | Conceito "O circuito: começa em você, termina em você"; fundo azul-noite #061335, teal reservado à pessoa; contraste calculado; Iconsax PENDENTE → glifos próprios; fontes copiadas sem `local()` |
+| 2026-12-08 | graphic-designer | Glifos + carrossel LinkedIn (8 lâminas) | 13 glifos em `producao/recursos/glifos/`; `entrega/finais/carrossel-linkedin/carrossel-linkedin-v01.pdf` + 8 PNGs, validados (0 erros); desvios de legibilidade registrados |
 
 ## Skills utilizadas
 
@@ -80,3 +81,4 @@
 | 2026-12-08 | Mantidos: "você" nas lâminas, regra "nota mínima 85 em 100", fases Entender · Planejar · Criar · Revisar, motion de ~46 s, 2 hashtags; sem SRT (vídeo sem fala) | Dúvidas do copywriter — decisões revisáveis do Creative Director |
 | 2026-12-08 | Conceito "O circuito" aprovado para produção; nomes de etapas e de papéis seguem a copy | Harmonização copy × arte (Creative Director) |
 | 2026-12-08 | Plano de produção: glifos criados pelo graphic-designer e reutilizados pelo motion; finais versionados como v01 | `production-plan.md` |
+| 2026-12-08 | Desvios do carrossel aceitos (capa 96 px, lâmina 3 em 2 colunas, lâmina 4 sem rótulo "ETAPA n", lâmina 5 sem tracejado de impasse, lâmina 8 sem raios); `--traco-glifo` do tokens.css (3 px) diverge da §5 (3,5 px usado) — alinhar em revisão | Retorno do graphic-designer |
