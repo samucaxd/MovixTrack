@@ -67,7 +67,7 @@ Ver skill `orquestracao-criativa`. Resumo:
 | 2 Pesquisa e estratégia | brand-researcher → marketing-strategist | `estrategia/research.md`, `estrategia/strategy.md` |
 | 3 Criação | copywriter ∥ art-director | `criacao/copy.md`, `creative-concept.md`, `art-direction.md`, `tokens.css` |
 | 4 Plano | Creative Director | `production-plan.md` |
-| 5 Produção | graphic-designer ∥ motion-director (← 3d-artist) | `producao/…` |
+| 5 Produção | graphic-designer ∥ motion-director (← 3d-artist) | pasta `producao/` do projeto |
 | 6 QA (≤ 2 ciclos) | creative-qa → correções → creative-qa | `qualidade/qa-report.md` |
 | 7 Entrega | Creative Director | `entrega/…` + aprovação humana |
 

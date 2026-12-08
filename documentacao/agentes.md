@@ -6,7 +6,7 @@
 | `brand-researcher` | `.claude/agents/estrategia/brand-researcher.md` | Estratégia | `sistema-de-marca` | Read, Write, Edit, Glob, Grep, WebSearch, WebFetch, Skill | `estrategia/research.md`, `marca/perfil-da-marca.md`, `marca/brandbook/01-*` |
 | `marketing-strategist` | `.claude/agents/estrategia/marketing-strategist.md` | Estratégia | `estrategia-de-conteudo` | Read, Write, Edit, Glob, Grep, WebSearch, WebFetch, Skill | `estrategia/strategy.md` |
 | `copywriter` | `.claude/agents/criacao/copywriter.md` | Criação | `redacao-publicitaria` | Read, Write, Edit, Glob, Grep, WebSearch, WebFetch, Skill | `criacao/copy.md`, roteiros, `entrega/legendas/`, `marca/tom-de-voz.md` |
-| `art-director` | `.claude/agents/criacao/art-director.md` | Criação | `direcao-de-arte` | + Bash | `criacao/creative-concept.md`, `art-direction.md`, `tokens.css`, `marca/brandbook/02,04,05` |
+| `art-director` | `.claude/agents/criacao/art-director.md` | Criação | `direcao-de-arte` | + Bash | `criacao/creative-concept.md`, `art-direction.md`, `tokens.css`, `marca/brandbook/` (02, 04, 05) |
 | `graphic-designer` | `.claude/agents/producao/graphic-designer.md` | Produção | `design-grafico` | Read, Write, Edit, Glob, Grep, Bash, Skill | `producao/arquivos-fonte/design/`, `producao/renderizacoes/` |
 | `motion-director` | `.claude/agents/producao/motion-director.md` | Produção | `motion-design`, `producao-de-video` | Read, Write, Edit, Glob, Grep, Bash, Skill | `criacao/storyboard-*`, `producao/arquivos-fonte/motion/`, renders |
 | `3d-artist` | `.claude/agents/producao/3d-artist.md` | Produção | `producao-3d` | Read, Write, Edit, Glob, Grep, Bash, Skill | `producao/arquivos-fonte/3d/`, `producao/renderizacoes/3d/` |
