@@ -1,0 +1,29 @@
+1
+00:00:00,000 --> 00:00:02,500
+Chamado urgente no fim da fila.
+[DADOS DE DEMONSTRAÇÃO]
+
+2
+00:00:02,500 --> 00:00:05,800
+O Pulso IA lê e resume cada chamado.
+
+3
+00:00:05,800 --> 00:00:08,200
+Ordena a fila por urgência.
+
+4
+00:00:08,200 --> 00:00:10,200
+Sugere uma resposta.
+
+5
+00:00:10,200 --> 00:00:12,700
+Seu time revisa e decide.
+
+6
+00:00:12,700 --> 00:00:13,000
+Pulso IA, da DemoTech.
+
+7
+00:00:13,000 --> 00:00:16,200
+Pulso IA, da DemoTech.
+Agende uma demonstração.

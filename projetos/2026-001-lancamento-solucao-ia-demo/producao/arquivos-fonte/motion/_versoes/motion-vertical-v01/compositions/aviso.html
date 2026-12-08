@@ -1,0 +1,53 @@
+<!-- [DADOS DE DEMONSTRAÇÃO] Cena "aviso" (0–15,7 s): rodapé obrigatório.
+     "Interface ilustrativa" nas cenas 1–5 (art-direction.md) e
+     "Peça de demonstração · dados fictícios" no filme todo (decisão do Creative Director). -->
+<template>
+  <style>
+    @font-face {
+      font-family: "Pulso Inter";
+      font-weight: 500;
+      font-style: normal;
+      font-display: block;
+      src: url("assets/fontes/Inter-Medium.otf") format("opentype");
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .aviso-linha {
+      position: absolute;
+      left: 120px;
+      font-family: "Pulso Inter", sans-serif;
+      font-weight: 500;
+      font-size: 28px;
+      line-height: 32px;
+      letter-spacing: 0.01em;
+      color: #a9afb6;
+      white-space: nowrap;
+    }
+    #a-ilustrativa {
+      top: 1178px;
+    }
+    #a-demo {
+      top: 1212px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="aviso" data-width="1080" data-height="1920">
+    <div id="a-ilustrativa" class="aviso-linha">Interface ilustrativa</div>
+    <div id="a-demo" class="aviso-linha">Peça de demonstração · dados fictícios</div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // Na inundação de cor (12,3 s) o rodapé passa de papel-suave (noite) para tinta (laranja, 4,84:1).
+      tl.fromTo("#a-ilustrativa", { opacity: 1 }, { opacity: 0, duration: 0.2, ease: "power3.in" }, 12.3);
+      tl.fromTo("#a-demo", { color: "#a9afb6" }, { color: "#14181d", duration: 0.1, ease: "power2.inOut" }, 12.38);
+      tl.set({}, {}, 15.7);
+      window.__timelines["aviso"] = tl;
+    })();
+  </script>
+</template>

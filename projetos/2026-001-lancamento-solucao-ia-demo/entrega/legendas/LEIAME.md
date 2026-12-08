@@ -22,7 +22,7 @@
 | `motion-instagram-reels.txt` | Instagram, Reels | 3 · Motion "fila em ordem" | **Reaproveitado**, cópia literal da legenda do Reels de `copy.md` (peça 3) | Texto de capa sugerido para a grade: "Chamado urgente no fim da fila." (QA #13, escolha do CD) |
 | `motion-linkedin.txt` | LinkedIn, post com vídeo vertical | 3 · Motion "fila em ordem" | **Novo**: `RECOMENDAÇÃO (não aprovada)` | Ver "Adaptações" abaixo. Traz o primeiro comentário com o link PENDENTE |
 | `motion-tiktok.txt` | TikTok | 3 · Motion "fila em ordem" | **Novo**: `RECOMENDAÇÃO (não aprovada)` | Ver "Adaptações" abaixo |
-| `motion-vertical.srt` | Closed captions do motion (uso em qualquer canal que aceite arquivo SRT) | 3 · Motion "fila em ordem" | **Reaproveitado**: o texto é o da tela, literal de `roteiro-motion.md`. Os tempos vêm do storyboard | Ver "Legendas de tela (SRT)" abaixo |
+| `motion-vertical-v02.srt` (vale para `motion-vertical-v02.mp4`) · `motion-vertical-v01.srt` (preservado, para a v01) | Closed captions do motion (uso em qualquer canal que aceite arquivo SRT) | 3 · Motion "fila em ordem" | **Reaproveitado**: o texto é o da tela, literal de `roteiro-motion.md`. Os tempos vêm do storyboard | Ver "Legendas de tela (SRT)" abaixo |
 
 Os arquivos de legenda são `.txt` porque o pedido do Creative Director foi esse. O `production-plan.md` (linha "Legendas") previa `entrega/legendas/*.md`, e o CD pode atualizar o plano se quiser.
 
@@ -45,6 +45,7 @@ Elas mantêm a mensagem-chave de `strategy.md` (a IA lê, resume, classifica a u
 
 ## Legendas de tela (SRT)
 
+- **Atualização (Creative Director, 2026-12-08):** a v02 do motion (16,2 s) só mudou o encerramento. `motion-vertical-v02.srt` tem o CTA de 13,0 a 16,2 s e "Pulso IA, da DemoTech." sozinho de 12,7 a 13,0 s; as legendas 1–5 são idênticas às da v01. O texto abaixo descreve o arquivo original (v01).
 - **Os tempos são da v01** (`motion-vertical-v01.mp4`, 15,7 s, `criacao/storyboard-motion-vertical.md`). **Devem ser conferidos se a duração ou o tempo das cenas mudar**, por exemplo na correção #4 do QA (tempo do CTA), que pode antecipar o CTA ou alongar o quadro final.
 - Tempos aproximados, pelos limites de cena do storyboard: 0,0–2,5 · 2,5–5,8 · 5,8–8,2 · 8,2–10,2 · 10,2–12,7 · 12,7–15,7 s. No encerramento a legenda segue as entradas do storyboard: "Pulso IA, da DemoTech." a partir de 12,7 s e o CTA somado a partir de 13,15 s.
 - Só entram os títulos de cena do roteiro. O texto ilustrativo da interface (tiras, resumos, rascunho) fica fora. A correção #1 do QA (rascunho do motion) não afeta o SRT.

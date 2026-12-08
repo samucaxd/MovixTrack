@@ -1,0 +1,97 @@
+<!-- [DADOS DE DEMONSTRAÇÃO] Cena "encerramento" (12,7–15,7 s): assinatura e CTA
+     sobre o laranja da decisão. Texto exato do roteiro (cena 6). -->
+<template>
+  <style>
+    @font-face {
+      font-family: "Pulso Inter Display";
+      font-weight: 700;
+      font-style: normal;
+      font-display: block;
+      src: url("assets/fontes/InterDisplay-Bold.otf") format("opentype");
+    }
+    @font-face {
+      font-family: "Pulso Inter Display";
+      font-weight: 600;
+      font-style: normal;
+      font-display: block;
+      src: url("assets/fontes/InterDisplay-SemiBold.otf") format("opentype");
+    }
+    @font-face {
+      font-family: "Pulso Inter";
+      font-weight: 600;
+      font-style: normal;
+      font-display: block;
+      src: url("assets/fontes/Inter-SemiBold.otf") format("opentype");
+    }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #e-fundo {
+      position: absolute;
+      inset: 0;
+      background: #e4572e;
+    }
+    #e-heroi {
+      position: absolute;
+      left: 120px;
+      top: 432px;
+      font-family: "Pulso Inter Display", sans-serif;
+      font-weight: 700;
+      font-size: 144px;
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+      color: #14181d;
+      white-space: nowrap;
+    }
+    #e-calma {
+      position: absolute;
+      left: 124px;
+      top: 590px;
+      font-family: "Pulso Inter Display", sans-serif;
+      font-weight: 600;
+      font-size: 64px;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: #14181d;
+      white-space: nowrap;
+    }
+    #e-cta {
+      position: absolute;
+      left: 120px;
+      top: 724px;
+      padding: 22px 28px 24px;
+      background: #0f1317;
+      border-radius: 6px;
+      font-family: "Pulso Inter", sans-serif;
+      font-weight: 600;
+      font-size: 52px;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+      color: #f3f0e8;
+      white-space: nowrap;
+    }
+  </style>
+
+  <div id="root" data-composition-id="encerramento" data-width="1080" data-height="1920">
+    <div id="e-fundo"></div>
+    <div id="e-heroi">Pulso IA,</div>
+    <div id="e-calma">da DemoTech.</div>
+    <div id="e-cta">Agende uma demonstração.</div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const ENTRA = { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "expo.out" };
+      tl.fromTo("#e-heroi", { opacity: 0, filter: "blur(8px)" }, { ...ENTRA }, 0.05);
+      tl.fromTo("#e-calma", { opacity: 0, filter: "blur(8px)" }, { ...ENTRA }, 0.15);
+      tl.fromTo("#e-cta", { opacity: 0, filter: "blur(8px)" }, { ...ENTRA }, 0.45);
+      // Último quadro parado: nada se move depois de pousar (até 3,0 s).
+      tl.set({}, {}, 3);
+      window.__timelines["encerramento"] = tl;
+    })();
+  </script>
+</template>

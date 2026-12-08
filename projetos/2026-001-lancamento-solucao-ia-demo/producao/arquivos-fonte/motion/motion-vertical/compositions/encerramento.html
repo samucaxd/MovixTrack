@@ -1,4 +1,4 @@
-<!-- [DADOS DE DEMONSTRAÇÃO] Cena "encerramento" (12,7–15,7 s): assinatura e CTA
+<!-- [DADOS DE DEMONSTRAÇÃO] Cena "encerramento" (12,7–16,2 s): assinatura e CTA
      sobre o laranja da decisão. Texto exato do roteiro (cena 6). -->
 <template>
   <style>
@@ -88,9 +88,9 @@
       const ENTRA = { opacity: 1, filter: "blur(0px)", duration: 0.16, ease: "expo.out" };
       tl.fromTo("#e-heroi", { opacity: 0, filter: "blur(8px)" }, { ...ENTRA }, 0.05);
       tl.fromTo("#e-calma", { opacity: 0, filter: "blur(8px)" }, { ...ENTRA }, 0.15);
-      tl.fromTo("#e-cta", { opacity: 0, filter: "blur(8px)" }, { ...ENTRA }, 0.45);
-      // Último quadro parado: nada se move depois de pousar (até 3,0 s).
-      tl.set({}, {}, 3);
+      tl.fromTo("#e-cta", { opacity: 0, filter: "blur(8px)" }, { ...ENTRA }, 0.3);
+      // v02: CTA pousado em 0,46 s e parado até 3,5 s (≥ 3 s na tela, art-direction).
+      tl.set({}, {}, 3.5);
       window.__timelines["encerramento"] = tl;
     })();
   </script>

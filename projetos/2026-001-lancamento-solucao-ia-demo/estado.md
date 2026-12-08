@@ -10,7 +10,7 @@
 |---|---|
 | Etapa atual | 6 — QA |
 | Status | em andamento |
-| Próxima ação | creative-qa avaliar as 3 peças (ciclo 1) |
+| Próxima ação | creative-qa reverificar o ciclo 2; depois, entrega |
 | Bloqueios | — |
 
 ## Etapas
@@ -61,6 +61,7 @@
 
 | Ciclo | Data | Nota | Falhas críticas | Decisão |
 |---|---|---|---|---|
+| 1 | 2026-12-08 | 91/100 (post 94 · carrossel 93 · motion 89) | nenhuma | APROVADO — ciclo 2 aberto para correções baratas (#1, #2, #3, #4, #7, #8, #14) |
 
 ## Pendências
 
@@ -88,3 +89,6 @@
 | 2026-12-08 | Fontes redeclaradas com nomes próprios no `estilos.css` das peças, sem `local()`, para garantir os arquivos do projeto no render | `tokens.css` usa `local()` primeiro e as famílias estão instaladas no sistema |
 | 2026-12-08 | Aviso `overused-font` (Inter) do hook Impeccable suprimido localmente | Escolha do art-director; única família com licença verificada disponível offline |
 | 2026-12-08 | Motion alongado para 15,7 s (cenas 2 e 3) | Tempo de leitura com a fila em movimento |
+| 2026-12-08 | Motion v02 (16,2 s): rascunho igual ao do carrossel, CTA ≥ 3 s, aviso legível na inundação; v01 preservada (render e fonte em `_versoes/`) | QA ciclo 1, itens #1, #4, #7 |
+| 2026-12-08 | Legendas de entrega criadas; SRT separado em v01 (preservado) e v02 | QA #2, #3 |
+| 2026-12-08 | Textos de licença das fontes versionados junto aos arquivos | QA #8 (OFL e Apache exigem o texto) |
