@@ -9,7 +9,7 @@
 |---|---|
 | Etapa atual | 6 — QA |
 | Status | em andamento |
-| Próxima ação | creative-qa avaliar as 2 peças (ciclo 1) |
+| Próxima ação | motion-director concluir v02; depois QA ciclo 2 |
 | Bloqueios | — |
 
 ## Etapas
@@ -34,7 +34,10 @@
 | 2026-12-08 | art-director | Conceito, direção de arte, tokens, fontes | Conceito "O circuito: começa em você, termina em você"; fundo azul-noite #061335, teal reservado à pessoa; contraste calculado; Iconsax PENDENTE → glifos próprios; fontes copiadas sem `local()` |
 | 2026-12-08 | graphic-designer | Glifos + carrossel LinkedIn (8 lâminas) | 13 glifos em `producao/recursos/glifos/`; `entrega/finais/carrossel-linkedin/carrossel-linkedin-v01.pdf` + 8 PNGs, validados (0 erros); desvios de legibilidade registrados |
 | 2026-12-08 | motion-director | Storyboard + motion horizontal 16:9 | `entrega/finais/motion-horizontal/motion-horizontal-v01.mp4` (46,0 s, 13,9 MB) + capa; check 0 erros; validado em video-horizontal-1080p; fontes conferidas via CDP |
-| 2026-12-08 | creative-qa | QA ciclo 1 | em andamento |
+| 2026-12-08 | creative-qa | QA ciclo 1 | 88/100 (carrossel 91 · motion 86), APROVADO; 12 apontamentos (5 MÉDIA) |
+| 2026-12-08 | copywriter | Ajustes de texto ciclo 2 (#2, #4, #8) | copy e roteiro v02 |
+| 2026-12-08 | graphic-designer | Carrossel v02 (#1, #7, #8) | Lâmina 5 simplificada na ordem do ciclo; lâmina 4 com traço simples e texto v02; validado; v01 em `v01/` |
+| 2026-12-08 | motion-director | Motion v02 (#2–#6) | em andamento |
 
 ## Skills utilizadas
 
@@ -50,6 +53,7 @@
 
 | Ciclo | Data | Nota | Falhas críticas | Decisão |
 |---|---|---|---|---|
+| 1 | 2026-12-08 | 88/100 (carrossel 91 · motion 86) | nenhuma | APROVADO — ciclo 2 aberto para clareza (#1–#4) e itens baratos (#6, #7, #8, #11, #12) |
 
 ## Pendências
 
@@ -85,3 +89,5 @@
 | 2026-12-08 | Plano de produção: glifos criados pelo graphic-designer e reutilizados pelo motion; finais versionados como v01 | `production-plan.md` |
 | 2026-12-08 | Desvios do carrossel aceitos (capa 96 px, lâmina 3 em 2 colunas, lâmina 4 sem rótulo "ETAPA n", lâmina 5 sem tracejado de impasse, lâmina 8 sem raios); `--traco-glifo` do tokens.css (3 px) diverge da §5 (3,5 px usado) — alinhar em revisão | Retorno do graphic-designer |
 | 2026-12-08 | Desvios do motion aceitos: anel à direita e frases à esquerda (área de título), blocos de 72 px, sem rótulo "Diretor Criativo" (roteiro não prevê); renderizada a versão LinkedIn (com CTA para o carrossel) | Retorno do motion-director |
+| 2026-12-08 | Ciclo 2: legendas exportadas da copy (#11); formato `capa-video-horizontal` criado no validador (#12) | QA ciclo 1 |
+| 2026-12-08 | Agentes interrompidos pelo limite de uso da conta e retomados após o reinício, sem perda de trabalho | Limite de uso |

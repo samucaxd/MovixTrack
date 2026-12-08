@@ -1,0 +1,7 @@
+{
+  "formato": "linkedin-documento-retrato",
+  "largura": 1080,
+  "altura": 1350,
+  "paginas": ["slide-01.html", "slide-02.html", "slide-03.html", "slide-04.html", "slide-05.html", "slide-06.html", "slide-07.html", "slide-08.html"],
+  "fonte": "Lâminas geradas por montar.mjs (node montar.mjs) a partir de criacao/copy.md, criacao/art-direction.md e producao/recursos/glifos/"
+}
