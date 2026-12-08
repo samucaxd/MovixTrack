@@ -9,3 +9,5 @@
 | GSAP 3.15.0 | Biblioteca JS | GreenSock (npm `gsap`) | Standard "no charge" license | https://gsap.com/standard-license | Motion (HyperFrames) |
 
 Nenhuma imagem, ícone, áudio ou modelo 3D de terceiros foi usado. Todos os elementos gráficos são produzidos em CSS.
+
+> Textos integrais das licenças das fontes: `producao/recursos/fontes/LICENCA-Inter.txt` (OFL-1.1) e `LICENCA-JetBrainsMono.txt` (Apache-2.0), copiados dos arquivos `copyright` dos pacotes Debian em 2026-12-08 (correção #8 do QA).

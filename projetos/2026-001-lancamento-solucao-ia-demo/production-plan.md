@@ -9,7 +9,7 @@
 |---|---|---|---|---|---|---|
 | 1 | Post de lançamento | `instagram-feed-retrato` | 1080×1350 | `entrega/finais/post-instagram/post-instagram.png` | graphic-designer | HTML/CSS → PNG (`exportar-design.mjs`) |
 | 2 | Carrossel 6 slides | `linkedin-documento-retrato` | 1080×1350 × 6 | `entrega/finais/carrossel-linkedin/carrossel-linkedin.pdf` (+ PNGs) | graphic-designer | HTML/CSS → PNG + PDF |
-| 3 | Motion 15 s sem áudio | `instagram-reels` (também `tiktok-video`, `linkedin-video-vertical`) | 1080×1920, 30 fps | `entrega/finais/motion-vertical/motion-vertical-v01.mp4` + capa PNG (`tiktok-capa`) | motion-director | HyperFrames 0.10.23 + GSAP 3.15.0 |
+| 3 | Motion ~15 s sem áudio (v01: 15,7 s; v02 ajusta o CTA — ver storyboard) | `instagram-reels` (também `tiktok-video`, `linkedin-video-vertical`) | 1080×1920, 30 fps | `entrega/finais/motion-vertical/motion-vertical-v01.mp4` + capa PNG (`tiktok-capa`) | motion-director | HyperFrames 0.10.23 + GSAP 3.15.0 |
 | + | Legendas | — | — | `entrega/legendas/*.md` | copywriter (texto já em `copy.md`) | — |
 
 ## Skills selecionadas
@@ -55,7 +55,7 @@
 
 ## Briefing audiovisual
 
-- Duração: ~15 s · 1080×1920 · 30 fps · H.264 + yuv420p
+- Duração: ~15 s (tolerância aprovada pelo QA; duração real registrada no storyboard) · 1080×1920 · 30 fps · H.264 + yuv420p
 - Som: nenhum (sem trilha licenciada) — tudo legível sem som
 - Zona segura: y 288–1248, x 120–888 (780 abaixo de y 840) — `hyperframes check` sem `outside_safe_zone`
 - Técnicas: kinetic typography; "fila" de chamados como tiras de UI que se reordenam por urgência; tracejado = sugestão da IA; laranja sólido = decisão humana; transições motivadas, sem quique
