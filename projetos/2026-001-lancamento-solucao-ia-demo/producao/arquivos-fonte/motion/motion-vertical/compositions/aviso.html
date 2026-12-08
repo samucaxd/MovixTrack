@@ -45,7 +45,7 @@
       const tl = gsap.timeline({ paused: true });
       // Na inundação de cor (12,3 s) o rodapé passa de papel-suave (noite) para tinta (laranja, 4,84:1).
       tl.fromTo("#a-ilustrativa", { opacity: 1 }, { opacity: 0, duration: 0.2, ease: "power3.in" }, 12.3);
-      tl.fromTo("#a-demo", { color: "#a9afb6" }, { color: "#14181d", duration: 0.3, ease: "power2.inOut" }, 12.38);
+      tl.fromTo("#a-demo", { color: "#a9afb6" }, { color: "#14181d", duration: 0.1, ease: "power2.inOut" }, 12.38);
       tl.set({}, {}, 15.7);
       window.__timelines["aviso"] = tl;
     })();

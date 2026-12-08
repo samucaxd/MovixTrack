@@ -159,7 +159,7 @@
       left: 0;
       top: 0;
       width: 660px;
-      height: 424px;
+      height: 540px;
       overflow: visible;
     }
     .cartao-corpo {
@@ -167,7 +167,7 @@
       left: 0;
       top: 0;
       width: 660px;
-      height: 424px;
+      height: 540px;
     }
     #f-divisor {
       position: absolute;
@@ -193,9 +193,9 @@
     #f-rascunho {
       position: absolute;
       left: 32px;
-      top: 168px;
+      top: 196px;
       width: 596px;
-      height: 224px;
+      height: 304px;
     }
     #f-rascunho-sombra {
       position: absolute;
@@ -210,17 +210,18 @@
       left: 0;
       top: 0;
       width: 596px;
-      height: 224px;
+      height: 304px;
       overflow: visible;
     }
     #f-rascunho-texto {
       position: absolute;
-      left: 28px;
-      top: 28px;
-      width: 540px;
-      font-size: 32px;
+      left: 36px;
+      top: 36px;
+      width: 524px;
+      font-size: 36px;
       font-weight: 500;
-      line-height: 42px;
+      line-height: 46px;
+      letter-spacing: -0.005em;
       color: #f3f0e8;
     }
     .linha-rascunho {
@@ -231,7 +232,7 @@
     #f-selo {
       position: absolute;
       right: 56px;
-      top: 142px;
+      top: 170px;
       height: 52px;
       display: flex;
       align-items: center;
@@ -303,7 +304,7 @@
       inset: 0;
       z-index: 20;
       background: #e4572e;
-      clip-path: circle(0px at 571px 780px);
+      clip-path: circle(0px at 580px 808px);
     }
   </style>
 
@@ -404,7 +405,7 @@
     <!-- Tira-herói: o chamado urgente (vira o cartão na cena 4) -->
     <div class="tira" id="f-cobranca" data-nivel="3" data-layout-allow-overlap>
       <div class="tira-in">
-        <svg class="cartao-svg" viewBox="0 0 660 424" aria-hidden="true">
+        <svg class="cartao-svg" viewBox="0 0 660 540" aria-hidden="true">
           <rect id="f-cartao-caixa" x="1" y="1" width="658" height="78" rx="6" fill="#1b2128" stroke="#2e3640" stroke-width="2" />
           <rect id="f-cartao-tracejado" x="1" y="1" width="658" height="78" rx="6" fill="none" stroke="#f3f0e8" stroke-width="2" stroke-dasharray="8 6" opacity="0" />
         </svg>
@@ -421,11 +422,11 @@
           <div id="f-rotulo-sugestao">RESPOSTA SUGERIDA</div>
           <div id="f-rascunho">
             <div id="f-rascunho-sombra"></div>
-            <svg id="f-rascunho-svg" viewBox="0 0 596 224" aria-hidden="true">
-              <rect id="f-rascunho-tracejado" x="1" y="1" width="594" height="222" rx="6" fill="none" stroke="#f3f0e8" stroke-width="2" stroke-dasharray="8 6" opacity="0" />
+            <svg id="f-rascunho-svg" viewBox="0 0 596 304" aria-hidden="true">
+              <rect id="f-rascunho-tracejado" x="1" y="1" width="594" height="302" rx="6" fill="none" stroke="#f3f0e8" stroke-width="2" stroke-dasharray="8 6" opacity="0" />
               <path
                 id="f-rascunho-decisao"
-                d="M8,2 H588 A6,6 0 0 1 594,8 V216 A6,6 0 0 1 588,222 H8 A6,6 0 0 1 2,216 V8 A6,6 0 0 1 8,2 Z"
+                d="M8,2 H588 A6,6 0 0 1 594,8 V296 A6,6 0 0 1 588,302 H8 A6,6 0 0 1 2,296 V8 A6,6 0 0 1 8,2 Z"
                 pathLength="1"
                 fill="none"
                 stroke="#e4572e"
@@ -435,10 +436,11 @@
               />
             </svg>
             <div id="f-rascunho-texto">
-              <span class="linha-rascunho">Olá! Vimos a cobrança em dobro</span>
-              <span class="linha-rascunho">na sua fatura. Já pedimos a</span>
-              <span class="linha-rascunho">correção e avisamos por aqui</span>
-              <span class="linha-rascunho">quando concluir.</span>
+              <span class="linha-rascunho">Olá! Vimos a cobrança em</span>
+              <span class="linha-rascunho">dobro na sua fatura. Já</span>
+              <span class="linha-rascunho">pedimos a correção e</span>
+              <span class="linha-rascunho">avisamos por aqui quando</span>
+              <span class="linha-rascunho">concluir.</span>
             </div>
           </div>
           <div id="f-selo">
@@ -562,8 +564,8 @@
         );
       });
       tl.fromTo("#f-textura", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power3.in" }, C);
-      tl.fromTo("#f-cartao-caixa", { attr: { height: 78 } }, { attr: { height: 422 }, duration: 0.65, ease: "power2.inOut" }, C);
-      tl.fromTo("#f-cartao-tracejado", { attr: { height: 78 } }, { attr: { height: 422 }, duration: 0.65, ease: "power2.inOut", immediateRender: false }, C);
+      tl.fromTo("#f-cartao-caixa", { attr: { height: 78 } }, { attr: { height: 538 }, duration: 0.65, ease: "power2.inOut" }, C);
+      tl.fromTo("#f-cartao-tracejado", { attr: { height: 78 } }, { attr: { height: 538 }, duration: 0.65, ease: "power2.inOut", immediateRender: false }, C);
       tl.to("#f-cartao-tracejado", { opacity: 0, duration: 0.3, ease: "power3.in" }, C);
       tl.fromTo("#f-divisor", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "expo.out" }, C + 0.25);
       tl.fromTo(
@@ -592,8 +594,8 @@
       // Inundação: o laranja do selo toma a tela (12,3–12,7).
       tl.fromTo(
         "#f-inundacao",
-        { clipPath: "circle(0px at 571px 780px)" },
-        { clipPath: "circle(1320px at 571px 780px)", duration: 0.38, ease: "power2.inOut" },
+        { clipPath: "circle(0px at 580px 808px)" },
+        { clipPath: "circle(1320px at 580px 808px)", duration: 0.38, ease: "power2.inOut" },
         12.3,
       );
 

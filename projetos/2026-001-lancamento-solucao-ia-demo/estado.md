@@ -8,9 +8,9 @@
 
 | Campo | Valor |
 |---|---|
-| Etapa atual | 5 — Produção |
+| Etapa atual | 6 — QA |
 | Status | em andamento |
-| Próxima ação | Receber peças do graphic-designer e do motion-director; acionar QA |
+| Próxima ação | creative-qa avaliar as 3 peças (ciclo 1) |
 | Bloqueios | — |
 
 ## Etapas
@@ -21,8 +21,8 @@
 | 2 | Pesquisa e estratégia | concluída | `estrategia/research.md`, `estrategia/strategy.md` |
 | 3 | Desenvolvimento criativo | concluída | `criacao/copy.md`, `criacao/roteiro-motion.md`, `criacao/creative-concept.md`, `criacao/art-direction.md`, `criacao/tokens.css` |
 | 4 | Plano de produção | concluída | `production-plan.md` |
-| 5 | Produção | em andamento | `producao/` |
-| 6 | QA | pendente | `qualidade/qa-report.md` |
+| 5 | Produção | concluída | `producao/`, `entrega/finais/` |
+| 6 | QA | em andamento | `qualidade/qa-report.md` |
 | 7 | Entrega | pendente | `entrega/relatorio-de-entrega.md` |
 
 ## Agentes acionados
@@ -34,7 +34,7 @@
 | 2026-12-08 | copywriter | Copy das 3 peças + roteiro do motion | `copy.md`, `roteiro-motion.md` — voz provisória (não aprovada); sem números/claims |
 | 2026-12-08 | art-director | Conceito, direção de arte, tokens | Território "Fila em ordem"; contraste calculado; Blender descartado |
 | 2026-12-08 | graphic-designer (agente nativo) | Post Instagram + carrossel LinkedIn | `entrega/finais/post-instagram/`, `entrega/finais/carrossel-linkedin/` — validados (0 erros); texto de interface ilustrativo criado pelo designer (revisar); PDF rasterizado |
-| 2026-12-08 | motion-director (agente nativo) | Storyboard + motion vertical 15 s | em andamento |
+| 2026-12-08 | motion-director (agente nativo) | Storyboard + motion vertical 15 s | `entrega/finais/motion-vertical/` — 15,7 s, 1080×1920, aprovado em instagram-reels/tiktok-video/linkedin-video-vertical; capa aprovada; check 0 erros; render determinístico |
 
 ## Skills utilizadas
 
@@ -87,3 +87,4 @@
 | 2026-12-08 | JetBrains Mono registrada como Apache-2.0 (licença do pacote instalado) | Verificação de licença |
 | 2026-12-08 | Fontes redeclaradas com nomes próprios no `estilos.css` das peças, sem `local()`, para garantir os arquivos do projeto no render | `tokens.css` usa `local()` primeiro e as famílias estão instaladas no sistema |
 | 2026-12-08 | Aviso `overused-font` (Inter) do hook Impeccable suprimido localmente | Escolha do art-director; única família com licença verificada disponível offline |
+| 2026-12-08 | Motion alongado para 15,7 s (cenas 2 e 3) | Tempo de leitura com a fila em movimento |
