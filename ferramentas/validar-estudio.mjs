@@ -97,7 +97,7 @@ for (const m of modelosObrig) existsSync(p("modelos", m)) ? ok(G1, `modelo ${m}`
 // Nomes de diretórios criados pelo estúdio: pt-BR, kebab-case, sem acento
 const G1b = "nomenclatura";
 const dirsEstudio = ["marca", "fluxos", "modelos", "producao", "projetos", "documentacao", "ferramentas", ".claude/agents"];
-const excecoes = new Set(["node_modules", ".git"]);
+const excecoes = new Set(["node_modules", ".git", ".hyperframes", ".cache"]); // caches de ferramentas, ignorados pelo git
 function checarNomes(dir) {
   if (!existsSync(dir)) return;
   for (const n of readdirSync(dir)) {
@@ -218,7 +218,7 @@ for (const f of arquivosProprios) {
   for (const m of txt.matchAll(/`((?:ferramentas|modelos|fluxos|marca|documentacao|producao|\.claude)\/[^`\s]*)`/g)) {
     let alvo = m[1].replace(/[.,;:]$/, "");
     if (/[<>{}*]|AAAA|NNN/.test(alvo)) continue; // placeholders
-    alvo = alvo.replace(/\/$/, "");
+    alvo = alvo.replace(/#.*$/, "").replace(/\/$/, ""); // âncoras de seção não fazem parte do caminho
     if (/^producao\/(arquivos-fonte|renderizacoes\/3d|recursos\/(audio|LICENCAS\.md))/.test(alvo)) continue; // caminhos relativos ao projeto
     if (alvo.startsWith(".claude/skills/") && !proprias.some((s) => alvo.startsWith(`.claude/skills/${s}`))) { if (!existsSync(p(alvo))) aviso(G6, `${f}: caminho de skill externa não encontrado ${alvo}`); continue; }
     existsSync(p(alvo)) ? refsOk++ : erro(G6, `${f}: referência quebrada \`${alvo}\``);
