@@ -7,9 +7,9 @@
 
 | Campo | Valor |
 |---|---|
-| Etapa atual | 3 — Desenvolvimento criativo |
+| Etapa atual | 5 — Produção |
 | Status | em andamento |
-| Próxima ação | copywriter + art-director em paralelo |
+| Próxima ação | graphic-designer (carrossel) + motion-director (motion) em paralelo |
 | Bloqueios | — |
 
 ## Etapas
@@ -18,9 +18,9 @@
 |---|---|---|---|
 | 1 | Briefing | concluída | `briefing/briefing.md` |
 | 2 | Pesquisa e estratégia | concluída | `estrategia/research.md`, `estrategia/strategy.md` |
-| 3 | Desenvolvimento criativo | em andamento | `criacao/copy.md`, `criacao/creative-concept.md`, `criacao/art-direction.md` |
-| 4 | Plano de produção | pendente | `production-plan.md` |
-| 5 | Produção | pendente | `producao/` |
+| 3 | Desenvolvimento criativo | concluída | `criacao/copy.md`, `criacao/creative-concept.md`, `criacao/art-direction.md` |
+| 4 | Plano de produção | concluída | `production-plan.md` |
+| 5 | Produção | em andamento | `producao/` |
 | 6 | QA | pendente | `qualidade/qa-report.md` |
 | 7 | Entrega | pendente | `entrega/relatorio-de-entrega.md` |
 
@@ -31,6 +31,7 @@
 | 2026-12-08 | brand-researcher | Marca Movix em `marca/` + pesquisa enxuta | Perfil PARCIAL (dados do usuário CONFIRMADO), tom de voz PROVISÓRIO, brandbook 02 com cores/tipografia/ícones; `research.md` com fatos citados do repositório, tradução para leigos e lista do que não afirmar |
 | 2026-12-08 | marketing-strategist | Estratégia | `strategy.md` — metáfora: agência com um diretor como único contato; 4 camadas + 4 fases; carrossel = consulta, motion = visão geral; CTA sem venda; metas PENDENTE |
 | 2026-12-08 | copywriter | Copy do carrossel + roteiro do motion | `copy.md` (8 lâminas, legendas) e `roteiro-motion.md` (6 cenas, ~46 s, 91 palavras); voz provisória |
+| 2026-12-08 | art-director | Conceito, direção de arte, tokens, fontes | Conceito "O circuito: começa em você, termina em você"; fundo azul-noite #061335, teal reservado à pessoa; contraste calculado; Iconsax PENDENTE → glifos próprios; fontes copiadas sem `local()` |
 
 ## Skills utilizadas
 
@@ -53,7 +54,7 @@
 |---|---|---|
 | Logos em SVG / logo "Movix" sem "Track" | Usuário | PENDENTE — PNGs da Movix Track recebidos |
 | Arquivos e licença da fonte Lufga | Usuário | PENDENTE — substituta: Inter Display |
-| Licença e arquivos dos ícones Iconsax | art-director (verificar) | PENDENTE |
+| Licença do Iconsax (fontes contraditórias; site inacessível) e aceite de versionar SVGs | Usuário | PENDENTE — glifos próprios no lugar; mapa de troca pronto em `art-direction.md` §5 |
 | Prazo | Usuário | PENDENTE |
 
 ## Histórico de decisões e alterações
@@ -77,3 +78,5 @@
 | 2026-12-08 | Deixar claro que o Diretor Criativo também é um agente de IA; a única pessoa é quem pede e aprova | Risco apontado pela estratégia |
 | 2026-12-08 | Assinatura com o logo oficial da Movix Track (único disponível); trocar quando houver logo "Movix" isolado | Dúvida do copywriter |
 | 2026-12-08 | Mantidos: "você" nas lâminas, regra "nota mínima 85 em 100", fases Entender · Planejar · Criar · Revisar, motion de ~46 s, 2 hashtags; sem SRT (vídeo sem fala) | Dúvidas do copywriter — decisões revisáveis do Creative Director |
+| 2026-12-08 | Conceito "O circuito" aprovado para produção; nomes de etapas e de papéis seguem a copy | Harmonização copy × arte (Creative Director) |
+| 2026-12-08 | Plano de produção: glifos criados pelo graphic-designer e reutilizados pelo motion; finais versionados como v01 | `production-plan.md` |
