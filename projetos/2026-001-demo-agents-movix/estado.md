@@ -30,6 +30,7 @@
 |---|---|---|---|
 | 2026-12-08 | brand-researcher | Marca Movix em `marca/` + pesquisa enxuta | Perfil PARCIAL (dados do usuário CONFIRMADO), tom de voz PROVISÓRIO, brandbook 02 com cores/tipografia/ícones; `research.md` com fatos citados do repositório, tradução para leigos e lista do que não afirmar |
 | 2026-12-08 | marketing-strategist | Estratégia | `strategy.md` — metáfora: agência com um diretor como único contato; 4 camadas + 4 fases; carrossel = consulta, motion = visão geral; CTA sem venda; metas PENDENTE |
+| 2026-12-08 | copywriter | Copy do carrossel + roteiro do motion | `copy.md` (8 lâminas, legendas) e `roteiro-motion.md` (6 cenas, ~46 s, 91 palavras); voz provisória |
 
 ## Skills utilizadas
 
@@ -74,3 +75,5 @@
 | 2026-12-08 | Quem publica: página da Movix no LinkedIn (HIPÓTESE); peças tratadas como bastidor, sem oferta de serviço | Dúvidas da estratégia — decisão revisável do Creative Director |
 | 2026-12-08 | Exemplo de pedido: tema neutro, fora do Movix Track, marcado como ilustrativo | Recomendação da estratégia |
 | 2026-12-08 | Deixar claro que o Diretor Criativo também é um agente de IA; a única pessoa é quem pede e aprova | Risco apontado pela estratégia |
+| 2026-12-08 | Assinatura com o logo oficial da Movix Track (único disponível); trocar quando houver logo "Movix" isolado | Dúvida do copywriter |
+| 2026-12-08 | Mantidos: "você" nas lâminas, regra "nota mínima 85 em 100", fases Entender · Planejar · Criar · Revisar, motion de ~46 s, 2 hashtags; sem SRT (vídeo sem fala) | Dúvidas do copywriter — decisões revisáveis do Creative Director |
