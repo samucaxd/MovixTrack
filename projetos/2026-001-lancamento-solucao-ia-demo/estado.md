@@ -8,9 +8,9 @@
 
 | Campo | Valor |
 |---|---|
-| Etapa atual | 6 — QA |
-| Status | em andamento |
-| Próxima ação | creative-qa reverificar o ciclo 2; depois, entrega |
+| Etapa atual | 7 — Entrega |
+| Status | aguardando aprovação humana |
+| Próxima ação | Aprovação humana do pacote (nada publicado) |
 | Bloqueios | — |
 
 ## Etapas
@@ -22,8 +22,8 @@
 | 3 | Desenvolvimento criativo | concluída | `criacao/copy.md`, `criacao/roteiro-motion.md`, `criacao/creative-concept.md`, `criacao/art-direction.md`, `criacao/tokens.css` |
 | 4 | Plano de produção | concluída | `production-plan.md` |
 | 5 | Produção | concluída | `producao/`, `entrega/finais/` |
-| 6 | QA | em andamento | `qualidade/qa-report.md` |
-| 7 | Entrega | pendente | `entrega/relatorio-de-entrega.md` |
+| 6 | QA | concluída | `qualidade/qa-report.md` |
+| 7 | Entrega | concluída — aguardando aprovação | `entrega/relatorio-de-entrega.md` |
 
 ## Agentes acionados
 
@@ -35,6 +35,10 @@
 | 2026-12-08 | art-director | Conceito, direção de arte, tokens | Território "Fila em ordem"; contraste calculado; Blender descartado |
 | 2026-12-08 | graphic-designer (agente nativo) | Post Instagram + carrossel LinkedIn | `entrega/finais/post-instagram/`, `entrega/finais/carrossel-linkedin/` — validados (0 erros); texto de interface ilustrativo criado pelo designer (revisar); PDF rasterizado |
 | 2026-12-08 | motion-director (agente nativo) | Storyboard + motion vertical 15 s | `entrega/finais/motion-vertical/` — 15,7 s, 1080×1920, aprovado em instagram-reels/tiktok-video/linkedin-video-vertical; capa aprovada; check 0 erros; render determinístico |
+| 2026-12-08 | creative-qa (agente nativo) | QA ciclo 1 | 91/100, APROVADO, 15 apontamentos (4 MÉDIA) |
+| 2026-12-08 | motion-director | Correções #1, #4, #7 → v02 | 16,2 s, validado nos 3 formatos |
+| 2026-12-08 | copywriter | Legendas de entrega (#2, #3) | 7 arquivos em `entrega/legendas/`; adaptações LinkedIn/TikTok como RECOMENDAÇÃO |
+| 2026-12-08 | creative-qa | QA ciclo 2 | 94/100, APROVADO |
 
 ## Skills utilizadas
 
@@ -56,11 +60,16 @@
 | `criacao/copy.md`, `criacao/roteiro-motion.md` | 3 | v1 |
 | `criacao/creative-concept.md`, `criacao/art-direction.md`, `criacao/tokens.css` | 3 | v1 |
 | `production-plan.md`, `producao/recursos/LICENCAS.md`, `producao/recursos/fontes/` | 4 | v1 |
+| `entrega/finais/post-instagram/`, `entrega/finais/carrossel-linkedin/` | 5 | v01 |
+| `criacao/storyboard-motion-vertical.md`, `entrega/finais/motion-vertical/` | 5 | v02 (v01 preservada) |
+| `qualidade/qa-report.md` | 6 | ciclos 1 e 2 |
+| `entrega/legendas/`, `entrega/relatorio-de-entrega.md` | 7 | v01 |
 
 ## QA
 
 | Ciclo | Data | Nota | Falhas críticas | Decisão |
 |---|---|---|---|---|
+| 2 | 2026-12-08 | 94/100 (post 94 · carrossel 93 · motion v02 93) | nenhuma | APROVADO — último ciclo automático; pendências BAIXA no relatório de entrega |
 | 1 | 2026-12-08 | 91/100 (post 94 · carrossel 93 · motion 89) | nenhuma | APROVADO — ciclo 2 aberto para correções baratas (#1, #2, #3, #4, #7, #8, #14) |
 
 ## Pendências
@@ -92,3 +101,5 @@
 | 2026-12-08 | Motion v02 (16,2 s): rascunho igual ao do carrossel, CTA ≥ 3 s, aviso legível na inundação; v01 preservada (render e fonte em `_versoes/`) | QA ciclo 1, itens #1, #4, #7 |
 | 2026-12-08 | Legendas de entrega criadas; SRT separado em v01 (preservado) e v02 | QA #2, #3 |
 | 2026-12-08 | Textos de licença das fontes versionados junto aos arquivos | QA #8 (OFL e Apache exigem o texto) |
+| 2026-12-08 | QA ciclo 2: 94/100, APROVADO; texto integral da Apache-2.0 incluído junto às fontes; plano aponta a v02 | QA N1, N2 |
+| 2026-12-08 | Pacote entregue para aprovação humana; nenhuma publicação | Regra 1 do estúdio |

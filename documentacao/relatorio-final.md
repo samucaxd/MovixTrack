@@ -99,7 +99,30 @@ Nenhum especialista tem a ferramenta `Agent`; só o Creative Director aciona sub
 
 ## 7. Teste ponta a ponta
 
-<!-- PREENCHER APÓS O QA -->
+Pedido de teste: *"Crie uma campanha de lançamento de uma nova solução de inteligência artificial para uma empresa de tecnologia. Quero um post para Instagram, um carrossel para LinkedIn e um motion publicitário vertical."*
+
+Projeto: [`projetos/2026-001-lancamento-solucao-ia-demo/`](../projetos/2026-001-lancamento-solucao-ia-demo/estado.md). Todos os dados são fictícios e marcados como **[DADOS DE DEMONSTRAÇÃO]**: a empresa é a **DemoTech** e o produto, o **Pulso IA**, uma IA que lê, resume e classifica chamados de suporte e sugere uma resposta para o time humano decidir.
+
+| Etapa | Quem | Resultado |
+|---|---|---|
+| 1. Briefing | Creative Director | 3 perguntas progressivas, respondidas com dados de demonstração → `briefing/briefing.md` |
+| 2. Pesquisa e estratégia | brand-researcher → marketing-strategist | `research.md` com fontes verificáveis e números omitidos; `strategy.md` com a ideia central, LinkedIn como canal principal e KPI de demonstrações agendadas (metas PENDENTE) |
+| 3. Criação | copywriter + art-director (em paralelo) | Copy das 3 peças e roteiro do motion; território visual "Fila em ordem" (tracejado = sugestão da IA, laranja sólido = decisão humana) e `tokens.css` |
+| 4. Plano de produção | Creative Director | `production-plan.md`, fontes locais com licença registrada |
+| 5. Produção | graphic-designer + motion-director (em paralelo) | Post 1080×1350, carrossel PDF de 6 páginas e motion HyperFrames 1080×1920, todos validados por `validar-midia.mjs` |
+| 6. QA | creative-qa | **Ciclo 1: 91/100**, aprovado, com 15 apontamentos. Ciclo 2 corrigiu o rascunho do motion, o tempo do CTA, a legibilidade do aviso, as legendas e as licenças → **94/100, APROVADO**, sem falha crítica |
+| 7. Entrega | Creative Director | `entrega/finais/`, `entrega/legendas/` e `entrega/relatorio-de-entrega.md`; status **aguardando aprovação humana** |
+
+O teste confirmou o que precisava confirmar:
+- **Orquestração:** o pipeline funciona com agentes reais, em paralelo onde não há dependência, e o `estado.md` registra cada etapa.
+- **Limite de QA:** a reprovação de itens gerou correções atribuídas ao agente responsável, dentro do limite de 2 ciclos.
+- **Versões preservadas:** o motion v01 e a fonte dele continuam no repositório.
+- **Regras invioláveis:** nada foi publicado e nenhum dado foi inventado. As URLs ficaram PENDENTE e as legendas novas, como RECOMENDAÇÃO.
+
+Achados de processo, já incorporados:
+- As fontes declaradas com `local()` podem vir do sistema em vez dos arquivos do projeto. A saída foi redeclarar as famílias com nomes próprios.
+- Os textos de licença OFL e Apache precisam acompanhar as fontes versionadas.
+- Textos de interface "ilustrativos" criados na produção também precisam passar pelo QA de claims. Foi assim que o QA pegou o "Já pedimos a correção" no rascunho do motion.
 
 ## 8. Problemas encontrados
 
@@ -112,6 +135,7 @@ Nenhum especialista tem a ferramenta `Agent`; só o Creative Director aciona sub
 | HyperFrames carrega o GSAP por CDN, que está bloqueado | Render quebraria offline | GSAP local fixado por projeto |
 | `hyperframes init` sem `--skip-skills` instala skills globalmente | Duplicação fora do projeto | Regra documentada: sempre `--skip-skills` |
 | `tokens.css` da campanha com caminhos de fonte do sistema | Render não portátil | Caminhos relativos à pasta de fontes do próprio projeto |
+| Fontes com `local()` usavam a cópia do sistema; fontes versionadas sem o texto da licença; texto de interface ilustrativo com claim de ação | Achados do teste E2E | Corrigidos no projeto e incorporados às skills `direcao-de-arte`, `design-grafico`, `motion-design` e `controle-de-qualidade`, às diretrizes de produção e ao checklist de QA |
 
 ## 9. Configurações que ainda dependem de você
 

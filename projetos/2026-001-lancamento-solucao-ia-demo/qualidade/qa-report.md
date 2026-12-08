@@ -129,3 +129,93 @@ Observação de processo: as 3 execuções de `hyperframes check` gravaram relat
 **APROVADO** — nota do pacote **91/100** (post 94, carrossel 93, motion 89), **sem falha crítica**.
 
 Nenhum item é bloqueante para a aprovação das peças. Antes da entrega (etapa 7), são obrigatórios o **#2** (exportar as legendas) e o **#8** (texto de licença das fontes). Recomendo também corrigir o **#1** (rascunho do motion) e o **#4** (tempo do CTA) antes da apresentação ao usuário, porque são baratos e alinham o motion à estratégia e à art-direction. Os demais itens ficam a critério do Creative Director. Se o CD pedir correções nas peças, abre-se o **ciclo 2**, o último automático, em que o QA reverifica cada item corrigido e as regressões possíveis: zona segura, tempo de leitura e validação de mídia de qualquer novo `v02`.
+
+---
+
+## Ciclo 2 — 2026-12-08 (último ciclo automático)
+
+Escopo: reverificar as correções do ciclo 1 e as regressões possíveis. Post e carrossel não mudaram, então mantêm as notas do ciclo 1 (94 e 93).
+
+### Entregáveis verificados
+
+| Peça | Arquivo | Existe | Validação automática (comando → resultado) |
+|---|---|---|---|
+| 3 · Motion v02 | `entrega/finais/motion-vertical/motion-vertical-v02.mp4` | Sim. A v01 está preservada ao lado | `validar-midia.mjs … --formato instagram-reels --sem-loudness`, `tiktok-video` e `linkedin-video-vertical` → **APROVADO** nos 3: 1080×1920, H.264 High, yuv420p, bt709, 30 fps, 486 quadros, 16,20 s, 0,997 MB (516 kbps). Avisos: sem áudio (intencional), limites de duração e tamanho não verificados |
+| 3 · Integridade v02 | idem | — | `ffmpeg -v error -f null` → decodifica sem erro. `blackdetect` → nenhum quadro preto. `moov` antes de `mdat` (faststart). Idêntico a `producao/renderizacoes/motion-vertical/motion-vertical-v02.mp4` |
+| 3 · HyperFrames v02 | `producao/arquivos-fonte/motion/motion-vertical/` | Sim | `npx hyperframes@0.10.23 check --safe-zone reels` → **Check passed**, 0 erros. Layout: 0 problemas. Contraste: 80/80 AA. Os avisos são os mesmos do ciclo 1 (#15, arquivo grande, filme mudo) |
+| 3 · Zona segura v02 (medida) | quadros 0; 11,0; 14,0; 16,15 s | — | Caixa delimitadora acima de y 1264: x 120–875, y 310–1243. Entre y 840 e 1264: x ≤ 779. Encerramento: x 120–873, y 450–1243. **Dentro da zona** |
+| 3 · Regressão cenas 1–5 | v01 × v02 | — | Diferença entre quadros na faixa do título (y 300–620): as trocas caem em ≈ 2,47 / 5,77 / 8,17 / 10,17 / 12,47 s, **idênticas nas duas versões**. Só o rascunho (cenas 4–5), o rodapé na inundação e o encerramento mudaram |
+| 3 · Capa | `motion-vertical-capa-v01.png` × quadro 7,9 s da v02 | — | PSNR 84 dB, praticamente idênticos. A capa v01 continua valendo para a v02 |
+| Legendas | `entrega/legendas/` (5 `.txt`, 2 `.srt` e `LEIAME.md`) | Sim | Leitura integral, ver abaixo |
+| Licenças | `producao/recursos/fontes/LICENCA-Inter.txt`, `LICENCA-JetBrainsMono.txt` e a nota em `LICENCAS.md` | Sim | Leitura, ver #8 |
+
+Inspeção visual (v02): quadros 0; 7,9; 9,0; 10,0; 11,0; 12,0; 12,5; 13,0; 13,2; 14,0; 16,15 s. Também: rodapé quadro a quadro em 12,30–12,60 s, encerramento a cada 0,1 s em 12,7–13,2 s, e varredura quadro a quadro da faixa do CTA (y 710–820) em 12,6–13,3 s.
+
+### Status das correções do ciclo 1
+
+| # | Correção | Status | Evidência |
+|---|---|---|---|
+| 1 | Rascunho do motion | **CORRIGIDO** | Quadros 10,0–12,0 s e `fila.html`, linha 440: "Olá! Sentimos muito pela cobrança em dobro na sua fatura. Vamos verificar o lançamento e avisamos você assim que o estorno for confirmado." O texto é idêntico ao das lâminas 4–5 e promete só ação futura. Ficou em 5 linhas de 32 px dentro da caixa tracejada, com respiro, e é legível no quadro 10,0 s. O tamanho segue o papel "texto da tira" da art-direction. A digitação linha a linha vai de 9,0 a ~9,6 s, sem truncamento depois |
+| 2 | Legendas na pasta de entrega | **CORRIGIDO** | Existem `post-instagram.txt`, `carrossel-linkedin.txt` e `motion-instagram-reels.txt`, cópias literais de `copy.md`. A única mudança é o marcador do link, que virou `[LINK DA DEMONSTRAÇÃO — PENDENTE]`. Todos terminam com `[DADOS DE DEMONSTRAÇÃO — peça fictícia, não publicar]`. A extensão é `.txt`, não `.md` como no plano (ver N1) |
+| 3 | Legendas do motion para LinkedIn e TikTok | **CORRIGIDO** (`RECOMENDAÇÃO (não aprovada)`) | `motion-linkedin.txt` e `motion-tiktok.txt` não trazem claim novo. Repetem só funções do briefing (lê, resume, classifica, sugere, leva o urgente ao topo, o time revisa e decide). Não têm número, cliente, depoimento nem absoluto. CTA único. Link PENDENTE no LinkedIn; "link do perfil" no TikTok marcado como HIPÓTESE no LEIAME. Hashtags: 3 no LinkedIn e 4 no TikTok. Aviso de demonstração presente. Precisam de aprovação do usuário |
+| 3b | SRT da v02 | **CORRIGIDO** | `motion-vertical-v02.srt`: as legendas 1–5 vão de 0,0 a 12,7 s e batem com as trocas medidas (±1 quadro). Legenda 6: 12,7–13,0 s. Legenda 7, com o CTA: 13,0–16,2 s, que bate com o CTA medido (≈ 13,03–16,2 s) e com a duração do arquivo. `[DADOS DE DEMONSTRAÇÃO]` aparece na 2ª linha da legenda 1. A v01 está preservada em `motion-vertical-v01.srt` |
+| 4 | CTA ≥ 3 s | **CORRIGIDO** | A varredura da faixa do CTA mostra que ele surge em ≈ 13,03 s (desfoque) e fica pousado de ≈ 13,07 s até o fim. São **≈ 3,17 s na tela**, dentro de "CTA ≥ 3 s". O total foi de 15,7 para 16,2 s, autorizado pelo CD e registrado no storyboard v02 |
+| 7 | Aviso legível durante a inundação | **CORRIGIDO** | Nos quadros 12,30–12,60 s, "Peça de demonstração · dados fictícios" fica legível em todos: papel-suave sobre a noite e, na cópia recortada pelo círculo, tinta sobre o laranja (quadro ≈ 12,47 s, metade de cada). "Interface ilustrativa" sai antes da borda do círculo |
+| 8 | Texto de licença das fontes | **CORRIGIDO PARCIALMENTE** | Os arquivos agora estão ao lado das fontes, com nota em `LICENCAS.md`. O texto integral da **OFL-1.1** está em `LICENCA-Inter.txt`. A parte **Apache-2.0** (JetBrains Mono e a dupla licença da Inter) traz só o aviso de cabeçalho e aponta para `/usr/share/common-licenses/Apache-2.0`, um caminho do sistema que não vai junto com o repositório. A Apache-2.0 §4(a) pede uma cópia da licença. Ver N2 |
+| 14 | Plano de produção | **CORRIGIDO PARCIALMENTE** | A duração foi atualizada ("~15 s… v01 15,7 s; v02 ajusta o CTA"), mas a coluna "Arquivo final" do entregável 3 ainda aponta para `motion-vertical-v01.mp4`, e a linha "Legendas" ainda diz `*.md`. Ver N1 |
+| 5, 6, 9, 10, 11, 12, 13, 15 | — | **NÃO CORRIGIDOS** (BAIXA, por decisão do CD) | Seguem como pendências do relatório de entrega. O #5 continua igual na v02 (encerramento entre y ≈ 420 e 810) |
+
+### Problemas novos (ciclo 2)
+
+| # | Peça | Evidência | Severidade | Agente responsável | Bloqueante | Correção pedida |
+|---|---|---|---|---|---|---|
+| N1 | Documentação | `production-plan.md`, linha 12: o arquivo final do motion é `motion-vertical-v01.mp4`, mas a versão corrigida é a v02. Linha 13: legendas `*.md`, mas os arquivos são `.txt` | BAIXA | Creative Director | Não | Apontar a v02 como arquivo final (v01 preservada como histórico) e corrigir a extensão das legendas, aqui e no relatório de entrega |
+| N2 | Pacote (licenças) | `LICENCA-JetBrainsMono.txt` e `LICENCA-Inter.txt` (seção Apache-2.0) remetem a `/usr/share/common-licenses/Apache-2.0`, que não acompanha o repositório | BAIXA | Creative Director | Não | Acrescentar o texto integral da Apache License 2.0 em `producao/recursos/fontes/`, por exemplo como `LICENCA-Apache-2.0.txt` |
+| N3 | Legendas (SRT) | `motion-vertical-v02.srt`, legenda 5: vai até 12,7 s, mas o título some com a inundação em ≈ 12,47 s | BAIXA | — | Não | Aceitável: diferença de 0,2 s, e a legenda continua coerente com a cena. Nenhuma ação obrigatória |
+
+### Pontuação (ciclo 2)
+
+| Critério | Peso | Post IG | Carrossel | Motion v02 | **Pacote** | Justificativa (motion e pacote) |
+|---|---:|---:|---:|---:|---:|---|
+| Aderência ao briefing | 25 | 24 | 25 | 24 | **25** | Motion: 16,2 s contra 15 s, que era HIPÓTESE; ajuste autorizado e registrado (−1). Pacote: as legendas existem para todos os canais previstos, incluindo o motion no LinkedIn e no TikTok |
+| Identidade da marca | 20 | 19 | 19 | 19 | **19** | CTA ≥ 3 s cumpre a especificação. Continua o desvio de layout do encerramento (#5) |
+| Qualidade visual | 20 | 18 | 17 | 18 | **17** | O aviso ficou legível na inundação (#7). Restam #5 e #10 no motion e #6 e #11 no carrossel |
+| Qualidade da comunicação | 15 | 14 | 14 | 14 | **14** | O rascunho está alinhado à estratégia e ao carrossel (#1). Resta a redundância "Seu time" (#10) |
+| Qualidade técnica | 15 | 14 | 13 | 14 | **14** | Motion íntegro e determinístico, com check aprovado. Bitrate sem margem e `line_unread` de textura (#12, #15). Pacote: PDF rasterizado (#9) e texto Apache ausente (N2) |
+| Adequação à plataforma | 5 | 5 | 5 | 4 | **5** | Motion: capa sem produto nem gancho (#13). Zona segura medida e correta |
+| **Total** | **100** | **94** | **93** | **93** | **94** | |
+
+### Falhas críticas
+
+- [x] **Nenhuma.** Nenhuma regressão crítica na v02:
+  - dimensões, codec e integridade OK;
+  - texto dentro da zona segura;
+  - aviso de demonstração visível em todos os quadros inspecionados;
+  - nenhum claim novo nas legendas;
+  - nenhuma credencial;
+  - nada publicado.
+
+### Decisão
+
+**APROVADO**, com nota do pacote **94/100**: post 94, carrossel 93, motion v02 93. Nenhuma falha crítica. A versão para entrega do motion é a **`motion-vertical-v02.mp4`**, com a capa `motion-vertical-capa-v01.png` e as legendas `motion-vertical-v02.srt`. A v01 fica preservada como histórico.
+
+Este foi o último ciclo automático. Não há ciclo 3. Os itens abaixo seguem como pendências do relatório de entrega, para decisão humana.
+
+### Pendências que seguem para a entrega
+
+| Pendência | Origem | Quem resolve |
+|---|---|---|
+| Encerramento do motion concentrado no topo (y ≈ 420–810) | #5 (BAIXA) | motion-director, se o usuário pedir |
+| Lâmina 6: o destaque do "botão" está na rota, não na ação; vazio central | #6 (BAIXA) | graphic-designer, se o usuário pedir |
+| PDF do carrossel rasterizado, sem texto selecionável | #9 (BAIXA) | graphic-designer (opcional) |
+| "Seu time" repetido entre selo e título no motion | #10 (BAIXA) | art-director (opcional) |
+| Rastro da lâmina 3 numa 5ª posição | #11 (BAIXA) | graphic-designer (opcional) |
+| Master de upload com mais bitrate (v03, sem sobrescrever) | #12 (BAIXA) | motion-director (opcional) |
+| Escolha da capa: quadro 0 (gancho) ou a atual (7,9 s) | #13 (BAIXA) | usuário / Creative Director |
+| `line_unread` em textos de textura | #15 (BAIXA) | Nenhuma ação |
+| Plano aponta para a v01 e para legendas `.md` | N1 (BAIXA) | Creative Director |
+| Texto integral da Apache-2.0 junto das fontes | N2 (BAIXA) | Creative Director |
+| URL de agendamento, link da bio/perfil e UTMs por peça | copy / LEIAME | usuário (PENDENTE) |
+| Aprovar as legendas novas do motion para LinkedIn e TikTok, as rotas de link e a voz provisória | `entrega/legendas/LEIAME.md` | usuário (`RECOMENDAÇÃO (não aprovada)`) |
+| Conferir no app o suporte a SRT e se a legenda cobre o texto queimado; link no perfil do TikTok | LEIAME (HIPÓTESE) | humano, antes de qualquer uso real |
+| Nenhuma publicação ou agendamento sem autorização explícita | CLAUDE.md, regra 1 | usuário |

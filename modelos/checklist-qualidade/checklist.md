@@ -30,6 +30,8 @@ Use em cada peça. Itens marcados com ⛔ são falhas críticas.
 - [ ] Áudio: pico ≤ -1 dBTP; loudness próximo do alvo
 - [ ] Arquivos-fonte editáveis presentes e reexportáveis
 - [ ] ⛔ Licenças de todos os assets registradas
+- [ ] Texto integral das licenças junto das fontes versionadas
+- [ ] Texto de interface ilustrativo sem claims, números ou ações que o produto não faz
 
 ## Plataforma
 - [ ] Specs verificadas há ≤ 90 dias

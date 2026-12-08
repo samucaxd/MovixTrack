@@ -45,7 +45,7 @@ O Impeccable **não** substitui HyperFrames, Blender ou as regras de plataforma.
 
 ## Licenças
 
-Fontes: preferir famílias com licença aberta (SIL OFL) ou fornecidas pela empresa. Imagens/ícones: banco com licença comercial ou produção própria. Registrar tudo em `producao/recursos/LICENCAS.md` do projeto.
+Fontes: preferir famílias com licença aberta (SIL OFL) ou fornecidas pela empresa. Imagens/ícones: banco com licença comercial ou produção própria. Registrar tudo em `producao/recursos/LICENCAS.md` do projeto e versionar o **texto integral** da licença ao lado dos arquivos de fonte (OFL e Apache exigem). No `tokens.css`, aponte `@font-face` só para os arquivos do projeto, **sem `local()`**: se a família estiver instalada na máquina, `local()` faz o render usar a cópia do sistema.
 
 ## Critérios de qualidade
 

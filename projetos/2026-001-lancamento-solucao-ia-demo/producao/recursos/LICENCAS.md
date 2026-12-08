@@ -11,3 +11,4 @@
 Nenhuma imagem, ícone, áudio ou modelo 3D de terceiros foi usado. Todos os elementos gráficos são produzidos em CSS.
 
 > Textos integrais das licenças das fontes: `producao/recursos/fontes/LICENCA-Inter.txt` (OFL-1.1) e `LICENCA-JetBrainsMono.txt` (Apache-2.0), copiados dos arquivos `copyright` dos pacotes Debian em 2026-12-08 (correção #8 do QA).
+> Texto integral da Apache-2.0 (JetBrains Mono e dupla licença da Inter): `producao/recursos/fontes/LICENCA-Apache-2.0.txt`, copiado de `/usr/share/common-licenses/Apache-2.0` (pendência N2 do QA, ciclo 2). Mesma cópia em `producao/arquivos-fonte/motion/motion-vertical/assets/fontes/`.

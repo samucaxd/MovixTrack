@@ -26,7 +26,7 @@ producao/arquivos-fonte/design/<peca>/
 └── recursos/          # imagens, ícones, fontes licenciadas desta peça
 ```
 
-Cada HTML: `<html>` com `width`/`height` fixos em px iguais ao formato, `overflow: hidden`, fontes carregadas localmente (`@font-face` com arquivo em `recursos/` ou em `marca/tipografia/`). Não dependa de CDN.
+Cada HTML: `<html>` com `width`/`height` fixos em px iguais ao formato, `overflow: hidden`, fontes carregadas localmente (`@font-face` com arquivo em `recursos/` ou em `marca/tipografia/`). Não dependa de CDN. **Sem `local()`**: se a fonte estiver instalada no sistema, o Chromium usa a cópia local e o export deixa de ser portátil. Se o `tokens.css` usar `local()`, redeclare as famílias com nomes próprios (ex.: `"Campanha Display"`) apontando só para os arquivos. Olhar o PNG não prova a origem da fonte, porque o fallback do sistema pode ser a mesma família; confira no navegador (`document.fonts`).
 
 ## Fluxo de trabalho
 
@@ -42,7 +42,7 @@ Cada HTML: `<html>` com `width`/`height` fixos em px iguais ao formato, `overflo
 5. Valide: `node ferramentas/validar-midia.mjs <png|pdf> --formato <id>`.
 6. Inspecione visualmente cada PNG (leia a imagem). Corrija e reexporte.
 7. Crítica de craft com `impeccable` (craft floor, `polish`, `typeset`) antes de mandar ao QA.
-8. Registre licenças em `producao/recursos/LICENCAS.md`.
+8. Registre licenças em `producao/recursos/LICENCAS.md` (com o texto integral junto das fontes). Texto de interface ilustrativo criado por você (e-mails, rascunhos, rótulos de UI) não pode conter claim, número ou ação que o produto não faz; liste-o no retorno para revisão do copywriter e do QA.
 
 ## Regras de composição (base; o brandbook prevalece)
 

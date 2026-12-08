@@ -42,6 +42,8 @@ when_to_use: >-
 
 Use `modelos/checklist-qualidade/checklist.md`. No mínimo: ortografia · fatos · legibilidade · cortes e posicionamento · formato e dimensões · consistência de marca · qualidade de render · integridade dos arquivos · compatibilidade com a plataforma.
 
+Também confira: texto de interface ilustrativo criado na produção (claims e ações que o produto não faz) e texto integral das licenças junto das fontes versionadas.
+
 ## Ferramentas
 
 ```bash

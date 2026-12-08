@@ -58,7 +58,8 @@ Não force Blender em peças simples; não force HyperFrames em simulações 3D 
 
 - Imagens: PNG (sRGB), dimensão exata do formato.
 - Vídeo: MP4 H.264 High, yuv420p, 30 fps, AAC 48 kHz, `+faststart`; loudness -14 LUFS, pico ≤ -1 dBTP.
-- Fontes carregadas localmente (sem CDN) para export reprodutível.
+- Fontes carregadas localmente (sem CDN) para export reprodutível, declaradas sem `local()` e acompanhadas do texto integral da licença.
+- Texto de interface ilustrativo (telas, e-mails, rascunhos) passa pelo mesmo crivo de claims da copy.
 - HyperFrames sempre com `--skip-skills` no `init` e versão fixada (`hyperframes@0.10.23`).
 
 ## 7. Segurança

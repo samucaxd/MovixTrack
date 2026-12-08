@@ -9,8 +9,8 @@
 |---|---|---|---|---|---|---|
 | 1 | Post de lançamento | `instagram-feed-retrato` | 1080×1350 | `entrega/finais/post-instagram/post-instagram.png` | graphic-designer | HTML/CSS → PNG (`exportar-design.mjs`) |
 | 2 | Carrossel 6 slides | `linkedin-documento-retrato` | 1080×1350 × 6 | `entrega/finais/carrossel-linkedin/carrossel-linkedin.pdf` (+ PNGs) | graphic-designer | HTML/CSS → PNG + PDF |
-| 3 | Motion ~15 s sem áudio (v01: 15,7 s; v02 ajusta o CTA — ver storyboard) | `instagram-reels` (também `tiktok-video`, `linkedin-video-vertical`) | 1080×1920, 30 fps | `entrega/finais/motion-vertical/motion-vertical-v01.mp4` + capa PNG (`tiktok-capa`) | motion-director | HyperFrames 0.10.23 + GSAP 3.15.0 |
-| + | Legendas | — | — | `entrega/legendas/*.md` | copywriter (texto já em `copy.md`) | — |
+| 3 | Motion ~15 s sem áudio (v01: 15,7 s; v02 ajusta o CTA — ver storyboard) | `instagram-reels` (também `tiktok-video`, `linkedin-video-vertical`) | 1080×1920, 30 fps | `entrega/finais/motion-vertical/motion-vertical-v02.mp4` (final; v01 preservada) + capa `motion-vertical-capa-v01.png` (`tiktok-capa`) | motion-director | HyperFrames 0.10.23 + GSAP 3.15.0 |
+| + | Legendas | — | — | `entrega/legendas/*.txt` + `motion-vertical-v02.srt` | copywriter (texto já em `copy.md`) | — |
 
 ## Skills selecionadas
 
