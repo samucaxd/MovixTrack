@@ -1,0 +1,178 @@
+{
+  "_leiame": "Especificações de formato usadas por validar-midia.mjs e exportar-design.mjs. NÃO são permanentes: atualize 'verificado_em' a cada revisão. Campos com valor null = limite não verificado (o validador avisa, não reprova). 'fonte' indica de onde o valor veio.",
+  "verificado_em": "2026-12-08",
+  "fontes": {
+    "smskills": "Social Media Skills (carousel-writer/references/platform-specs.md, image-prompt) — commit f28cef2b",
+    "hyperframes": "HyperFrames skill (references/types/vertical.md, presets de resolução do CLI 0.10.23)",
+    "estudio": "Padrão interno do estúdio (decisão técnica, não limite de plataforma)",
+    "referencia": "Valor de referência amplamente usado; CONFIRMAR na fonte oficial da plataforma antes da exportação final"
+  },
+  "zona_segura_vertical": {
+    "fonte": "hyperframes",
+    "canvas": [1080, 1920],
+    "y_min": 288,
+    "y_max": 1248,
+    "x_min": 120,
+    "x_max": 888,
+    "x_max_abaixo_de_840": 780
+  },
+  "formatos": {
+    "instagram-feed-retrato": {
+      "rotulo": "Instagram feed / carrossel 4:5",
+      "tipo": "imagem",
+      "largura": 1080, "altura": 1350, "proporcao": "4:5",
+      "extensoes": ["png", "jpg", "jpeg"],
+      "tamanho_max_mb": null,
+      "fonte": "smskills"
+    },
+    "instagram-feed-quadrado": {
+      "rotulo": "Instagram feed / carrossel 1:1",
+      "tipo": "imagem",
+      "largura": 1080, "altura": 1080, "proporcao": "1:1",
+      "extensoes": ["png", "jpg", "jpeg"],
+      "tamanho_max_mb": null,
+      "fonte": "smskills"
+    },
+    "instagram-stories": {
+      "rotulo": "Instagram / Facebook Stories 9:16 (imagem)",
+      "tipo": "imagem",
+      "largura": 1080, "altura": 1920, "proporcao": "9:16",
+      "extensoes": ["png", "jpg", "jpeg"],
+      "tamanho_max_mb": null,
+      "zona_segura": "zona_segura_vertical",
+      "fonte": "hyperframes"
+    },
+    "instagram-reels": {
+      "rotulo": "Instagram Reels / Facebook Reels 9:16",
+      "tipo": "video",
+      "largura": 1080, "altura": 1920, "proporcao": "9:16",
+      "extensoes": ["mp4"],
+      "codec_video": ["h264"], "codec_audio": ["aac"], "pix_fmt": ["yuv420p"],
+      "fps": [23.976, 24, 25, 29.97, 30, 60],
+      "duracao_min_s": null, "duracao_max_s": null,
+      "tamanho_max_mb": null,
+      "zona_segura": "zona_segura_vertical",
+      "fonte": "hyperframes",
+      "observacao": "Codec/pix_fmt = padrão de entrega do estúdio (estudio). Limites de duração e tamanho: referencia — verificar."
+    },
+    "tiktok-video": {
+      "rotulo": "TikTok vídeo vertical 9:16",
+      "tipo": "video",
+      "largura": 1080, "altura": 1920, "proporcao": "9:16",
+      "extensoes": ["mp4"],
+      "codec_video": ["h264"], "codec_audio": ["aac"], "pix_fmt": ["yuv420p"],
+      "fps": [23.976, 24, 25, 29.97, 30, 60],
+      "duracao_min_s": null, "duracao_max_s": null,
+      "tamanho_max_mb": null,
+      "zona_segura": "zona_segura_vertical",
+      "fonte": "hyperframes"
+    },
+    "tiktok-capa": {
+      "rotulo": "Capa de vídeo vertical (TikTok/Reels)",
+      "tipo": "imagem",
+      "largura": 1080, "altura": 1920, "proporcao": "9:16",
+      "extensoes": ["png", "jpg", "jpeg"],
+      "tamanho_max_mb": null,
+      "zona_segura": "zona_segura_vertical",
+      "fonte": "hyperframes"
+    },
+    "tiktok-carrossel": {
+      "rotulo": "TikTok photo mode 9:16",
+      "tipo": "imagem",
+      "largura": 1080, "altura": 1920, "proporcao": "9:16",
+      "extensoes": ["png", "jpg", "jpeg"],
+      "tamanho_max_mb": null,
+      "fonte": "smskills"
+    },
+    "linkedin-imagem-quadrada": {
+      "rotulo": "LinkedIn post imagem 1:1",
+      "tipo": "imagem",
+      "largura": 1080, "altura": 1080, "proporcao": "1:1",
+      "extensoes": ["png", "jpg", "jpeg"],
+      "tamanho_max_mb": null,
+      "fonte": "referencia"
+    },
+    "linkedin-imagem-retrato": {
+      "rotulo": "LinkedIn post imagem 4:5",
+      "tipo": "imagem",
+      "largura": 1080, "altura": 1350, "proporcao": "4:5",
+      "extensoes": ["png", "jpg", "jpeg"],
+      "tamanho_max_mb": null,
+      "fonte": "referencia"
+    },
+    "linkedin-documento-quadrado": {
+      "rotulo": "LinkedIn carrossel/documento PDF 1:1",
+      "tipo": "pdf",
+      "largura": 1080, "altura": 1080, "proporcao": "1:1",
+      "extensoes": ["pdf"],
+      "paginas_max": null,
+      "tamanho_max_mb": null,
+      "fonte": "smskills"
+    },
+    "linkedin-documento-retrato": {
+      "rotulo": "LinkedIn carrossel/documento PDF 4:5",
+      "tipo": "pdf",
+      "largura": 1080, "altura": 1350, "proporcao": "4:5",
+      "extensoes": ["pdf"],
+      "paginas_max": null,
+      "tamanho_max_mb": null,
+      "fonte": "smskills"
+    },
+    "linkedin-video-quadrado": {
+      "rotulo": "LinkedIn vídeo 1:1",
+      "tipo": "video",
+      "largura": 1080, "altura": 1080, "proporcao": "1:1",
+      "extensoes": ["mp4"],
+      "codec_video": ["h264"], "codec_audio": ["aac"], "pix_fmt": ["yuv420p"],
+      "fps": [23.976, 24, 25, 29.97, 30, 60],
+      "duracao_min_s": null, "duracao_max_s": null,
+      "tamanho_max_mb": null,
+      "fonte": "referencia"
+    },
+    "linkedin-video-vertical": {
+      "rotulo": "LinkedIn vídeo vertical 9:16",
+      "tipo": "video",
+      "largura": 1080, "altura": 1920, "proporcao": "9:16",
+      "extensoes": ["mp4"],
+      "codec_video": ["h264"], "codec_audio": ["aac"], "pix_fmt": ["yuv420p"],
+      "fps": [23.976, 24, 25, 29.97, 30, 60],
+      "duracao_min_s": null, "duracao_max_s": null,
+      "tamanho_max_mb": null,
+      "fonte": "referencia"
+    },
+    "facebook-feed-retrato": {
+      "rotulo": "Facebook feed 4:5",
+      "tipo": "imagem",
+      "largura": 1080, "altura": 1350, "proporcao": "4:5",
+      "extensoes": ["png", "jpg", "jpeg"],
+      "tamanho_max_mb": null,
+      "fonte": "referencia"
+    },
+    "facebook-feed-quadrado": {
+      "rotulo": "Facebook feed 1:1",
+      "tipo": "imagem",
+      "largura": 1080, "altura": 1080, "proporcao": "1:1",
+      "extensoes": ["png", "jpg", "jpeg"],
+      "tamanho_max_mb": null,
+      "fonte": "referencia"
+    },
+    "video-horizontal-1080p": {
+      "rotulo": "Vídeo horizontal 16:9 (institucional, YouTube, LinkedIn)",
+      "tipo": "video",
+      "largura": 1920, "altura": 1080, "proporcao": "16:9",
+      "extensoes": ["mp4"],
+      "codec_video": ["h264"], "codec_audio": ["aac"], "pix_fmt": ["yuv420p"],
+      "fps": [23.976, 24, 25, 29.97, 30, 60],
+      "duracao_min_s": null, "duracao_max_s": null,
+      "tamanho_max_mb": null,
+      "fonte": "hyperframes"
+    }
+  },
+  "audio_entrega": {
+    "loudness_integrado_lufs": -14,
+    "tolerancia_lufs": 2,
+    "pico_max_dbtp": -1,
+    "fonte": "referencia",
+    "observacao": "Alvo de entrega do estúdio para redes sociais; verificar recomendação atual de cada plataforma."
+  }
+}
