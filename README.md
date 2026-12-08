@@ -61,7 +61,7 @@ O Creative Director vai:
 
 Para **retomar** um projeto: "continue o projeto 2026-001" — o estado vem do `estado.md`, não do histórico da conversa.
 
-**Exemplo completo:** [`projetos/2026-001-lancamento-solucao-ia-demo/`](projetos/2026-001-lancamento-solucao-ia-demo/entrega/relatorio-de-entrega.md) mostra uma campanha inteira (post, carrossel e motion), do briefing ao QA, com dados fictícios marcados como `[DADOS DE DEMONSTRAÇÃO]`.
+**Exemplo completo:** [`projetos/2026-001-demo-agents-movix/`](projetos/2026-001-demo-agents-movix/estado.md) — carrossel e motion da Movix explicando, para um público não técnico, como os agentes deste estúdio trabalham.
 
 Antes da primeira campanha real, recomenda-se o **Brand Discovery**: "Vamos construir a identidade da marca." (ver [`marca/brandbook/00-indice-e-status.md`](marca/brandbook/00-indice-e-status.md)). A marca ainda não tem informações confirmadas — tudo está como `PENDENTE`.
 

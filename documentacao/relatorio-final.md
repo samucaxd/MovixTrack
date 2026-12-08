@@ -101,7 +101,7 @@ Nenhum especialista tem a ferramenta `Agent`; só o Creative Director aciona sub
 
 Pedido de teste: *"Crie uma campanha de lançamento de uma nova solução de inteligência artificial para uma empresa de tecnologia. Quero um post para Instagram, um carrossel para LinkedIn e um motion publicitário vertical."*
 
-Projeto: [`projetos/2026-001-lancamento-solucao-ia-demo/`](../projetos/2026-001-lancamento-solucao-ia-demo/estado.md). Todos os dados são fictícios e marcados como **[DADOS DE DEMONSTRAÇÃO]**: a empresa é a **DemoTech** e o produto, o **Pulso IA**, uma IA que lê, resume e classifica chamados de suporte e sugere uma resposta para o time humano decidir.
+Projeto: `projetos/2026-001-lancamento-solucao-ia-demo/` — **removido a pedido do usuário em 2026-12-08** e substituído por `projetos/2026-001-demo-agents-movix/` (peças da Movix explicando os agentes). O projeto original pode ser recuperado no histórico do git, no commit `7315d69`. Todos os dados são fictícios e marcados como **[DADOS DE DEMONSTRAÇÃO]**: a empresa é a **DemoTech** e o produto, o **Pulso IA**, uma IA que lê, resume e classifica chamados de suporte e sugere uma resposta para o time humano decidir.
 
 | Etapa | Quem | Resultado |
 |---|---|---|
