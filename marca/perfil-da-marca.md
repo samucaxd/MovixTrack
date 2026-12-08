@@ -138,7 +138,7 @@ Etiquetas: `CONFIRMADO` (com fonte) · `HIPÓTESE` · `PENDENTE` · `RECOMENDAÇ
 | Tipografia de texto/interface | Inter | CONFIRMADO | Usuário (2026-12-08) |
 | Tipografia técnica (números, informações de sistema) | JetBrains Mono | CONFIRMADO | Usuário (2026-12-08) |
 | Ícones | Iconsax (licença: PENDENTE de verificação) | CONFIRMADO (escolha) | Usuário (2026-12-08) |
-| Logotipo | Ainda não existe | PENDENTE | Usuário (2026-12-08): "assim que tiver a gente edita os conteúdos" |
+| Logotipo | Movix Track: logo horizontal e ícone "X" em PNG (`marca/logotipos/movix-track/`); SVG e logo "Movix" isolada PENDENTES | CONFIRMADO | Usuário (2026-12-08), arquivo `movixtrack.zip` |
 
 ## Provas disponíveis (cases, números, depoimentos autorizados)
 
@@ -154,7 +154,7 @@ Etiquetas: `CONFIRMADO` (com fonte) · `HIPÓTESE` · `PENDENTE` · `RECOMENDAÇ
 4. Concorrentes ou alternativas que o cliente compara — usuário.
 5. Funcionalidades técnicas confirmadas do Movix Track, planos e preços — usuário.
 6. Provas autorizadas (números, clientes, depoimentos) — usuário.
-7. Logotipo, arquivos e licença da Lufga — usuário.
+7. Logotipo em SVG e versão "Movix" sem "Track"; arquivos e licença da Lufga — usuário.
 
 ## Histórico
 

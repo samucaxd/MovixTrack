@@ -49,7 +49,7 @@
 
 | Pendência | Responsável | Status |
 |---|---|---|
-| Logos da Movix | Usuário | PENDENTE — peças usam o nome em texto |
+| Logos em SVG / logo "Movix" sem "Track" | Usuário | PENDENTE — PNGs da Movix Track recebidos |
 | Arquivos e licença da fonte Lufga | Usuário | PENDENTE — substituta: Inter Display |
 | Licença e arquivos dos ícones Iconsax | art-director (verificar) | PENDENTE |
 | Prazo | Usuário | PENDENTE |
@@ -69,3 +69,4 @@
 | 2026-12-08 | Exemplo de pedido nas peças é ilustrativo e identificado como tal | Regra de não inventar |
 | 2026-12-08 | Inter Display vem do pacote `fonts-inter` 4.0 do sistema (OFL), copiada para o projeto | Substituta da Lufga, sem arquivo/licença |
 | 2026-12-08 | Skill `orquestracao-criativa`: etapa 2 corrigida para "em sequência" | Contradição apontada pelo brand-researcher |
+| 2026-12-08 | Logos da Movix Track recebidos (4 PNGs) e versionados em `marca/logotipos/movix-track/`; peças usam o logo oficial | Envio do usuário |

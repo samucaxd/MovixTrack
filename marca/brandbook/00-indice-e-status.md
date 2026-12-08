@@ -16,7 +16,7 @@
 
 | Pendência | Quem fornece / resolve | Enquanto isso |
 |---|---|---|
-| Logotipos (ainda não existem) | Usuário | Nome "Movix" em texto; nada de logo desenhado |
+| Logotipos em SVG; logo "Movix" sem "Track" | Usuário | PNGs da Movix Track recebidos em 2026-12-08 |
 | Arquivos e licença da fonte Lufga | Usuário | Substituta licenciada (proposta: Inter Display, OFL) — RECOMENDAÇÃO (não aprovada) |
 | Verificação da licença e origem dos arquivos do Iconsax | art-director | Ícones geométricos próprios |
 | OKLCH, contraste verificado, neutras e semânticas | art-director | Estimativa preliminar de contraste em `02-identidade-visual.md` (HIPÓTESE) |
@@ -44,7 +44,7 @@ Peça na conversa: **"Vamos construir a identidade da marca."** O Creative Direc
 | Material | Pasta | Data |
 |---|---|---|
 | Dados de marca Movix (texto: nome, descritor, posicionamento, essência, taglines, arquitetura, identidade visual, direção estética, regra "não é rastreador") | Registrado em `projetos/2026-001-demo-agents-movix/briefing/briefing.md` (seção "Dados de marca enviados pelo usuário") | 2026-12-08 |
-| Logotipos | — (ainda não existem) | PENDENTE |
+| Logotipos | `marca/logotipos/movix-track/` (PNG, 4 arquivos) | CONFIRMADO (SVG PENDENTE) |
 | Arquivos da fonte Lufga + licença | — | PENDENTE |
 
 ## Histórico de versões

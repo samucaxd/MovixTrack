@@ -8,8 +8,9 @@
 
 ## Logotipo
 
-- Arquivos oficiais: `marca/logotipos/` — **PENDENTE: os logos ainda não existem** (Usuário, 2026-12-08: "assim que tiver a gente edita os conteúdos").
-- Até lá: peças usam o nome **"Movix"** em texto, com a tipografia de títulos. **Não desenhar, simular ou "criar" logotipo.** — regra do estúdio (`sistema-de-marca`)
+- Arquivos oficiais: `marca/logotipos/movix-track/` — **CONFIRMADO** (usuário, 2026-12-08): logo horizontal "Movix Track" e ícone "X", em PNG transparente, cada um em versão para fundo claro e para fundo escuro. Detalhes e regras em `marca/logotipos/LEIAME.md`.
+- PENDENTE: SVG vetorial; logo da marca-mãe "Movix" sem "Track"; Movix Fleet.
+- Nunca redesenhar, recolorir ou distorcer o logo. — regra do estúdio (`sistema-de-marca`)
 - Área de proteção, tamanho mínimo, versões (horizontal, símbolo, monocromática): PENDENTE
 - Grafia dos submarcas em texto: "Movix", "Movix Track", "Movix Fleet" — CONFIRMADO (Usuário, 2026-12-08)
 
@@ -89,7 +90,7 @@ PENDENTE (art-director).
 | Do | Don't | Status |
 |---|---|---|
 | Interface limpa, muito espaço, poucas cores por peça | Estética genérica de "empresa de rastreamento" | CONFIRMADO (Usuário, 2026-12-08) |
-| Nome "Movix" em texto enquanto não houver logo | Desenhar ou simular logotipo | Regra do estúdio |
+| Usar os arquivos oficiais de `marca/logotipos/` | Desenhar, recolorir ou simular logotipo | Regra do estúdio |
 | Inspirar-se em Apple, Tesla, Linear | Copiar peças dessas marcas | CONFIRMADO + regra do estúdio |
 | Comunicar controle e autonomia ("na palma da mão") | Imagens de medo/ameaça: ladrão, sirene, cadeado gigante, radar, pins vermelhos de mapa como protagonistas | Exemplos do "don't": RECOMENDAÇÃO (não aprovada) |
 | Teal `#2DD4BF` como acento sobre fundos escuros | Teal como cor de texto sobre fundo claro (contraste ≈ 1,9:1) | HIPÓTESE (cálculo a verificar) |

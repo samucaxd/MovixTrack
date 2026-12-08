@@ -36,7 +36,7 @@
 |---|---|---|
 | 1 | Formato da publicação | Carrossel PDF LinkedIn |
 | 1 | Formato e duração do motion | Horizontal 16:9, ~45 s |
-| 1 | Como a marca aparece | Usuário enviou os dados da marca Movix (abaixo). Logos ainda não existem: "assim que tiver a gente edita os conteúdos" |
+| 1 | Como a marca aparece | Usuário enviou os dados da marca Movix (abaixo). Logos enviados logo depois (`movixtrack.zip`, 2026-12-08) |
 
 ### Dados de marca enviados pelo usuário (CONFIRMADO, 2026-12-08, texto integral)
 
@@ -75,7 +75,7 @@
 - **Linguagem para leigos:** nada de jargão técnico (subagente, skill, YAML, HyperFrames, Blender, pipeline, frontmatter). Explicar com metáforas do dia a dia (ex.: uma equipe de agência com um diretor que distribui o trabalho). Os nomes técnicos podem aparecer só como detalhe secundário, se ajudarem. — RECOMENDAÇÃO (não aprovada)
 - **Fatos sobre os agentes vêm do repositório** (`CLAUDE.md`, `documentacao/agentes.md`, `.claude/skills/orquestracao-criativa/SKILL.md`): 1 Diretor Criativo + 8 especialistas em 4 camadas; 7 etapas; QA com nota mínima de 85/100 e até 2 ciclos de correção; nada é publicado sem autorização. Não inventar capacidades, números de tempo/economia ou resultados.
 - **Exemplo de pedido** mostrado nas peças (se houver) é ilustrativo e deve ser identificado assim; não pode prometer resultados.
-- **Sem logo:** os logos da Movix ainda não existem. Usar o nome "Movix" em texto (não desenhar logotipo). Peças serão atualizadas quando os logos chegarem. — PENDENTE (logos)
+- **Logo:** usar os arquivos oficiais da **Movix Track** em `marca/logotipos/movix-track/` (enviados pelo usuário em 2026-12-08; o nome do arquivo indica a cor do fundo). Não redesenhar nem recolorir. Logo "Movix" sem "Track" e SVG: PENDENTE. — CONFIRMADO
 - **Fontes:** Lufga é a fonte de títulos da marca, mas não há arquivo nem licença verificada no repositório → usar substituta licenciada (Inter Display) até o usuário fornecer arquivos e licença. Inter e JetBrains Mono já têm licença verificada. — PENDENTE (Lufga)
 - **Ícones:** Iconsax só pode ser usado se a licença for verificada e os arquivos estiverem disponíveis localmente; senão, ícones geométricos próprios. — PENDENTE (verificação)
 - **Não posicionar a Movix como "rastreador"** (regra da marca). Estas peças falam do estúdio de agentes, não do produto, mas o tom deve refletir a marca: premium, minimalista, tecnológico, com controle e autonomia.
