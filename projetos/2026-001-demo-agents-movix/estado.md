@@ -41,6 +41,7 @@
 | 2026-12-08 | creative-qa | QA ciclo 2 | 92/100 (carrossel 93 · motion 92), APROVADO; 6 apontamentos BAIXA |
 | 2026-12-08 | copywriter | Copy v03 + roteiro vertical v01 | Lâmina 8 sem CTA; balão da L6: pedido realista sobre o Movix Track (24 palavras, só funções confirmadas); balão curto no horizontal (10 palavras, tempos novos); `roteiro-motion-vertical.md` (45 s, 14 telas, 104 palavras) |
 | 2026-12-08 | art-director | Direção de arte v03 + storyboard vertical | L5 redesenhada como fluxograma (laço "até 2 rodadas", saídas rotuladas, glifo novo `corrige`); L6 balão 768 px com selo dentro; L8 recomposta; adendo de escala do horizontal (anel r280, blocos 104 px, rótulos 52 px, frases 80 px); `storyboard-motion-vertical.md` |
+| 2026-12-08 | graphic-designer | Carrossel v03 | Glifo `corrige.svg`; L5 fluxograma, L6 balão realista com selo dentro, L8 sem CTA; PDF v03 + 8 PNGs validados (0 erros); PNGs v02 movidos para `v02/`; v01/v02 intactos (sha256) |
 
 ## Skills utilizadas
 
