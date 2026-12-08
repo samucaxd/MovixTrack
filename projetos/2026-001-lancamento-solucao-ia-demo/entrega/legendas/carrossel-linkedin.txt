@@ -1,0 +1,29 @@
+----- POST (colar no campo de texto, junto com o PDF) -----
+
+Numa fila por ordem de chegada, o chamado urgente espera a vez como todos os outros.
+
+Hoje a DemoTech lança o Pulso IA para mudar essa ordem sem tirar a decisão de quem atende.
+
+Com cada chamado que chega, ele faz três coisas:
+
+1. Lê e resume o pedido do cliente.
+2. Classifica a urgência e reorganiza a fila.
+3. Sugere uma resposta ao agente.
+
+A etapa seguinte fica com uma pessoa. O agente revisa a sugestão e decide o que responder.
+
+Quem conhece o cliente é o seu time. O Pulso IA organiza o trabalho para que ele comece pelo que não pode esperar.
+
+O carrossel mostra cada etapa, slide a slide.
+
+Uma pergunta para quem lidera atendimento: hoje, como a sua equipe decide qual chamado vem primeiro?
+
+Para ver o Pulso IA funcionando, o link para agendar uma demonstração está no primeiro comentário.
+
+#AtendimentoAoCliente #CX #InteligenciaArtificial
+
+----- PRIMEIRO COMENTÁRIO (publicar logo após o post) -----
+
+Agende uma demonstração do Pulso IA: [LINK DA DEMONSTRAÇÃO — PENDENTE]
+
+[DADOS DE DEMONSTRAÇÃO — peça fictícia, não publicar]
