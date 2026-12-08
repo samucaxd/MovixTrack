@@ -9,7 +9,7 @@
 |---|---|
 | Etapa atual | 6 — QA |
 | Status | em andamento |
-| Próxima ação | motion-director concluir v02; depois QA ciclo 2 |
+| Próxima ação | creative-qa: reverificação do ciclo 2 |
 | Bloqueios | — |
 
 ## Etapas
@@ -37,7 +37,8 @@
 | 2026-12-08 | creative-qa | QA ciclo 1 | 88/100 (carrossel 91 · motion 86), APROVADO; 12 apontamentos (5 MÉDIA) |
 | 2026-12-08 | copywriter | Ajustes de texto ciclo 2 (#2, #4, #8) | copy e roteiro v02 |
 | 2026-12-08 | graphic-designer | Carrossel v02 (#1, #7, #8) | Lâmina 5 simplificada na ordem do ciclo; lâmina 4 com traço simples e texto v02; validado; v01 em `v01/` |
-| 2026-12-08 | motion-director | Motion v02 (#2–#6) | em andamento |
+| 2026-12-08 | motion-director | Motion v02 (#2–#6) | 47,2 s; frases novas; "E decide" 3,2 s; rótulos maiores; versão sem CTA; capa v02; check 0 erros; validado |
+| 2026-12-08 | creative-qa | QA ciclo 2 | em andamento |
 
 ## Skills utilizadas
 
@@ -91,3 +92,4 @@
 | 2026-12-08 | Desvios do motion aceitos: anel à direita e frases à esquerda (área de título), blocos de 72 px, sem rótulo "Diretor Criativo" (roteiro não prevê); renderizada a versão LinkedIn (com CTA para o carrossel) | Retorno do motion-director |
 | 2026-12-08 | Ciclo 2: legendas exportadas da copy (#11); formato `capa-video-horizontal` criado no validador (#12) | QA ciclo 1 |
 | 2026-12-08 | Agentes interrompidos pelo limite de uso da conta e retomados após o reinício, sem perda de trabalho | Limite de uso |
+| 2026-12-08 | Motion v02 com 47,2 s (+1,2 s para a decisão ser lida) e versão sem CTA para YouTube/site/apresentações | QA #3 e #6 |
