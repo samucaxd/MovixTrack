@@ -30,7 +30,7 @@ Pipeline padrão do AI Creative Studio. A conversa principal executa este protoc
 
 ### Etapa 2 — Pesquisa e estratégia
 
-- Acione **em paralelo** `brand-researcher` (→ `estrategia/research.md`) e, depois que a pesquisa existir, `marketing-strategist` (→ `estrategia/strategy.md`).
+- Acione **em sequência** `brand-researcher` (→ `estrategia/research.md`) e, depois que a pesquisa existir, `marketing-strategist` (→ `estrategia/strategy.md`).
 - Se a marca já tem pesquisa recente e o pedido é uma peça simples, a pesquisa pode ser **enxuta** (reutilize `marca/`); registre a decisão.
 
 ### Etapa 3 — Desenvolvimento criativo

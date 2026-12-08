@@ -9,7 +9,7 @@
 |---|---|
 | Etapa atual | 2 — Pesquisa e estratégia |
 | Status | em andamento |
-| Próxima ação | brand-researcher: registrar marca Movix em `marca/` e pesquisa enxuta |
+| Próxima ação | marketing-strategist: strategy.md |
 | Bloqueios | — |
 
 ## Etapas
@@ -28,6 +28,7 @@
 
 | Data | Agente | Tarefa | Resultado |
 |---|---|---|---|
+| 2026-12-08 | brand-researcher | Marca Movix em `marca/` + pesquisa enxuta | Perfil PARCIAL (dados do usuário CONFIRMADO), tom de voz PROVISÓRIO, brandbook 02 com cores/tipografia/ícones; `research.md` com fatos citados do repositório, tradução para leigos e lista do que não afirmar |
 
 ## Skills utilizadas
 
@@ -62,3 +63,9 @@
 | 2026-12-08 | Formatos: carrossel PDF LinkedIn 4:5 + motion horizontal 16:9 ~45 s | Resposta do usuário (rodada 1) |
 | 2026-12-08 | Dados da marca Movix recebidos do usuário (CONFIRMADO) | Rodada 1 |
 | 2026-12-08 | Pesquisa enxuta: o assunto é o próprio repositório; fatos vêm de `CLAUDE.md`, `documentacao/agentes.md` e `orquestracao-criativa` | Regra da etapa 2 |
+| 2026-12-08 | Nome nas peças: "estúdio criativo da Movix" | Decisão do Creative Director — RECOMENDAÇÃO (não aprovada), revisável pelo usuário |
+| 2026-12-08 | Não citar o fornecedor da tecnologia nas peças | Público não técnico; evita marca de terceiros — revisável |
+| 2026-12-08 | Não usar as taglines da Movix (falam de veículo, não do estúdio); assinar só "Movix" | Coerência de mensagem |
+| 2026-12-08 | Exemplo de pedido nas peças é ilustrativo e identificado como tal | Regra de não inventar |
+| 2026-12-08 | Inter Display vem do pacote `fonts-inter` 4.0 do sistema (OFL), copiada para o projeto | Substituta da Lufga, sem arquivo/licença |
+| 2026-12-08 | Skill `orquestracao-criativa`: etapa 2 corrigida para "em sequência" | Contradição apontada pelo brand-researcher |

@@ -4,11 +4,22 @@
 
 | # | Documento | Responsável | Status |
 |---|---|---|---|
-| 01 | [Pesquisa de marca](01-pesquisa-de-marca.md) | brand-researcher | PENDENTE |
-| 02 | [Identidade visual](02-identidade-visual.md) | art-director | PENDENTE |
-| 03 | [Identidade verbal](03-identidade-verbal.md) | copywriter | PENDENTE |
-| 04 | [Motion e 3D](04-motion-e-3d.md) | art-director (+ motion-director, 3d-artist) | PENDENTE |
+| 01 | [Pesquisa de marca](01-pesquisa-de-marca.md) | brand-researcher | PARCIAL — dados do usuário registrados; história, público detalhado, concorrentes e provas PENDENTES |
+| 02 | [Identidade visual](02-identidade-visual.md) | art-director | PARCIAL — cores, famílias tipográficas, ícones e direção estética CONFIRMADOS; logo, arquivos/licença Lufga, licença Iconsax, neutras e escala PENDENTES |
+| 03 | [Identidade verbal](03-identidade-verbal.md) | copywriter | PARCIAL — taglines, descritor e regra "não é rastreador" CONFIRMADOS; voz detalhada provisória (HIPÓTESE) |
+| 04 | [Motion e 3D](04-motion-e-3d.md) | art-director (+ motion-director, 3d-artist) | PENDENTE — só "animações suaves" CONFIRMADO |
 | 05 | [Aplicações](05-aplicacoes.md) | art-director + graphic-designer | PENDENTE |
+
+**Marca:** Movix — Gestão & Monitoramento Inteligente (CONFIRMADO, usuário, 2026-12-08). Fatos em `marca/perfil-da-marca.md`.
+
+### Pendências que bloqueiam uso oficial
+
+| Pendência | Quem fornece / resolve | Enquanto isso |
+|---|---|---|
+| Logotipos (ainda não existem) | Usuário | Nome "Movix" em texto; nada de logo desenhado |
+| Arquivos e licença da fonte Lufga | Usuário | Substituta licenciada (proposta: Inter Display, OFL) — RECOMENDAÇÃO (não aprovada) |
+| Verificação da licença e origem dos arquivos do Iconsax | art-director | Ícones geométricos próprios |
+| OKLCH, contraste verificado, neutras e semânticas | art-director | Estimativa preliminar de contraste em `02-identidade-visual.md` (HIPÓTESE) |
 
 ## Como iniciar o Brand Discovery
 
@@ -32,10 +43,13 @@ Peça na conversa: **"Vamos construir a identidade da marca."** O Creative Direc
 
 | Material | Pasta | Data |
 |---|---|---|
-| | | |
+| Dados de marca Movix (texto: nome, descritor, posicionamento, essência, taglines, arquitetura, identidade visual, direção estética, regra "não é rastreador") | Registrado em `projetos/2026-001-demo-agents-movix/briefing/briefing.md` (seção "Dados de marca enviados pelo usuário") | 2026-12-08 |
+| Logotipos | — (ainda não existem) | PENDENTE |
+| Arquivos da fonte Lufga + licença | — | PENDENTE |
 
 ## Histórico de versões
 
 | Versão | Data | Alteração | Aprovado por |
 |---|---|---|---|
 | 0.0 | 2026-12-08 | Estrutura criada, sem conteúdo de marca | — |
+| 0.1 | 2026-12-08 | Registro dos dados de marca Movix enviados pelo usuário (CONFIRMADO) em perfil, tom de voz (provisório), 01, 02, 03 e 04; pendências de logo, Lufga e Iconsax. Status 01/02/03: PENDENTE → PARCIAL | Dados: usuário (2026-12-08) · recomendações e hipóteses: não aprovadas |
