@@ -1,6 +1,15 @@
 # Roteiro — Motion "Do pedido à aprovação"
 
-> Projeto: `2026-001-demo-agents-movix` · Agente: copywriter · Skills: `redacao-publicitaria`, `hook-writer`, `short-form-video-script` (base de roteiro sem som) · Data: 2026-12-08 · Versão: v01
+## Histórico de versões
+
+| Versão | Data | O que mudou | Origem |
+|---|---|---|---|
+| v01 | 2026-12-08 | Versão inicial (91 palavras; 85 na versão sem CTA) | — |
+| v02 | 2026-12-08 | **Cena 2, cartela do diretor:** "Um diretor recebe o pedido" → "Um diretor de IA recebe o pedido" (5 → 7 palavras; o rótulo "Agente de IA" continua). Tempo pedido ao motion-director: mínimo de 2,6 s pela regra do storyboard (0,5 s + 0,3 s/palavra); o tempo da v01 (8,75–11,4 s = 2,65 s) atende só no limite. Recomendado: 8,6–11,6 s (3,0 s, ≈ 2,3 palavras/s) e a cartela seguinte, "e pergunta o que falta.", em 11,7–14,0 s (2,3 s; mínimo 2,0 s). | QA ciclo 1, item 4 |
+| v02 | 2026-12-08 | **Cena 3, fase Criar: nova cartela** "Texto e visual, ao mesmo tempo." (6 palavras; mínimo 2,3 s). Entra no intervalo sem frase da v01 (21,8–26,6 s), depois de "3 Criar" (22,0 s), e precisa ficar na tela junto com os cartões "Texto" e "Visual" (23,75–25,5 s na v01). Recomendado: ≈ 22,3–25,9 s (3,6 s). Se o motion-director tirar tempo desse intervalo para a cena 5 (QA item 3), a cartela continua com pelo menos 2,3 s. Os rótulos "Texto" e "Visual" continuam. | QA ciclo 1, item 2 |
+| v02 | 2026-12-08 | Contagens atualizadas: **99 palavras** (antes 91); **93** na versão sem CTA (antes 85); média ≈ 2,15 palavras/s em 46 s. Atualizados também "Regras de leitura", o bloco "Texto na tela, em sequência" e o "Passe de estilo". Nenhum número, claim ou termo técnico novo. | — |
+
+> Projeto: `2026-001-demo-agents-movix` · Agente: copywriter · Skills: `redacao-publicitaria`, `hook-writer`, `short-form-video-script` (base de roteiro sem som) · Data: 2026-12-08 · Versão: **v02** (v01 registrada no histórico acima)
 > Formato: MP4 16:9, 1920×1080 (`video-horizontal-1080p`) · Duração-alvo: ~46 s · **Sem áudio** (sem locução, sem trilha): todo o entendimento vem do texto na tela.
 > Tom de voz: **PROVISÓRIO** (`marca/tom-de-voz.md`). Texto = **RECOMENDAÇÃO (voz não aprovada)**.
 > Fontes: [RS] `estrategia/research.md` · [ST] `estrategia/strategy.md` (arco de 6 cenas) · [ES] `estado.md` · Copy do carrossel e legendas: `criacao/copy.md`
@@ -25,7 +34,7 @@ Justificativa: A abre o percurso que o vídeo inteiro responde, então o hook é
 - No máximo 8 palavras por cartela; uma ideia por cartela.
 - Cada cartela fica na tela pelo menos 2 s; a última imagem (logo) fica parada pelo menos 2 s.
 - O indicador de fases (1 Entender · 2 Planejar · 3 Criar · 4 Revisar) mostra só o rótulo da fase ativa, para não somar leitura. Os nomes são os mesmos do carrossel (`criacao/copy.md`).
-- O diretor é chamado de "agente de IA" na primeira vez que aparece. A única pessoa é quem pede ([ES]).
+- O diretor é dito "de IA" em texto grande na própria cartela em que aparece ("Um diretor de IA recebe o pedido") e no rótulo colado a ele ("Agente de IA"). A única pessoa é quem pede ([ES]).
 - Números: só os da ordem das fases (1 a 4). Nenhum número de nota, prazo, tempo ou volume ([ST]).
 
 ## Roteiro cena a cena
@@ -35,19 +44,19 @@ Tempos são indicativos; o ajuste fino é do motion-director, desde que respeite
 | Cena | Tempo | Texto na tela (na ordem em que aparece) | Palavras | Ação / ideia visual (alto nível) |
 |---|---|---|---|---|
 | 1 · Abertura | 0:00–0:05 | **Sobretítulo (0:00,5–0:05):** Estúdio criativo da Movix<br>**Cartela (0:01–0:05):** Do pedido à peça pronta, o que acontece? | 4 + 8 = **12** | Tela limpa, muito respiro. A pergunta sozinha. Sugestão: um ponto de partida (o pedido) e um ponto de chegada (a peça), com o espaço vazio entre eles, que o vídeo vai preencher. |
-| 2 · O pedido chega ao diretor | 0:05–0:14 | **Indicador:** 1 Entender<br>**Balão de mensagem, junto a um ícone de pessoa (0:05–0:08,5):** "Quero um post de boas-vindas." + selo **Exemplo ilustrativo**<br>**Cartela (0:08,5–0:11,5):** Um diretor recebe o pedido<br>**Rótulo colado ao diretor (0:08,5–0:14):** Agente de IA<br>**Cartela (0:11,5–0:14):** e pergunta o que falta. | 1 + 5 + 2 + 5 + 3 + 5 = **21** | A pessoa (único elemento "humano" do vídeo) envia o pedido; o balão viaja até o diretor. O rótulo "Agente de IA" não pode sair de cena antes de ser lido. Na última cartela, poucas perguntas voltam para a pessoa e ela responde (ideia de troca curta, sem números na tela). O selo "Exemplo ilustrativo" precisa ser legível, não microtexto de rodapé. |
-| 3 · A equipe entra em cena | 0:14–0:26 | **Cartela (0:14–0:17):** Ele escolhe quem participa.<br>**Rótulos dos grupos (acendem 0:16–0:19):** Estratégia · Criação · Produção<br>**Cartela (0:18–0:22):** Especialistas de IA, cada um com uma função.<br>**Indicador:** 2 Planejar (≈0:19) → 3 Criar (≈0:22)<br>**Rótulos em dois cartões que se montam ao mesmo tempo (0:22–0:26):** Texto · Visual | 4 + 3 + 8 + 1 + 1 + 2 = **19** | O diretor distribui o trabalho: linhas saem dele para os grupos que ele escolheu. Um quarto grupo (Qualidade) aparece apagado, esperando a vez. Na fase "Criar", dois cartões ("Texto" e "Visual") se constroem lado a lado, ao mesmo tempo (paralelismo, [ST]). Sem nomes individuais de cargos ([ST]). |
+| 2 · O pedido chega ao diretor | 0:05–0:14 | **Indicador:** 1 Entender<br>**Balão de mensagem, junto a um ícone de pessoa (0:05–0:08,5):** "Quero um post de boas-vindas." + selo **Exemplo ilustrativo**<br>**Cartela (0:08,6–0:11,6):** Um diretor de IA recebe o pedido *(v02)*<br>**Rótulo colado ao diretor (0:08,5–0:14):** Agente de IA<br>**Cartela (0:11,7–0:14):** e pergunta o que falta. | 1 + 5 + 2 + 7 + 3 + 5 = **23** | A pessoa (único elemento "humano" do vídeo) envia o pedido; o balão viaja até o diretor. O rótulo "Agente de IA" não pode sair de cena antes de ser lido. Na última cartela, poucas perguntas voltam para a pessoa e ela responde (ideia de troca curta, sem números na tela). O selo "Exemplo ilustrativo" precisa ser legível, não microtexto de rodapé. |
+| 3 · A equipe entra em cena | 0:14–0:26 | **Cartela (0:14–0:17):** Ele escolhe quem participa.<br>**Rótulos dos grupos (acendem 0:16–0:19):** Estratégia · Criação · Produção<br>**Cartela (0:18–0:22):** Especialistas de IA, cada um com uma função.<br>**Indicador:** 2 Planejar (≈0:19) → 3 Criar (≈0:22)<br>**Cartela (≈0:22,3–0:25,9, mínimo 2,3 s, junto com os cartões):** Texto e visual, ao mesmo tempo. *(v02)*<br>**Rótulos em dois cartões que se montam ao mesmo tempo (0:22–0:26):** Texto · Visual | 4 + 3 + 8 + 1 + 1 + 6 + 2 = **25** | O diretor distribui o trabalho: linhas saem dele para os grupos que ele escolheu. Um quarto grupo (Qualidade) aparece apagado, esperando a vez. Na fase "Criar", dois cartões ("Texto" e "Visual") se constroem lado a lado, ao mesmo tempo (paralelismo, [ST]). Sem nomes individuais de cargos ([ST]). |
 | 4 · A revisão | 0:26–0:33 | **Indicador:** 4 Revisar<br>**Rótulo do grupo (acende 0:26):** Qualidade<br>**Cartela (0:26,5–0:29,5):** Um revisor confere tudo.<br>**Cartela (0:29,5–0:33):** Se precisar, quem fez corrige. | 1 + 1 + 4 + 5 = **11** | O grupo Qualidade, apagado na cena 3, acende. As peças passam por um ponto de conferência. Uma delas volta para quem a fez e retorna aprovada (vai e volta curto, sem drama, sem ícone de erro vermelho). Sem nota nem número de rodadas na tela ([ST]). |
 | 5 · A decisão é sua | 0:33–0:41 | **Cartela (0:33–0:36,5):** A única pessoa nesta história é você.<br>**Cartela + dois botões (0:36,5–0:38,5):** E decide: [Aprovar] [Pedir ajuste]<br>**Cartela (0:38,5–0:41):** Publicar? Só com sua autorização. | 7 + 2 + 3 + 5 = **17** | A peça volta para a pessoa da cena 2 (mesmo ícone, mesma posição: o ciclo se fecha). Todos os outros elementos recuam; só a pessoa fica em destaque. Os botões parecem interface limpa; "Aprovar" recebe o toque. Na última cartela, nada sai da tela para "fora" (nenhuma rede, nenhum envio) sem o gesto da pessoa. |
 | 6 · Assinatura | 0:41–0:46 | **Cartela (0:41–0:43,5):** A palavra final é sua.<br>**Logo oficial + CTA (0:43,5–0:46, imagem parada):** Passo a passo completo no carrossel. | 5 + 6 = **11** | Fecha na ideia central. Logo oficial da Movix Track (`marca/logotipos/movix-track/`, versão conforme a cor do fundo: `logo-branco.png` em fundo escuro, `logo-preto.png` em fundo claro), sem redesenhar nem recolorir ([BR] seção 5). Sem tagline ([ES]). Última imagem parada por pelo menos 2 s. |
-| **Total** | **~46 s** | | **91 palavras** | Média ≈ 2 palavras/s |
+| **Total** | **~46 s** | | **99 palavras** (v01: 91) | Média ≈ 2,15 palavras/s |
 
 ## Versões de assinatura (cena 6)
 
 | Destino | Texto na cena 6 | Palavras no vídeo |
 |---|---|---|
-| LinkedIn (post nativo) | A palavra final é sua. + logo + "Passo a passo completo no carrossel." | 91 |
-| Site, YouTube e apresentações | A palavra final é sua. + logo (sem CTA de ação, [ST]) | 85 |
+| LinkedIn (post nativo) | A palavra final é sua. + logo + "Passo a passo completo no carrossel." | 99 (v01: 91) |
+| Site, YouTube e apresentações | A palavra final é sua. + logo (sem CTA de ação, [ST]) | 93 (v01: 85) |
 
 Na versão sem CTA, manter o tempo da cena 6 e deixar o logo mais tempo parado. Se o carrossel não tiver sido publicado quando o motion sair no LinkedIn, usar também a versão sem CTA.
 
@@ -59,7 +68,7 @@ Do pedido à peça pronta, o que acontece?
 
 1 Entender
 "Quero um post de boas-vindas."  [Exemplo ilustrativo]
-Um diretor recebe o pedido  [Agente de IA]
+Um diretor de IA recebe o pedido  [Agente de IA]
 e pergunta o que falta.
 
 Ele escolhe quem participa.
@@ -67,6 +76,7 @@ Estratégia · Criação · Produção
 Especialistas de IA, cada um com uma função.
 2 Planejar
 3 Criar
+Texto e visual, ao mesmo tempo.
 Texto · Visual
 
 4 Revisar
@@ -105,9 +115,10 @@ Ausentes de propósito: tempo, custo, volume, nota mínima, número de rodadas, 
 
 ## Passe de estilo
 
-- [x] Cartelas com no máximo 8 palavras; uma ideia por cartela
-- [x] Média de ~2 palavras/s, abaixo do teto de 3
-- [x] Sem jargão; "agente de IA" aparece explicado pelo contexto ("Especialistas de IA, cada um com uma função")
+- [x] Cartelas com no máximo 8 palavras; uma ideia por cartela (v02: a maior nova cartela tem 7)
+- [x] Média de ~2 palavras/s, abaixo do teto de 3 (v02: ≈ 2,15)
+- [x] Sem jargão; "de IA" dito em texto grande para o diretor ("Um diretor de IA recebe o pedido") e para a equipe ("Especialistas de IA, cada um com uma função")
+- [x] v02: a fase Criar tem frase própria ("Texto e visual, ao mesmo tempo."), o mesmo fato da lâmina 4 do carrossel
 - [x] Ortografia e regência revisadas ("nesta história", "chega a você", "com sua autorização")
 - [x] CTA único (versão LinkedIn) e nenhum CTA nas versões de site e apresentação
 - [ ] Teste de leitura com o vídeo animado (motion-director / QA): conferir se cada cartela é lida inteira no tempo previsto

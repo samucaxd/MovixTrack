@@ -1,6 +1,13 @@
 # Copy — Demo — Como funcionam os agentes do estúdio Movix
 
-> Projeto: `2026-001-demo-agents-movix` · Agente: copywriter · Skills: `redacao-publicitaria`, `hook-writer`, `carousel-writer`, `linkedin-post-writer` · Data: 2026-12-08 · Versão: v01
+## Histórico de versões
+
+| Versão | Data | O que mudou | Origem |
+|---|---|---|---|
+| v01 | 2026-12-08 | Versão inicial | — |
+| v02 | 2026-12-08 | **Lâmina 4, texto de apoio, primeira frase:** "Você participa no começo e no fim." → "Você participa no começo, no fim e num impasse." (+2 palavras: o "e" vira vírgula e entra "e num impasse"; apoio passa de 20 para 22 palavras, dentro do limite de ~25). Assim a L4 já anuncia o caso da L5 ("Não passou em duas rodadas? A decisão volta para você."), que fica **sem alteração**. Atualizada também a linha correspondente na "Verificação de fatos". Lâminas 1–3 e 5–8, legendas e roteiro do carrossel: sem mudança. | QA ciclo 1, item 8 |
+
+> Projeto: `2026-001-demo-agents-movix` · Agente: copywriter · Skills: `redacao-publicitaria`, `hook-writer`, `carousel-writer`, `linkedin-post-writer` · Data: 2026-12-08 · Versão: **v02** (v01 registrada no histórico acima)
 > Tom de voz: `marca/tom-de-voz.md` (status: **PROVISÓRIO**). Todo o texto abaixo é **RECOMENDAÇÃO (voz não aprovada)**: segue a voz provisória (premium, minimalista, frases curtas, "você" no centro) e precisa de aprovação do usuário.
 > Fontes: [BR] `briefing/briefing.md` · [RS] `estrategia/research.md` · [ST] `estrategia/strategy.md` · [ES] `estado.md` (Histórico)
 > Roteiro completo do motion: `criacao/roteiro-motion.md`
@@ -83,7 +90,7 @@ Hierarquia sugerida em cada lâmina: **título** > texto de apoio > rótulos. O 
 #### Lâmina 4 · O caminho
 
 - **Título:** O caminho, em quatro fases.
-- **Apoio (20 palavras):** Você participa no começo e no fim. No meio, a equipe trabalha, e texto e visual nascem ao mesmo tempo.
+- **Apoio (22 palavras, v02):** Você participa no começo, no fim e num impasse. No meio, a equipe trabalha, e texto e visual nascem ao mesmo tempo.
 - **Rótulos (em ordem):**
   1. **Entender** — o pedido, com você
   2. **Planejar** — fatos, mensagem e público
@@ -226,7 +233,7 @@ Passo a passo completo, no carrossel: [LINK PENDENTE]
 | Nem todo pedido usa a equipe toda | CONFIRMADO | [RS] F1, fatos complementares |
 | Funções de cada especialista (lâmina 3) | CONFIRMADO | [RS] F1 |
 | Até 3 perguntas por rodada; o que falta fica marcado como pendente | CONFIRMADO | [RS] F3 |
-| Ordem das fases; texto e visual em paralelo; a pessoa participa no começo e no fim | CONFIRMADO (agrupamento em 4 fases: RECOMENDAÇÃO de [ST]) | [RS] F2, F3; [ST] |
+| Ordem das fases; texto e visual em paralelo; a pessoa participa no começo, no fim e num impasse (a decisão volta para ela, ver L5) | CONFIRMADO (agrupamento em 4 fases: RECOMENDAÇÃO de [ST]) | [RS] F2, F3; [ST] |
 | Revisão obrigatória antes de qualquer entrega; nota mínima 85 de 100; erro grave reprova mesmo com nota alta; quem fez corrige | CONFIRMADO | [RS] F4 |
 | Até duas rodadas de correção; depois, a decisão volta para a pessoa | CONFIRMADO | [RS] F3, F4 |
 | Aprovar não publica; publicar é um pedido à parte; nada publicado ou agendado sem autorização | CONFIRMADO (como regra) | [RS] F3, F5 |
