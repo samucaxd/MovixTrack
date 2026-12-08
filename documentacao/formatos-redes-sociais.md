@@ -34,6 +34,7 @@ Legenda: até ~2.200 caracteres (smskills, aproximado). Links não clicáveis na
 | Imagem retrato | `linkedin-imagem-retrato` | 1080×1350 | 4:5 | referência |
 | Documento/carrossel PDF | `linkedin-documento-quadrado` / `linkedin-documento-retrato` | 1080×1080 / 1080×1350 | 1:1 / 4:5 | smskills ("square or portrait") |
 | Vídeo | `linkedin-video-quadrado` / `linkedin-video-vertical` / `video-horizontal-1080p` | — | 1:1 / 9:16 / 16:9 | referência |
+| Capa de vídeo horizontal (também YouTube e site) | `capa-video-horizontal` | 1920×1080 | 16:9 | estúdio |
 
 ## TikTok
 

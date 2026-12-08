@@ -76,6 +76,14 @@
       "zona_segura": "zona_segura_vertical",
       "fonte": "hyperframes"
     },
+    "capa-video-horizontal": {
+      "rotulo": "Capa/miniatura de vídeo horizontal 16:9 (YouTube, LinkedIn, site)",
+      "tipo": "imagem",
+      "largura": 1920, "altura": 1080, "proporcao": "16:9",
+      "extensoes": ["png", "jpg", "jpeg"],
+      "tamanho_max_mb": null,
+      "fonte": "estudio"
+    },
     "tiktok-carrossel": {
       "rotulo": "TikTok photo mode 9:16",
       "tipo": "imagem",
