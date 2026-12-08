@@ -1,0 +1,237 @@
+{
+  "skills": {
+    "ai-video": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "dff2902432bc5c742b5cc5861de6d271a0d5f6b387208d9dbc4d3952df9c1e76",
+      "installMode": "copy",
+      "skillPath": "skills/ai-video/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "audience-research": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "23cb8dcb14174ba971dfe9ad1f5353b6f1f747afe81358fe5248891fae582c6b",
+      "installMode": "copy",
+      "skillPath": "skills/audience-research/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "brand-profile": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "8cabc043e417efb03e80445536cbc3a6c21f12a3c3c6ae662bcaa187c74b7283",
+      "installMode": "copy",
+      "skillPath": "skills/brand-profile/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "campaign-and-launch-planning": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "1dbf28c7ad2a7b540c34c9508d4366518c01bd2687e414f6a2c39d1bcd9115ca",
+      "installMode": "copy",
+      "skillPath": "skills/campaign-and-launch-planning/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "caption-writer": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "65f7a77b3262c15312a9bca070f46e480fb8bb94225a2957e7acaeabec198304",
+      "installMode": "copy",
+      "skillPath": "skills/caption-writer/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "carousel-writer": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "0f0f5fef3e5729562d47b6470efac8fd353f68be4268489589c1ed448854590b",
+      "installMode": "copy",
+      "skillPath": "skills/carousel-writer/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "competitor-analysis": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "d145c021acd40c65cca1acc7af64458c5d7e5a66c4faef38b1563393fd0dd611",
+      "installMode": "copy",
+      "skillPath": "skills/competitor-analysis/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "content-calendar": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "992cb2fd3e87fe8a6ea4fb2cd714d14c60b6294c9f3685ad8611a416a625b414",
+      "installMode": "copy",
+      "skillPath": "skills/content-calendar/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "content-pillars": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "d71163e301dbd7e17f1b6ea64a0e0d7bb288c4ced488b36ea74c674c01047d95",
+      "installMode": "copy",
+      "skillPath": "skills/content-pillars/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "content-research-and-sourcing": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "cfd5ee14fbf89215808f62b27607c3c083cfd2670eabc6f7b0666868a553fe07",
+      "installMode": "copy",
+      "skillPath": "skills/content-research-and-sourcing/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "cross-platform-repurposing": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "5cffeee0c11eb2e42010d3981a1a9e11c9ca5e6d52fdfcc16370fb87b9cf9ac3",
+      "installMode": "copy",
+      "skillPath": "skills/cross-platform-repurposing/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "goals-and-kpis": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "e727bf51280c7ca54f9b71a967c24d2539651c5c43a609b6fa23e12156d0648e",
+      "installMode": "copy",
+      "skillPath": "skills/goals-and-kpis/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "hook-writer": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "8bed89a2afd944a962b28c6bd2c3480c69c56936d90d5f2ed5e7c5427a1da058",
+      "installMode": "copy",
+      "skillPath": "skills/hook-writer/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "hyperframes": {
+      "commit": "ca7744fd14c3d2ac246f9ddfa6e3e2c6af0df9ef",
+      "computedHash": "1a4c616d0d2ef45386aa45d55c20ea8b1388eac092293b388d8e3e22f2ab65e3",
+      "installMode": "copy",
+      "skillPath": "skills/hyperframes/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "hyperframes-cli": {
+      "commit": "ca7744fd14c3d2ac246f9ddfa6e3e2c6af0df9ef",
+      "computedHash": "28ec53826f0db6028607754956668913685088120488d846ab3532c0a687d9ef",
+      "installMode": "copy",
+      "skillPath": "skills/hyperframes-cli/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "hyperframes-registry": {
+      "commit": "ca7744fd14c3d2ac246f9ddfa6e3e2c6af0df9ef",
+      "computedHash": "cfcf1f25e3591f334dc98e237daf135c89d68f06c1994a18a621fca5cee1c392",
+      "installMode": "copy",
+      "skillPath": "skills/hyperframes-registry/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "idea-generation-and-ideation": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "59316fab67d612fd3f1c5baa8f6122bd93e870e5245c3edd8aef541dead4f54a",
+      "installMode": "copy",
+      "skillPath": "skills/idea-generation-and-ideation/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "image-prompt": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "950b8c7b293f4d3fdd71c8d8cdf9e40bf19c6e7646593223a51102b835d84020",
+      "installMode": "copy",
+      "skillPath": "skills/image-prompt/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "linkedin-post-writer": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "ff4afab3d21f2576748e8f07a72faf0ce897d535233b317bdd2fc7b3a505a57d",
+      "installMode": "copy",
+      "skillPath": "skills/linkedin-post-writer/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "media-use": {
+      "commit": "ca7744fd14c3d2ac246f9ddfa6e3e2c6af0df9ef",
+      "computedHash": "3273ba90456b0e2a8a5f9f54a3b3cff9d90245cf6b5ffc93b8baeffc14edfab0",
+      "installMode": "copy",
+      "skillPath": "skills/media-use/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "platform-specs-and-validation": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "f2c2028d2afa45b14987774eeb201c17a5575bd38d3b8af60ab8258a60893781",
+      "installMode": "copy",
+      "skillPath": "skills/platform-specs-and-validation/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "reels-script": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "86b79cd2c5bfc5787b685750ab5724fc523c4393680b2594ac9d4fdbf96358b7",
+      "installMode": "copy",
+      "skillPath": "skills/reels-script/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "reverse-any-video": {
+      "commit": "ca7744fd14c3d2ac246f9ddfa6e3e2c6af0df9ef",
+      "computedHash": "629189d5276f0611af7be5de4dca269fe26bac207ed978bb43e2235f5f0fb9ad",
+      "installMode": "copy",
+      "skillPath": "skills/reverse-any-video/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "short-form-video-script": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "e9c86bee46801139b7271ccb382687db14a5e41de446f63dfe151fc8b9e4ddfd",
+      "installMode": "copy",
+      "skillPath": "skills/short-form-video-script/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "social-strategy": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "488d72fc3424a50bde1dfd151ffa6e1f347156d81c9b1f60d0ac9a99d4844fc4",
+      "installMode": "copy",
+      "skillPath": "skills/social-strategy/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "style-sampling": {
+      "commit": "ca7744fd14c3d2ac246f9ddfa6e3e2c6af0df9ef",
+      "computedHash": "252b0519559a5678fad96ea7e6849f9433237fec7becf6bc4bcf63d8529781be",
+      "installMode": "copy",
+      "skillPath": "skills/style-sampling/SKILL.md",
+      "source": "heygen-com/hyperframes",
+      "sourceType": "github"
+    },
+    "tiktok-script": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "1777369c358bc61463eac150cbba96406c4c241495b949a9eb556c403be6fe06",
+      "installMode": "copy",
+      "skillPath": "skills/tiktok-script/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "voice-builder": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "c3ebb440de47b3583cc5c58ea8835666b5beb92b35e303302618a8f9ca4656af",
+      "installMode": "copy",
+      "skillPath": "skills/voice-builder/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    },
+    "writing-style-and-tone": {
+      "commit": "f28cef2b7067ec64e79c9d85421c022c06659e03",
+      "computedHash": "567a1ded3e3f900165e9b74320d499c1cdd97c36d8d61347aeee3f8c2e965ca3",
+      "installMode": "copy",
+      "skillPath": "skills/writing-style-and-tone/SKILL.md",
+      "source": "social-media-skills/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

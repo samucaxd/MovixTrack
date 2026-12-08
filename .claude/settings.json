@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Bash(node ferramentas/*)",
+      "Bash(ffprobe *)",
+      "Bash(npx hyperframes lint*)",
+      "Bash(npx hyperframes check*)",
+      "Bash(npx hyperframes inspect*)",
+      "Bash(npx skills list*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./credenciais/**)",
+      "Read(./secrets/**)"
+    ],
+    "ask": [
+      "Bash(npx skills add *)",
+      "Bash(npx skills remove *)",
+      "Bash(claude plugin install *)",
+      "Bash(npm install -g *)"
+    ]
+  },
+  "extraKnownMarketplaces": {
+    "blender-agent-skills": {
+      "source": {
+        "source": "github",
+        "repo": "EL4CTEO/blender-skills"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "blender-agent-skills@blender-agent-skills": true
+  }
+}

@@ -1,0 +1,179 @@
+/* =====================================================================
+   tokens.css — 2026-001-demo-agents-movix
+   Conceito "O circuito: começa em você, termina em você"
+   Dono: art-director · 2026-12-08 · Documentação: criacao/art-direction.md
+   Status: RECOMENDAÇÃO (não aprovada). Cores-base da marca CONFIRMADO
+   (usuário, 2026-12-08); papéis, derivadas e escalas são proposta.
+
+   Fontes: arquivos versionados em ../producao/recursos/fontes/ (licenças
+   ao lado, ver producao/recursos/LICENCAS.md). SEM local(): o render tem
+   de usar estes arquivos, nunca uma cópia instalada no sistema.
+   Os nomes de família são próprios ("MX …") para não colidir com as
+   famílias Inter/JetBrains Mono instaladas na máquina; o fallback é
+   genérico de propósito, para que uma falha de carregamento apareça.
+   Lufga (títulos da marca) está PENDENTE: Inter Display a substitui.
+   ===================================================================== */
+
+/* ---------- Fontes ---------- */
+@font-face {
+  font-family: "MX Display"; /* Inter Display (substituta da Lufga) */
+  src: url("../producao/recursos/fontes/InterDisplay-Medium.otf") format("opentype");
+  font-weight: 500; font-style: normal; font-display: block;
+}
+@font-face {
+  font-family: "MX Display";
+  src: url("../producao/recursos/fontes/InterDisplay-SemiBold.otf") format("opentype");
+  font-weight: 600; font-style: normal; font-display: block;
+}
+@font-face {
+  font-family: "MX Display";
+  src: url("../producao/recursos/fontes/InterDisplay-Bold.otf") format("opentype");
+  font-weight: 700; font-style: normal; font-display: block;
+}
+@font-face {
+  font-family: "MX Texto"; /* Inter */
+  src: url("../producao/recursos/fontes/Inter-Regular.otf") format("opentype");
+  font-weight: 400; font-style: normal; font-display: block;
+}
+@font-face {
+  font-family: "MX Texto";
+  src: url("../producao/recursos/fontes/Inter-Medium.otf") format("opentype");
+  font-weight: 500; font-style: normal; font-display: block;
+}
+@font-face {
+  font-family: "MX Texto";
+  src: url("../producao/recursos/fontes/Inter-SemiBold.otf") format("opentype");
+  font-weight: 600; font-style: normal; font-display: block;
+}
+@font-face {
+  font-family: "MX Mono"; /* JetBrains Mono */
+  src: url("../producao/recursos/fontes/JetBrainsMono-Regular.ttf") format("truetype");
+  font-weight: 400; font-style: normal; font-display: block;
+}
+@font-face {
+  font-family: "MX Mono";
+  src: url("../producao/recursos/fontes/JetBrainsMono-Medium.ttf") format("truetype");
+  font-weight: 500; font-style: normal; font-display: block;
+}
+
+:root {
+  /* ---------- Cores: primitivos da marca (CONFIRMADO) ---------- */
+  --marca-azul-principal: #0E2D8C;   /* oklch(34.9% 0.161 264.7) */
+  --marca-azul-secundario: #4A7FF3;  /* oklch(62.1% 0.183 263.5) */
+  --marca-teal: #2DD4BF;             /* oklch(78.5% 0.133 181.9) */
+
+  /* ---------- Cores: papéis (RECOMENDAÇÃO) ----------
+     Contraste calculado (WCAG 2.x) em art-direction.md, "Contraste". */
+  --cor-fundo: #061335;              /* azul-noite · oklch(20% 0.070 264.4) · chão de tudo */
+  --cor-fundo-profundo: #030A26;     /* oklch(15.9% 0.060 265.6) · vinheta/bordas do motion */
+  --cor-superficie: var(--marca-azul-principal); /* bloco do Diretor, brilho central */
+  --cor-superficie-sutil: #0B1D4C;   /* oklch(25% 0.090 264.7) · preenchimento dos blocos de agente */
+  --cor-linha: var(--marca-azul-secundario);     /* anel, bordas de agente, glifos, setas */
+  --cor-linha-inativa: #4C67A3;      /* oklch(52% 0.101 264.8) · trecho ainda não percorrido, raios do diretor (3,28:1 no fundo) */
+
+  --cor-texto: #F4F7FC;              /* oklch(97.5% 0.007 260.7) · títulos e corpo */
+  --cor-texto-2: #BFCBE2;            /* oklch(84% 0.035 263.6) · apoio */
+  --cor-texto-3: #95A5C5;            /* oklch(72% 0.050 264.2) · rótulos mono, marcações (só ≥ 26 px) */
+  --cor-texto-agente: var(--marca-azul-secundario); /* nome de camada/rótulo de agente, SÓ sobre --cor-fundo (4,88:1) */
+
+  --cor-voce: var(--marca-teal);     /* RESERVADO: a pessoa, a sua linha, a sua decisão */
+  --cor-sobre-voce: #061335;         /* texto/glifo sobre preenchimento teal */
+
+  --cor-papel: #F4F7FC;              /* o cartão do pedido (a peça que ganha forma) */
+  --cor-papel-texto: var(--marca-azul-principal);
+  --cor-papel-texto-2: #3F5482;      /* oklch(45% 0.080 264.7) */
+  --cor-papel-linha: #D1D8E5;        /* linhas de texto simuladas no cartão (decorativo) */
+  --cor-voce-sobre-papel: #007467;   /* oklch(50.1% 0.090 181.5) · teal escurecido, SÓ para o selo de aprovado sobre o papel */
+
+  --cor-brilho: rgb(14 45 140 / 0.55); /* brilho radial atrás do Diretor (nunca gradiente linear de tela inteira) */
+
+  /* ---------- Tipografia ---------- */
+  --fonte-display: "MX Display", system-ui, sans-serif;
+  --fonte-texto: "MX Texto", system-ui, sans-serif;
+  --fonte-mono: "MX Mono", ui-monospace, monospace;
+
+  /* Carrossel 1080×1350 (px reais do canvas) */
+  --escala-c-capa: 104px;      /* Display 600 · lh 1.02 · -0.03em */
+  --escala-c-titulo: 72px;     /* Display 600 · lh 1.08 · -0.025em */
+  --escala-c-subtitulo: 44px;  /* Display 500 · lh 1.18 · -0.015em */
+  --escala-c-corpo: 36px;      /* Texto 400 · lh 1.42 · 0 */
+  --escala-c-rotulo: 30px;     /* Texto 600 · lh 1.25 · 0 (nomes de agentes, etapas) */
+  --escala-c-mono: 26px;       /* Mono 500 · lh 1.2 · 0.04em · caixa alta (mínimo absoluto) */
+
+  /* Motion 1920×1080 */
+  --escala-m-destaque: 120px;  /* Display 600 · lh 1.0 · -0.03em · 1–3 palavras */
+  --escala-m-titulo: 88px;     /* Display 600 · lh 1.06 · -0.025em */
+  --escala-m-frase: 72px;      /* Display 500 · lh 1.12 · -0.02em */
+  --escala-m-rotulo: 48px;     /* Texto 600 · lh 1.2 · 0 */
+  --escala-m-mono: 40px;       /* Mono 500 · lh 1.2 · 0.04em */
+
+  --entrelinha-capa: 1.02;
+  --entrelinha-titulo: 1.08;
+  --entrelinha-subtitulo: 1.18;
+  --entrelinha-corpo: 1.42;
+  --entrelinha-rotulo: 1.25;
+  --tracking-capa: -0.03em;
+  --tracking-titulo: -0.025em;
+  --tracking-subtitulo: -0.015em;
+  --tracking-mono: 0.04em;
+
+  /* ---------- Espaço (base 8) ---------- */
+  --esp-1: 8px;  --esp-2: 16px; --esp-3: 24px; --esp-4: 32px;
+  --esp-5: 48px; --esp-6: 64px; --esp-7: 96px; --esp-8: 128px;
+
+  /* ---------- Grid ---------- */
+  /* Carrossel */
+  --c-largura: 1080px; --c-altura: 1350px;
+  --c-margem-x: 96px; --c-margem-topo: 112px; --c-margem-base: 96px;
+  --c-colunas: 6; --c-gutter: 24px; /* coluna = 128px; área útil 888px */
+  /* Motion */
+  --m-largura: 1920px; --m-altura: 1080px;
+  --m-acao-segura: 96px;               /* nada essencial fora disso */
+  --m-titulo-x: 160px; --m-titulo-y: 108px; /* área de título: x 160–1760, y 108–972 */
+  --m-colunas: 12; --m-gutter: 32px;   /* coluna ≈ 104px em 1600px */
+
+  /* ---------- Forma ---------- */
+  --raio-agente: 24px;      /* bloco de agente de 88px no carrossel (≈27%) */
+  --raio-agente-m: 32px;    /* bloco de agente de 120px no motion */
+  --raio-diretor: 32px;     /* bloco do diretor de 120px no carrossel */
+  --raio-diretor-m: 44px;   /* bloco do diretor de 168px no motion */
+  --raio-cartao: 20px;      /* cartão do pedido */
+  --raio-pilula: 999px;
+
+  --traco-anel: 4px;        /* carrossel */
+  --traco-anel-m: 5px;      /* motion */
+  --traco-borda-agente: 2px;
+  --traco-glifo: 3px;       /* na grade 48×48 do glifo */
+  --tracejado-raio: 2px 10px; /* raios diretor→etapa (stroke-dasharray) */
+
+  /* Geometria do anel: 5 posições a cada 72°, sentido horário, 0° = topo (você) */
+  --anel-c-cx: 540px; --anel-c-cy: 840px; --anel-c-r: 230px;
+  --anel-m-cx: 760px; --anel-m-cy: 560px; --anel-m-r: 330px;
+
+  /* ---------- Logo (arquivos oficiais, sem recolorir) ---------- */
+  --logo-proporcao: 5.791;     /* 10285×1776 */
+  --logo-c-capa: 320px;        /* largura no carrossel (capa/fechamento) */
+  --logo-c-min: 240px;         /* mínimo no carrossel */
+  --logo-m-assinatura: 640px;  /* largura na assinatura do motion */
+  --logo-m-min: 360px;
+  --icone-c: 44px;             /* ícone no rodapé das lâminas internas */
+  --icone-min: 40px;
+  --logo-respiro: 0.5;         /* × altura do logo, em todos os lados */
+
+  /* ---------- Motion ---------- */
+  --easing-chegada: cubic-bezier(0.16, 1, 0.3, 1);     /* GSAP "expo.out" */
+  --easing-movimento: cubic-bezier(0.45, 0, 0.55, 1);  /* GSAP "power2.inOut" (câmera, viagem do cartão) */
+  --easing-saida: cubic-bezier(0.32, 0, 0.67, 0);      /* GSAP "power3.in" */
+  --easing-traco: cubic-bezier(0.37, 0, 0.63, 1);      /* GSAP "sine.inOut" (desenho da linha) */
+  --easing-selo: cubic-bezier(0.34, 1.3, 0.64, 1);     /* GSAP "back.out(1.2)" — só escala do selo de aprovado */
+
+  --dur-chegada: 700ms;
+  --dur-saida: 350ms;
+  --dur-palavra: 130ms;        /* blur 6px→0 por palavra */
+  --dur-intervalo-palavra: 67ms;
+  --dur-segmento-anel: 1400ms; /* desenhar 72° de anel */
+  --dur-viagem: 2000ms;        /* cartão percorrendo um trecho */
+  --dur-cor: 400ms;            /* trecho do anel mudando para teal */
+  --leitura-base: 500ms;       /* segurar uma frase: 0,5 s + 0,3 s por palavra */
+  --leitura-por-palavra: 300ms;
+}

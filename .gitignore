@@ -1,0 +1,72 @@
+# =========================================================
+# AI Creative Studio — .gitignore
+# Regra geral: versionar arquivos-fonte, documentos e entregas
+# aprovadas; ignorar o que é temporário, regenerável ou sensível.
+# =========================================================
+
+# --- Credenciais e ambiente (NUNCA versionar) ---
+.env
+.env.*
+!.env.exemplo
+*.pem
+*.key
+*.p12
+credenciais/
+secrets/
+**/credentials*.json
+**/service-account*.json
+
+# --- Dependências locais ---
+node_modules/
+.pnpm-store/
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# --- Cache e temporários ---
+.cache/
+.tmp/
+tmp/
+temp/
+*.tmp
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# --- Ferramentas de produção ---
+# HyperFrames: cache de render, previews e builds descartáveis
+.hyperframes/
+**/.hyperframes-cache/
+# Impeccable: capturas de revisão e artefatos de sessão
+.impeccable/
+# Blender: backups automáticos e cache de render
+*.blend1
+*.blend2
+**/blendcache_*/
+**/cache_fluid*/
+# FFmpeg: arquivos de passagem dupla
+ffmpeg2pass-*.log
+
+# --- Previews descartáveis ---
+**/previews/
+**/preview-*.mp4
+**/preview-*.png
+**/frames-temp/
+
+# --- Renderizações pesadas intermediárias ---
+# Renders de trabalho ficam fora do git; as versões APROVADAS
+# são copiadas para projetos/<id>/entrega/finais/ (versionadas).
+# Para arquivos grandes (> 50 MB), use Git LFS (ver documentacao/diretrizes-de-producao.md).
+projetos/*/producao/renderizacoes/**
+!projetos/*/producao/renderizacoes/.gitkeep
+!projetos/*/producao/renderizacoes/LEIAME.md
+producao/renderizacoes/**
+!producao/renderizacoes/.gitkeep
+
+# --- Sequências de frames (regeneráveis a partir da fonte) ---
+**/sequencia-frames/
+**/*.exr

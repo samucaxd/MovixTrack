@@ -1,0 +1,385 @@
+# Direção de arte — Demo — Como funcionam os agentes do estúdio Movix
+
+> Projeto: `2026-001-demo-agents-movix` · Agente: art-director · Skills: `direcao-de-arte`, `impeccable` (`colorize`, `typeset`, `layout`, crítica em modo *Persuade*), `hyperframes` (`references/look.md`, `motion.md`, `types/explainer.md`) · Data: 2026-12-08
+> Status da identidade usada: cores-base, famílias Inter e JetBrains Mono e logos da Movix Track **`CONFIRMADO`** (usuário, 2026-12-08). Todo o resto (papéis de cor, derivadas, escalas, grid, componentes, motion) é **`RECOMENDAÇÃO (não aprovada)`**: o brandbook (`marca/brandbook/02`, `04`) ainda está PARCIAL/PENDENTE nesses pontos.
+> Conceito: **"O circuito: começa em você, termina em você"** (`criacao/creative-concept.md`). Tokens: `criacao/tokens.css`.
+> Prova visual de validação (fora do projeto, descartável): uma lâmina do anel e a folha de glifos renderizadas com `tokens.css` em 1080×1350 e reduzidas para 390 px (tela de celular). As fontes carregaram dos arquivos do projeto ("MX Display/Texto/Mono" com status `loaded`). Dois ajustes saíram dessa prova e já estão nas regras abaixo: traço mais grosso nos glifos e raios que não cruzam rótulos.
+
+---
+
+## 1. Paleta
+
+### Papéis
+
+Regra-mãe: **azul = a equipe de IA; teal = você e a sua decisão.** O fundo é sempre azul-noite. O teal da marca só funciona com contraste sobre fundo escuro (≈ 1,9:1 sobre branco), e é ele que dá à pessoa a cor exclusiva dela. Por isso as duas peças são **escuras do começo ao fim**. Não existe versão clara.
+
+| Token | HEX | OKLCH | Papel | Proporção na tela |
+|---|---|---|---|---|
+| `--cor-fundo` | `#061335` | `oklch(20% 0.070 264.4)` | Chão de tudo. Derivado do azul principal (mesmo matiz, luminosidade menor) | ~80% |
+| `--cor-fundo-profundo` | `#030A26` | `oklch(15.9% 0.060 265.6)` | Vinheta radial nas bordas do motion | (atmosfera) |
+| `--cor-superficie` = `--marca-azul-principal` | `#0E2D8C` | `oklch(34.9% 0.161 264.7)` | Bloco do Diretor; brilho radial central | ~6% |
+| `--cor-superficie-sutil` | `#0B1D4C` | `oklch(25% 0.090 264.7)` | Preenchimento dos blocos de agente | ~5% |
+| `--cor-linha` = `--marca-azul-secundario` | `#4A7FF3` | `oklch(62.1% 0.183 263.5)` | Anel, bordas dos agentes, nós das etapas, setas; texto de rótulo de agente **só sobre `--cor-fundo`** | ~4% |
+| `--cor-linha-inativa` | `#4C67A3` | `oklch(52% 0.101 264.8)` | Trecho do anel ainda não percorrido; raios do diretor; contorno da pílula "Publicar" apagada; separadores | ~2% |
+| `--cor-texto` | `#F4F7FC` | `oklch(97.5% 0.007 260.7)` | Títulos e corpo; glifos dentro dos blocos | — |
+| `--cor-texto-2` | `#BFCBE2` | `oklch(84% 0.035 263.6)` | Texto de apoio (derivado do matiz azul, não cinza neutro) | — |
+| `--cor-texto-3` | `#95A5C5` | `oklch(72% 0.050 264.2)` | Rótulos mono, marcações ("EXEMPLO ILUSTRATIVO") | — |
+| `--cor-voce` = `--marca-teal` | `#2DD4BF` | `oklch(78.5% 0.133 181.9)` | **Reservado:** a figura da pessoa, os trechos do anel que tocam nela, a "sua linha" (lâmina 6), o selo de aprovado | ≤ 3% |
+| `--cor-sobre-voce` | `#061335` | — | Glifo ou número sobre preenchimento teal | — |
+| `--cor-papel` | `#F4F7FC` | `oklch(97.5% 0.007 260.7)` | O cartão do pedido (a peça que ganha forma). Único objeto claro do sistema | ≤ 3% |
+| `--cor-papel-texto` | `#0E2D8C` | — | Texto sobre o cartão | — |
+| `--cor-papel-texto-2` | `#3F5482` | `oklch(45% 0.080 264.7)` | Texto secundário e carimbo "PENDENTE" no cartão | — |
+| `--cor-papel-linha` | `#D1D8E5` | `oklch(88.1% 0.019 263)` | Linhas de texto simuladas no cartão (decorativas) | — |
+| `--cor-voce-sobre-papel` | `#007467` | `oklch(50.1% 0.090 181.5)` | Teal escurecido. **Só** para o selo de aprovado quando ele aparece sobre o cartão claro | — |
+| `--cor-brilho` | `rgb(14 45 140 / .55)` | — | Brilho radial atrás do Diretor (raio ~420 px no carrossel, ~600 px no motion) | — |
+
+As derivadas (fundo, superfícies, texto-2/3, papel, teal escurecido) mantêm o matiz das cores da marca e só mudam luminosidade e croma em OKLCH. Não são cores novas de identidade.
+
+Semânticas de erro e alerta (vermelho, amarelo): **não existem neste sistema, de propósito.** A revisão não é mostrada como "erro"; a volta de correção é azul e tracejada.
+
+### Contraste (calculado)
+
+Método: razão WCAG 2.x calculada por script a partir da luminância relativa sRGB dos HEX acima (2026-12-08). Arredondado para baixo em 2 casas. Substitui a estimativa preliminar do brandbook (que estava correta na ordem de grandeza).
+
+| Primeiro plano | Fundo | Razão | Uso permitido |
+|---|---|---:|---|
+| `--cor-texto` #F4F7FC | `--cor-fundo` #061335 | **16,97:1** | Qualquer texto |
+| `--cor-texto` | `--cor-superficie` #0E2D8C | **11,03:1** | Qualquer texto |
+| `--cor-texto` | `--cor-superficie-sutil` #0B1D4C | **15,11:1** | Qualquer texto, glifos |
+| `--cor-texto-2` #BFCBE2 | `--cor-fundo` | **11,16:1** | Corpo |
+| `--cor-texto-2` | `--cor-superficie` | **7,25:1** | Corpo |
+| `--cor-texto-3` #95A5C5 | `--cor-fundo` | **7,35:1** | Corpo/rótulo (por tamanho mínimo, só ≥ 26 px) |
+| `--cor-texto-3` | `--cor-superficie` | **4,78:1** | Corpo (no limite: evitar) |
+| `--cor-linha` #4A7FF3 | `--cor-fundo` | **4,88:1** | Texto de corpo (rótulos de agente), linhas e glifos |
+| `--cor-linha` | `--cor-superficie-sutil` | **4,34:1** | Só título grande (≥ 48 px) e elementos gráficos |
+| `--cor-linha` | `--cor-superficie` #0E2D8C | **3,17:1** | **Só** elementos gráficos e título grande. Nunca corpo |
+| `--cor-linha-inativa` #4C67A3 | `--cor-fundo` | **3,28:1** | Elementos gráficos (≥ 3:1). Nunca texto |
+| `--cor-voce` #2DD4BF | `--cor-fundo` | **9,79:1** | Qualquer texto e gráfico |
+| `--cor-voce` | `--cor-superficie` | **6,36:1** | Qualquer texto e gráfico |
+| `--cor-sobre-voce` #061335 | `--cor-voce` | **9,79:1** | Número ou glifo dentro de nó/selo teal |
+| `--cor-papel-texto` #0E2D8C | `--cor-papel` #F4F7FC | **11,03:1** | Qualquer texto no cartão |
+| `--cor-papel-texto-2` #3F5482 | `--cor-papel` | **6,98:1** | Corpo no cartão |
+| `--cor-voce-sobre-papel` #007467 | `--cor-papel` | **5,29:1** | Selo/check no cartão |
+| `--cor-linha` | `--cor-papel` | **3,48:1** | Só gráfico no cartão |
+| Teal #2DD4BF | Branco/papel | **1,86:1 / 1,73:1** | **Proibido** (texto e gráfico) |
+| Branco | Azul secundário #4A7FF3 | **3,74:1** | Só título grande. Evitar: o sistema não tem fundos azul-secundário |
+| Azul secundário (palavra "Movix" do logo) | `--cor-fundo` | **4,88:1** | Logo `logo-preto.png` legível sobre o azul-noite (o alerta do `LEIAME.md` era para o azul principal, 3,17:1) |
+| `--cor-superficie` | `--cor-fundo` | 1,54:1 | Diferença de superfície; o bloco é identificado pela borda `--cor-linha` (4,88:1) |
+| Teal × azul secundário | — | 2,01:1 | Os dois nunca se distinguem só pela cor: pessoa e agente diferem também por **forma** e **rótulo** (daltonismo) |
+
+---
+
+## 2. Tipografia
+
+| Papel | Família (nome no CSS) | Arquivo(s) | Licença | Status |
+|---|---|---|---|---|
+| Títulos (identidade) | **Inter Display** (`"MX Display"`), substituta da Lufga | `InterDisplay-Medium/SemiBold/Bold.otf` | SIL OFL 1.1 | Lufga: **PENDENTE** (sem arquivo nem licença). Substituição: decisão do Creative Director registrada no estado |
+| Texto e rótulos | **Inter** (`"MX Texto"`) | `Inter-Regular/Medium/SemiBold.otf` | SIL OFL 1.1 | CONFIRMADO (usuário) |
+| Técnico: números de etapa, categorias, marcações | **JetBrains Mono** (`"MX Mono"`) | `JetBrainsMono-Regular/Medium.ttf` | Apache 2.0 (conforme o pacote de origem; ver LICENCAS.md) | CONFIRMADO (usuário) |
+
+Arquivos em `producao/recursos/fontes/` do projeto, com os textos integrais das licenças. `@font-face` sem `local()` e com nomes de família próprios ("MX …"), para o render nunca usar a cópia instalada na máquina.
+
+Regras:
+
+- Inter Display só a partir de **40 px**; abaixo disso, Inter (tamanho óptico de texto).
+- JetBrains Mono **só** para: número da etapa (`ETAPA 1`), categoria da figura (`PESSOA`, `AGENTE DE IA`), marcações de processo (`EXEMPLO ILUSTRATIVO`, `PENDENTE`). Sempre em caixa alta, `letter-spacing: 0.04em`, peso 500. Nunca em títulos ou frases.
+- Sem *kicker* (rótulo pequeno acima do título). O título fala sozinho.
+- Títulos com `text-wrap: balance`; corpo com `text-wrap: pretty`. Quebra manual só entre frases.
+- Texto claro sobre fundo escuro: entrelinha já compensada (+0,04 sobre o padrão), sem negrito artificial.
+- Destaque de palavra: no máximo **uma** palavra por título em `--cor-voce`, e só se ela se referir à pessoa ou à decisão ("você", "aprova"). Nunca gradiente no texto.
+- Números de processo (ex.: "duas voltas"), se o copywriter usar, vão por extenso no corpo. Mono só nos rótulos de sistema.
+
+### Escala: carrossel (canvas 1080×1350)
+
+Referência de leitura: no celular a lâmina aparece com ~390 px de largura (fator ≈ 0,36). Os mínimos abaixo garantem ≥ 9,4 px na tela do telefone para marcações e ≥ 10,8 px para tudo que é essencial.
+
+| Token | Uso | Família / peso | Tamanho | Entrelinha | Tracking | Limite de texto |
+|---|---|---|---:|---:|---:|---|
+| `--escala-c-capa` | Título da capa | Display 600 | 104 px | 1,02 | -0,03em | ≤ 3 linhas, ≤ 9 palavras |
+| `--escala-c-titulo` | Título das lâminas | Display 600 | 72 px | 1,08 | -0,025em | ≤ 2 linhas (≈ 22 caracteres/linha) |
+| `--escala-c-subtitulo` | Nome de camada, verbo dos passos (lâmina 6), frase de fechamento | Display 500 | 44 px | 1,18 | -0,015em | ≤ 2 linhas |
+| `--escala-c-corpo` | Texto de apoio, CTA | Texto 400 | 36 px | 1,42 | 0 | ≤ 3 linhas, medida ≤ 760 px (~40 caracteres) |
+| `--escala-c-rotulo` | Nome de agente, nome de etapa, "Você" | Texto 600 | 30 px | 1,25 | 0 | ≤ 2 linhas |
+| `--escala-c-mono` | `ETAPA 1`, `AGENTE DE IA`, `PESSOA`, `EXEMPLO ILUSTRATIVO` | Mono 500, caixa alta | 26 px (28 px para `EXEMPLO ILUSTRATIVO`) | 1,2 | 0,04em | 1 linha |
+
+Nada essencial abaixo de 30 px. 26 px é o mínimo absoluto e só vale para marcações em mono.
+
+### Escala: motion (1920×1080)
+
+Referência de leitura: no feed do LinkedIn no celular o vídeo 16:9 aparece com ~390 px de largura (fator ≈ 0,2); em apresentação, numa tela grande vista de longe. Por isso o mínimo é alto.
+
+| Token | Uso | Família / peso | Tamanho | Entrelinha | Tracking |
+|---|---|---|---:|---:|---:|
+| `--escala-m-destaque` | 1 a 3 palavras de impacto (ex.: a pergunta de abertura, a resposta final) | Display 600 | 120 px | 1,0 | -0,03em |
+| `--escala-m-titulo` | Frase principal da cena | Display 600 | 88 px | 1,06 | -0,025em |
+| `--escala-m-frase` | Frase de apoio (quando houver duas linhas de ideia) | Display 500 | 72 px | 1,12 | -0,02em |
+| `--escala-m-rotulo` | Nome de etapa, de camada, "Você", "Diretor Criativo" | Texto 600 | 48 px | 1,2 | 0 |
+| `--escala-m-mono` | `ETAPA 1`, `AGENTE DE IA` | Mono 500, caixa alta | 40 px | 1,2 | 0,04em |
+
+- Até **10 palavras** por tela de leitura, em no máximo 2 linhas. Uma frase por vez.
+- Nada abaixo de 40 px. Rótulos essenciais ≥ 48 px.
+
+---
+
+## 3. Grid e zonas seguras
+
+| Formato | Canvas | Margens | Zona segura | Colunas | Observações |
+|---|---|---|---|---|---|
+| Carrossel PDF LinkedIn 4:5 (`linkedin-documento-retrato`) | 1080×1350 | Laterais 96 px · topo 112 px · base 96 px | x 96–984, y 112–1254 | 6 colunas de 128 px, gutter 24 px (área útil 888 px) | Base de 8 px. Zona de título: y 112–~420. Zona do diagrama: y ~440–1180. Rodapé: ícone em x 96, base em y 1254. O leitor de documentos do LinkedIn põe controles sobre a página: nada essencial fora da zona segura |
+| Motion 16:9 (`video-horizontal-1080p`) | 1920×1080 | Ação segura 96 px em todos os lados · título seguro x 160–1760, y 108–972 | Todo texto dentro da área de título | 12 colunas de ~104 px, gutter 32 px (em 1600 px) | Anel à esquerda e centro (centro em x 760, y 560, raio 330). Frases no terço direito (x 1180–1760) quando o anel inteiro está em tela; quando a câmera aproxima um nó, a frase vai para o lado oposto ao nó. Texto nunca sobre a linha do anel |
+
+### Geometria do anel (comum às duas peças)
+
+- Cinco posições no anel, a cada **72°**, em sentido horário, com **0° no topo**: 0° = **Você**; 72° = Etapa 1 · Entender o pedido; 144° = Etapa 2 · Pesquisar e planejar; 216° = Etapa 3 · Criar e produzir; 288° = Etapa 4 · Revisar e entregar. Os nomes das etapas são os da estratégia; a redação final é do copywriter.
+- Carrossel: centro (540, 840), raio 230, traço 4 px. Motion: centro (760, 560), raio 330, traço 5 px.
+- O anel é interrompido 4° antes e depois de cada nó (respiro em volta dos nós).
+- Trechos 0°→72° e 288°→360° (os dois que tocam a pessoa) em `--cor-voce`. Os demais em `--cor-linha` (percorridos) ou `--cor-linha-inativa` (ainda não percorridos, só no motion e na capa).
+- Direção indicada por **uma** seta discreta (chevron de 12 px, mesma cor do trecho) no meio de cada trecho. Sem setas nos nós.
+- Rótulos de etapa **fora** do anel: nós à direita (72°, 144°) com rótulo alinhado à esquerda, começando 36–40 px depois do nó; nós à esquerda (216°, 288°) com rótulo alinhado à direita. Mono `ETAPA n` em cima, nome da etapa embaixo (30 px, até 2 linhas).
+
+---
+
+## 4. Logo
+
+Arquivos oficiais **somente** de `marca/logotipos/movix-track/` (CONFIRMADO, usuário). O nome do arquivo indica a cor do **fundo**. Como todo o sistema é escuro, usamos só:
+
+| Arquivo | Uso | Tamanho | Mínimo | Respiro |
+|---|---|---|---|---|
+| `logo-preto.png` (horizontal, 10285×1776, proporção 5,791:1) | Capa e lâmina final do carrossel; assinatura do motion | Carrossel: 320 px de largura (≈ 55 px de altura). Motion: 640 px (≈ 110 px de altura) | Carrossel 240 px · motion 360 px de largura | **0,5 × a altura do logo** livre em todos os lados (carrossel: 28 px; motion: 55 px). Nenhuma linha, texto ou brilho dentro dessa área |
+| `icon-preto.png` (ícone, 1776×1776) | Rodapé das lâminas internas do carrossel | 44 px | 40 px | 0,25 × o lado (11 px) |
+
+`logo-branco.png` e `icon-branco.png` **não** são usados (não há fundo claro). O cartão de papel nunca leva logo.
+
+Posição:
+
+- Carrossel, capa e fechamento: logo horizontal em x 96, base em y 1254 (canto inferior esquerdo).
+- Carrossel, lâminas internas: ícone 44 px em x 96, y 1210.
+- Motion: só na assinatura final, centralizado (x 640–1280), sobre `--cor-fundo` limpo. Sem marca d'água durante o filme.
+
+Proibido: recolorir, contornar, aplicar sombra ou brilho, girar, distorcer, recortar, colocar sobre o anel, sobre o brilho radial intenso, sobre teal ou sobre o papel, animar partes do logo (desenhar o X, separar letras, transformar o anel no logo) ou recompor "Movix" em Inter como logo. Na entrada do motion só se animam opacidade, desfoque (8 → 0 px) e escala uniforme 1,03 → 1.
+
+Observação: as peças falam do estúdio, mas o único logo disponível é o da submarca **Movix Track** (o logo "Movix" sozinho está PENDENTE). Usar o Movix Track é decisão do Creative Director (estado, 2026-12-08). Ver "Dúvidas".
+
+---
+
+## 5. Imagem e ícones
+
+### Estilo de imagem
+
+**Só diagrama vetorial e glifos desenhados para o projeto.** Sem fotografia, sem imagem gerada por IA, sem banco de imagens, sem 3D, sem captura de tela de software.
+
+Por quê: (1) o assunto é um processo, e o desenho é a explicação; (2) foto de pessoa real sugeriria um caso real e foto de "IA" puxa clichês (robôs, cérebros, mãos); (3) tudo vetorial é licença própria, nítido no PDF e leve no vídeo; (4) captura de tela de software faria o leigo achar que precisa aprender uma ferramenta.
+
+### Ícones: Iconsax PENDENTE → glifos próprios
+
+Verificação feita em 2026-12-08:
+
+- npm: o pacote oficial `iconsax` 0.1.1 (autor "Iconsax", homepage iconsax.io) declara `"license": "MIT"` no `package.json`, mas **não traz arquivo de licença** e descreve ícones "free" e "Pro" (estes por chave de API). Pacotes de terceiros (`iconsax-react`, `iconsax-reactjs`, `iconsax-react-native`, de `rendinjast/iconsax-react`) também declaram MIT, mas a licença cobre o código, não o desenho dos ícones.
+- Site oficial: `iconsax.io` e `docs.iconsax.io` **não estão acessíveis** a partir desta sessão (domínio fora da rede permitida). Os trechos que a busca mostrou descrevem uma licença gratuita **própria** (não MIT) que permite uso pessoal e comercial sem atribuição, mas **proíbe redistribuir ícones soltos**. Um FAQ menciona CC BY 4.0. Fontes: [Usage Rules](https://docs.iconsax.io/license-and-terms/license), [Usage Manifesto](https://docs.iconsax.io/license-and-terms/usage-manifesto), [Key Answers](https://docs.iconsax.io/faqs/key).
+- Conclusão: as fontes se contradizem e o texto oficial não pôde ser lido. Versionar SVGs soltos no repositório pode contar como redistribuição. **Iconsax fica PENDENTE e não foi instalado no projeto.** As peças usam **glifos geométricos próprios** (abaixo), desenhados no mesmo espírito (linear, traço uniforme, cantos arredondados), para a troca futura ser simples.
+- Para destravar: o usuário confirma a licença em iconsax.io (ou libera o domínio na sessão) e se é aceitável versionar os SVGs usados no repositório. Mapa de troca já pronto (nomes conferidos no manifesto do pacote `iconsax` 0.1.1, estilo `linear`): pessoa → `profile` · diretor → `hierarchy` · pesquisador → `search-normal` · estrategista → `task-square` · redator → `edit-2` · diretor de arte → `colorfilter` · designer → `gallery` · motion → `video-play` · artista 3D → `3dcube` · revisor → `clipboard-tick` · aprovado → `tick-circle` · volta → `repeat` · publicar → `send-2` · pedido → `message-text`.
+
+### Glifos próprios: especificação
+
+Grade **48×48**, `fill="none"`, `stroke="currentColor"`, **`stroke-width="3.5"`**, `stroke-linecap="round"`, `stroke-linejoin="round"`. Exibidos a **56 px** no carrossel (traço real ≈ 4 px, ≈ 1,5 px no celular) e a **76 px** no motion. A prova mostrou que traço 3 a 44 px fica com ~1 px no celular, fino demais. Cor: `--cor-texto` dentro dos blocos; `--cor-voce` na pessoa. Licença: produção própria do estúdio (registrada em LICENCAS.md). O `graphic-designer` cria os SVGs finais em `producao/recursos/glifos/` a partir destes desenhos, que já foram validados na prova; o `motion-director` reutiliza os mesmos arquivos.
+
+| Glifo | Leitura para o leigo | Desenho (SVG na grade 48) |
+|---|---|---|
+| `voce` | uma pessoa | `<circle cx="24" cy="14" r="7" fill="currentColor" stroke="none"/><path d="M10 41a14 14 0 0 1 28 0z" fill="currentColor" stroke="none"/>` (preenchido) |
+| `diretor` | alguém que distribui o trabalho (organograma) | `<circle cx="24" cy="10" r="4.5" fill="currentColor" stroke="none"/><path d="M24 15v8M24 23l-13 10M24 23v10M24 23l13 10"/><circle cx="10" cy="37" r="3.5"/><circle cx="24" cy="37" r="3.5"/><circle cx="38" cy="37" r="3.5"/>` |
+| `pesquisador` | lupa | `<circle cx="21" cy="21" r="11"/><path d="M29.5 29.5 39 39"/>` |
+| `estrategista` | plano em lista | `<path d="M19 14h19M19 24h19M19 34h11"/>` + 3 pontos `<circle cx="11" cy="14|24|34" r="2.5" fill="currentColor" stroke="none"/>` |
+| `redator` | caneta escrevendo | `<path d="M13 35 31 17a2.8 2.8 0 0 1 4 4L17 39l-6 2z"/><path d="M27 41h11"/>` |
+| `diretor-arte` | forma e composição | `<circle cx="18" cy="19" r="10"/><rect x="22" y="22" width="17" height="17" rx="2"/>` |
+| `designer` | uma imagem/peça | `<rect x="11" y="7" width="26" height="34" rx="3"/><path d="m15 34 7-8 5 5 3-3 4 6"/><circle cx="29" cy="16" r="2.5"/>` |
+| `motion` | um vídeo | `<rect x="6" y="12" width="36" height="24" rx="3"/><path d="m21 19 8 5-8 5z"/>` |
+| `artista-3d` | um cubo | `<path d="M24 7 38 15v18L24 41 10 33V15z"/><path d="m10 15 14 8 14-8M24 23v18"/>` |
+| `revisor` | conferir (cantoneiras + check) | `<path d="M8 16v-6a2 2 0 0 1 2-2h6M32 8h6a2 2 0 0 1 2 2v6M40 32v6a2 2 0 0 1-2 2h-6M16 40h-6a2 2 0 0 1-2-2v-6"/><path d="m16 24 6 6 11-12"/>` |
+| `volta` | refazer | `<path d="M36 30a13 13 0 1 1-1.5-13"/><path d="M36 9v8h-8"/>` |
+| `aprovado` | aprovado | `<circle cx="24" cy="24" r="20" fill="currentColor" stroke="none"/><path d="m15 24 6 6 12-12" stroke="var(--cor-sobre-voce)" stroke-width="4"/>` |
+| `chevron` | "siga" (seta do anel, "deslize") | `<path d="m18 12 12 12-12 12"/>` |
+
+Proibido: emoji ou caractere Unicode no lugar de glifo (→, ✓, ★); glifo dentro de círculo como padrão; misturar espessuras de traço.
+
+---
+
+## 6. Componentes (como representar cada ideia para leigos)
+
+A gramática é de **forma + cor + rótulo**, e os três sempre concordam:
+
+| Quem / o quê | Forma | Cor | Rótulo obrigatório |
+|---|---|---|---|
+| **Você** (a única pessoa) | Silhueta preenchida (glifo `voce`), **solta**, nunca dentro de bloco | `--cor-voce` | Nome 30 px "Você" em teal + mono `PESSOA` na primeira aparição |
+| **Um agente** (especialista de IA) | **Bloco quadrado arredondado** com glifo de função | Fundo `--cor-superficie-sutil`, borda 2 px `--cor-linha`, glifo `--cor-texto` | Nome do papel (30 px) abaixo; mono `AGENTE DE IA` na primeira aparição de um agente |
+| **O Diretor Criativo** (também agente de IA) | O **mesmo bloco** dos agentes, maior, com glifo `diretor` | Fundo `--cor-superficie` (azul principal), borda 2 px `--cor-linha`, anel externo de 2 px em `--cor-linha-inativa` a 10 px de distância (o "coordenador"); brilho radial `--cor-brilho` atrás | "Diretor Criativo" (30 px) + mono `AGENTE DE IA` em `--cor-texto-agente` **sempre** que aparecer com rótulo |
+
+O leigo lê sem legenda: **silhueta teal = pessoa; bloco azul = agente de IA; o bloco maior no centro também é bloco, então também é agente.** A regra de não antropomorfizar fica protegida: agentes não têm rosto, corpo nem expressão.
+
+Medidas:
+
+| Componente | Carrossel | Motion |
+|---|---|---|
+| Bloco de agente | 96×96 px, raio 24, glifo 56 px | 132×132 px, raio 32, glifo 76 px |
+| Bloco do Diretor | 120×120 px, raio 32, glifo 72 px | 168×168 px, raio 44, glifo 96 px |
+| Figura "Você" | 88 px de altura (68 px no topo do anel pequeno) | 160 px (abertura), 120 px (no anel) |
+| Nó de etapa | Círculo de 44 px, contorno 3 px `--cor-linha`, número mono 26 px. Etapa ativa/atual: preenchido `--cor-linha`, número em `--cor-fundo` (4,88:1) | 64 px, número mono 40 px |
+| Cartão do pedido | 200×150 px (balão) → 160×200 px (peça 4:5), raio 20 | 280×210 → 220×275, raio 24 |
+
+Outros componentes:
+
+- **O pedido** (cartão de papel): começa como **balão de fala** (`--cor-papel`, raio 20, cauda curta apontando para a pessoa) com 2 linhas simuladas (`--cor-papel-linha`). Se tiver o texto do exemplo, ele vai em `--cor-papel-texto` (Inter 500, 26–28 px no carrossel, 36 px no motion) **acompanhado da marcação mono `EXEMPLO ILUSTRATIVO`** (28 px no carrossel, 40 px no motion, `--cor-texto-3`), colada ao balão. A cada etapa o cartão **ganha forma**: Etapa 1 → balão vira cartão com uma linha de título; Etapa 2 → ganha 3 linhas de "plano"; Etapa 3 → ganha bloco de imagem e barra de título (vira uma peça 4:5); Etapa 4 → recebe o selo de aprovado da revisão (check `--cor-voce-sobre-papel`). Ao chegar na pessoa: o selo teal `aprovado` aparece **na pessoa**, não no cartão.
+- **Uma etapa:** nó numerado sobre o anel + rótulo fora do anel (`ETAPA n` + nome). Nunca cartão nem coluna.
+- **Uma camada da equipe** (Estratégia, Criação, Produção, Qualidade): grupo de blocos com o nome da camada (44 px Display 500 no carrossel, 48 px no motion). Sem caixa em volta: o agrupamento é feito por **proximidade**, com uma linha fina vertical `--cor-linha-inativa` separando as camadas na lâmina da equipe.
+- **"Nem todo pedido usa todos":** o bloco do Artista 3D usa **borda tracejada** (`stroke-dasharray: 6 6`) e o rótulo secundário "quando precisa". É o único tracejado de bloco. A copy diz que o diretor escolhe quem participa.
+- **Trabalho em paralelo** (texto e visual ao mesmo tempo): na Etapa 3 o trecho do anel se divide em **duas linhas paralelas** (afastadas 14 px) que se juntam de novo, cada uma passando por um bloco (Redator, Diretor de arte).
+- **Raios do diretor:** linhas tracejadas (`2 10`, 2 px, `--cor-linha-inativa`) do bloco do diretor até cada nó. Começam 16 px fora do conjunto bloco + rótulo e terminam 30 px antes do nó. **Nunca atravessam rótulos** (a prova mostrou o problema). No motion, um raio só aparece quando o diretor "chama" aquela etapa.
+- **A revisão:** o bloco `revisor` sobre o nó 4; o cartão passa **por dentro** das cantoneiras. A volta de correção é uma alça tracejada (`--cor-linha`, `stroke-dasharray: 8 8`) com o glifo `volta`, saindo do revisor, indo até um bloco de agente genérico ("quem fez") e voltando. Se o copywriter usar "até duas voltas", duas marcas pequenas na alça. O **impasse** é uma linha tracejada **teal** do revisor até a pessoa ("se empacar, você decide"), porque é o momento em que a decisão é sua.
+- **A aprovação:** selo `aprovado` (teal, 40 px no carrossel, 64 px no motion) encostado no ombro direito da figura "Você". É o único check teal do sistema.
+- **Publicar (fica apagado de propósito):** pílula de 2 px de contorno `--cor-linha-inativa`, texto "Publicar" em `--cor-texto-3` (Inter 600 30 px / 48 px), sem preenchimento, ao lado da pessoa. Rótulo junto: "só se você pedir" (copy). Nunca aparece "pressionada", preenchida ou com cursor clicando.
+- **Marcação de exemplo:** `EXEMPLO ILUSTRATIVO` em mono sempre que um texto de pedido aparecer. Não é opcional (regra do briefing).
+- **Brilho:** **um** gradiente radial (`--cor-brilho` → transparente) centrado no diretor. Nenhuma outra luz.
+
+---
+
+## 7. Carrossel: planta por lâmina
+
+Ordem e funções da estratégia (8 lâminas; para 6, juntar 4+5 e 6+7). Os textos são do copywriter; aqui ficam lugar, tamanho e capacidade.
+
+| # | Função | Composição | Texto (capacidade) | Logo |
+|---|---|---|---|---|
+| 1 | Capa / gancho | Título no alto (x 96, y 112). Embaixo, o **anel completo e vazio** (centro 540, 900; raio 230): nós sem número, trechos em `--cor-linha-inativa`, exceto os dois trechos teal que tocam a pessoa no topo; bloco do diretor no centro **sem rótulo**; balão do pedido (só linhas simuladas, sem marcação) saindo da pessoa para a direita. Indicação "deslize" (mono 26 px + `chevron`) alinhada à direita na base | Título 104 px, ≤ 9 palavras; apoio opcional 36 px, ≤ 2 linhas | Horizontal, 320 px, canto inferior esquerdo |
+| 2 | A ideia: você fala com um diretor, que também é agente | Linha horizontal em y ~800: **Você** (88 px, teal, x ~200) → trecho teal com o balão → **Diretor** (bloco 120, x ~600) → atrás dele, à direita, um leque de 8 blocos pequenos (64 px, borda `--cor-linha-inativa`, glifos `--cor-texto-3`) ligados por raios. Rótulos nas partes: "Você" + `PESSOA`; "Diretor Criativo" + `AGENTE DE IA`; "Especialistas" + `AGENTES DE IA` | Título 72 px ≤ 2 linhas; corpo 36 px ≤ 3 linhas definindo "agente" uma vez | Ícone 44 px |
+| 3 | A equipe | Diretor no alto (bloco 120 à esquerda + rótulo à direita, y 312–432). Uma chave horizontal `--cor-linha` liga o diretor a **4 colunas** (210 px cada, gutter 16), na ordem Estratégia · Criação · Produção · Qualidade (a mesma ordem do processo). Em cada coluna: nome da camada (44 px) e os blocos empilhados (96 px) com o nome embaixo (30 px, ≤ 2 linhas). Produção: Designer, Motion, Artista 3D (tracejado, "quando precisa"). Separadores verticais finos entre colunas | Título ≤ 2 linhas; nota final 36 px, 1 linha ("o diretor escolhe quem entra em cada pedido", copy) | Ícone |
+| 4 | O caminho | **Anel completo** (centro 540, 840; raio 230) com as 4 etapas numeradas e rotuladas, diretor no centro com rótulo, raios tracejados, trechos teal na pessoa. Junto à figura: "pede" à direita e "aprova" à esquerda (30 px teal) | Título ≤ 2 linhas; apoio ≤ 2 linhas | Ícone |
+| 5 | A revisão | Aproximação da Etapa 4: um arco grande do anel (raio ~900, centro fora da lâmina) atravessa a lâmina de baixo-direita para cima-esquerda. O revisor (96 px) está sobre o arco; o cartão entra pelas cantoneiras; a alça tracejada `volta` desce até "quem fez" e retorna; depois do revisor o arco fica **teal** e sobe até a figura "Você" (canto superior esquerdo). Linha tracejada teal do revisor até a pessoa = impasse | Título ≤ 2 linhas; até 3 rótulos curtos nas partes (30 px) | Ícone |
+| 6 | Sua parte (passo a passo) | **A sua linha:** linha vertical teal em x 150, de y ~420 a ~1150, com a figura "Você" no topo e 5 nós teal (44 px, número mono em `--cor-sobre-voce`). Cada passo: verbo 44 px (Display 500) + 1 linha 30–36 px (`--cor-texto-2`). O 5º nó ("Publicar") é **só contorno tracejado** teal e leva a pílula "Publicar" apagada | 5 passos × (verbo ≤ 3 palavras + linha ≤ 8 palavras) | Ícone |
+| 7 | Regras da casa (máx. 2) | Duas faixas horizontais. Objeto à esquerda (colunas 1–2), frase à direita (colunas 3–6). Regra 1: pessoa + pílula "Publicar" apagada. Regra 2: cartão de papel com carimbo mono `PENDENTE` (contorno `--cor-papel-texto-2`) | Título ≤ 2 linhas; cada regra ≤ 2 linhas 36 px | Ícone |
+| 8 | Fechamento | Anel completo menor (raio 170, centro 540, 560), cartão **de volta** à pessoa, selo `aprovado` na figura, pílula "Publicar" apagada. Abaixo, frase de fechamento (Display 600, 72 px) e CTA (36 px) | Fechamento ≤ 2 linhas; CTA ≤ 2 linhas | Horizontal, 320 px, canto inferior esquerdo |
+
+Fundo de todas as lâminas: `--cor-fundo` + brilho radial atrás do diretor quando ele aparece. Sem numeração de página desenhada: o leitor do LinkedIn já mostra a posição.
+
+---
+
+## 8. Motion
+
+### Linguagem
+
+- **Personalidade:** sereno, preciso, contínuo. Um mundo só (o anel sobre azul-noite) e uma câmera que viaja nele. Não há "slides".
+- **Chegadas lentas, saídas limpas.** Entradas em 0,6–0,8 s com cauda longa; saídas 40–50% mais curtas, num movimento só.
+- **Sobreposição:** o próximo elemento começa quando o anterior está 30–50% feito. Escalonamento: palavras a 67 ms, blocos de agente a 60–80 ms.
+- **Nada em loop:** nada flutua, pulsa, "respira" ou gira sozinho. Título pousado fica **imóvel** até sair. Sem *bounce* em interface (a única mola é a escala do selo de aprovado).
+- **A linha se desenha na velocidade de quem lê:** ~1,4 s por trecho de 72°.
+
+### Curvas (tokens e equivalente GSAP)
+
+| Token | CSS | GSAP | Uso |
+|---|---|---|---|
+| `--easing-chegada` | `cubic-bezier(0.16, 1, 0.3, 1)` | `expo.out` | Entradas de blocos, figura, cartão, rótulos |
+| `--easing-movimento` | `cubic-bezier(0.45, 0, 0.55, 1)` | `power2.inOut` | Câmera, viagem do cartão no anel, brilho |
+| `--easing-saida` | `cubic-bezier(0.32, 0, 0.67, 0)` | `power3.in` | Saídas, zoom que atravessa |
+| `--easing-traco` | `cubic-bezier(0.37, 0, 0.63, 1)` | `sine.inOut` | Desenho do anel e dos raios (`stroke-dashoffset`) |
+| `--easing-selo` | `cubic-bezier(0.34, 1.3, 0.64, 1)` | `back.out(1.2)` | **Só** a escala do selo de aprovado. Opacidade e cor nunca "quicam" |
+
+### Durações
+
+Chegada 700 ms · saída 350 ms · palavra 130 ms (desfoque 6 px → 0, opacidade 0 → 1, sem deslocamento) · trecho de anel 1,4 s · viagem do cartão por trecho ~2 s · trecho mudando para teal 0,4 s · leitura: **0,5 s + 0,3 s por palavra** (última frase do filme ≥ 2 s).
+
+### Texto em movimento
+
+- Frase principal: entra **palavra a palavra** com desfoque (sem subir, sem deslizar). Variação permitida em no máximo duas cenas: a linha inteira com desfoque de 8 → 0 px em 0,2 s, ou palavra a palavra de `--cor-texto-3` para `--cor-texto`.
+- Rótulos entram **junto com o objeto** que nomeiam (mesmo instante, `expo.out`).
+- Saída: desfoque + opacidade em 0,15–0,25 s, palavra a palavra ou junto com o movimento da cena.
+- Sem máquina de escrever, sem texto girando, sem texto seguindo a curva do anel.
+
+### Transições com causa (5 tipos, nenhuma sem motivo visível)
+
+1. **Levar junto:** o balão sai da pessoa e viaja até o diretor (`power2.inOut`, com desfoque de até 6 px no ponto mais rápido).
+2. **O objeto vira o mundo:** o anel nasce do diretor (raios se estendem e o anel se desenha a partir do topo).
+3. **Câmera pelo anel:** um contêiner com `scale` ~1,6 acompanha o cartão de nó em nó (`power2.inOut`, 1,0–1,4 s por movimento). Ao chegar, a etapa "se abre": os blocos da camada entram em volta do nó.
+4. **Troca com desfoque no mesmo palco:** as frases trocam por desfoque, sem corte de fundo.
+5. **Inundação de cor:** no retorno, o último trecho do anel passa de azul para teal (0,4 s) enquanto o cartão chega à pessoa.
+
+Sem corte seco entre momentos. Sem *whip*, *glitch*, zoom estroboscópico ou partículas.
+
+### Leitura visual dos momentos (tempos da estratégia; o storyboard e o tempo exato são do `motion-director`)
+
+| ~Tempo | Momento | O que se vê |
+|---|---|---|
+| 0–5 s | Abertura | Fundo azul-noite. A figura "Você" (160 px, teal) aparece à esquerda; a pergunta de abertura entra palavra a palavra no terço direito (120 ou 88 px) |
+| 5–12 s | O pedido chega ao diretor | O balão sai da pessoa e viaja até o centro; o brilho acende e o bloco do Diretor entra com "Diretor Criativo" + `AGENTE DE IA`. Duas ou três pílulas pequenas de papel vão do diretor para a pessoa e voltam (as perguntas e as respostas) |
+| 12–26 s | A equipe entra | Raios e anel se desenham. A câmera leva o cartão pelas etapas 1 → 2 → 3; em cada nó os blocos da camada entram (só o nome da camada, sem nomes individuais); na etapa 3 a linha se divide em duas (texto e visual em paralelo). O cartão ganha forma a cada nó |
+| 26–34 s | A revisão | Cantoneiras do revisor se fecham sobre o cartão; uma alça de volta curta; o check aparece no cartão |
+| 34–42 s | A decisão é sua | O cartão percorre o trecho final, que vira teal, e chega à pessoa; o selo de aprovado aparece na figura; a pílula "Publicar" aparece apagada ao lado. A câmera recua e mostra o anel inteiro uma vez |
+| 42–45 s (+ ≥ 2 s de pausa) | Assinatura | O anel sai com desfoque; o logo `logo-preto.png` (640 px) entra no centro e fica ≥ 2 s. Versão LinkedIn: uma linha de 48 px abaixo do logo indicando o carrossel (copy) |
+
+### Notas técnicas de vídeo
+
+- Fundo: `--cor-fundo` sólido + brilho radial + vinheta radial em `--cor-fundo-profundo`. **Nunca** gradiente linear de tela inteira (faz faixas no H.264). Se aparecer faixa no brilho, aplicar ruído de 2% para disfarçar.
+- Opacidade de atmosfera ≥ 15% (abaixo disso some na compressão).
+- O anel e os glifos são SVG; a viagem do cartão usa o caminho do anel (`MotionPathPlugin` do GSAP ou cálculo do ângulo). Licença do GSAP: o `motion-director` verifica e registra em LICENCAS.md, como dependência dentro do projeto.
+- Sem áudio. Legenda `.srt` só se a estratégia pedir: o texto na tela já é a narração.
+
+---
+
+## 9. 3D
+
+**Não se aplica a esta campanha.** O Artista 3D aparece só como papel na equipe (glifo de cubo, tracejado). Nada nas peças pede volume, material ou luz física, e Blender aumentaria custo e risco sem ganho de clareza. A seção 3D do brandbook (`04-motion-e-3d.md`) continua PENDENTE. Proposta para quando houver 3D na marca (RECOMENDAÇÃO): materiais foscos e acetinados nas cores da paleta, uma luz principal suave, lentes longas (50–85 mm equivalente), câmera lenta com movimentos `power2.inOut`, nada de cromado nem neon.
+
+---
+
+## 10. Moodboard (inspiração; nada é reproduzido)
+
+| Referência | O que tirar dela (leitura: HIPÓTESE) | Link | Uso |
+|---|---|---|---|
+| Apple (páginas de produto) | Coragem de deixar espaço vazio; uma ideia por tela; tipografia grande e calma | https://www.apple.com | Só inspiração (citada pelo usuário) |
+| Tesla (aplicativo e interface do carro) | Fundo escuro, controle calmo, poucos elementos com estado claro | https://www.tesla.com | Só inspiração (citada pelo usuário) |
+| Linear (site e produto) | Precisão de alinhamento, movimento sutil e rápido de entender, linhas finas | https://linear.app | Só inspiração (citada pelo usuário) |
+| Massimo Vignelli, diagrama do metrô de Nova York (1972) | Diagrama que troca geografia por clareza: estações numeradas, linha única, nada decorativo | https://en.wikipedia.org/wiki/Massimo_Vignelli | Só inspiração de método |
+| Otl Aicher, pictogramas (Munique, 1972) | Sistema de glifos com traço e grade únicos, leitura imediata sem texto | https://en.wikipedia.org/wiki/Otl_Aicher | Só inspiração de método |
+
+Nenhum layout, ícone, fonte proprietária, texto ou campanha dessas marcas é copiado (regra 4 do `CLAUDE.md`).
+
+---
+
+## 11. Faça / Não faça
+
+| Faça | Não faça |
+|---|---|
+| Fundo azul-noite em todas as telas; muito espaço vazio | Fundo claro, branco, ou alternar claro e escuro entre lâminas |
+| Teal **só** para você e para a sua decisão | Teal como enfeite, destaque genérico, texto sobre claro ou cor de agente |
+| Diretor com o mesmo bloco dos agentes e sempre com `AGENTE DE IA` | Diretor com silhueta humana, rosto, gravata ou qualquer traço de pessoa |
+| Rótulo encostado no objeto que ele nomeia | Legenda separada ou caixa de "como ler" |
+| Anel geométrico fechado; o cartão de papel é o que viaja | Mapa, pino, rota de rua, radar, ondas concêntricas, ponto piscando, carro, velocímetro, escudo ou cadeado: o imaginário de rastreamento |
+| Um brilho radial atrás do diretor | Gradiente roxo, neon, partículas, placa de circuito, cérebro, robô, mão robótica, "brilhinho" de IA |
+| Glifos próprios com traço 3,5 na grade 48 | Emoji, Unicode, ícone de terceiros sem licença, Iconsax antes da liberação |
+| Mono só em `ETAPA n`, `PESSOA`, `AGENTE DE IA`, `EXEMPLO ILUSTRATIVO`, `PENDENTE` | Mono em frases e títulos, como fantasia de "técnico" |
+| Pílula "Publicar" apagada | Botão "Publicar" aceso, clicado ou com cursor |
+| Agrupar por proximidade (colunas, faixas) | Cartões iguais com ícone + título + texto; cartão dentro de cartão; *kicker* acima do título |
+| Logo oficial `-preto`, com respiro e tamanho mínimo | Recolorir, contornar, animar partes do logo ou recompor "Movix" em Inter |
+| Movimento lento, com causa, título imóvel depois de pousar | Elementos flutuando ou pulsando em loop; *bounce*; todos entrando do mesmo jeito |
+| Números do processo só como regra e por extenso | Qualquer número de tempo, custo, volume ou resultado; "%"; gráficos de desempenho |
+
+---
+
+## 12. Ferramenta por peça
+
+| Peça | Ferramenta | Justificativa |
+|---|---|---|
+| Carrossel PDF 4:5 | HTML/CSS + Playwright (skill `design-grafico`) usando `criacao/tokens.css` | Estático, texto vivo e nítido no PDF, editável, com validação de dimensões. O anel é SVG inline gerado a partir da geometria da seção 3 |
+| Motion 16:9 | HyperFrames + GSAP (skill `motion-design`) usando os mesmos tokens e glifos | Motion 2D vetorial com câmera e traço: é o ponto forte da ferramenta. Tokens e glifos compartilhados garantem que o carrossel e o filme sejam o "mesmo mapa" |
+| 3D | Não usar | Ver seção 9 |
+
+Nota de execução: o `tokens.css` aponta as fontes como `../producao/recursos/fontes/…`, ou seja, relativo à pasta `criacao/`. As páginas devem **linkar** esse arquivo (o `url()` é resolvido a partir do próprio CSS). Se o projeto HyperFrames só servir a própria pasta, copie `tokens.css` e as fontes mantendo a mesma relação de pastas, ou ajuste o caminho numa cópia local, e confira no render que as famílias usadas são "MX …" (arquivo) e não uma fonte do sistema.
+
+---
+
+## 13. Pendências e dúvidas desta direção
+
+| # | Item | Status |
+|---|---|---|
+| 1 | Licença do **Iconsax**: fontes contraditórias (npm diz MIT; documentação oficial, vista só por busca, fala em licença própria gratuita que proíbe redistribuir ícones soltos) e site inacessível nesta sessão. Peças seguem com glifos próprios; mapa de troca pronto (seção 5) | PENDENTE (usuário) |
+| 2 | Peças sobre o **estúdio** assinadas com o logo da submarca **Movix Track** (o logo "Movix" sozinho não existe ainda) | Decisão do Creative Director, revisável. Logo "Movix": PENDENTE |
+| 3 | **Lufga** nos títulos | PENDENTE; Inter Display no lugar |
+| 4 | Exemplo de pedido: com texto (exige `EXEMPLO ILUSTRATIVO`) ou só linhas simuladas | Copywriter / Creative Director. O sistema comporta os dois |
+| 5 | Licença da JetBrains Mono: o pacote de origem destes arquivos (Debian `fonts-jetbrains-mono` 2.304) declara Apache 2.0; o brandbook cita OFL (outra cópia, no preset do HyperFrames). As duas permitem uso comercial e incorporação | Registrado; sem bloqueio |
+| 6 | Aprovação do sistema (paleta derivada, escala, componentes) para entrar no brandbook `02`/`04` | RECOMENDAÇÃO (não aprovada) |

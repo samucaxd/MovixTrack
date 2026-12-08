@@ -1,0 +1,87 @@
+# Estado do projeto — Demo — Como funcionam os agentes do estúdio Movix
+
+> ID: `2026-001-demo-agents-movix` · Criado em: 2026-12-08
+> Leia este arquivo primeiro ao retomar o projeto.
+
+## Situação atual
+
+| Campo | Valor |
+|---|---|
+| Etapa atual | 6 — QA |
+| Status | em andamento |
+| Próxima ação | creative-qa avaliar as 2 peças (ciclo 1) |
+| Bloqueios | — |
+
+## Etapas
+
+| # | Etapa | Status | Arquivos |
+|---|---|---|---|
+| 1 | Briefing | concluída | `briefing/briefing.md` |
+| 2 | Pesquisa e estratégia | concluída | `estrategia/research.md`, `estrategia/strategy.md` |
+| 3 | Desenvolvimento criativo | concluída | `criacao/copy.md`, `criacao/creative-concept.md`, `criacao/art-direction.md` |
+| 4 | Plano de produção | concluída | `production-plan.md` |
+| 5 | Produção | concluída | `producao/` |
+| 6 | QA | em andamento | `qualidade/qa-report.md` |
+| 7 | Entrega | pendente | `entrega/relatorio-de-entrega.md` |
+
+## Agentes acionados
+
+| Data | Agente | Tarefa | Resultado |
+|---|---|---|---|
+| 2026-12-08 | brand-researcher | Marca Movix em `marca/` + pesquisa enxuta | Perfil PARCIAL (dados do usuário CONFIRMADO), tom de voz PROVISÓRIO, brandbook 02 com cores/tipografia/ícones; `research.md` com fatos citados do repositório, tradução para leigos e lista do que não afirmar |
+| 2026-12-08 | marketing-strategist | Estratégia | `strategy.md` — metáfora: agência com um diretor como único contato; 4 camadas + 4 fases; carrossel = consulta, motion = visão geral; CTA sem venda; metas PENDENTE |
+| 2026-12-08 | copywriter | Copy do carrossel + roteiro do motion | `copy.md` (8 lâminas, legendas) e `roteiro-motion.md` (6 cenas, ~46 s, 91 palavras); voz provisória |
+| 2026-12-08 | art-director | Conceito, direção de arte, tokens, fontes | Conceito "O circuito: começa em você, termina em você"; fundo azul-noite #061335, teal reservado à pessoa; contraste calculado; Iconsax PENDENTE → glifos próprios; fontes copiadas sem `local()` |
+| 2026-12-08 | graphic-designer | Glifos + carrossel LinkedIn (8 lâminas) | 13 glifos em `producao/recursos/glifos/`; `entrega/finais/carrossel-linkedin/carrossel-linkedin-v01.pdf` + 8 PNGs, validados (0 erros); desvios de legibilidade registrados |
+| 2026-12-08 | motion-director | Storyboard + motion horizontal 16:9 | `entrega/finais/motion-horizontal/motion-horizontal-v01.mp4` (46,0 s, 13,9 MB) + capa; check 0 erros; validado em video-horizontal-1080p; fontes conferidas via CDP |
+| 2026-12-08 | creative-qa | QA ciclo 1 | em andamento |
+
+## Skills utilizadas
+
+| Skill | Etapa | Por quem |
+|---|---|---|
+
+## Arquivos produzidos
+
+| Arquivo | Etapa | Versão |
+|---|---|---|
+
+## QA
+
+| Ciclo | Data | Nota | Falhas críticas | Decisão |
+|---|---|---|---|---|
+
+## Pendências
+
+| Pendência | Responsável | Status |
+|---|---|---|
+| Logos em SVG / logo "Movix" sem "Track" | Usuário | PENDENTE — PNGs da Movix Track recebidos |
+| Arquivos e licença da fonte Lufga | Usuário | PENDENTE — substituta: Inter Display |
+| Licença do Iconsax (fontes contraditórias; site inacessível) e aceite de versionar SVGs | Usuário | PENDENTE — glifos próprios no lugar; mapa de troca pronto em `art-direction.md` §5 |
+| Prazo | Usuário | PENDENTE |
+
+## Histórico de decisões e alterações
+
+| Data | Decisão / alteração | Motivo |
+|---|---|---|
+| 2026-12-08 | Projeto criado | — |
+| 2026-12-08 | Projeto anterior `2026-001-lancamento-solucao-ia-demo` excluído a pedido do usuário (recuperável no commit `7315d69`) | Pedido do usuário |
+| 2026-12-08 | Formatos: carrossel PDF LinkedIn 4:5 + motion horizontal 16:9 ~45 s | Resposta do usuário (rodada 1) |
+| 2026-12-08 | Dados da marca Movix recebidos do usuário (CONFIRMADO) | Rodada 1 |
+| 2026-12-08 | Pesquisa enxuta: o assunto é o próprio repositório; fatos vêm de `CLAUDE.md`, `documentacao/agentes.md` e `orquestracao-criativa` | Regra da etapa 2 |
+| 2026-12-08 | Nome nas peças: "estúdio criativo da Movix" | Decisão do Creative Director — RECOMENDAÇÃO (não aprovada), revisável pelo usuário |
+| 2026-12-08 | Não citar o fornecedor da tecnologia nas peças | Público não técnico; evita marca de terceiros — revisável |
+| 2026-12-08 | Não usar as taglines da Movix (falam de veículo, não do estúdio); assinar só "Movix" | Coerência de mensagem |
+| 2026-12-08 | Exemplo de pedido nas peças é ilustrativo e identificado como tal | Regra de não inventar |
+| 2026-12-08 | Inter Display vem do pacote `fonts-inter` 4.0 do sistema (OFL), copiada para o projeto | Substituta da Lufga, sem arquivo/licença |
+| 2026-12-08 | Skill `orquestracao-criativa`: etapa 2 corrigida para "em sequência" | Contradição apontada pelo brand-researcher |
+| 2026-12-08 | Logos da Movix Track recebidos (4 PNGs) e versionados em `marca/logotipos/movix-track/`; peças usam o logo oficial | Envio do usuário |
+| 2026-12-08 | Quem publica: página da Movix no LinkedIn (HIPÓTESE); peças tratadas como bastidor, sem oferta de serviço | Dúvidas da estratégia — decisão revisável do Creative Director |
+| 2026-12-08 | Exemplo de pedido: tema neutro, fora do Movix Track, marcado como ilustrativo | Recomendação da estratégia |
+| 2026-12-08 | Deixar claro que o Diretor Criativo também é um agente de IA; a única pessoa é quem pede e aprova | Risco apontado pela estratégia |
+| 2026-12-08 | Assinatura com o logo oficial da Movix Track (único disponível); trocar quando houver logo "Movix" isolado | Dúvida do copywriter |
+| 2026-12-08 | Mantidos: "você" nas lâminas, regra "nota mínima 85 em 100", fases Entender · Planejar · Criar · Revisar, motion de ~46 s, 2 hashtags; sem SRT (vídeo sem fala) | Dúvidas do copywriter — decisões revisáveis do Creative Director |
+| 2026-12-08 | Conceito "O circuito" aprovado para produção; nomes de etapas e de papéis seguem a copy | Harmonização copy × arte (Creative Director) |
+| 2026-12-08 | Plano de produção: glifos criados pelo graphic-designer e reutilizados pelo motion; finais versionados como v01 | `production-plan.md` |
+| 2026-12-08 | Desvios do carrossel aceitos (capa 96 px, lâmina 3 em 2 colunas, lâmina 4 sem rótulo "ETAPA n", lâmina 5 sem tracejado de impasse, lâmina 8 sem raios); `--traco-glifo` do tokens.css (3 px) diverge da §5 (3,5 px usado) — alinhar em revisão | Retorno do graphic-designer |
+| 2026-12-08 | Desvios do motion aceitos: anel à direita e frases à esquerda (área de título), blocos de 72 px, sem rótulo "Diretor Criativo" (roteiro não prevê); renderizada a versão LinkedIn (com CTA para o carrossel) | Retorno do motion-director |
