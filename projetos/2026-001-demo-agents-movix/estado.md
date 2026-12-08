@@ -7,9 +7,9 @@
 
 | Campo | Valor |
 |---|---|
-| Etapa atual | 7 — Entrega |
-| Status | aguardando aprovação humana |
-| Próxima ação | Aprovação humana do pacote (nada publicado) |
+| Etapa atual | 3 — Desenvolvimento criativo (rodada v03) |
+| Status | em andamento — ajustes pedidos pelo usuário |
+| Próxima ação | copywriter + art-director (v03) → designer + motion-director → QA |
 | Bloqueios | — |
 
 ## Etapas
@@ -95,3 +95,6 @@
 | 2026-12-08 | Agentes interrompidos pelo limite de uso da conta e retomados após o reinício, sem perda de trabalho | Limite de uso |
 | 2026-12-08 | Motion v02 com 47,2 s (+1,2 s para a decisão ser lida) e versão sem CTA para YouTube/site/apresentações | QA #3 e #6 |
 | 2026-12-08 | Pacote entregue para aprovação humana (`entrega/relatorio-de-entrega.md`); nenhuma publicação | Regra 1 do estúdio |
+| 2026-12-08 | **Rodada v03 aberta pelo usuário.** Carrossel: (a) tirar a frase de comentário da lâmina 8; (b) redesenhar o diagrama da lâmina 5 ("meio confuso"); (c) exemplo da lâmina 6 com um pedido mais realista. Motion horizontal: melhorar espaçamento e visibilidade. Novo: motion vertical, didático e intuitivo, aproveitando a tela sem apertar conteúdo. v02 preservada | Pedido do usuário |
+| 2026-12-08 | Decisões do CD para a v03: o mesmo exemplo de pedido (realista) nas três peças, encurtado no motion se precisar; exemplo pode citar funções da Movix Track que o usuário confirmou (localização, histórico, rotas, comandos, bloqueio/desbloqueio), sem números nem promessas, e segue com o selo "Exemplo ilustrativo"; legenda do post do carrossel mantém a pergunta para comentários (o pedido foi só sobre a lâmina) — revisável | Coerência entre peças; regra 2 |
+| 2026-12-08 | Motion vertical: 1080×1920, ~45 s, sem áudio (trilha licenciada PENDENTE), mesma narrativa recomposta para 9:16 (não é o horizontal reduzido); validar em `linkedin-video-vertical` e `instagram-reels` (zona segura) — compatível com Reels/TikTok | Canal principal do projeto é o LinkedIn; formatos verticais do validador |
