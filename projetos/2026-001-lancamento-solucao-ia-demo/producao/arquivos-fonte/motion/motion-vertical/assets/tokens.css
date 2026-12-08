@@ -1,0 +1,36 @@
+/* Tokens replicados de criacao/tokens.css (campanha "Fila em ordem").
+   [DADOS DE DEMONSTRAÇÃO] DemoTech e Pulso IA são fictícios.
+   Somente os valores usados no motion. Fonte única: criacao/tokens.css.
+   As famílias usam nomes próprios ("Pulso ...") para garantir que o render
+   use os arquivos de assets/fontes/ e não as versões empacotadas/baixadas
+   pelo HyperFrames para "Inter" e "JetBrains Mono". */
+
+:root {
+  --cor-tinta: #14181d;
+  --cor-sinal: #e4572e;
+  --cor-noite: #0f1317;
+  --cor-noite-2: #1b2128;
+  --cor-noite-linha: #2e3640;
+  --cor-papel: #f3f0e8;
+  --cor-papel-suave: #a9afb6;
+
+  --fonte-display: "Pulso Inter Display", sans-serif;
+  --fonte-texto: "Pulso Inter", sans-serif;
+  --fonte-dado: "Pulso Mono", monospace;
+
+  --escala-video-heroi: 144px;
+  --escala-video-titulo: 96px;
+  --escala-video-calma: 64px;
+  --escala-video-cta: 52px;
+  --escala-video-tira: 32px;
+  --escala-video-dado: 28px;
+
+  --tira-altura-video: 80px;
+  --tira-padding-x-video: 24px;
+  --tira-gap: 12px;
+  --urgencia-quadrado-video: 14px;
+  --urgencia-gap: 6px;
+  --raio-tira: 6px;
+  --raio-selo: 4px;
+  --sombra-decisao-noite: 0 16px 32px -12px rgb(0 0 0 / 0.55);
+}

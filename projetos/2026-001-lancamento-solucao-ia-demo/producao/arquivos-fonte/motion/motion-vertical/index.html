@@ -1,16 +1,14 @@
 <!doctype html>
-<html lang="en" data-resolution="portrait">
+<!-- [DADOS DE DEMONSTRAÇÃO] Motion "Fila em ordem" · Pulso IA / DemoTech (fictícios).
+     Projeto 2026-001-lancamento-solucao-ia-demo · Peça 3 · motion-director · v01
+     Storyboard: criacao/storyboard-motion-vertical.md -->
+<html lang="pt-BR" data-resolution="portrait">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <script src="node_modules/gsap/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/tokens.css" />
     <style>
-      /* Placeholders: replace all three with the film's own palette and display face. */
-      :root {
-        --ground: #000;
-        --ink: #ffffff;
-        --font-display: sans-serif;
-      }
       * {
         margin: 0;
         padding: 0;
@@ -22,21 +20,13 @@
         width: 1080px;
         height: 1920px;
         overflow: hidden;
-        background: var(--ground);
+        background: #0f1317;
       }
       #root {
+        position: relative;
         width: 100%;
         height: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-family: var(--font-display);
-      }
-      #title {
-        color: var(--ink);
-        font-size: 72px;
-        font-weight: 600;
-        letter-spacing: -0.03em;
+        background: #0f1317;
       }
     </style>
   </head>
@@ -45,17 +35,63 @@
       id="root"
       data-composition-id="main"
       data-start="0"
-      data-duration="10"
+      data-duration="15.7"
       data-width="1080"
       data-height="1920"
     >
-      <h1 id="title" class="clip" data-start="0" data-duration="10" data-track-index="0">Title</h1>
+      <div
+        id="fila"
+        data-composition-id="fila"
+        data-composition-src="compositions/fila.html"
+        data-start="0"
+        data-duration="12.7"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 1"
+      ></div>
+      <div
+        id="encerramento"
+        data-composition-id="encerramento"
+        data-composition-src="compositions/encerramento.html"
+        data-start="12.7"
+        data-duration="3"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 2"
+      ></div>
+      <div
+        id="titulos"
+        data-composition-id="titulos"
+        data-composition-src="compositions/titulos.html"
+        data-start="0"
+        data-duration="12.7"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 3"
+      ></div>
+      <div
+        id="aviso"
+        data-composition-id="aviso"
+        data-composition-src="compositions/aviso.html"
+        data-start="0"
+        data-duration="15.7"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 4"
+      ></div>
     </div>
     <script>
+      window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
-      // Example: tl.fromTo("#title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0);
       window.__timelines["main"] = tl;
-      tl.seek(0);
     </script>
   </body>
 </html>

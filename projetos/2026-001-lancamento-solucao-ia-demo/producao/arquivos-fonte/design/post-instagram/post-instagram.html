@@ -1,0 +1,65 @@
+<!doctype html>
+<!-- [DADOS DE DEMONSTRAÇÃO] Peça 1 · Post de lançamento · Instagram feed 4:5 (1080x1350)
+     Texto: criacao/copy.md, peça 1 (headline B). Decisão do CD: "Pulso IA" do sobretítulo vai para o rodapé.
+     Interface ilustrativa: conteúdo das tiras conforme art-direction.md › Imagem. -->
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Post Instagram · Pulso IA [DEMO]</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <h1 class="headline">
+    <span class="frase">A IA organiza a fila.</span>
+    <span class="frase decisao">Seu time decide.</span>
+  </h1>
+
+  <p class="apoio">O Pulso IA lê cada chamado, resume, classifica a urgência e sugere uma resposta para o agente revisar.</p>
+
+  <div class="fila" aria-label="Fila de chamados em ordem de urgência (interface ilustrativa)">
+    <!-- Seta de reordenação: do rastro (4ª posição) até o topo -->
+    <svg class="seta" viewBox="0 0 56 528" aria-hidden="true">
+      <path d="M54 372 H18 V48 H50" />
+      <path d="M40 37 L51 48 L40 59" />
+    </svg>
+
+    <div class="fila-lista">
+      <div class="tira decidida" data-urgencia="urgente">
+        <span class="urgencia" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="tira-resumo">Cobrança duplicada na fatura</span>
+        <span class="tira-rotulo">Urgente</span>
+        <span class="selo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 L9.5 18 L20 6.5" /></svg>
+          Seu time decide
+        </span>
+      </div>
+      <div class="tira" data-urgencia="urgente">
+        <span class="urgencia" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="tira-resumo">Integração parou de sincronizar</span>
+        <span class="tira-rotulo">Urgente</span>
+      </div>
+      <div class="tira" data-urgencia="alta">
+        <span class="urgencia" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="tira-resumo">Erro ao acessar o painel</span>
+        <span class="tira-rotulo">Alta</span>
+      </div>
+      <div class="tira rastro" aria-label="Posição de origem do chamado movido">
+        <svg class="tracejado" aria-hidden="true"><rect /></svg>
+      </div>
+      <div class="tira" data-urgencia="normal">
+        <span class="urgencia" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="tira-resumo">Como exportar o relatório mensal</span>
+        <span class="tira-rotulo">Normal</span>
+      </div>
+    </div>
+  </div>
+
+  <p class="legenda-interface">Interface ilustrativa</p>
+
+  <footer class="rodape">
+    <p class="cta">Agende uma demonstração · link na bio</p>
+    <p class="assinatura">DemoTech · Pulso IA</p>
+    <p class="aviso-demo">Peça de demonstração · dados fictícios</p>
+  </footer>
+</body>
+</html>

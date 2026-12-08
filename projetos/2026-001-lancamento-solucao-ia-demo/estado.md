@@ -33,7 +33,7 @@
 | 2026-12-08 | marketing-strategist | Estratégia, matriz de peças, KPIs | `strategy.md` — ideia central definida; metas PENDENTE |
 | 2026-12-08 | copywriter | Copy das 3 peças + roteiro do motion | `copy.md`, `roteiro-motion.md` — voz provisória (não aprovada); sem números/claims |
 | 2026-12-08 | art-director | Conceito, direção de arte, tokens | Território "Fila em ordem"; contraste calculado; Blender descartado |
-| 2026-12-08 | graphic-designer (agente nativo) | Post Instagram + carrossel LinkedIn | em andamento |
+| 2026-12-08 | graphic-designer (agente nativo) | Post Instagram + carrossel LinkedIn | `entrega/finais/post-instagram/`, `entrega/finais/carrossel-linkedin/` — validados (0 erros); texto de interface ilustrativo criado pelo designer (revisar); PDF rasterizado |
 | 2026-12-08 | motion-director (agente nativo) | Storyboard + motion vertical 15 s | em andamento |
 
 ## Skills utilizadas
@@ -85,3 +85,5 @@
 | 2026-12-08 | "Pulso IA" do sobretítulo → rodapé; aviso visível de demonstração em todas as peças | Regra de craft (Impeccable) e regra do estúdio |
 | 2026-12-08 | `tokens.css`: `@font-face` trocado de caminhos do sistema para `../producao/recursos/fontes/` (ajuste técnico do Creative Director) | Portabilidade do render |
 | 2026-12-08 | JetBrains Mono registrada como Apache-2.0 (licença do pacote instalado) | Verificação de licença |
+| 2026-12-08 | Fontes redeclaradas com nomes próprios no `estilos.css` das peças, sem `local()`, para garantir os arquivos do projeto no render | `tokens.css` usa `local()` primeiro e as famílias estão instaladas no sistema |
+| 2026-12-08 | Aviso `overused-font` (Inter) do hook Impeccable suprimido localmente | Escolha do art-director; única família com licença verificada disponível offline |
