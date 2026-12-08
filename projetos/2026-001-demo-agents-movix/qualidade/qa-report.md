@@ -121,3 +121,117 @@ Observações sem correção pedida:
 **APROVADO** — Carrossel **91/100**, Motion **86/100**, Pacote **88/100**, nenhuma falha crítica. Todas as validações técnicas passaram. Os fatos batem com o repositório e as licenças estão completas.
 
 O motion passa perto do mínimo. Os itens 2, 3 e 4 (ritmo e clareza para leigos) e o item 1 do carrossel são as melhorias mais úteis, todas não bloqueantes. Se o Creative Director decidir aplicá-las (v02, sem sobrescrever a v01), é preciso abrir o ciclo 2 de QA (o último automático) para checar as correções e as regressões. Antes de apresentar ao usuário, é obrigatório exportar as legendas (item 11).
+
+---
+
+## Ciclo 2 — 2026-12-08 (último ciclo automático)
+
+Escopo: reverificar o que mudou depois do ciclo 1 e checar regressões. Lidos: `criacao/copy.md` v02, `criacao/roteiro-motion.md` v02, `criacao/storyboard-motion-horizontal.md` v02, `entrega/legendas/`, `ferramentas/formatos.json` (novo `capa-video-horizontal`). Quadros extraídos em `/tmp/claude-0/s/748292194660/scratchpad/qa-movix/c2/` (descartáveis): 8,7 · 10,0 · 11,5 · 12,4 · 13,2 · 13,9 · 21,0 · 22,0 · 22,6 · 24,0 · 25,2 · 26,3 · 35,0 · 36,6 · 38,0 · 39,5 · 40,5 · 42,0 · 42,6 · 44,5 · 47,1 s e último quadro das duas versões, mais 8,3–8,75 s (v01 × v02) e reduções a 390 px.
+
+Correção do próprio QA: no ciclo 1 (item 4) a frase "Um diretor de IA recebe o pedido" foi contada como 6 palavras. São **7**. O copywriter e o motion-director usaram a contagem certa: mínimo de 2,6 s, e a frase fica 3,0 s na tela.
+
+### Entregáveis verificados
+
+| Peça | Arquivo | Existe | Validação automática (comando → resultado) |
+|---|---|---|---|
+| Carrossel v02 (PDF) | `entrega/finais/carrossel-linkedin/carrossel-linkedin-v02.pdf` | Sim | `validar-midia.mjs --formato linkedin-documento-retrato` → **APROVADO** (8 páginas, 1,228 MB, 810×1013,04 pt). Páginas 4 e 5 rasterizadas e comparadas com os PNGs: diferença média 1,3 e 1,1 (iguais à v02), contra 3,0 e 7,2 em relação à v01 |
+| Carrossel v02 (PNG) | `entrega/finais/carrossel-linkedin/slide-01…08.png` | Sim (8) | `--formato linkedin-imagem-retrato` → **APROVADO** nas 8 (1080×1350). `cmp` com `v01/`: só as lâminas 4 e 5 mudaram; 1–3 e 6–8 são idênticas byte a byte (sem regressão) |
+| Carrossel v01 preservado | `carrossel-linkedin-v01.pdf` + `v01/slide-01…08.png`; fonte em `producao/arquivos-fonte/design/carrossel-linkedin/` (a v02 em `…/carrossel-linkedin-v02/`) | Sim | Preservado |
+| Motion v02 (LinkedIn) | `entrega/finais/motion-horizontal/motion-horizontal-v02.mp4` | Sim | `--formato video-horizontal-1080p --sem-loudness` → **APROVADO** (1920×1080, H.264 High, yuv420p, 30 fps, 47,2 s, 1416 quadros, 14,4 MB; aviso: sem áudio, intencional). Faststart ok; `ffmpeg -f null` decodifica sem erro |
+| Motion v02 sem CTA | `entrega/finais/motion-horizontal/motion-horizontal-v02-sem-cta.mp4` | Sim | Idem → **APROVADO** (47,2 s, 14,3 MB). Faststart ok; decodifica sem erro. Último quadro: só o logo, sem a linha do carrossel |
+| Capas | `motion-horizontal-capa-v01.png`, `motion-horizontal-capa-v02.png` | Sim | `--formato capa-video-horizontal` → **APROVADO** as duas (1920×1080 PNG) |
+| Composição | `producao/arquivos-fonte/motion/motion-horizontal/` (v01 preservada em `_versoes/motion-horizontal-v01/`) | Sim | `npx hyperframes@0.10.23 check` → **Check passed**. Lint: 0 erros e 2 avisos (já aceitos). Runtime, Layout e Motion: 0 problemas. Contraste: 2 avisos nos números "1" e "2" dos nós a 1,5:1 em t = 34,09 s, quando o anel recua a 28% de propósito na cena 5 (o mesmo recuo existia na v01; a diferença é o instante amostrado). Craft: `film_silent` (sem som por decisão) |
+| Legendas | `entrega/legendas/carrossel-linkedin.txt`, `motion-linkedin.txt`, `LEIAME.md` | Sim | Comparação por script: `carrossel-linkedin.txt` é **idêntico** ao bloco da legenda do carrossel na `copy.md`. `motion-linkedin.txt` é **idêntico** ao bloco da legenda do motion + "--- Primeiro comentário ---" + o bloco do primeiro comentário. `[LINK PENDENTE]` mantido, sem URL inventada |
+
+### Status das correções do ciclo 1
+
+| # | Correção pedida | Status | Evidência |
+|---|---|---|---|
+| 1 | L5: ordem do ciclo, bloco "quem fez", impasse | **Corrigido** | `slide-05.png` v02: leitura de cima para baixo em ordem (peça → Confere → Aponta o que corrigir → Quem fez corrige → Confere de novo), com setas tracejadas no sentido certo; o bloco "quem fez" tem glifo. O impasse continua sem desenho próprio (escolha do designer). O texto de apoio já explica o caso, e a L4 v02 o anuncia: aceitável |
+| 2 | Motion: frase na fase Criar | **Corrigido** | "Texto e visual, ao mesmo tempo." de 22,3 a 25,9 s (quadros 22,6 / 24,0 / 25,2 s), acima dos cartões, sem sobreposição. O vazio sem frase caiu de ~4,8 s para ~0,7 s (25,9–26,6 s, transição para a revisão) |
+| 3 | Motion: tempo de "E decide" | **Corrigido** | De 36,5 a 39,7 s (3,2 s; mínimo 2,0 s): toque em Aprovar visível em 38,0 s e selo na figura em 39,5 s. "Publicar? Só com sua autorização." de 39,85 a 42,2 s (2,35 s) |
+| 4 | Motion: diretor de IA em frase | **Corrigido** | "Um diretor de IA recebe o pedido" de 8,6 a 11,6 s (quadros 10,0 e 11,5 s), mais o rótulo `AGENTE DE IA` |
+| 5 | Motion: legibilidade no celular | **Corrigido** | Indicador 60 px, grupos 56 px, `PESSOA` 48 px, `AGENTE DE IA` 52 px. A 390 px de largura, rótulos e indicador leem bem (≈ 11–12 px). Os glifos dos blocos de 72 px continuam pequenos (≈ 9 px), mas não carregam texto essencial |
+| 6 | Motion sem CTA | **Corrigido** | `motion-horizontal-v02-sem-cta.mp4` validado; o CTA virou variável de composição (`cta`) |
+| 7 | L4: linha dupla | **Corrigido** | `slide-04.png` v02: anel com traço simples, setas no sentido horário mantidas |
+| 8 | L4 × L5 (impasse) | **Corrigido** | L4 v02: "Você participa no começo, no fim e num impasse." Igual à `copy.md` v02 (22 palavras) |
+| 9 | PDF rasterizado | **Não corrigido (pendência aceita)** | `pdffonts` continua sem fontes. Vai como pendência da entrega |
+| 10 | Logo Movix Track sobre o estúdio | **Não corrigido (decisão do usuário)** | O Creative Director vai perguntar na entrega |
+| 11 | Legendas `.txt` | **Corrigido** | Ver tabela acima: fiéis à copy |
+| 12 | Formato de capa 16:9 no validador | **Corrigido** | `capa-video-horizontal` em `formatos.json`; as duas capas foram aprovadas |
+
+### Fidelidade, leitura e regressões
+
+- **Roteiro v02 × vídeo:** as 99 palavras do roteiro (93 na versão sem CTA) aparecem literais. Tempos conferidos no storyboard v02 e nos quadros: diretor 8,6–11,6 s, "e pergunta o que falta." 11,7–14,0 s (pílulas de pergunta e resposta visíveis em 12,4 e 13,2 s), "Texto e visual…" 22,3–25,9 s, "E decide" 36,5–39,7 s, assinatura 42,5–47,2 s (logo e CTA parados ≥ 2 s no fim).
+- **Leitura:** média de 99 palavras em 47,2 s ≈ 2,1 palavras/s. Todas as cartelas atendem a regra do storyboard (0,5 s + 0,3 s por palavra). As mais densas são as de 7 palavras ("Um diretor de IA…", "A única pessoa…"), com ≈ 2,3 palavras/s em tela, abaixo do teto de 3. "E decide" agora tem folga (≈ 1,6 palavra/s).
+- **Duração:** 47,2 s (+1,2 s sobre o roteiro). Dentro do limite de ~48 s autorizado pelo Creative Director e registrado no storyboard. O roteiro v02 ainda mostra as cenas 5–6 em 0:33–0:46 e o total de ~46 s (tempos indicativos; divergência só de documento).
+- **Sem regressões nas peças:** lâminas 1–3 e 6–8 idênticas; cenas 1, 4 e 6 do motion iguais às da v01, só deslocadas no tempo; marca, logo (`logo-preto.png`, 640 px, respiro) e fontes sem alteração; nenhum texto novo de interface; nenhum claim, número ou termo técnico novo; os dois MP4 são iguais até a assinatura.
+- **Achado que já existia na v01 (não é regressão):** entre ≈ 8,5 e 8,75 s, a marca `EXEMPLO ILUSTRATIVO` sai alguns quadros antes do balão "Quero um post de boas-vindas.", que continua legível enquanto viaja até o diretor (comparação v01 × v02 nos quadros 8,3 / 8,5 / 8,6 / 8,75 s). São ~0,25 s, em movimento e com desfoque: não é falha crítica (o exemplo fica marcado durante os 3,1 s de leitura), mas o ideal é a marca sair junto com o balão.
+- **Documento:** `copy.md` (lâmina 8, "Assinatura") e `roteiro-motion.md` (cena 6) dizem "`logo-branco.png` em fundo escuro, `logo-preto.png` em fundo claro". É o inverso do `marca/logotipos/LEIAME.md`. As peças usam a versão certa (`logo-preto.png` no fundo escuro); o erro está só no texto de referência, e já existia no ciclo 1.
+
+### Pontuação — Peça 1 · Carrossel v02
+
+| Critério | Peso | Nota | Justificativa |
+|---|---:|---:|---|
+| Aderência ao briefing | 25 | 24 | Os 4 critérios de sucesso estão claros; L4 e L5 resolveram as ambiguidades de leitura |
+| Identidade da marca | 20 | 18 | Sem mudança: voz PROVISÓRIA e logo "Movix Track" sobre o estúdio (decisão do usuário pendente) |
+| Qualidade visual | 20 | 18 | L5 limpa e em ordem; L4 sem o traço que parecia falha. Ressalva leve: o glifo de imagem no "quem fez" sugere só o designer, quando quem corrige pode ser qualquer especialista |
+| Qualidade da comunicação | 15 | 14 | A L4 agora anuncia o impasse; sem erros; CTA único |
+| Qualidade técnica | 15 | 14 | Arquivos válidos e v01 preservada; PDF ainda rasterizado (pendência aceita) |
+| Adequação à plataforma | 5 | 5 | Sem mudança |
+| **Total** | **100** | **93** | Ciclo 1: 91 |
+
+### Pontuação — Peça 2 · Motion v02 (com e sem CTA)
+
+| Critério | Peso | Nota | Justificativa |
+|---|---:|---:|---|
+| Aderência ao briefing | 25 | 23 | Diretor de IA dito em frase, paralelismo explicado, decisão com tempo. "Responder às perguntas" continua implícito (o vídeo é a visão geral e o carrossel detalha). 47,2 s, autorizado |
+| Identidade da marca | 20 | 18 | Sem mudança |
+| Qualidade visual | 20 | 17 | Rótulos legíveis no celular; composição da fase Criar sem sobreposição. Ressalvas: glifos de 72 px pequenos no celular; marca do exemplo sai ~0,25 s antes do balão |
+| Qualidade da comunicação | 15 | 14 | Ritmo ≈ 2,1 palavras/s; clímax com tempo; sem erros nem claims |
+| Qualidade técnica | 15 | 15 | As duas versões válidas e íntegras; `check` aprovado; fonte da v01 preservada |
+| Adequação à plataforma | 5 | 5 | Versão com CTA para o LinkedIn e sem CTA para YouTube/site/apresentações; capas validadas |
+| **Total** | **100** | **92** | Ciclo 1: 86 |
+
+### Pontuação — Pacote
+
+| Critério | Peso | Nota | Justificativa |
+|---|---:|---:|---|
+| Aderência ao briefing | 25 | 24 | Todos os entregáveis existem: carrossel, motion em duas versões, capas e legendas |
+| Identidade da marca | 20 | 18 | Sistema coerente; pendências de marca do usuário (logo "Movix", Lufga, Iconsax, voz) |
+| Qualidade visual | 20 | 17 | Média das peças |
+| Qualidade da comunicação | 15 | 14 | Mensagem igual e verdadeira nas peças e nas legendas |
+| Qualidade técnica | 15 | 14 | Tudo validado; PDF rasterizado pendente |
+| Adequação à plataforma | 5 | 5 | Versões por destino entregues |
+| **Total** | **100** | **92** | Ciclo 1: 88 |
+
+### Falhas críticas
+
+- [x] Nenhuma
+
+As 10 foram reverificadas: nenhum fato novo; nenhum erro de português; dimensões certas; nada cortado; nenhum asset novo; sem cópia; sem credenciais; nenhum entregável faltando (legendas agora presentes); sem dados de demonstração; nada publicado.
+
+### Problemas restantes (nenhum bloqueante)
+
+| # | Peça | Evidência | Severidade | Agente responsável | Bloqueante | Correção sugerida |
+|---|---|---|---|---|---|---|
+| C2-1 | Carrossel | PDF rasterizado (`pdffonts` vazio): texto não selecionável nem lido por leitor de tela (= item 9) | BAIXA | graphic-designer | Não | Pendência da entrega; resolver numa versão futura, se o exportador permitir |
+| C2-2 | Pacote | Logo Movix Track ("Track") assinando peças sobre o estúdio (= item 10) | BAIXA (risco de marca) | Creative Director → usuário | Não | Perguntar ao usuário na entrega |
+| C2-3 | Motion | 8,5–8,75 s: `EXEMPLO ILUSTRATIVO` some ~0,25 s antes do balão do exemplo (já existia na v01) | BAIXA | motion-director | Não | Numa versão futura, tirar a marca junto com o balão (mesma saída) |
+| C2-4 | Documentos | `copy.md` (L8) e `roteiro-motion.md` (cena 6) trocam o uso do logo ("`logo-branco` em fundo escuro"), ao contrário do `marca/logotipos/LEIAME.md`; as peças estão certas | BAIXA | copywriter | Não | Corrigir o texto de referência para "`logo-preto.png` em fundo escuro" |
+| C2-5 | Documentos | `roteiro-motion.md` v02 mantém as cenas 5–6 em 0:33–0:46 e o total de ~46 s; o vídeo tem 47,2 s (storyboard v02 documenta) | BAIXA | copywriter | Não | Alinhar os tempos indicativos do roteiro com o storyboard v02 |
+| C2-6 | Carrossel | L5: o glifo "designer" no bloco "quem fez" particulariza quem corrige | BAIXA | graphic-designer | Não | Opcional: glifo neutro (bloco de agente genérico) |
+
+### Decisão
+
+**APROVADO** — Carrossel **93/100**, Motion **92/100**, Pacote **92/100**, nenhuma falha crítica. As correções de 1 a 8, 11 e 12 foram verificadas. As peças não regrediram. Os únicos problemas encontrados são documentais ou de acabamento de baixa severidade. Este foi o último ciclo automático: os itens restantes seguem como pendências da entrega e não abrem novo ciclo.
+
+Pendências que seguem para a entrega (relatório de entrega do Creative Director):
+
+1. Logo "Movix Track" sobre o estúdio: confirmar com o usuário ou aguardar o logo "Movix" (C2-2).
+2. PDF rasterizado (texto não selecionável): registrar como limitação conhecida (C2-1).
+3. Voz da marca PROVISÓRIA: toda a copy é RECOMENDAÇÃO (não aprovada) até o usuário aprovar.
+4. Lufga (substituta Inter Display), Iconsax (glifos próprios) e SVG do logo: PENDENTES do usuário.
+5. Link do carrossel para o primeiro comentário do motion: `[LINK PENDENTE]`. Quem publica (página ou perfil pessoal): HIPÓTESE.
+6. Ajustes de baixa severidade opcionais: C2-3, C2-4, C2-5, C2-6.
+7. Nada foi publicado ou agendado. Publicar exige pedido explícito do usuário.
