@@ -74,7 +74,7 @@ function cartao(c, n) {
   c.linhas.forEach(([gl, nome, fun, estado = "ativo", trac = false], i) => {
     const y = yL0 + i * (K.lado + K.gapL), ina = estado !== "ativo";
     const hTx = Math.round(K.tamN * 1.1) + 4 + Math.round(K.tamF * 1.25);
-    h += `<div id="r-${n}-${i}" class="cam">` + C.bloco({ cx: K.x0 + K.lado / 2, cy: y + K.lado / 2, lado: K.lado, g: gl, estado, tracejado: trac })
+    h += `<div id="r-${n}-${i}" class="cam o0">` + C.bloco({ cx: K.x0 + K.lado / 2, cy: y + K.lado / 2, lado: K.lado, g: gl, estado, tracejado: trac })
       + `<div class="abs cartao-linha" style="left:${K.x0 + K.lado + K.gapTx}px;top:${y + Math.round((K.lado - hTx) / 2)}px;white-space:nowrap"><div class="cartao-nome" style="font:600 ${K.tamN}px/1.1 var(--fonte-texto);color:${ina ? "var(--cor-inativo)" : "var(--cor-texto)"}">${nome}</div><div class="cartao-funcao" style="margin-top:4px;font:400 ${K.tamF}px/1.25 var(--fonte-texto);color:${ina ? "var(--cor-inativo)" : "var(--cor-texto-2)"}">${fun}</div></div></div>`;
   });
   return h;
