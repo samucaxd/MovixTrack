@@ -12,6 +12,8 @@
       const tl = gsap.timeline({ paused: true });
       // logo: opacidade, desfoque e escala uniforme só na entrada (comp 12); parado a partir de ~0,8 s
       tl.fromTo("#a-logo", { opacity: 0, filter: "blur(8px)", scale: 1.03 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.5, ease: "expo.out", immediateRender: false }, 0.3);
+      // laço: o logo sai 0,6 s antes do fim; o último quadro é o fundo liso com "Você" na posição da capa
+      tl.to("#a-logo", { opacity: 0, duration: 0.25, ease: "power3.in" }, 2.9);
       window.__timelines["assinatura"] = tl;
     })();
   </script>

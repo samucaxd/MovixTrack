@@ -1,0 +1,18 @@
+<template>
+  <!-- v04: só o logo, centrado num palco limpo (a frase final passou para o circuito, à esquerda, H7). CTA = variável no index. -->
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    /* logo oficial (arquivo sem alteração): 720 px de largura (~124 px de altura), centrado em x 960 */
+    #a-logo { position: absolute; left: 600px; top: 440px; width: 720px; height: auto; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="assinatura" data-width="1920" data-height="1080">
+    <img id="a-logo" src="assets/logo/logo-preto.png" alt="Movix Track" />
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#a-logo", { opacity: 0, scale: 1.03 }, { opacity: 1, scale: 1, duration: 0.5, ease: "expo.out", immediateRender: false }, 0);
+      window.__timelines["assinatura"] = tl;
+    })();
+  </script>
+</template>
