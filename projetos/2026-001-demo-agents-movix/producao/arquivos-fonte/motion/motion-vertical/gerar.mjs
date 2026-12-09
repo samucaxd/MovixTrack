@@ -36,9 +36,9 @@ const comp = readFileSync(join(CRIACAO, "componentes.css"), "utf8")
 // ---------- utilitários ----------
 const cam = (id, html, extra = "") => `<div id="${id}" class="cam${extra ? " " + extra : ""}">${html}</div>`;
 // Cartela com uma <span> por linha (entrada por linha). Base em y 580 (grade antiga) = 628 na grade nova.
-function cartela(id, linhas, destaque = false) {
-  const html = C.cartela({ texto: linhas.map((l, i) => `<span class="lin" id="${id}-${i + 1}">${l}</span>`).join(""), destaque });
-  return html.replace("<h1 ", `<h1 id="${id}" `);
+function cartela(id, linhas, destaque = false, visivel = false) {
+  const html = C.cartela({ texto: linhas.map((l, i) => `<span class="lin${visivel ? "" : " o0"}" id="${id}-${i + 1}">${l}</span>`).join(""), destaque });
+  return html.replace("<h1 ", `<h1 id="${id}" data-hold `);
 }
 const ind = (atual) => C.indicador({ x0: 150, x1: 930, y: 1340, atual });
 
@@ -79,26 +79,26 @@ function cartao(c, n) {
   });
   return h;
 }
-const ramosCartao = `<svg class="linhas" width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true">${CARTOES.map((c, n) => `<path id="ramo-${n}" class="l-ativa" pathLength="1" d="M540 904V${RAMO_Y}H${c.ramoX}"/>`).join("")}</svg>`;
+const ramosCartao = `<svg class="linhas" width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true">${CARTOES.map((c, n) => `<path id="ramo-${n}" class="l-ativa" pathLength="1" style="opacity:0;stroke-dasharray:1 1;stroke-dashoffset:1" d="M540 904V${RAMO_Y}H${c.ramoX}"/>`).join("")}</svg>`;
 
 // ---------- Peças ----------
 const PECA_Y = 816;
 const pecaA = C.peca({ cx: X, y: PECA_Y, w: 320, ajustar: true })
   .replace('<div class="titulo"', '<div class="titulo" id="pa-tit"')
-  .replace('<svg class="marca-ajustar"', '<svg id="marca-aj" class="marca-ajustar"');
+  .replace('<svg class="marca-ajustar" style="', '<svg id="marca-aj" class="marca-ajustar" style="opacity:0;');
 const pecaB = C.peca({ cx: X, y: PECA_Y, w: 320, refeito: true });
 const lista = (fim) => C.checklist({ x: 724, y: 896, g: 36, itens: [{ t: "Marca", estado: "ok" }, { t: "Formato", estado: "ok" }, fim ? { t: "Texto", estado: "ok" } : { t: "Texto", estado: "ajustar", sub: "ajustar" }] });
 let nItem = 0;
-const ck = lista(false).replace(/<div class="item">/g, () => `<div class="item" id="ck-${++nItem}">`);
+const ck = lista(false).replace(/<div class="item">/g, () => `<div class="item" id="ck-${++nItem}" style="opacity:0">`);
 nItem = 0;
-const ckFim = lista(true).replace(/<div class="item">/g, () => (++nItem < 3 ? `<div class="item" style="opacity:0">` : `<div class="item" id="ck-3b">`));
+const ckFim = lista(true).replace(/<div class="item">/g, () => (++nItem < 3 ? `<div class="item" style="opacity:0">` : `<div class="item" id="ck-3b" style="opacity:0">`));
 const seloExemplo = (y) => `<span class="abs selo-exemplo" style="left:${X}px;top:${y}px;transform:translateX(-50%);color:var(--cor-texto-3)">Exemplo ilustrativo</span>`;
 
 // ---------- Camadas (ordem = empilhamento) ----------
 const L = [];
 // Linhas de fundo (atrás de tudo)
 L.push(cam("ln-capa", C.linhas([[`M${X} 909V969`, "l-inativa l-tracejada"]])));
-L.push(`<div id="tronco" class="barra"></div>`);
+L.push(`<div id="tronco" class="barra o0"></div>`);
 L.push(`<div id="fio" class="barra voce o0"></div>`);
 L.push(cam("ramos", ramosCartao));
 // Indicador (4 estados)
@@ -150,7 +150,7 @@ L.push(cam("voce-rot", C.rotuloH({ cx: X, y: 844, r: "Você", tam: 52, voce: tru
 L.push(cam("balao", C.balao({ cx: X, y: 941, w: 680, texto: "Quero um carrossel<br>do Movix Track<br>no Instagram.<br>Até sexta." }), "o0"));
 L.push(`<div id="papel" class="o0"></div>`);
 // Cartelas
-L.push(cartela("cc", ["Do pedido", "à peça pronta,", "o que acontece?"], true));
+L.push(cartela("cc", ["Do pedido", "à peça pronta,", "o que acontece?"], true, true));
 L.push(cartela("cd", ["Um diretor de IA", "recebe o pedido"]));
 L.push(cartela("cp", ["e pergunta", "o que falta."]));
 L.push(cartela("ce", ["Ele escolhe os", "especialistas de IA."]));
@@ -166,7 +166,6 @@ const TL = String.raw`
 (function () {
   const tl = gsap.timeline({ paused: true });
   const IN = "expo.out", OUT = "power3.in", MV = "power2.inOut", TXT = "power2.out", LN = "sine.inOut";
-  const q = (s) => s;
   // entrada / saída genéricas (opacidade sempre explícita para o seek ser determinístico)
   const entra = (s, t, o = {}) => tl.fromTo(s, { opacity: 0, x: o.x || 0, y: o.y ?? 12 }, { opacity: 1, x: 0, y: 0, duration: o.d || 0.5, ease: o.ease || IN, stagger: o.st || 0, immediateRender: false }, t);
   const sai = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d, ease: OUT }, t);
@@ -178,10 +177,10 @@ const TL = String.raw`
   // troca de tamanho de um bloco: a instância A escala até o tamanho de B enquanto B (nativa) vem da escala de A;
   // as duas se cruzam (só o traço muda: 3 px de borda e 4 px de glifo continuam nativos no fim)
   const morph = (a, ca, la, b, cb, lb, t, d) => {
-    tl.fromTo(a, { scale: 1, y: 0, opacity: 1 }, { scale: lb / la, y: cb - ca, duration: d, ease: MV, immediateRender: false, transformOrigin: "540px " + ca + "px" }, t);
+    tl.fromTo(a, { scale: 1, y: 0 }, { scale: lb / la, y: cb - ca, duration: d, ease: MV, immediateRender: false, transformOrigin: "540px " + ca + "px" }, t);
     tl.to(a, { opacity: 0, duration: d * 0.6, ease: "none" }, t + d * 0.4);
-    tl.fromTo(b, { scale: la / lb, y: ca - cb, opacity: 0 }, { scale: 1, y: 0, duration: d, ease: MV, immediateRender: false, transformOrigin: "540px " + cb + "px" }, t);
-    tl.to(b, { opacity: 1, duration: d * 0.6, ease: "none" }, t + d * 0.2);
+    tl.fromTo(b, { scale: la / lb, y: ca - cb }, { scale: 1, y: 0, duration: d, ease: MV, immediateRender: false, transformOrigin: "540px " + cb + "px" }, t);
+    tl.fromTo(b, { opacity: 0 }, { opacity: 1, duration: d * 0.6, ease: "none", immediateRender: false }, t + d * 0.2);
   };
   // você: 160 (herói) ↔ 112 ↔ 96, escala a partir do topo (540, 664)
   const voce = (esc, t, d = 0.5) => tl.to("#voce", { scale: esc, duration: d, ease: MV, transformOrigin: "540px 664px" }, t);
@@ -191,10 +190,8 @@ const TL = String.raw`
 
   // estado inicial (quadro 0 = capa)
   tl.set("#tronco", { scaleY: 0, transformOrigin: "50% 0%" }, 0);
-  tl.set("[id^=ramo-]", { opacity: 0, strokeDasharray: "1 1", strokeDashoffset: 1 }, 0);
   tl.set("#card-t .titulo, #card-t .ln, #card-v .titulo", { scaleX: 0, transformOrigin: "0% 50%" }, 0);
   tl.set("#card-v .img", { clipPath: "inset(100% 0% 0% 0%)" }, 0);
-  tl.set("#ck-1, #ck-2, #ck-3, #ck-3b, #marca-aj", { opacity: 0 }, 0);
   tl.set("#papel", { clipPath: "inset(0px 0px 0px 0px round 28px)" }, 0);
 
   // ===== 1 · Capa (0,0–3,4): tudo pronto no quadro 0 =====
@@ -207,7 +204,7 @@ const TL = String.raw`
   // ===== 3 · O diretor recebe (8,1–14,2) =====
   entra("#ind-0", 8.1, { y: 8 });
   voce(0.7, 8.1); sai("#voce-rot", 8.1, 0.25);
-  liga("#dir240i", 8.1, 0.3);
+  liga("#dir240i", 8.45, 0.3);
   // o balão vira a peça: o texto sai, o papel (mesma forma) se recolhe até 160×200 junto de você
   sai("#balao .txt, #balao .selo-exemplo, #balao .cauda", 8.1, 0.15);
   tl.set("#papel", { opacity: 1 }, 8.25); tl.set("#balao", { opacity: 0 }, 8.25);
@@ -215,7 +212,7 @@ const TL = String.raw`
   tl.set("#peca3", { y: -62 }, 0);
   liga("#peca3", 8.55, 0.15); tl.set("#papel", { opacity: 0 }, 8.7);
   // desce pela linha até o diretor, que acende no contato
-  tronco(784, 185, 8.45, 0.45);
+  tl.set("#tronco", { opacity: 1 }, 8.45); tronco(784, 185, 8.45, 0.45);
   tl.to("#peca3", { y: 0, duration: 0.45, ease: MV }, 8.6);
   liga("#dir240a", 8.85, 0.3);
   entra("#rot-dir", 9.1, { y: 8, d: 0.4 }); cartIn("cd", 9.1);
@@ -242,17 +239,18 @@ const TL = String.raw`
   cartIn("ce", 20.2);
 
   // passagem para os cartões: organograma e indicador saem; você 96; diretor sobe
-  sai("#org-i, #ind-1", 23.0);
-  voce(0.6, 23.0, 0.3);
-  tl.to("#dir112", { y: -32, duration: 0.3, ease: MV }, 23.0);
-  tronco(768, 8, 23.0, 0.3);
+  sai("#org-i, #ind-1", 22.85, 0.25);
+  voce(0.6, 22.9, 0.3);
+  tl.to("#dir112", { y: -32, duration: 0.3, ease: MV }, 22.9);
+  tronco(768, 8, 22.9, 0.3);
 
   // um grupo por vez: ramo → fatia (sai do diretor, desce, corre o ramo) → título acende → linhas
   const grupo = (n, t0, nLinhas) => {
     entra("#t-" + n, t0, { y: 12, d: 0.3 });
     desenha("#ramo-" + n, t0, 0.25);
     const xf = [448, 393, 438, 451][n];
-    tl.fromTo("#fatia", { opacity: 0, x: 0, y: 0, scale: 1 }, { opacity: 1, duration: 0.08, ease: "none", immediateRender: false }, t0 + 0.1);
+    tl.set("#fatia", { opacity: 0, x: 0, y: 0, scale: 1 }, t0 + 0.09);
+    tl.to("#fatia", { opacity: 1, duration: 0.08, ease: "none" }, t0 + 0.1);
     tl.fromTo("#fatia", { y: 0 }, { y: 105, duration: 0.14, ease: "power1.in", immediateRender: false }, t0 + 0.1);
     tl.fromTo("#fatia", { x: 0 }, { x: xf - 540, duration: 0.26, ease: "power2.out", immediateRender: false }, t0 + 0.24);
     tl.to("#fatia", { opacity: 0, scale: 0.6, duration: 0.15, ease: OUT }, t0 + 0.5);
@@ -261,13 +259,14 @@ const TL = String.raw`
     tl.set("#card-" + n, { opacity: 1 }, t0);
   };
   const saiCartao = (n, t) => {
-    tl.to("#card-" + n, { y: 24, opacity: 0, duration: 0.3, ease: OUT }, t);
+    tl.to("#card-" + n, { y: 24, opacity: 0, duration: 0.25, ease: OUT }, t);
     sai("#ramo-" + n, t, 0.2);
   };
-  grupo(0, 23.1, 2);                 // 5b · Estratégia (23,0–28,4)
-  saiCartao(0, 28.4); grupo(1, 28.5, 2);   // 5c · Criação (28,4–33,5)
-  saiCartao(1, 33.5); grupo(2, 33.6, 3);   // 5d · Produção (33,5–36,4): fatia só ao Designer; os outros dois inativos
-  saiCartao(2, 36.4); grupo(3, 36.5, 1);   // 5e · Qualidade (36,4–39,4)
+  // o cartão anterior sai por inteiro (0,25 s) antes de o próximo entrar no mesmo lugar
+  grupo(0, 23.15, 2);                        // 5b · Estratégia (23,0–28,4)
+  saiCartao(0, 28.35); grupo(1, 28.6, 2);    // 5c · Criação (28,4–33,5)
+  saiCartao(1, 33.45); grupo(2, 33.7, 3);    // 5d · Produção (33,5–36,4): fatia só ao Designer; os outros dois inativos
+  saiCartao(2, 36.35); grupo(3, 36.6, 1);    // 5e · Qualidade (36,4–39,4)
 
   // ===== 5f · Equipe completa (39,4–41,9), sem cartela =====
   cartOut("ce", 39.4); saiCartao(3, 39.4);
@@ -280,8 +279,7 @@ const TL = String.raw`
   sai("#oa-lin, #oa-col-0, #oa-col-2, #oa-col-3, #oa-col-1 .grupo, #dir112", 41.9);
   sai("#oa-redator, #oa-diretor-de-arte", 41.95, 0.2);
   sai("#ind-1", 41.9); liga("#ind-2", 41.9);
-  tronco(784, 24, 41.9, 0.01);
-  tl.fromTo("#blk-red, #blk-arte", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.3, ease: IN, immediateRender: false, transformOrigin: (i) => (i ? "720px" : "360px") + " 1016px" }, 42.0);
+  tl.fromTo("#blk-red, #blk-arte", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.2, ease: IN, immediateRender: false, transformOrigin: (i) => (i ? "720px" : "360px") + " 1016px" }, 42.0);
   // os blocos crescem até os cartões 320×400, ao mesmo tempo
   tl.to("#blk-red, #blk-arte", { scale: 320 / 112, duration: 0.45, ease: IN }, 42.2);
   tl.to("#blk-red, #blk-arte", { opacity: 0, duration: 0.2, ease: "none" }, 42.25);
@@ -312,20 +310,20 @@ const TL = String.raw`
   entra("#ck-3", 48.4, { x: -16, y: 0, d: 0.35 });
   liga("#marca-aj", 48.4); liga("#selo-ex", 48.4);
   // a peça desce até a Criação (mesma regra de direção, em escala menor)
-  entra("#red7i, #arte7", 48.9, { y: 12, d: 0.3 });
+  entra("#red7i, #arte7", 49.55, { y: 12, d: 0.3 });
   tl.to("#peca7", { scale: 0.5, y: 104, duration: 0.6, ease: MV, transformOrigin: "540px 1016px" }, 49.2);
   tronco(784, 228, 49.2, 0.6);
   // só o Redator acende; a linha que vazava recolhe para dentro da margem e vira duas linhas curtas
-  liga("#red7a", 49.8); tl.set("#red7i", { opacity: 0 }, 50.1);
-  sai("#marca-aj", 50.0, 0.15);
-  tl.to("#pa-tit", { scaleX: 0.9, duration: 0.3, ease: MV, transformOrigin: "0% 50%" }, 50.0);
+  liga("#red7a", 49.9); tl.set("#red7i", { opacity: 0 }, 50.2);
+  sai("#marca-aj", 50.05, 0.15);
+  tl.to("#pa-tit", { scaleX: 0.9, duration: 0.3, ease: MV, transformOrigin: "0% 50%" }, 50.05);
   liga("#peca-b", 50.2, 0.4); tl.set("#peca-a", { opacity: 0 }, 50.6);
   // a peça sobe de volta
   tl.to("#peca7", { scale: 1, y: 0, duration: 0.6, ease: MV }, 50.6);
   tronco(784, 24, 50.6, 0.6);
   sai("#red7a, #arte7", 50.7);
   sai("#ck-3", 51.3, 0.2); entra("#ck-3b", 51.35, { x: 0, y: 0, d: 0.3 });
-  tl.fromTo("#selo-rev", { opacity: 0, scale: 1.2, x: 0, y: -12 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: IN, immediateRender: false, transformOrigin: "787px 1088px" }, 51.7);
+  tl.fromTo("#selo-rev", { opacity: 0, scale: 1.2, x: 0, y: -12 }, { opacity: 1, scale: 1, y: 0, duration: 0.4, ease: IN, immediateRender: false, transformOrigin: "787px 1160px" }, 51.7);
 
   // ===== 8 · Volta para você (54,3–58,0) =====
   cartOut("cr", 54.3);

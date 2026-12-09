@@ -1,8 +1,8 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; overflow: hidden; }
-    /* logo oficial (sem redesenhar nem recolorir): 540 px de largura (~93 px de altura), centrado no eixo x 470 (x 200–740, y 820–913) */
-    #a-logo { position: absolute; left: 200px; top: 820px; width: 540px; height: auto; opacity: 0; }
+    /* logo oficial (sem redesenhar nem recolorir), 540 px centrado no eixo 540 (x 270–810, y 972–1065) — comp 12 */
+    #a-logo { position: absolute; left: 270px; top: 972px; width: 540px; height: auto; opacity: 0; }
   </style>
   <div id="root" data-composition-id="assinatura" data-width="1080" data-height="1920">
     <img id="a-logo" src="assets/logo/logo-preto.png" alt="Movix Track" />
@@ -10,8 +10,8 @@
   <script>
     (function () {
       const tl = gsap.timeline({ paused: true });
-      // logo: só opacidade, desfoque e escala uniforme na entrada; parado a partir de ~0,6 s (global ~42,0 s)
-      tl.fromTo("#a-logo", { opacity: 0, filter: "blur(8px)", scale: 1.03 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.5, ease: "expo.out", immediateRender: false }, 0.05);
+      // logo: opacidade, desfoque e escala uniforme só na entrada (comp 12); parado a partir de ~0,8 s
+      tl.fromTo("#a-logo", { opacity: 0, filter: "blur(8px)", scale: 1.03 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.5, ease: "expo.out", immediateRender: false }, 0.3);
       window.__timelines["assinatura"] = tl;
     })();
   </script>
