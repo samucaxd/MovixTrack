@@ -1,4 +1,7 @@
 <template>
+  <!-- motion-horizontal · v03 (2026-12-08) · escala e grade do adendo v03 de criacao/storyboard-motion-horizontal.md.
+       Narrativa, ordem e animações da v02; v02 preservada em ../_versoes/motion-horizontal-v02/.
+       Mundo 1920×1080 em escala 1 (câmera C3): anel centro (1290, 500), raio 280, traço 6; nós 80; blocos 104 (glifo 60). -->
   <style>
       @font-face { font-family: "MX Display"; src: url("assets/fontes/InterDisplay-Medium.otf") format("opentype"); font-weight: 500; font-style: normal; font-display: block; }
       @font-face { font-family: "MX Display"; src: url("assets/fontes/InterDisplay-SemiBold.otf") format("opentype"); font-weight: 600; font-style: normal; font-display: block; }
@@ -37,100 +40,101 @@
     /* ---------- mundo (câmera) ---------- */
     #c-mundo { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
     #c-brilho {
-      position: absolute; left: 640px; top: -60px; width: 1200px; height: 1200px; opacity: 0;
+      position: absolute; left: 690px; top: -100px; width: 1200px; height: 1200px; opacity: 0;
       background: radial-gradient(circle closest-side, rgb(14 45 140 / 0.55) 0%, rgb(14 45 140 / 0.32) 45%, rgb(14 45 140 / 0) 100%);
     }
     #c-rede { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
-    #c-rede .anel { fill: none; stroke-width: 5; stroke-linecap: round; opacity: 0; }
+    #c-rede .anel { fill: none; stroke-width: 6; stroke-linecap: round; opacity: 0; }
     #c-rede .anel-voce { stroke: var(--cor-voce); }
     #c-rede .anel-base { stroke: var(--cor-linha-inativa); }
     #c-rede .anel-prog { stroke: var(--cor-linha); }
-    #c-rede .chev { fill: none; stroke: var(--cor-linha-inativa); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+    #c-rede .chev { fill: none; stroke: var(--cor-linha-inativa); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
     #c-rede .chev-voce { stroke: var(--cor-voce); }
     #c-rede .no { opacity: 0; }
-    #c-rede .no-c { fill: var(--cor-fundo); stroke: var(--cor-linha); stroke-width: 3; }
-    #c-rede .no-t { fill: var(--cor-linha); font-family: var(--fonte-mono); font-weight: 500; font-size: 40px; text-anchor: middle; dominant-baseline: central; }
-    #c-rede .mascara { fill: none; stroke: #fff; stroke-width: 14; stroke-linecap: butt; }
-    #c-rede .raio { fill: none; stroke: var(--cor-linha-inativa); stroke-width: 2.5; stroke-dasharray: 2 10; stroke-linecap: round; }
-    #c-rede #c-loop { fill: none; stroke: var(--cor-linha); stroke-width: 3; stroke-dasharray: 8 8; stroke-linecap: round; }
+    #c-rede .no-c { fill: var(--cor-fundo); stroke: var(--cor-linha); stroke-width: 4; }
+    #c-rede .no-t { fill: var(--cor-linha); font-family: var(--fonte-mono); font-weight: 500; font-size: 44px; text-anchor: middle; dominant-baseline: central; }
+    #c-rede .mascara { fill: none; stroke: #fff; stroke-width: 16; stroke-linecap: butt; }
+    #c-rede .raio { fill: none; stroke: var(--cor-linha-inativa); stroke-width: 3; stroke-dasharray: 3 12; stroke-linecap: round; }
+    #c-rede #c-loop { fill: none; stroke: var(--cor-linha); stroke-width: 4; stroke-dasharray: 10 10; stroke-linecap: round; }
     .glifo { display: block; width: 100%; height: 100%; overflow: visible; }
-    /* ---------- você ---------- */
-    #c-voce { position: absolute; left: 1174px; top: 214px; width: 132px; height: 132px; color: var(--cor-voce); opacity: 0; }
-    #c-voce-rot { position: absolute; left: 1336px; top: 158px; opacity: 0; }
-    #c-voce-nome { font: 600 56px/67px var(--fonte-texto); color: var(--cor-voce); }
-    #c-voce-cat { font: 500 48px/58px var(--fonte-mono); letter-spacing: 0.02em; color: var(--cor-texto-3); }
-    #c-selo { position: absolute; left: 1274px; top: 286px; width: 56px; height: 56px; color: var(--cor-voce); opacity: 0; }
-    /* ---------- diretor ---------- */
-    #c-diretor { position: absolute; left: 1156px; top: 456px; width: 168px; height: 168px; border-radius: 44px;
-      background: var(--cor-superficie); border: 2px solid var(--cor-linha); color: var(--cor-texto); padding: 34px; opacity: 0; }
-    #c-diretor-anel { position: absolute; left: 1146px; top: 446px; width: 188px; height: 188px; border-radius: 54px;
+    /* ---------- você: figura 120 px em (1290, 220); rótulo numa linha só ACIMA da figura (nunca sobre o anel) ---------- */
+    #c-voce { position: absolute; left: 1230px; top: 160px; width: 120px; height: 120px; color: var(--cor-voce); opacity: 0; }
+    #c-voce-rot { position: absolute; left: 1040px; top: 64px; width: 500px; height: 72px; display: flex; justify-content: center; align-items: baseline; gap: 20px; opacity: 0; }
+    #c-voce-nome { font: 600 64px/72px var(--fonte-texto); color: var(--cor-voce); }
+    #c-voce-cat { font: 500 44px/72px var(--fonte-mono); letter-spacing: 0.04em; color: var(--cor-texto-3); }
+    #c-selo { position: absolute; left: 1299px; top: 226px; width: 72px; height: 72px; color: var(--cor-voce); opacity: 0; }
+    /* ---------- diretor: bloco 168 em (1290, 500), anel externo a 12 px, rótulo mono 44 abaixo (topo y 600) ---------- */
+    #c-diretor { position: absolute; left: 1206px; top: 416px; width: 168px; height: 168px; border-radius: 44px;
+      background: var(--cor-superficie); border: 3px solid var(--cor-linha); color: var(--cor-texto); padding: 33px; opacity: 0; }
+    #c-diretor-anel { position: absolute; left: 1194px; top: 404px; width: 192px; height: 192px; border-radius: 56px;
       border: 2px solid var(--cor-linha-inativa); opacity: 0; }
-    #c-diretor-rot { position: absolute; left: 990px; top: 640px; width: 500px; text-align: center;
-      font: 500 52px/60px var(--fonte-mono); letter-spacing: 0; color: var(--cor-texto-agente); opacity: 0; }
-    /* ---------- grupos ---------- */
+    #c-diretor-rot { position: absolute; left: 1040px; top: 600px; width: 500px; text-align: center;
+      font: 500 44px/52px var(--fonte-mono); letter-spacing: 0; color: var(--cor-texto-agente); opacity: 0; white-space: nowrap; }
+    /* ---------- grupos: nome 52 px + blocos 104 (glifo 60, raio 28, borda 3) ---------- */
     .grupo { position: absolute; opacity: 1; }
-    .grupo-nome { font: 500 56px/67px var(--fonte-display); letter-spacing: -0.01em; color: var(--cor-linha-inativa); opacity: 0; white-space: nowrap; }
+    .grupo-nome { font: 600 52px/56px var(--fonte-texto); letter-spacing: 0; color: var(--cor-linha-inativa); opacity: 0; white-space: nowrap; }
     .grupo-blocos { display: flex; gap: 16px; margin-top: 12px; }
-    .grupo-dir { text-align: right; }
-    .grupo-dir .grupo-blocos { justify-content: flex-end; }
-    .bloco { width: 72px; height: 72px; border-radius: 18px; background: var(--cor-superficie-sutil); border: 2px solid var(--cor-linha-inativa);
-      color: var(--cor-texto-3); padding: 12px; opacity: 0; }
+    .grupo-centro { text-align: center; }
+    .grupo-centro .grupo-blocos { justify-content: center; }
+    .bloco { width: 104px; height: 104px; border-radius: 28px; background: var(--cor-superficie-sutil); border: 3px solid var(--cor-linha-inativa);
+      color: var(--cor-texto-3); padding: 19px; opacity: 0; }
     .bloco.tracejado { border-style: dashed; }
-    #c-g-q { left: 760px; top: 190px; }
-    #c-g-e { left: 1320px; top: 820px; }
-    #c-g-c { left: 960px; top: 820px; width: 220px; }
-    #c-g-p { left: 692px; top: 820px; width: 248px; }
-    /* ---------- pedido ---------- */
-    #c-balao { position: absolute; left: 700px; top: 186px; width: 430px; padding: 20px 28px; border-radius: 24px;
-      background: var(--cor-papel); color: var(--cor-papel-texto); font: 500 42px/50px var(--fonte-texto); opacity: 0; }
-    #c-balao-cauda { position: absolute; right: -20px; top: 34px; width: 24px; height: 28px; }
-    #c-exemplo { position: absolute; left: 530px; top: 342px; width: 600px; text-align: right;
-      font: 500 42px/50px var(--fonte-mono); letter-spacing: 0.04em; color: var(--cor-texto-3); opacity: 0; }
-    .pilula { position: absolute; left: -38px; top: -16px; width: 76px; height: 32px; border-radius: 16px; background: var(--cor-papel); opacity: 0; }
-    .pilula i { position: absolute; left: 11px; top: 10px; width: 12px; height: 12px; border-radius: 6px; background: var(--cor-papel-linha); }
+    #c-g-q { left: 746px; top: 230px; width: 256px; }   /* acima e à esquerda do nó 4, fora do anel */
+    #c-g-e { left: 1560px; top: 668px; width: 254px; }  /* à direita do nó 2 */
+    #c-g-c { left: 1013px; top: 815px; width: 224px; }  /* abaixo do nó 3 */
+    #c-g-p { left: 605px; top: 815px; width: 344px; }   /* à esquerda de Criação, 64 px */
+    /* ---------- pedido: balão de papel 640 px com o selo dentro ---------- */
+    #c-balao { position: absolute; left: 577px; top: 180px; width: 640px; padding: 32px 36px; border-radius: 28px;
+      background: var(--cor-papel); color: var(--cor-papel-texto); opacity: 0; }
+    #c-balao-txt { font: 500 44px/55px var(--fonte-texto); }
+    #c-exemplo { margin-top: 12px; text-align: right; font: 500 40px/48px var(--fonte-mono); letter-spacing: 0.04em; color: var(--cor-papel-texto-2); opacity: 0; }
+    #c-balao-cauda { position: absolute; right: -22px; top: 26px; width: 26px; height: 30px; }
+    .pilula { position: absolute; left: -60px; top: -24px; width: 120px; height: 48px; border-radius: 24px; background: var(--cor-papel); opacity: 0; }
+    .pilula i { position: absolute; left: 16px; top: 15px; width: 18px; height: 18px; border-radius: 9px; background: var(--cor-papel-linha); }
     .pilula.resposta i { background: var(--cor-voce-sobre-papel); }
-    .pilula b { position: absolute; left: 31px; top: 13px; width: 34px; height: 6px; border-radius: 3px; background: var(--cor-papel-linha); }
-    /* ---------- cartão (a peça que ganha forma) ---------- */
-    #c-cartao { position: absolute; left: -36px; top: -45px; width: 72px; height: 90px; border-radius: 10px; background: var(--cor-papel); opacity: 0; }
+    .pilula b { position: absolute; left: 46px; top: 19px; width: 56px; height: 10px; border-radius: 5px; background: var(--cor-papel-linha); }
+    /* ---------- cartão (a peça que ganha forma): 96×120 ---------- */
+    #c-cartao { position: absolute; left: -48px; top: -60px; width: 96px; height: 120px; border-radius: 16px; background: var(--cor-papel); opacity: 0; }
     #c-cartao .camada { position: absolute; inset: 0; opacity: 0; }
-    #c-cartao .l { position: absolute; left: 10px; height: 5px; border-radius: 3px; background: var(--cor-papel-linha); }
-    #c-cartao .t { position: absolute; left: 10px; height: 7px; border-radius: 4px; background: var(--cor-papel-texto); }
-    #c-cartao .p { position: absolute; left: 10px; width: 5px; height: 5px; border-radius: 3px; background: var(--cor-papel-texto-2); }
-    #c-cartao .img { position: absolute; left: 8px; top: 8px; width: 56px; height: 44px; border-radius: 5px; background: var(--cor-superficie); }
-    #c-cartao-check { position: absolute; right: -10px; top: -10px; width: 26px; height: 26px; border-radius: 13px; background: var(--cor-voce-sobre-papel); opacity: 0; }
-    #c-cartao-check svg { position: absolute; inset: 5px; }
-    /* ---------- texto e visual (etapa 3) ---------- */
-    .peca-g { position: absolute; top: 530px; width: 200px; height: 250px; border-radius: 18px; background: var(--cor-papel); opacity: 0; overflow: hidden; }
-    #c-texto { left: 192px; }
-    #c-visual { left: 424px; }
-    .peca-g .t { position: absolute; left: 18px; height: 16px; border-radius: 8px; background: var(--cor-papel-texto); transform-origin: 0 50%; }
-    .peca-g .l { position: absolute; left: 18px; height: 10px; border-radius: 5px; background: var(--cor-papel-linha); transform-origin: 0 50%; }
-    #c-visual-img { position: absolute; left: 13px; top: 13px; width: 174px; height: 125px; border-radius: 10px; background: var(--cor-superficie); clip-path: inset(100% 0 0 0); }
+    #c-cartao .l { position: absolute; left: 13px; height: 7px; border-radius: 4px; background: var(--cor-papel-linha); }
+    #c-cartao .t { position: absolute; left: 13px; height: 9px; border-radius: 5px; background: var(--cor-papel-texto); }
+    #c-cartao .p { position: absolute; left: 13px; width: 7px; height: 7px; border-radius: 4px; background: var(--cor-papel-texto-2); }
+    #c-cartao .img { position: absolute; left: 11px; top: 11px; width: 74px; height: 59px; border-radius: 7px; background: var(--cor-superficie); }
+    #c-cartao-check { position: absolute; right: -12px; top: -12px; width: 34px; height: 34px; border-radius: 17px; background: var(--cor-voce-sobre-papel); opacity: 0; }
+    #c-cartao-check svg { position: absolute; inset: 7px; }
+    /* ---------- texto e visual (fase 3): 224×280, rótulos 56 px ---------- */
+    .peca-g { position: absolute; top: 396px; width: 224px; height: 280px; border-radius: 20px; background: var(--cor-papel); opacity: 0; overflow: hidden; }
+    #c-texto { left: 96px; }
+    #c-visual { left: 352px; }
+    .peca-g .t { position: absolute; left: 20px; height: 18px; border-radius: 9px; background: var(--cor-papel-texto); transform-origin: 0 50%; }
+    .peca-g .l { position: absolute; left: 20px; height: 11px; border-radius: 6px; background: var(--cor-papel-linha); transform-origin: 0 50%; }
+    #c-visual-img { position: absolute; left: 15px; top: 15px; width: 194px; height: 140px; border-radius: 11px; background: var(--cor-superficie); clip-path: inset(100% 0 0 0); }
     #c-visual-img svg { position: absolute; inset: 0; }
-    .peca-rot { position: absolute; top: 792px; width: 200px; text-align: center; font: 600 56px/67px var(--fonte-texto); color: var(--cor-texto); opacity: 0; }
-    #c-texto-rot { left: 192px; }
-    #c-visual-rot { left: 424px; }
-    /* ---------- revisão ---------- */
-    #c-cantos { position: absolute; left: 932.7px; top: 389.7px; width: 120px; height: 140px; color: var(--cor-linha); opacity: 0; }
-    #c-volta { position: absolute; left: 922px; top: 590px; width: 40px; height: 40px; color: var(--cor-linha); opacity: 0; }
-    #c-publicar { position: absolute; left: 740px; top: 196px; height: 80px; padding: 0 36px; border-radius: 999px; border: 2px solid var(--cor-linha-inativa);
-      font: 600 48px/76px var(--fonte-texto); color: var(--cor-texto-3); opacity: 0; white-space: nowrap; }
-    /* ---------- camada de tela (texto) ---------- */
-    .cartela { position: absolute; left: 192px; top: 108px; width: 700px; height: 864px; display: flex; flex-direction: column; justify-content: center;
-      font: 600 72px/1.08 var(--fonte-display); letter-spacing: -0.02em; color: var(--cor-texto); }
-    #c-abertura { width: 860px; }
-    #c-t-simultaneo { top: 330px; height: auto; justify-content: flex-start; }
-    #c-pergunta { font-size: 88px; line-height: 1.06; letter-spacing: -0.025em; }
-    #c-sobre { margin-top: 44px; font: 500 48px/1.2 var(--fonte-texto); letter-spacing: 0; color: var(--cor-texto-2); opacity: 0; }
+    .peca-rot { position: absolute; top: 692px; width: 224px; text-align: center; font: 600 56px/60px var(--fonte-texto); color: var(--cor-texto); opacity: 0; }
+    #c-texto-rot { left: 96px; }
+    #c-visual-rot { left: 352px; }
+    /* ---------- revisão: estação abaixo de Qualidade (874, 504) ---------- */
+    #c-cantos { position: absolute; left: 808px; top: 426px; width: 132px; height: 156px; color: var(--cor-linha); opacity: 0; }
+    #c-volta { position: absolute; left: 790px; top: 646px; width: 48px; height: 48px; color: var(--cor-linha); opacity: 0; }
+    #c-publicar { position: absolute; left: 760px; top: 176px; height: 88px; padding: 0 32px; border-radius: 999px; border: 2px solid var(--cor-linha-inativa);
+      font: 600 52px/84px var(--fonte-texto); color: var(--cor-texto-3); opacity: 0; white-space: nowrap; }
+    /* ---------- camada de tela: coluna de texto x 96–696, y 200–760, frases centradas em y 480 ---------- */
+    .cartela { position: absolute; left: 96px; top: 200px; width: 640px; height: 560px; display: flex; flex-direction: column; justify-content: center;
+      font: 600 80px/1.06 var(--fonte-display); letter-spacing: -0.02em; color: var(--cor-texto); white-space: nowrap; }
+    #c-abertura { width: 900px; }
+    #c-t-simultaneo { height: auto; justify-content: flex-start; }
+    #c-pergunta { font-size: 96px; line-height: 1.06; letter-spacing: -0.025em; }
+    #c-sobre { margin-top: 32px; font: 500 48px/1.2 var(--fonte-texto); letter-spacing: 0; color: var(--cor-texto-2); opacity: 0; }
     #c-botoes { display: flex; gap: 24px; margin-top: 48px; }
-    .botao { height: 92px; padding: 0 40px; border-radius: 999px; font: 600 48px/88px var(--fonte-texto); letter-spacing: 0; white-space: nowrap; opacity: 0; }
+    .botao { height: 96px; padding: 0 32px; border-radius: 999px; font: 600 52px/92px var(--fonte-texto); letter-spacing: 0; white-space: nowrap; opacity: 0; }
     #c-aprovar { border: 2px solid var(--cor-voce); color: var(--cor-voce); background: rgb(45 212 191 / 0); }
     #c-ajuste { border: 2px solid var(--cor-texto-3); color: var(--cor-texto-2); }
-    #c-hud { position: absolute; left: 160px; top: 108px; width: 600px; height: 72px; }
-    .hud-item { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 24px; opacity: 0; }
-    .hud-no { width: 72px; height: 72px; border-radius: 36px; background: var(--cor-linha); color: var(--cor-fundo);
-      font: 500 44px/72px var(--fonte-mono); text-align: center; }
-    .hud-nome { font: 600 60px/72px var(--fonte-texto); color: var(--cor-texto); }
+    /* indicador de fase: nó 80 px em (136, 108), nome 64 px a partir de x 196 */
+    #c-hud { position: absolute; left: 96px; top: 68px; width: 640px; height: 80px; }
+    .hud-item { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 20px; opacity: 0; }
+    .hud-no { width: 80px; height: 80px; border-radius: 40px; background: var(--cor-linha); color: var(--cor-fundo);
+      font: 500 44px/80px var(--fonte-mono); text-align: center; }
+    .hud-nome { font: 600 64px/80px var(--fonte-texto); color: var(--cor-texto); }
   </style>
   <div id="root" data-composition-id="circuito" data-width="1920" data-height="1080">
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -155,111 +159,110 @@
       <div id="c-brilho"></div>
       <svg id="c-rede" viewBox="0 0 1920 1080" aria-hidden="true">
         <defs>
-              <mask id="c-m-raio-q" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path id="c-mt-raio-q" d="M1140,444 L850,300" class="mascara" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask>
-              <mask id="c-m-raio-e" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path id="c-mt-raio-e" d="M1330,722 L1330,806" class="mascara" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask>
-              <mask id="c-m-raio-c" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path id="c-mt-raio-c" d="M1170,722 L1095,806" class="mascara" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask>
-              <mask id="c-m-raio-p" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path id="c-mt-raio-p" d="M1095,806 L930,806" class="mascara" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask>
-              <mask id="c-m-loop" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path id="c-mt-loop" d="M992.7,459.7 C880,500 860,690 950,760" class="mascara" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask>
+              <mask id="c-m-raio-q" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path id="c-mt-raio-q" d="M1194,478 L1023.7,413.5 L934,352" class="mascara" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask>
+              <mask id="c-m-raio-e" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path id="c-mt-raio-e" d="M1398,505 C1540,540 1525,560 1454.6,726.5 L1552,786" class="mascara" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask>
+              <mask id="c-m-raio-c" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path id="c-mt-raio-c" d="M1182,505 C1040,540 1055,560 1125.4,726.5 L1125.4,806" class="mascara" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask>
+              <mask id="c-m-raio-p" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path id="c-mt-raio-p" d="M1125.4,726.5 L912,806" class="mascara" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask>
+              <mask id="c-m-loop" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path id="c-mt-loop" d="M874,592 C874,662 905,720 960,752 S1002,822 1014,843" class="mascara" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask>
         </defs>
         <g id="c-raios">
-            <path id="c-raio-q" class="raio" d="M1140,444 L850,300" mask="url(#c-m-raio-q)"/>
-            <path id="c-raio-e" class="raio" d="M1330,722 L1330,806" mask="url(#c-m-raio-e)"/>
-            <path id="c-raio-c" class="raio" d="M1170,722 L1095,806" mask="url(#c-m-raio-c)"/>
-            <path id="c-raio-p" class="raio" d="M1095,806 L930,806" mask="url(#c-m-raio-p)"/>
+            <path id="c-raio-q" class="raio" d="M1194,478 L1023.7,413.5 L934,352" mask="url(#c-m-raio-q)"/>
+            <path id="c-raio-e" class="raio" d="M1398,505 C1540,540 1525,560 1454.6,726.5 L1552,786" mask="url(#c-m-raio-e)"/>
+            <path id="c-raio-c" class="raio" d="M1182,505 C1040,540 1055,560 1125.4,726.5 L1125.4,806" mask="url(#c-m-raio-c)"/>
+            <path id="c-raio-p" class="raio" d="M1125.4,726.5 L912,806" mask="url(#c-m-raio-p)"/>
         </g>
         <g id="c-anel">
-            <path id="c-seg-1" class="anel anel-voce" d="M1337.4,298.9 A260,260 0 0 1 1467.4,413.9" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
-            <path id="c-seg-2" class="anel anel-base" d="M1498.1,508.3 A260,260 0 0 1 1430.2,717.3" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
-            <path id="c-seg-3" class="anel anel-base" d="M1349.9,775.6 A260,260 0 0 1 1130.1,775.6" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
-            <path id="c-seg-4" class="anel anel-base" d="M1049.8,717.3 A260,260 0 0 1 981.9,508.3" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
-            <path id="c-seg-5" class="anel anel-base" d="M1012.6,413.9 A260,260 0 0 1 1142.6,298.9" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
-            <path id="c-prog-2" class="anel anel-prog" d="M1498.1,508.3 A260,260 0 0 1 1430.2,717.3" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
-            <path id="c-prog-3" class="anel anel-prog" d="M1349.9,775.6 A260,260 0 0 1 1130.1,775.6" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
-            <path id="c-prog-4" class="anel anel-prog" d="M1049.8,717.3 A260,260 0 0 1 981.9,508.3" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
-            <path id="c-prog-5" class="anel anel-prog" d="M1012.6,413.9 A260,260 0 0 1 1142.6,298.9" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+            <path id="c-seg-1" class="anel anel-voce" d="M1403.9,244.2 A280,280 0 0 1 1537.2,368.5" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+            <path id="c-seg-2" class="anel anel-base" d="M1567.3,461 A280,280 0 0 1 1491.4,694.5" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+            <path id="c-seg-3" class="anel anel-base" d="M1412.7,751.7 A280,280 0 0 1 1167.3,751.7" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+            <path id="c-seg-4" class="anel anel-base" d="M1088.6,694.5 A280,280 0 0 1 1012.7,461" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+            <path id="c-seg-5" class="anel anel-base" d="M1042.8,368.5 A280,280 0 0 1 1176.1,244.2" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+            <path id="c-prog-2" class="anel anel-prog" d="M1567.3,461 A280,280 0 0 1 1491.4,694.5" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+            <path id="c-prog-3" class="anel anel-prog" d="M1412.7,751.7 A280,280 0 0 1 1167.3,751.7" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+            <path id="c-prog-4" class="anel anel-prog" d="M1088.6,694.5 A280,280 0 0 1 1012.7,461" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+            <path id="c-prog-5" class="anel anel-prog" d="M1042.8,368.5 A280,280 0 0 1 1176.1,244.2" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
         </g>
         <g id="c-chevs">
-            <path id="c-chev-1" class="chev chev-voce" d="M1403.3,348 L1416.8,349.3 L1413.9,336"/>
-            <path id="c-chev-2" class="chev " d="M1481.2,613.1 L1485.4,626 L1496.5,618"/>
-            <path id="c-chev-3" class="chev " d="M1245,792 L1234,800 L1245,808"/>
-            <path id="c-chev-4" class="chev " d="M1001.9,622.6 L990.8,614.6 L986.6,627.5"/>
-            <path id="c-chev-5" class="chev " d="M1069.3,354.6 L1072.2,341.3 L1058.7,342.6"/>
+            <path id="c-chev-1" class="chev chev-voce" d="M1468.4,298.5 L1487.6,301.3 L1483.4,282.4"/>
+            <path id="c-chev-2" class="chev" d="M1548,576.4 L1553.5,595.1 L1568.9,583.2"/>
+            <path id="c-chev-3" class="chev" d="M1297,769 L1281,780 L1297,791"/>
+            <path id="c-chev-4" class="chev" d="M1036.3,589.8 L1020.9,577.9 L1015.4,596.6"/>
+            <path id="c-chev-5" class="chev" d="M1101.4,308 L1105.6,289.1 L1086.4,291.9"/>
         </g>
-        <path id="c-loop" d="M992.7,459.7 C880,500 860,690 950,760" mask="url(#c-m-loop)"/>
+        <path id="c-loop" d="M874,592 C874,662 905,720 960,752 S1002,822 1014,843" mask="url(#c-m-loop)"/>
         <g id="c-nos">
-            <g id="c-no-1" class="no"><circle class="no-c" cx="1487.3" cy="459.7" r="32"/><text class="no-t" data-layout-allow-occlusion x="1487.3" y="460.7">1</text></g>
-            <g id="c-no-2" class="no"><circle class="no-c" cx="1392.8" cy="750.3" r="32"/><text class="no-t" data-layout-allow-occlusion x="1392.8" y="751.3">2</text></g>
-            <g id="c-no-3" class="no"><circle class="no-c" cx="1087.2" cy="750.3" r="32"/><text class="no-t" data-layout-allow-occlusion x="1087.2" y="751.3">3</text></g>
-            <g id="c-no-4" class="no"><circle class="no-c" cx="992.7" cy="459.7" r="32"/><text class="no-t" data-layout-allow-occlusion x="992.7" y="460.7">4</text></g>
+            <g id="c-no-1" class="no"><circle class="no-c" cx="1556.3" cy="413.5" r="40"/><text class="no-t" data-layout-allow-occlusion x="1556.3" y="414.5">1</text></g>
+            <g id="c-no-2" class="no"><circle class="no-c" cx="1454.6" cy="726.5" r="40"/><text class="no-t" data-layout-allow-occlusion x="1454.6" y="727.5">2</text></g>
+            <g id="c-no-3" class="no"><circle class="no-c" cx="1125.4" cy="726.5" r="40"/><text class="no-t" data-layout-allow-occlusion x="1125.4" y="727.5">3</text></g>
+            <g id="c-no-4" class="no"><circle class="no-c" cx="1023.7" cy="413.5" r="40"/><text class="no-t" data-layout-allow-occlusion x="1023.7" y="414.5">4</text></g>
         </g>
       </svg>
 
       <!-- grupos da equipe (sem nomes individuais) -->
-      <div id="c-g-q" class="grupo">
+      <div id="c-g-q" class="grupo grupo-centro">
         <div id="c-g-q-nome" class="grupo-nome">Qualidade</div>
-        <div class="grupo-blocos"><div id="c-b-revisor" class="bloco "><svg class="glifo " viewBox="0 0 48 48" aria-hidden="true"><use href="#gl-revisor"/></svg></div></div>
+        <div class="grupo-blocos"><div id="c-b-revisor" class="bloco"><svg class="glifo" viewBox="0 0 48 48" aria-hidden="true"><use href="#gl-revisor"/></svg></div></div>
       </div>
       <div id="c-g-e" class="grupo">
         <div id="c-g-e-nome" class="grupo-nome">Estratégia</div>
-        <div class="grupo-blocos"><div id="c-b-pesquisador" class="bloco "><svg class="glifo " viewBox="0 0 48 48" aria-hidden="true"><use href="#gl-pesquisador"/></svg></div><div id="c-b-estrategista" class="bloco "><svg class="glifo " viewBox="0 0 48 48" aria-hidden="true"><use href="#gl-estrategista"/></svg></div></div>
+        <div class="grupo-blocos"><div id="c-b-pesquisador" class="bloco"><svg class="glifo" viewBox="0 0 48 48" aria-hidden="true"><use href="#gl-pesquisador"/></svg></div><div id="c-b-estrategista" class="bloco"><svg class="glifo" viewBox="0 0 48 48" aria-hidden="true"><use href="#gl-estrategista"/></svg></div></div>
       </div>
-      <div id="c-g-c" class="grupo grupo-dir">
+      <div id="c-g-c" class="grupo grupo-centro">
         <div id="c-g-c-nome" class="grupo-nome">Criação</div>
-        <div class="grupo-blocos"><div id="c-b-redator" class="bloco "><svg class="glifo " viewBox="0 0 48 48" aria-hidden="true"><use href="#gl-redator"/></svg></div><div id="c-b-diretor-arte" class="bloco "><svg class="glifo " viewBox="0 0 48 48" aria-hidden="true"><use href="#gl-diretor-arte"/></svg></div></div>
+        <div class="grupo-blocos"><div id="c-b-redator" class="bloco"><svg class="glifo" viewBox="0 0 48 48" aria-hidden="true"><use href="#gl-redator"/></svg></div><div id="c-b-diretor-arte" class="bloco"><svg class="glifo" viewBox="0 0 48 48" aria-hidden="true"><use href="#gl-diretor-arte"/></svg></div></div>
       </div>
-      <div id="c-g-p" class="grupo grupo-dir">
+      <div id="c-g-p" class="grupo grupo-centro">
         <div id="c-g-p-nome" class="grupo-nome">Produção</div>
-        <div class="grupo-blocos"><div id="c-b-designer" class="bloco "><svg class="glifo " viewBox="0 0 48 48" aria-hidden="true"><use href="#gl-designer"/></svg></div><div id="c-b-video" class="bloco "><svg class="glifo " viewBox="0 0 48 48" aria-hidden="true"><use href="#gl-motion"/></svg></div><div id="c-b-3d" class="bloco tracejado"><svg class="glifo " viewBox="0 0 48 48" aria-hidden="true"><use href="#gl-artista-3d"/></svg></div></div>
+        <div class="grupo-blocos"><div id="c-b-designer" class="bloco"><svg class="glifo" viewBox="0 0 48 48" aria-hidden="true"><use href="#gl-designer"/></svg></div><div id="c-b-video" class="bloco"><svg class="glifo" viewBox="0 0 48 48" aria-hidden="true"><use href="#gl-motion"/></svg></div><div id="c-b-3d" class="bloco tracejado"><svg class="glifo" viewBox="0 0 48 48" aria-hidden="true"><use href="#gl-artista-3d"/></svg></div></div>
       </div>
 
       <!-- diretor: o mesmo bloco dos agentes, maior; sempre com AGENTE DE IA -->
       <div id="c-diretor-anel"></div>
-      <div id="c-diretor"><svg class="glifo " viewBox="0 0 48 48" aria-hidden="true"><use href="#gl-diretor"/></svg></div>
+      <div id="c-diretor"><svg class="glifo" viewBox="0 0 48 48" aria-hidden="true"><use href="#gl-diretor"/></svg></div>
       <div id="c-diretor-rot">AGENTE DE IA</div>
 
       <!-- você: a única pessoa -->
-      <div id="c-voce"><svg class="glifo " viewBox="0 0 48 48" aria-hidden="true"><use href="#gl-voce"/></svg></div>
+      <div id="c-voce"><svg class="glifo" viewBox="0 0 48 48" aria-hidden="true"><use href="#gl-voce"/></svg></div>
       <div id="c-voce-rot"><div id="c-voce-nome">Você</div><div id="c-voce-cat">PESSOA</div></div>
-      <div id="c-selo"><svg class="glifo " viewBox="0 0 48 48" aria-hidden="true"><use href="#gl-aprovado"/></svg></div>
+      <div id="c-selo"><svg class="glifo" viewBox="0 0 48 48" aria-hidden="true"><use href="#gl-aprovado"/></svg></div>
 
-      <!-- o pedido -->
-      <div id="c-balao">Quero um post<br>de boas-vindas.<svg id="c-balao-cauda" viewBox="0 0 24 28" aria-hidden="true"><path d="M0 0 L24 10 L0 28 Z" fill="#f4f7fc"/></svg></div>
-      <div id="c-exemplo">EXEMPLO ILUSTRATIVO</div>
+      <!-- o pedido (roteiro v03) + selo de exemplo dentro do balão -->
+      <div id="c-balao"><div id="c-balao-txt">Quero um carrossel do<br>Movix Track no Instagram.<br>Até sexta.</div><div id="c-exemplo">EXEMPLO ILUSTRATIVO</div><svg id="c-balao-cauda" viewBox="0 0 26 30" aria-hidden="true"><path d="M0 0 L26 11 L0 30 Z" fill="#f4f7fc"/></svg></div>
       <div id="c-pq-1" class="pilula"><i></i><b></b></div>
       <div id="c-pq-2" class="pilula"><i></i><b></b></div>
       <div id="c-pr-1" class="pilula resposta"><i></i><b></b></div>
       <div id="c-pr-2" class="pilula resposta"><i></i><b></b></div>
 
-      <!-- etapa 3: texto e visual ao mesmo tempo -->
+      <!-- fase 3: texto e visual ao mesmo tempo -->
       <div id="c-texto" class="peca-g">
-        <div class="t" style="top:22px;width:125px"></div>
-        <div class="l" style="top:58px;width:164px"></div>
-        <div class="l" style="top:80px;width:150px"></div>
-        <div class="l" style="top:102px;width:164px"></div>
-        <div class="l" style="top:124px;width:125px"></div>
-        <div class="l" style="top:146px;width:156px"></div>
-        <div class="l" style="top:168px;width:100px"></div>
+        <div class="t" style="top:25px;width:140px"></div>
+        <div class="l" style="top:65px;width:184px"></div>
+        <div class="l" style="top:90px;width:168px"></div>
+        <div class="l" style="top:114px;width:184px"></div>
+        <div class="l" style="top:139px;width:140px"></div>
+        <div class="l" style="top:164px;width:175px"></div>
+        <div class="l" style="top:188px;width:112px"></div>
       </div>
       <div id="c-visual" class="peca-g">
         <div id="c-visual-img"><svg viewBox="0 0 208 150" aria-hidden="true"><circle cx="150" cy="44" r="16" fill="#4a7ff3"/><path d="M0 150 L62 72 L104 116 L132 90 L208 150 Z" fill="#d1d8e5"/></svg></div>
-        <div class="t" style="top:158px;width:133px"></div>
-        <div class="l" style="top:188px;width:164px"></div>
-        <div class="l" style="top:210px;width:116px"></div>
+        <div class="t" style="top:177px;width:149px"></div>
+        <div class="l" style="top:211px;width:184px"></div>
+        <div class="l" style="top:235px;width:130px"></div>
       </div>
       <div id="c-texto-rot" class="peca-rot">Texto</div>
       <div id="c-visual-rot" class="peca-rot">Visual</div>
 
       <!-- revisão -->
-      <svg id="c-cantos" viewBox="0 0 120 140" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 30V10a6 6 0 0 1 6-6h20M90 4h20a6 6 0 0 1 6 6v20M116 110v20a6 6 0 0 1-6 6H90M30 136H10a6 6 0 0 1-6-6v-20"/></g></svg>
-      <div id="c-volta"><svg class="glifo " viewBox="0 0 48 48" aria-hidden="true"><use href="#gl-volta"/></svg></div>
+      <svg id="c-cantos" viewBox="0 0 132 156" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 34V11a7 7 0 0 1 7-7h23M98 4h23a7 7 0 0 1 7 7v23M128 122v23a7 7 0 0 1-7 7H98M34 152H11a7 7 0 0 1-7-7v-23"/></g></svg>
+      <div id="c-volta"><svg class="glifo" viewBox="0 0 48 48" aria-hidden="true"><use href="#gl-volta"/></svg></div>
       <div id="c-publicar">Publicar</div>
 
       <!-- o cartão viaja pelo anel (posição = x/y do GSAP no espaço do mundo) -->
       <div id="c-cartao">
-        <div id="c-ct-0" class="camada"><div class="l" style="top:30px;width:52px"></div><div class="l" style="top:44px;width:40px"></div></div>
-        <div id="c-ct-1" class="camada"><div class="t" style="top:14px;width:44px"></div></div>
-        <div id="c-ct-2" class="camada"><div class="p" style="top:60px"></div><div class="l" style="top:60px;left:20px;width:40px"></div><div class="p" style="top:70px"></div><div class="l" style="top:70px;left:20px;width:34px"></div></div>
-        <div id="c-ct-3" class="camada" style="background:#f4f7fc;border-radius:10px"><div class="img"></div><div class="t" style="top:60px;width:44px"></div><div class="l" style="top:74px;width:52px"></div></div>
+        <div id="c-ct-0" class="camada"><div class="l" style="top:40px;width:69px"></div><div class="l" style="top:59px;width:53px"></div></div>
+        <div id="c-ct-1" class="camada"><div class="t" style="top:19px;width:59px"></div></div>
+        <div id="c-ct-2" class="camada"><div class="p" style="top:80px"></div><div class="l" style="top:80px;left:27px;width:53px"></div><div class="p" style="top:93px"></div><div class="l" style="top:93px;left:27px;width:45px"></div></div>
+        <div id="c-ct-3" class="camada" style="background:#f4f7fc;border-radius:16px"><div class="img"></div><div class="t" style="top:80px;width:59px"></div><div class="l" style="top:99px;width:69px"></div></div>
         <div id="c-cartao-check"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5" fill="none" stroke="#f4f7fc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
       </div>
     </div>
@@ -276,17 +279,17 @@
       <div id="c-pergunta"><span class="w">Do</span> <span class="w">pedido</span><br><span class="w">à</span> <span class="w">peça</span> <span class="w">pronta,</span><br><span class="w">o</span> <span class="w">que</span> <span class="w">acontece?</span></div>
       <div id="c-sobre">Estúdio criativo da Movix</div>
     </div>
-    <div id="c-t-diretor" class="cartela clip" data-start="8.6" data-duration="3.0" data-track-index="1">
+    <div id="c-t-diretor" class="cartela clip" data-start="9.4" data-duration="3.0" data-track-index="1">
       <div><span class="w">Um</span> <span class="w">diretor</span> <span class="w">de</span> <span class="w">IA</span><br><span class="w">recebe</span> <span class="w">o</span> <span class="w">pedido</span></div>
     </div>
-    <div id="c-t-pergunta" class="cartela clip" data-start="11.7" data-duration="2.3" data-track-index="1">
+    <div id="c-t-pergunta" class="cartela clip" data-start="12.5" data-duration="2.3" data-track-index="1">
       <div><span class="w">e</span> <span class="w">pergunta</span><br><span class="w">o</span> <span class="w">que</span> <span class="w">falta.</span></div>
     </div>
-    <div id="c-t-escolhe" class="cartela clip" data-start="14.4" data-duration="3.15" data-track-index="1">
+    <div id="c-t-escolhe" class="cartela clip" data-start="15.15" data-duration="2.4" data-track-index="1">
       <div><span class="w">Ele</span> <span class="w">escolhe</span><br><span class="w">quem</span> <span class="w">participa.</span></div>
     </div>
     <div id="c-t-especialistas" class="cartela clip" data-start="17.8" data-duration="4.05" data-track-index="1">
-      <div><span class="w">Especialistas</span> <span class="w">de</span> <span class="w">IA,</span><br><span class="w">cada</span> <span class="w">um</span> <span class="w">com</span><br><span class="w">uma</span> <span class="w">função.</span></div>
+      <div><span class="w">Especialistas</span><br><span class="w">de</span> <span class="w">IA,</span> <span class="w">cada</span> <span class="w">um</span><br><span class="w">com</span> <span class="w">uma</span> <span class="w">função.</span></div>
     </div>
     <div id="c-t-simultaneo" class="cartela clip" data-start="22.3" data-duration="3.6" data-track-index="1">
       <div><span class="w">Texto</span> <span class="w">e</span> <span class="w">visual,</span><br><span class="w">ao</span> <span class="w">mesmo</span> <span class="w">tempo.</span></div>
@@ -311,20 +314,28 @@
   <script>
     (function () {
       if (window.MotionPathPlugin) gsap.registerPlugin(MotionPathPlugin);
-      const q = (s) => document.querySelector(s);
       const tl = gsap.timeline({ paused: true });
 
-      // ---------- estados iniciais (estáticos, antes da timeline) ----------
+      // ---------- câmeras v03 (alvos do adendo, em coordenadas de tela) ----------
       const CAM = {
-        c1: { x: -353, y: 96.7, scale: 1.3333 }, // abertura: perto de você
-        c2: { x: -146, y: 35.5, scale: 1.15 }, // você + diretor
-        c3: { x: 0, y: 0, scale: 1 }, // o anel inteiro
-        c4: { x: -30, y: -45, scale: 1.06 }, // revisão
-        c5: { x: -126, y: 34, scale: 1.15 }, // a decisão é sua
+        c1: { x: -430, y: 226.7, scale: 1.3333 }, // abertura: pessoa com 160 px em (1290, 520)
+        c2: { x: 96.5, y: -3, scale: 1.15 }, // você (1580, 250) + diretor (1580, 572)
+        c3: { x: 0, y: 0, scale: 1 }, // o anel inteiro (também a revisão: ver nota C4 no storyboard)
+        c5: { x: -33.5, y: 47, scale: 1.15 }, // a decisão: pessoa em (1450, 300)
       };
+      // ---------- pontos do cartão no mundo ----------
+      const N1 = "1556.3,413.5", N2 = "1454.6,726.5", N3 = "1125.4,726.5", N4 = "1023.7,413.5";
+      const ARCO = "A280,280 0 0 1 ";
+      const DOCK = { x: 1130, y: 320 }; // ao lado do diretor (cena 2)
+      const PARK1 = "1678.2,373.9"; // estaciona por fora do anel, 24 px do nó 1
+      const PARK2 = "1454.6,850.5"; // abaixo do nó 2, por fora
+      const ESTACAO = "874,504"; // revisão: abaixo do bloco de Qualidade
+      const PARADA = "960,752"; // ponta do cartão na alça, junto de Criação
+      const FIM = "1152,220"; // ao lado da pessoa
+
       gsap.set("#c-mundo", { transformOrigin: "0 0", ...CAM.c1 });
-      gsap.set("#c-cartao", { x: 1240, y: 396 });
-      gsap.set(".pilula", { x: 1120, y: 475 });
+      gsap.set("#c-cartao", DOCK);
+      gsap.set(".pilula", { x: 1450, y: 470 });
       gsap.set("#c-ct-0", { opacity: 1 });
 
       // ---------- auxiliares ----------
@@ -365,90 +376,91 @@
       sai("#c-sobre", 4.72);
       camera(CAM.c2, 4.6, 1.2);
 
-      // =========================== CENA 2 · O pedido chega ao diretor (5–14) ===========================
+      // =========================== CENA 2 · O pedido chega ao diretor (5–14,8) ===========================
+      // v03: balão de 10 palavras + selo dentro, em tela 5,2–9,3 s (≥ 4,1 s); cartelas seguintes +0,8 s
       tl.fromTo("#c-hud-1", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.7, ease: "expo.out", immediateRender: false }, 5.2);
       // o balão sai da pessoa
-      tl.fromTo("#c-balao", { opacity: 0, x: 140, y: 40, scale: 0.35, transformOrigin: "100% 30%" }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.8, ease: "expo.out", immediateRender: false }, 5.3);
-      entraLinha("#c-exemplo", 5.65, 0.25);
-      sai("#c-exemplo", 8.3, 0.2);
+      tl.fromTo("#c-balao", { opacity: 0, x: 140, y: 30, scale: 0.35, transformOrigin: "100% 14%" }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.8, ease: "expo.out", immediateRender: false }, 5.2);
+      entraLinha("#c-exemplo", 5.5, 0.3);
       // levar junto: o balão viaja até o diretor e vira o cartão
-      tl.to("#c-balao", { x: 325, y: 140, scale: 0.1674, transformOrigin: "50% 50%", duration: 0.85, ease: "power2.inOut" }, 8.45);
-      tl.to("#c-balao", { filter: "blur(6px)", duration: 0.42, ease: "power1.in" }, 8.45);
-      tl.to("#c-balao", { filter: "blur(0px)", duration: 0.43, ease: "power1.out" }, 8.87);
-      tl.to("#c-balao", { opacity: 0, duration: 0.15, ease: "power1.in" }, 9.15);
-      tl.fromTo("#c-cartao", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out", immediateRender: false }, 9.12);
+      tl.to("#c-balao", { x: 233, y: -4.5, scale: 0.15, transformOrigin: "50% 50%", duration: 0.85, ease: "power2.inOut" }, 9.3);
+      tl.to("#c-balao", { filter: "blur(6px)", duration: 0.42, ease: "power1.in" }, 9.3);
+      tl.to("#c-balao", { filter: "blur(0px)", duration: 0.43, ease: "power1.out" }, 9.72);
+      tl.to("#c-balao", { opacity: 0, duration: 0.15, ease: "power1.in" }, 10.0);
+      tl.fromTo("#c-cartao", { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out", immediateRender: false }, 9.97);
       // o diretor (agente de IA) entra
-      tl.fromTo("#c-brilho", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 1.0, ease: "power2.inOut", immediateRender: false }, 8.5);
-      tl.fromTo("#c-diretor", { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1, duration: 0.7, ease: "expo.out", immediateRender: false }, 8.55);
-      tl.fromTo("#c-diretor-anel", { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 0.7, ease: "expo.out", immediateRender: false }, 8.75);
-      tl.fromTo("#c-diretor-rot", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.7, ease: "expo.out", immediateRender: false }, 8.6);
-      entraPalavras("#c-t-diretor", 8.6);
-      saiPalavras("#c-t-diretor", 11.4);
-      // e pergunta o que falta: perguntas sobem, respostas (de você) descem
-      entraPalavras("#c-t-pergunta", 11.7);
-      [["#c-pq-1", 11.9], ["#c-pq-2", 12.2]].forEach(([s, t]) => {
-        tl.set(s, { x: 1120, y: 475 }, t);
+      tl.fromTo("#c-brilho", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 1.0, ease: "power2.inOut", immediateRender: false }, 9.35);
+      tl.fromTo("#c-diretor", { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1, duration: 0.7, ease: "expo.out", immediateRender: false }, 9.4);
+      tl.fromTo("#c-diretor-anel", { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 0.7, ease: "expo.out", immediateRender: false }, 9.6);
+      tl.fromTo("#c-diretor-rot", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.7, ease: "expo.out", immediateRender: false }, 9.45);
+      entraPalavras("#c-t-diretor", 9.4);
+      saiPalavras("#c-t-diretor", 12.2);
+      // e pergunta o que falta: perguntas sobem do diretor até você, respostas descem
+      entraPalavras("#c-t-pergunta", 12.5);
+      [["#c-pq-1", 12.7], ["#c-pq-2", 13.0]].forEach(([s, t]) => {
+        tl.set(s, { x: 1450, y: 470 }, t);
         tl.to(s, { opacity: 1, duration: 0.15 }, t);
-        tl.to(s, { x: 1150, y: 345, duration: 0.6, ease: "power2.inOut" }, t);
+        tl.to(s, { x: 1450, y: 262, duration: 0.6, ease: "power2.inOut" }, t);
         tl.to(s, { opacity: 0, duration: 0.15 }, t + 0.5);
       });
-      [["#c-pr-1", 12.9], ["#c-pr-2", 13.2]].forEach(([s, t]) => {
-        tl.set(s, { x: 1150, y: 345 }, t);
+      [["#c-pr-1", 13.7], ["#c-pr-2", 14.0]].forEach(([s, t]) => {
+        tl.set(s, { x: 1450, y: 262 }, t);
         tl.to(s, { opacity: 1, duration: 0.15 }, t);
-        tl.to(s, { x: 1120, y: 475, duration: 0.6, ease: "power2.inOut" }, t);
+        tl.to(s, { x: 1450, y: 470, duration: 0.6, ease: "power2.inOut" }, t);
         tl.to(s, { opacity: 0, duration: 0.15 }, t + 0.5);
       });
-      saiPalavras("#c-t-pergunta", 13.78);
+      saiPalavras("#c-t-pergunta", 14.58);
 
-      // =========================== CENA 3 · A equipe entra em cena (14–26) ===========================
-      camera(CAM.c3, 14.0, 1.2);
+      // =========================== CENA 3 · A equipe entra em cena (14,7–26) ===========================
+      // v03: começo da cena 0,8 s mais curto (o tempo foi para o balão); de 17,35 s em diante, igual à v02
+      camera(CAM.c3, 14.7, 1.2);
       // o objeto vira o mundo: o anel nasce do diretor, a partir do topo
-      desenha("#c-seg-1", 14.25, 0.5);
-      desenha("#c-seg-2", 14.7, 0.5);
-      desenha("#c-seg-3", 15.15, 0.5);
-      desenha("#c-seg-4", 15.6, 0.5);
-      desenha("#c-seg-5", 16.05, 0.5);
+      desenha("#c-seg-1", 14.95, 0.42);
+      desenha("#c-seg-2", 15.35, 0.42);
+      desenha("#c-seg-3", 15.75, 0.42);
+      desenha("#c-seg-4", 16.15, 0.42);
+      desenha("#c-seg-5", 16.55, 0.42);
       [1, 2, 3, 4].forEach((n, i) => {
-        tl.fromTo("#c-no-" + n, { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.5, ease: "expo.out", immediateRender: false }, 14.65 + i * 0.45);
+        tl.fromTo("#c-no-" + n, { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.45, ease: "expo.out", immediateRender: false }, 15.3 + i * 0.4);
       });
       [1, 2, 3, 4, 5].forEach((n, i) => {
-        tl.fromTo("#c-chev-" + n, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out", immediateRender: false }, 14.6 + i * 0.45);
+        tl.fromTo("#c-chev-" + n, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out", immediateRender: false }, 15.1 + i * 0.4);
       });
-      entraPalavras("#c-t-escolhe", 14.4);
-      // o cartão vai para a etapa 1
-      tl.to("#c-cartao", { x: 1487.3, y: 459.7, duration: 1.0, ease: "power2.inOut" }, 14.45);
-      tl.to("#c-ct-1", { opacity: 1, duration: 0.3, ease: "power1.out" }, 15.45);
-      preencheNo(1, 15.35);
+      entraPalavras("#c-t-escolhe", 15.15);
+      // o cartão vai para a fase 1 (estaciona por fora do anel)
+      tl.to("#c-cartao", { motionPath: { path: "M1130,320 L" + PARK1 }, duration: 0.9, ease: "power2.inOut" }, 15.2);
+      tl.to("#c-ct-1", { opacity: 1, duration: 0.3, ease: "power1.out" }, 16.1);
+      preencheNo(1, 16.0);
       // os grupos aparecem (apagados) e o diretor escolhe quem participa
-      [["e", 15.55], ["c", 15.7], ["p", 15.85], ["q", 16.0]].forEach(([g, t]) => {
-        tl.fromTo("#c-g-" + g + "-nome", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out", immediateRender: false }, t);
-        tl.fromTo("#c-g-" + g + " .bloco", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.6, stagger: 0.07, ease: "expo.out", immediateRender: false }, t);
+      [["e", 16.0], ["c", 16.12], ["p", 16.24], ["q", 16.36]].forEach(([g, t]) => {
+        tl.fromTo("#c-g-" + g + "-nome", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.55, ease: "expo.out", immediateRender: false }, t);
+        tl.fromTo("#c-g-" + g + " .bloco", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.55, stagger: 0.07, ease: "expo.out", immediateRender: false }, t);
       });
-      desenha("#c-mt-raio-e", 16.4, 0.5);
-      desenha("#c-mt-raio-c", 16.6, 0.5);
-      desenha("#c-mt-raio-p", 17.05, 0.4);
-      acendeGrupo("e", 16.8);
-      acendeGrupo("c", 17.0);
-      acendeGrupo("p", 17.2);
+      desenha("#c-mt-raio-e", 16.5, 0.45);
+      desenha("#c-mt-raio-c", 16.65, 0.45);
+      desenha("#c-mt-raio-p", 17.0, 0.35);
+      acendeGrupo("e", 16.85);
+      acendeGrupo("c", 17.05);
+      acendeGrupo("p", 17.25);
       saiPalavras("#c-t-escolhe", 17.35);
       entraPalavras("#c-t-especialistas", 17.85);
       // fase 2 · Planejar
       hud(1, 2, 19.0);
-      viagem("M1487.3,459.7 A260,260 0 0 1 1392.8,750.3", 19.0, 1.6);
-      desenha("#c-prog-2", 19.25, 1.1);
-      tl.to("#c-chev-2", { stroke: "#4a7ff3", duration: 0.3 }, 19.8);
-      preencheNo(2, 20.5);
+      viagem("M" + PARK1 + " L" + N1 + " " + ARCO + N2 + " L" + PARK2, 19.0, 1.6);
+      desenha("#c-prog-2", 19.25, 1.0);
+      tl.to("#c-chev-2", { stroke: "#4a7ff3", duration: 0.3 }, 19.7);
+      preencheNo(2, 20.1);
       tl.to("#c-ct-2", { opacity: 1, duration: 0.35, ease: "power1.out" }, 20.6);
       saiPalavras("#c-t-especialistas", 21.62);
       // fase 3 · Criar (texto e visual ao mesmo tempo)
       hud(2, 3, 22.0);
-      viagem("M1392.8,750.3 A260,260 0 0 1 1087.2,750.3", 22.0, 1.2);
-      desenha("#c-prog-3", 22.2, 0.8);
-      tl.to("#c-chev-3", { stroke: "#4a7ff3", duration: 0.3 }, 22.55);
+      viagem("M" + PARK2 + " L" + N2 + " " + ARCO + N3, 22.0, 1.2);
+      desenha("#c-prog-3", 22.25, 0.8);
+      tl.to("#c-chev-3", { stroke: "#4a7ff3", duration: 0.3 }, 22.6);
       preencheNo(3, 23.1);
       tl.to("#c-cartao", { opacity: 0, duration: 0.15, ease: "power1.in" }, 23.2);
-      [["#c-texto", 292], ["#c-visual", 524]].forEach(([s, cx]) => {
-        tl.fromTo(s, { opacity: 0, x: 1087.2 - cx, y: 750.3 - 655, scale: 0.3 }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.75, ease: "power2.inOut", immediateRender: false }, 23.2);
+      [["#c-texto", 208], ["#c-visual", 464]].forEach(([s, cx]) => {
+        tl.fromTo(s, { opacity: 0, x: 1125.4 - cx, y: 726.5 - 536, scale: 0.3 }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.75, ease: "power2.inOut", immediateRender: false }, 23.2);
         tl.fromTo(s, { filter: "blur(0px)" }, { filter: "blur(6px)", duration: 0.37, ease: "power1.in", immediateRender: false }, 23.2);
         tl.to(s, { filter: "blur(0px)", duration: 0.38, ease: "power1.out" }, 23.57);
       });
@@ -465,8 +477,8 @@
       tl.fromTo("#c-visual .l", { scaleX: 0 }, { scaleX: 1, duration: 0.45, stagger: 0.17, ease: "expo.out", immediateRender: false }, 24.95);
       tl.to(["#c-texto-rot", "#c-visual-rot"], { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 25.3);
       // juntam-se em uma peça e voltam ao anel
-      [["#c-texto", 292], ["#c-visual", 524]].forEach(([s, cx]) => {
-        tl.to(s, { x: 1087.2 - cx, y: 750.3 - 655, scale: 0.3, duration: 0.65, ease: "power2.inOut" }, 25.4);
+      [["#c-texto", 208], ["#c-visual", 464]].forEach(([s, cx]) => {
+        tl.to(s, { x: 1125.4 - cx, y: 726.5 - 536, scale: 0.3, duration: 0.65, ease: "power2.inOut" }, 25.4);
         tl.to(s, { opacity: 0, duration: 0.15, ease: "power1.in" }, 25.9);
       });
       destaque("#c-b-redator", 25.5, false);
@@ -479,39 +491,40 @@
       hud(3, 4, 26.0);
       desenha("#c-mt-raio-q", 26.0, 0.5);
       acendeGrupo("q", 26.4);
-      camera(CAM.c4, 26.0, 1.2);
-      viagem("M1087.2,750.3 A260,260 0 0 1 992.7,459.7", 26.15, 1.4);
-      desenha("#c-prog-4", 26.35, 1.0);
-      tl.to("#c-chev-4", { stroke: "#4a7ff3", duration: 0.3 }, 26.8);
-      preencheNo(4, 27.45);
+      // o cartão percorre o trecho 3→4 e sai do anel até a estação do revisor (abaixo de Qualidade)
+      viagem("M" + N3 + " " + ARCO + N4 + " L" + ESTACAO, 26.15, 1.4);
+      desenha("#c-prog-4", 26.35, 0.75);
+      tl.to("#c-chev-4", { stroke: "#4a7ff3", duration: 0.3 }, 26.65);
+      preencheNo(4, 27.0);
       entraPalavras("#c-t-revisor", 26.6);
       tl.fromTo("#c-cantos", { opacity: 0, scale: 1.35, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.6, ease: "expo.out", immediateRender: false }, 27.6);
       saiPalavras("#c-t-revisor", 29.15);
-      // se precisar, quem fez corrige: alça de volta até a criação e retorno
+      // se precisar, quem fez corrige: alça de volta até a Criação e retorno
       desenha("#c-mt-loop", 29.4, 0.6);
       tl.fromTo("#c-volta", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.5, ease: "expo.out", immediateRender: false }, 29.8);
       entraPalavras("#c-t-corrige", 29.6);
       tl.to("#c-cantos", { opacity: 0, scale: 1.2, duration: 0.3, ease: "power3.in" }, 29.8);
-      viagem("M992.7,459.7 C880,500 860,690 950,760", 29.85, 1.0);
+      const ALCA = "M" + ESTACAO + " L874,592 C874,662 905,720 " + PARADA;
+      viagem(ALCA, 29.85, 1.0);
       destaque("#c-b-redator", 30.65, true);
       destaque("#c-b-diretor-arte", 30.65, true);
       destaque("#c-b-redator", 31.2, false);
       destaque("#c-b-diretor-arte", 31.2, false);
-      viagem("M992.7,459.7 C880,500 860,690 950,760", 31.05, 1.0, { motionPath: { path: "M992.7,459.7 C880,500 860,690 950,760", start: 1, end: 0 } });
+      viagem(ALCA, 31.05, 1.0, { motionPath: { path: ALCA, start: 1, end: 0 } });
       tl.to("#c-cantos", { opacity: 1, scale: 1, duration: 0.5, ease: "expo.out" }, 32.0);
       tl.fromTo("#c-cartao-check", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out", immediateRender: false }, 32.35);
       saiPalavras("#c-t-corrige", 32.7);
 
-      // =========================== CENA 5 · A decisão é sua (33–41) ===========================
+      // =========================== CENA 5 · A decisão é sua (33–42,45) ===========================
       tl.to("#c-hud-4", { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power3.in" }, 33.0);
       tl.to(["#c-cantos", "#c-volta", "#c-loop"], { opacity: 0, duration: 0.35, ease: "power3.in" }, 33.0);
       // todo o resto recua; só a pessoa fica em destaque
       tl.to([".grupo-nome", "#c-diretor-rot", ".bloco"], { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 33.0);
       tl.to(["#c-diretor", "#c-diretor-anel", "#c-brilho", "#c-raios", "#c-nos", "#c-seg-2", "#c-seg-3", "#c-seg-4", "#c-prog-2", "#c-prog-3", "#c-prog-4", "#c-chev-2", "#c-chev-3", "#c-chev-4"], { opacity: 0.28, duration: 0.6, ease: "power2.inOut" }, 33.0);
       camera(CAM.c5, 33.0, 1.4);
-      viagem("M992.7,459.7 A260,260 0 0 1 1151.1,295.7 L1090,226", 33.05, 1.5);
+      viagem("M" + ESTACAO + " L" + N4 + " " + ARCO + "1176.1,244.2 L" + FIM, 33.05, 1.5);
       tl.to("#c-cartao", { scale: 1.3, duration: 0.55, ease: "power2.inOut" }, 34.0);
-      desenha("#c-prog-5", 33.2, 0.9);
+      desenha("#c-prog-5", 33.45, 0.75);
       // inundação de cor: o último trecho vira teal quando o cartão chega a você
       tl.to(["#c-seg-5", "#c-prog-5", "#c-chev-5"], { stroke: "#2dd4bf", duration: 0.4, ease: "power2.inOut" }, 34.15);
       entraLinha("#c-t-pessoa > div", 33.4, 0.2);
