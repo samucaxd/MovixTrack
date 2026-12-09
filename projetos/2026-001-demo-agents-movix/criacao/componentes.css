@@ -1,0 +1,108 @@
+/* =====================================================================
+   componentes.css — 2026-001-demo-agents-movix · v04 (2026-12-09)
+   Implementação de referência do sistema de componentes compartilhado
+   (art-direction.md §15). Dono: art-director. Usado pelos comps em
+   criacao/comps-vertical-v02/ e criacao/comps-carrossel-v04/; a produção
+   (design e motion) pode linkar este arquivo ou copiar as regras.
+   Tamanhos por formato: tokens --v2-* / --h4-* / --c4-* em tokens.css.
+   Posições: inline (style) no HTML de cada quadro.
+   Status: RECOMENDAÇÃO (não aprovada).
+   ===================================================================== */
+@import url("tokens.css");
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; background: var(--fundo-cena); color: var(--cor-texto);
+  font-family: var(--fonte-texto); -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision; font-kerning: normal; }
+.quadro { position: relative; overflow: hidden; background: var(--fundo-cena); }
+.abs { position: absolute; }
+
+/* ---------- Glifo: traço de 4 px RENDERIZADO em qualquer tamanho ---------- */
+.glifo { display: block; flex: none; overflow: visible; }
+.glifo * { vector-effect: non-scaling-stroke; }
+.glifo [data-traco] { stroke-width: var(--traco-glifo-render); }
+
+/* ---------- Linhas (conector, trilho, laço) ---------- */
+svg.linhas { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
+svg.linhas path, svg.linhas line { fill: none; stroke-width: var(--traco-linha); stroke-linecap: round; stroke-linejoin: round; }
+.l-ativa { stroke: var(--cor-linha); }
+.l-inativa { stroke: var(--cor-inativo); }
+.l-voce { stroke: var(--cor-voce); }
+.l-tracejada { stroke-dasharray: var(--tracejado); }
+
+/* ---------- Texto de cena ---------- */
+.cartela { position: absolute; margin: 0; text-align: center; text-wrap: balance;
+  font: 600 var(--escala-v2-cartela)/1.06 var(--fonte-display); letter-spacing: -0.025em; color: var(--cor-texto); }
+.cartela.destaque { font-size: var(--escala-v2-destaque); line-height: 1.02; letter-spacing: -0.03em; }
+.cor-voce { color: var(--cor-voce); }
+
+/* ---------- Rótulo: sempre ABAIXO do objeto, centrado, Inter 600 ---------- */
+.rotulo { position: absolute; display: flex; flex-direction: column; align-items: center; text-align: center;
+  transform: translateX(-50%); white-space: nowrap; }
+.rotulo .r { font: 600 var(--r-tam, 44px)/1.1 var(--fonte-texto); color: var(--cor-texto); }
+.rotulo .r .cat { font-weight: 400; color: var(--cor-texto-2); }          /* "· agente de IA" */
+.rotulo .s { font: 400 var(--s-tam, 36px)/1.2 var(--fonte-texto); color: var(--cor-texto-2); margin-top: 4px; }
+.rotulo.voce .r { color: var(--cor-voce); }
+.rotulo.inativo .r, .rotulo.inativo .s { color: var(--cor-inativo); }
+
+/* ---------- Bloco de agente (SVG: borda, preenchimento e glifo) ---------- */
+.bloco { position: absolute; display: block; overflow: visible; }
+
+/* ---------- Peça (papel) — a mesma peça do começo ao fim ---------- */
+.peca { position: absolute; background: var(--cor-papel); display: flex; flex-direction: column; }
+.peca .titulo { background: var(--cor-papel-texto); flex: none; position: relative; }
+.peca .img { background: var(--cor-papel-linha); flex: 1 1 auto; }
+.peca .ln { background: var(--cor-papel-linha); flex: none; }
+.peca .marca-ajustar { position: absolute; overflow: visible; }
+
+/* ---------- Balão do pedido e mini-balão ---------- */
+.balao { position: absolute; background: var(--cor-papel); color: var(--cor-papel-texto);
+  display: flex; flex-direction: column; }
+.balao .txt { margin: 0; font: 500 var(--b-tam, 48px)/1.2 var(--fonte-texto); text-wrap: pretty; }
+.selo-exemplo { font: 500 var(--escala-v2-mono)/1.1 var(--fonte-mono); letter-spacing: var(--tracking-mono);
+  text-transform: uppercase; color: var(--cor-papel-texto-2); align-self: flex-end; white-space: nowrap; }
+.mini { position: absolute; display: flex; flex-direction: column; align-items: center; }
+.mini.do-diretor { background: var(--cor-superficie-sutil); border: var(--borda-bloco) solid var(--cor-linha); color: var(--cor-texto); }
+.mini.do-diretor .selo-exemplo { color: var(--cor-texto-3); align-self: center; }
+.mini.sua { background: var(--cor-papel); color: var(--cor-papel-texto); }
+.mini.sua .selo-exemplo { align-self: center; }
+.mini .txt { font: 600 var(--b-tam, 40px)/1.2 var(--fonte-texto); white-space: nowrap; }
+.cauda { position: absolute; overflow: visible; }
+
+/* ---------- Botão / pílula bloqueada ---------- */
+.botao { position: absolute; display: flex; align-items: center; justify-content: center; gap: 16px;
+  border-radius: 999px; border: var(--traco-linha) solid var(--cor-texto-2); color: var(--cor-texto);
+  font: 600 var(--bt-tam, 52px)/1 var(--fonte-texto); white-space: nowrap; }
+.botao.aprovar { border-color: var(--cor-voce); color: var(--cor-voce); }
+.botao.aprovar.tocado { background: var(--cor-voce); color: var(--cor-sobre-voce); }
+.botao.bloqueado { border-color: var(--cor-inativo); color: var(--cor-inativo); }
+.anel-toque { position: absolute; border-radius: 999px; border: var(--traco-linha) solid var(--cor-voce); }
+
+/* ---------- Selo "Revisado" (azul) e check de aprovação (teal) ---------- */
+.selo-revisado { position: absolute; display: flex; align-items: center; gap: 10px; border-radius: 999px;
+  background: var(--cor-selo-revisado); color: var(--cor-selo-revisado-texto);
+  font: 600 var(--sr-tam, 36px)/1 var(--fonte-texto); white-space: nowrap; }
+.check-aprovado { position: absolute; display: block; overflow: visible; }
+
+/* ---------- Checklist da revisão ---------- */
+.checklist { position: absolute; display: flex; flex-direction: column; gap: 16px; }
+.checklist .item { display: flex; align-items: flex-start; gap: 12px; }
+.checklist .item .t { font: 600 var(--ck-tam, 40px)/1.1 var(--fonte-texto); color: var(--cor-texto); white-space: nowrap; }
+.checklist .item .t small { display: block; font-size: var(--ck-sub, 36px); color: var(--cor-ajustar); margin-top: 2px; }
+
+/* ---------- Organograma compacto (só nomes) ---------- */
+.coluna { position: absolute; display: flex; flex-direction: column; align-items: center; text-align: center; transform: translateX(-50%); }
+.coluna .grupo { font: 600 var(--g-tam, 44px)/1.1 var(--fonte-texto); color: var(--cor-texto-agente); white-space: nowrap; }
+.coluna .nome { font: 600 var(--n-tam, 40px)/1.1 var(--fonte-texto); color: var(--cor-texto); white-space: nowrap; }
+.coluna.inativo .grupo, .coluna.inativo .nome { color: var(--cor-inativo); }
+
+/* ---------- Indicador de 4 etapas ---------- */
+.indicador { position: absolute; }
+.indicador .et { position: absolute; transform: translateX(-50%); white-space: nowrap;
+  font: 600 var(--escala-v2-indicador)/1.2 var(--fonte-texto); }
+.et.feita { color: var(--cor-texto-2); }
+.et.atual { color: var(--cor-texto); }
+.et.futura { color: var(--cor-inativo); }
+
+/* ---------- Logo (arquivo oficial, sem filtro) ---------- */
+.logo { position: absolute; display: block; height: auto; }

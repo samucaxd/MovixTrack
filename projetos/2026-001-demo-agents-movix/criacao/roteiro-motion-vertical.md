@@ -4,220 +4,304 @@
 
 | Versão | Data | O que mudou | Origem |
 |---|---|---|---|
-| v01 | 2026-12-08 | Versão inicial: 6 cenas, 14 telas, 45,0 s, **104 palavras** (98 sem CTA). Mesmo texto do horizontal v03, com quebras de linha para coluna estreita e uma ideia por tela | Pedido do usuário (rodada v03); [ES] 2026-12-08 |
+| v01 | 2026-12-08 | Versão inicial: 6 cenas, 14 telas, 45,0 s, **104 palavras** (98 sem CTA). Mesmo texto do horizontal v03, com quebras de linha para coluna estreita e uma ideia por tela. **Texto integral preservado em `criacao/roteiro-motion-vertical-v01.md`.** | Pedido do usuário (rodada v03); [ES] 2026-12-08 |
+| v02 | 2026-12-09 | **Reescrito para as 12 telas** da crítica Impeccable ([CR] "Cenas do vertical v02"). Regra de leitura nova (0,5 s + 0,3 s/palavra + 1,5 s por objeto novo, medida com a frase completa). A cena da equipe passa a ser a **versão animada da lâmina 3**: o diretor distribui o trabalho a um grupo por vez, e os 8 especialistas aparecem com nome e função (texto da L3; só a função do Designer encurtada). Microcopy nova: perguntas ilustrativas, checklist da revisão, selo "Revisado", rótulo "Diretor · agente de IA", "aguardando você", indicador com os nomes das 4 etapas. **Saem:** sobretítulo da capa ("Estúdio criativo da Movix"), indicador numerado ("1 Entender"…), rótulo "Agente de IA" isolado, rótulo mono "PESSOA", Qualidade "apagada" na cena da equipe. As cartelas "Um revisor confere tudo." e "Se precisar, quem fez corrige." viram **uma** cartela na tela 7 (sai "tudo"). **Duração pela regra: 88,7 s** (o alvo de 50–56 s não fecha; ver "Duração"). **169 palavras** (163 sem CTA), mais as 4 do indicador. | Reprovação do v01 pelo usuário e pedido sobre a cena do diretor ([ES] 2026-12-09); [CR]; pedido do CD |
 
-> Projeto: `2026-001-demo-agents-movix` · Agente: copywriter · Skills: `redacao-publicitaria`, `short-form-video-script` (roteiro sem som, gancho e laço), `hook-writer` · Data: 2026-12-08 · Versão: **v01**
-> Formato: MP4 9:16, **1080×1920** · Duração-alvo: **~45 s** · **Sem áudio** (sem locução, sem trilha; trilha licenciada PENDENTE): todo o entendimento vem do texto na tela.
-> Validação prevista ([ES]): `linkedin-video-vertical` e `instagram-reels` (zona segura), compatível com Reels e TikTok.
-> Tom de voz: **PROVISÓRIO** (`marca/tom-de-voz.md`). Texto = **RECOMENDAÇÃO (voz não aprovada)**.
-> Fontes: [BR] `briefing/briefing.md` · [RS] `estrategia/research.md` · [ST] `estrategia/strategy.md` · [ES] `estado.md` · Horizontal: `criacao/roteiro-motion.md` (v03) · Carrossel e legendas: `criacao/copy.md` (v03)
+> Projeto: `2026-001-demo-agents-movix` · Agente: copywriter · Skills: `redacao-publicitaria`, `short-form-video-script` (roteiro sem som, gancho, retenção, laço) · Data: 2026-12-09 · Versão: **v02**
+> Formato: MP4 9:16, **1080×1920** · **Sem áudio** (trilha licenciada PENDENTE): todo o entendimento vem do texto na tela.
+> Tom de voz: **PROVISÓRIO** (`marca/tom-de-voz.md`). Todo o texto = **RECOMENDAÇÃO (voz não aprovada)**. A microcopy nova da v02 está marcada como tal.
+> Fontes: [BR] `briefing/briefing.md` · [RS] `estrategia/research.md` · [ST] `estrategia/strategy.md` · [ES] `estado.md` · [CR] `qualidade/critica-impeccable-2026-12-09.md` · [OC] skill `orquestracao-criativa` · [QA] skill `controle-de-qualidade` · Carrossel e legendas: `criacao/copy.md` (v04) · Horizontal: `criacao/roteiro-motion.md` (v04)
+
+## Duração: o alvo de 50–56 s não fecha com a regra nova
+
+Aplicando a regra nova a todas as telas, com folga zero, o vídeo dá **88,7 s**:
+
+- **Equipe (tela 5): 31,5 s.** Só os rótulos dos 8 especialistas somam 53 palavras (nomes + funções da L3), ≈ 16 s de leitura pura, mais a entrada de cada grupo e as duas cartelas.
+- **As outras 11 telas: 57,2 s.** Mesmo sem a equipe, o vídeo já passaria do teto de 56 s. O que mais pesa é o 1,5 s por objeto novo (Você, diretor, organograma, cartões, checklist, botões, cadeado = 10,5 s) e as entradas encadeadas ("uma novidade por vez").
+
+Cortes possíveis, do menos para o mais custoso (o CD decide; nenhum foi aplicado):
+
+| # | Corte | Ganho | O que se perde |
+|---|---|---:|---|
+| 1 | Uma cartela só na equipe: a 5a vira "Ele escolhe / especialistas de IA." (5 palavras) e a 5f sai | −3,4 s | Frase nova, não aprovada (junta "Ele escolhe quem participa." e "Especialistas de IA…"). "Cada um com uma função" fica só nos rótulos |
+| 2 | Tela 10 sem cartela: ficam só o botão "Publicar" com cadeado e "aguardando você" | −1,9 s | Sai a frase aprovada "Publicar? Só com sua autorização." (o sentido continua no botão) |
+| 3 | Tela 8 sem cartela: a peça sobe e o fio teal se desenha, sem texto | −2,6 s | Sai "A única pessoa nesta história é você.", mensagem-chave da estratégia ([ES], [ST]) |
+| 4 | Figura "Você", botões e cadeado tratados como convenção (sem o 1,5 s) | −4,5 s | Afrouxa a regra nova |
+| 5 | Equipe só com nome e grupo; as funções ficam no carrossel | −12,0 s | Contraria o pedido (versão motion da L3 com função) |
+| | **Todos juntos** | **−24,4 s → ~64 s** | Ainda acima de 56 s. Para 50–56 s seria preciso tirar telas inteiras (ex.: tela 4, perguntas, −5,1 s; tela 6, texto e visual, −5,8 s) |
+
+**Recomendação (RECOMENDAÇÃO, não aprovada):** manter as 12 telas pela regra (88,7 s). A queixa do usuário foi clareza, e a cena da equipe com funções é o que ele pediu. Se o CD precisar de um teto, aplicar primeiro o corte 1 e depois o 2 (≈ 83,4 s). Os cortes 3 a 5 não recomendo. O LinkedIn (canal principal, [ES]) aceita esse tamanho; os limites de duração de Reels e TikTok não estão no validador (`ferramentas/formatos.json`, `duracao_max_s: null`), então conferir antes de publicar lá (HIPÓTESE: cabem).
 
 ## Ideia do vídeo em uma linha
 
-A mesma do horizontal: um pedido entra, um diretor de IA organiza a equipe, a revisão filtra, e a peça volta para a única pessoa da história, que decide.
+Um pedido entra, um diretor de IA reparte o trabalho entre especialistas de IA, a revisão pega e manda corrigir, e a peça sobe de volta para a única pessoa da história, que decide.
 
-**Não é o horizontal reduzido.** A história é recontada para a tela em pé: **uma ideia por tela**, a frase acima ou abaixo do desenho, nunca ao lado.
+**Regra de direção ([CR]):** o pedido **desce** de você para a estação; a peça **sobe** de volta para você. Você fica no topo do palco o filme inteiro.
 
 ## Abertura (hook)
 
-Mantida a do horizontal, por consistência entre as peças: **"Do pedido à peça pronta, o que acontece?"** (variações A, B e C e justificativa em `criacao/roteiro-motion.md`).
+Mantida: **"Do pedido à peça pronta, o que acontece?"** (variações e justificativa em `criacao/roteiro-motion.md`). A pergunta e a figura "Você" estão completas no quadro 0, que também serve de capa.
 
-No vertical, o gancho precisa funcionar no primeiro quadro: a pergunta e a figura "Você" já aparecem no 1º segundo, sem logo nem vinheta antes. A pergunta abre a dúvida que o vídeo inteiro responde, e a resposta fecha na cena 6 ("A palavra final é sua."), sem prometer mais do que mostra.
+**Sai o sobretítulo "Estúdio criativo da Movix"** da capa: a faixa de texto (y 300–590) comporta 3 linhas de 104 px e mais nada, e a capa precisa ser lida em menos de 3 s, com uma coisa só. A marca entra na assinatura (logo) e o nome do estúdio fica na legenda do post. Se o CD quiser o nome no vídeo, o lugar é a tela 12, numa linha de 44 px acima do logo (+1,0 s).
 
-## Regras de leitura usadas
+## Regras de leitura (v02)
 
-- **Mesmas do horizontal:** no máximo 8 palavras por cartela; tempo mínimo de cada cartela = **0,5 s + 0,3 s por palavra**, nunca menos de 2 s; última imagem (logo) parada pelo menos 2 s; teto de ~3 palavras/s (aqui ≈ 2,3).
-- **Exceção do balão** (igual ao horizontal v03): o pedido de exemplo tem 10 palavras porque é uma mensagem, não uma frase do narrador; mínimo de 4,1 s contando o selo.
-- **Coluna estreita:** no máximo **~18–20 caracteres por linha** em corpo grande. As quebras abaixo respeitam isso (a maior linha de cartela tem 18). Quebrar sempre nos pontos indicados com `/`, que seguem a unidade de sentido; nunca deixar uma palavra sozinha por falta de espaço.
-- **Uma ideia por tela.** Quando a frase muda, a anterior sai antes de a nova entrar. Não empilhar duas cartelas.
-- **Onde fica o texto (sugestão de hierarquia; a posição final é do motion-director e do art-director):** indicador de fase no alto; cartela logo abaixo dele, acima do desenho; rótulos ("Você", "Agente de IA", grupos, "Texto"/"Visual") colados ao desenho. Nada de texto na faixa de baixo da tela, que a interface das redes cobre. Zona segura vertical do estúdio: x 120–888, y 288–1248 (`ferramentas/formatos.json`, `zona_segura_vertical`).
-- **Rótulos iguais ao horizontal:** Estratégia · Criação · Produção · Qualidade · "Agente de IA" (no diretor) · "Você" (na pessoa) · Texto · Visual · 1 Entender · 2 Planejar · 3 Criar · 4 Revisar.
-- Números: só os da ordem das fases (1 a 4). Nenhum número de nota, prazo, tempo ou volume ([ST]).
+- **Mínimo de cada tela = 0,5 s + 0,3 s por palavra + 1,5 s por objeto novo**, contado **a partir do momento em que a cartela está completa** na tela ([CR]). Elementos que entram depois da cartela (balões, checklist, selos) precisam do próprio mínimo antes da saída; isso está conferido tela a tela.
+- **Palavras contadas:** toda palavra nova que a tela pede para ler (cartela, balões, rótulos, itens, selos). Palavras que já foram lidas e continuam na tela ("Você", "Diretor · agente de IA", nomes dos grupos, indicador) não contam de novo. Palavra repetida dentro da mesma tela conta uma vez (ex.: "diretor" e "IA" na cartela e no rótulo da tela 3).
+- **Objetos novos (+1,5 s):** a primeira vez que aparece algo que precisa ser entendido além do texto: figura Você (1), diretor (3), organograma (5a), par de cartões Texto/Visual (6), checklist (7), botões de decisão (9), "Publicar" com cadeado (10). **Não contam:** balões (o texto é o conteúdo e já está nas palavras), cada especialista (o tipo "bloco de agente" já foi entendido no diretor; o rótulo é lido pelas palavras), a peça (é o balão e os cartões transformados), o check, os selos e o logo (o logo segue a regra de parada final ≥ 2 s).
+- **Indicador de etapas** fica fora da conta: entra na tela 3 e fica até a tela 10 (~73 s na tela), sempre na mesma posição.
+- **Cartelas centradas** no eixo x 540, `text-wrap: balance`: até **~20 caracteres por linha a 88 px**, até **~17 a 104 px**, no máximo 3 linhas. Quebras indicadas com `/`, na unidade de sentido.
+- **Rótulos da equipe:** nome em Inter 600 (escala da [CR]: 44 px) e função em **34 px**, até **2 linhas de ~18 caracteres**.
+- **Uma novidade por vez:** primeiro o objeto chega, depois o rótulo, depois a cartela. Saídas de ≤ 0,35 s não entram na conta.
+- **Números na tela:** nenhum. Sem nota, sem rodadas, sem prazo além do "Até sexta." do exemplo ([ST]). O "3D" de "Artista 3D" é nome de função.
+- **Cartelas:** até 8 palavras. O balão do pedido (10) continua como exceção registrada (é uma mensagem de exemplo).
 
-## Roteiro cena a cena
+## As 12 telas
 
-Tempos indicativos; o ajuste fino é do motion-director, desde que respeite os mínimos de leitura. `/` = quebra de linha sugerida.
+`/` = quebra de linha. Tempos em segundos. "Completa" = momento em que o último texto da tela termina de entrar. "Em tela" = de "completa" até o início da saída. Folga zero em todas as telas: o motion-director pode somar até +0,3 s por tela se o teste de leitura pedir.
 
-| Cena | Tempo | Tela | Texto na tela (com quebras) | Palavras | Ação / ideia visual (alto nível) |
+| Tela | Entra → sai | Texto na tela | Palavras | Objeto novo | Mínimo | Em tela | Ação (alto nível) |
+|---|---|---|---:|---|---:|---:|---|
+| **1 · Capa** (quadro 0) | 0,0 → 4,7 (completa 0,0; saída 4,7–5,0) | **Cartela 104 px:** Do pedido / à peça pronta, / o que acontece?<br>**Rótulo:** Você | 8 + 1 = **9** | Você (160) | 4,7 | 4,7 | Tudo pronto no quadro 0: pergunta na faixa de texto, Você (160) no topo do palco, trilho tracejado descendo até o diretor (bloco apagado, sem rótulo). |
+| **2 · O pedido** | 4,9 → 9,6 (completa 5,5) | **Balão (48 px):** "Quero um carrossel / do Movix Track / no Instagram. / Até sexta."<br>**Selo dentro do balão:** EXEMPLO ILUSTRATIVO | 10 + 2 = **12** | — | 4,1 | 4,1 | A pergunta sai; o balão de 680 px nasce de Você, cauda no eixo. É o objeto que vai viajar. |
+| **3 · O diretor recebe** | 9,6 → 15,9 (completa 11,5; saída 15,9–16,2) | **Rótulo (10,7–11,0):** Diretor · agente de IA<br>**Cartela (11,0–11,5):** Um diretor de IA / recebe o pedido<br>**Indicador (entra 9,6–10,1):** Entender · Planejar · Criar · Revisar, com **Entender** ativo | 7 + 1 = **8** (do rótulo, só "agente" é novo) | Diretor (240) | 4,4 | 4,4 | 9,6–10,4: conector sólido desce sobre o trilho; o balão encolhe, vira a peça e desce pela linha; Você passa a 112. 10,4–10,7: o diretor acende no contato. Depois rótulo, depois cartela. |
+| **4 · Perguntas** | 16,2 → 21,0 (cartela completa 16,6; saída 21,0–21,3) | **Cartela:** e pergunta / o que falta.<br>**Mini-balão do diretor, sobe (16,9–17,4):** Para qual público? + selo EXEMPLO ILUSTRATIVO<br>**Mini-balão seu, desce (18,0–18,5):** Quem tem carro. | 5 + 3 + 2 + 3 = **13** | — | 4,4 | 4,4 (pergunta 3,6 ≥ 2,0; resposta 2,5 ≥ 1,4) | Pergunta sobe do diretor até você pelo conector; resposta desce de você até o diretor. Os dois ficam até a saída. |
+| **5a · Equipe: estrutura** | 21,3 → 25,8 (completa 22,6) | **Cartela (22,2–22,6):** Ele escolhe / quem participa.<br>**Nomes dos 4 grupos (21,7–22,2), em cor neutra:** Estratégia · Criação · Produção · Qualidade<br>**Indicador:** Planejar | **4** (os nomes dos grupos contam quando cada grupo acende) | Organograma | 3,2 | 3,2 | O diretor (240 → 160) sobe para o topo da estação, logo abaixo de você. Quatro conectores descem até os grupos, como na L3. A cartela fica até 49,1. |
+| **5b · Estratégia** | 25,8 → 30,7 (completa 26,9) | **Estratégia** acende<br>Pesquisador / levanta os fatos<br>Estrategista / define mensagem, / público e canal | **11** | — | 3,8 | 3,8 | 25,8–26,4: uma fatia da peça (sem texto) sai do diretor e desce até Estratégia. O grupo acende; os dois especialistas entram com nome e função. |
+| **5c · Criação** | 30,7 → 37,1 (completa 31,8) | **Criação** acende<br>Redator / escreve títulos, / legendas e roteiros<br>Diretor de arte / define como / a peça vai parecer | **16** | — | 5,3 | 5,3 | Segunda fatia, para Criação. |
+| **5d · Produção** | 37,1 → 45,6 (completa 38,2) | **Produção** acende<br>Designer / monta posts / e carrosséis<br>Diretor de vídeo / faz vídeos / e animações *(inativo)*<br>Artista 3D / cria cenas em 3D, / quando a peça pede *(inativo)* | **23** | — | 7,4 | 7,4 | A fatia vai **só para o Designer**: o pedido é um carrossel. Diretor de vídeo e Artista 3D entram com nome e função em cor inativa sólida (≥ 3:1), sem fatia e sem acender. |
+| **5e · Qualidade** | 45,6 → 49,1 (completa 46,5) | **Qualidade** acende<br>Revisor / confere tudo / e dá nota | **7** | — | 2,6 | 2,6 | Última fatia. O organograma está completo. |
+| **5f · Equipe completa** | 49,1 → 52,8 (cartela completa 49,9) | **Cartela (troca):** Especialistas / de IA, cada um / com uma função. | **8** | — | 2,9 | 2,9 | Nada se mexe. Organograma completo parado de 46,5 a 52,8 (6,3 s). |
+| **6 · Texto e visual** | 52,8 → 58,6 (completa 54,2) | **Cartela:** Texto e visual, / ao mesmo tempo.<br>**Rótulos dos cartões:** Texto · Visual<br>**Indicador:** Criar | 6 + 2 = **8** | Par de cartões | 4,4 | 4,4 | Só os blocos da Criação ficam e crescem, ao mesmo tempo, até dois cartões de 320×400. |
+| **7 · Revisão e correção** | 58,6 → 67,1 (completa 60,3) | **Cartela:** Um revisor confere. / Se precisar, / quem fez corrige.<br>**Rótulo:** Revisor<br>**Checklist:** Marca ✓ · Formato ✓ · Texto · ajustar → Texto ✓<br>**Selo:** EXEMPLO ILUSTRATIVO<br>**Selo na peça:** Revisado<br>**Indicador:** Revisar | 8 + 1 + 3 + 1 + 2 + 1 = **16** | Checklist | 6,8 | 6,8 (Revisado completo 64,9; 2,2 s ≥ 0,8) | 58,6–59,4: os cartões se juntam numa peça só (320×400). 59,4–59,8: o revisor (160) encosta na peça. Depois a cartela. Passo a passo da correção na seção "Revisão". |
+| **8 · Volta para você** | 67,1 → 71,1 (completa 68,5) | **Cartela:** A única pessoa / nesta história / é você. | **7** | — | 2,6 | 2,6 | 67,2–68,1: a peça sobe em linha reta até você; um fio teal se desenha atrás. Você volta a 160. |
+| **9 · Você decide** | 71,1 → 76,8 (completa 72,0; toque 75,5) | **Cartela:** E decide:<br>**Botões (480×112), um sobre o outro:** Aprovar · Pedir ajuste | 2 + 3 = **5** | Botões | 3,5 | 3,5 + 1,3 (toque e check) | 75,5: anel de toque em "Aprovar". 75,8–76,2: o check teal pousa **na peça**. |
+| **10 · Publicar** | 76,8 → 82,3 (completa 77,9) | **Cartela:** Publicar? / Só com sua / autorização.<br>**Botão com cadeado:** Publicar<br>**Linha sob o botão:** aguardando você | 5 + 1 + 2 = **8** | "Publicar" com cadeado | 4,4 | 4,4 | Os botões saem; no mesmo ponto entra "Publicar" bloqueado, sob a peça aprovada. Nada sai da tela para "fora". |
+| **11 · Final** | 82,3 → 85,2 (completa 83,2) | **Cartela 104 px:** A palavra final / é sua. | **5** | — | 2,0 | 2,0 | Peça, botão e indicador saem. Você (160) na mesma posição e tamanho da capa, para o laço. |
+| **12 · Assinatura** | 85,2 → 88,7 (completa 86,4) | **Logo oficial** (540 px, x 270–810)<br>**CTA, só na versão LinkedIn:** Passo a passo completo / no carrossel. | **6** | — | 2,3 | 2,3 (parada final 86,4–88,7 ≥ 2 s) | Logo da Movix Track conforme a cor do fundo, sem tagline ([ES]). CTA centrado abaixo. |
+| **Total** | **88,7 s** | | **169** (163 sem CTA) + 4 do indicador | 7 | | | Média ≈ 1,9 palavra/s |
+
+## Cena da equipe (tela 5): versão motion da lâmina 3
+
+### Cartela escolhida
+
+**"Ele escolhe / quem participa."** (do v01), não a da L3 ("O diretor escolhe quem participa de cada pedido. Nem todo pedido usa a equipe toda.", 15 palavras). Motivos: a da L3 passa do teto de 8 palavras por cartela e precisaria de 4–5 linhas na coluna; e a segunda frase dela, "Nem todo pedido usa a equipe toda", aqui é **mostrada**, não dita: Diretor de vídeo e Artista 3D ficam inativos porque o pedido é um carrossel. "Ele" funciona porque o diretor é o único agente na tela quando a cartela entra.
+
+A segunda cartela, **"Especialistas / de IA, cada um / com uma função."** (do v01), fecha a cena sobre o organograma completo. Sem ela, o vídeo não diria em texto que a equipe também é de IA (decisão de [ES]: só o diretor é chamado de agente no rótulo).
+
+### Rótulos dos 8 especialistas
+
+Nome + função **idênticos à L3** (`criacao/copy.md`), com uma exceção registrada.
+
+| Grupo | Nome | Função (texto da L3) | Quebra a 34 px | Caracteres por linha | Neste exemplo |
 |---|---|---|---|---|---|
-| 1 · Abertura | 0:00–0:04,5 | 1 | **Sobretítulo (0:00,3–0:04,5):** Estúdio criativo / da Movix<br>**Cartela (0:00,8–0:04,5):** Do pedido / à peça pronta, / o que acontece?<br>**Rótulo da figura:** Você | 4 + 8 = **12** | A figura "Você" já está no primeiro quadro, no centro da tela, abaixo da pergunta. Muito respiro. Nada de logo antes da pergunta. |
-| 2 · O pedido chega ao diretor | 0:04,5–0:14,5 | 2a | **Indicador:** 1 Entender<br>**Balão de mensagem saindo da pessoa (0:04,7–0:09,0):** "Quero um carrossel / do Movix Track / no Instagram. / Até sexta." + selo **Exemplo / ilustrativo** | 1 + 10 + 2 | O balão nasce da pessoa e ocupa o centro, grande, como uma mensagem de celular. O selo fica colado ao balão, legível, nunca no rodapé. |
-| | | 2b | **Cartela (0:09,1–0:12,0):** Um diretor de IA / recebe o pedido<br>**Rótulo colado ao diretor (a partir de 0:09,0, enquanto o diretor estiver na tela):** Agente de IA | 7 + 3 | O balão desce (ou sobe) até o diretor, que acende no centro. A pessoa fica pequena no alto ou some do quadro; o diretor é o assunto desta tela. |
-| | | 2c | **Cartela (0:12,1–0:14,4):** e pergunta / o que falta. | 5 | Poucas perguntas sobem do diretor até a pessoa e as respostas descem. Troca curta, sem números na tela. |
-| | | | | **Cena 2 = 28** | |
-| 3 · A equipe entra em cena | 0:14,5–0:24,0 | 3a | **Cartela (0:14,6–0:16,9):** Ele escolhe / quem participa.<br>**Rótulos dos grupos (acendem ≈ 0:15,5–0:16,5):** Estratégia · Criação · Produção (Qualidade aparece apagada) | 4 + 3 | Linhas saem do diretor para baixo, até os 4 grupos (em coluna ou em grade 2×2, não em linha: a tela é estreita). Três acendem; Qualidade espera apagada. |
-| | | 3b | **Indicador:** 2 Planejar (≈ 0:17,0)<br>**Cartela (0:17,1–0:20,4):** Especialistas / de IA, cada um / com uma função. | 1 + 8 | Os grupos continuam acesos, parados. A frase é a única coisa nova na tela. |
-| | | 3c | **Indicador:** 3 Criar (≈ 0:20,5)<br>**Cartela (0:20,6–0:23,9):** Texto e visual, / ao mesmo tempo.<br>**Rótulos de dois cartões que se montam juntos:** Texto · Visual | 1 + 6 + 2 | Dois cartões lado a lado (cabem na largura da coluna), montando-se **ao mesmo tempo**, abaixo da frase. Depois se juntam numa peça só. |
-| | | | | **Cena 3 = 25** | |
-| 4 · A revisão | 0:24,0–0:29,5 | 4a | **Indicador:** 4 Revisar<br>**Rótulo do grupo (acende ≈ 0:24,2):** Qualidade<br>**Cartela (0:24,2–0:26,4):** Um revisor / confere tudo. | 1 + 1 + 4 | Qualidade acende. A peça passa por um ponto de conferência. |
-| | | 4b | **Cartela (0:26,6–0:29,4):** Se precisar, / quem fez corrige. | 5 | A peça faz um vai e volta curto até quem a fez e retorna aprovada. Sem vermelho, sem ícone de erro, sem número de rodadas. |
-| | | | | **Cena 4 = 11** | |
-| 5 · A decisão é sua | 0:29,5–0:38,7 | 5a | **Cartela (0:29,6–0:32,8):** A única pessoa / nesta história / é você. | 7 | Todo o resto recua. A peça chega à pessoa, na mesma posição da cena 1 (o ciclo fecha). Só a pessoa em destaque. |
-| | | 5b | **Cartela (0:32,9–0:36,1):** E decide:<br>**Dois botões, um embaixo do outro:** [Aprovar] / [Pedir ajuste] | 2 + 3 | Botões empilhados na largura da coluna, com cara de interface limpa. "Aprovar" recebe o toque (≈ 0:34,8). Mantém os 3,2 s que o horizontal v02 precisou para esta tela ([ES], QA #3). |
-| | | 5c | **Cartela (0:36,2–0:38,6):** Publicar? / Só com sua / autorização.<br>**Pílula apagada (rótulo de interface):** Publicar | 5 | Nada sai da tela para "fora" (nenhuma rede, nenhum envio). A pílula "Publicar" aparece e continua apagada. |
-| | | | | **Cena 5 = 17** | |
-| 6 · Assinatura | 0:38,7–0:45,0 | 6a | **Cartela (0:38,8–0:41,3):** A palavra final / é sua. | 5 | Palco limpo. A frase final no centro. |
-| | | 6b | **Logo oficial (0:41,4–0:45,0, imagem parada a partir de ≈ 0:43,0):** Movix Track<br>**CTA (0:41,6–0:45,0), só na versão LinkedIn:** Passo a passo completo / no carrossel. | 6 | Logo oficial da Movix Track (`marca/logotipos/movix-track/`, versão conforme a cor do fundo), sem redesenhar nem recolorir ([BR] seção 5), sem tagline ([ES]). CTA em corpo secundário, abaixo do logo, dentro da zona segura. Última imagem parada por pelo menos 2 s. |
-| | | | | **Cena 6 = 11** | |
-| **Total** | **45,0 s** | **14 telas** | | **104 palavras** (98 sem CTA) | Média ≈ 2,3 palavras/s. Uma troca de tela a cada ≈ 2,5–4,5 s |
+| Estratégia | Pesquisador | levanta os fatos | levanta os fatos | 16 | recebe a fatia |
+| Estratégia | Estrategista | define mensagem, público e canal | define mensagem, / público e canal | 16 / 15 | recebe a fatia |
+| Criação | Redator | escreve títulos, legendas e roteiros | escreve títulos, / legendas e roteiros | 16 / **19** | recebe a fatia |
+| Criação | Diretor de arte | define como a peça vai parecer | define como / a peça vai parecer | 11 / 18 | recebe a fatia |
+| Produção | Designer | **monta posts e carrosséis** (ENCURTADO) | monta posts / e carrosséis | 11 / 13 | recebe a fatia |
+| Produção | Diretor de vídeo | faz vídeos e animações | faz vídeos / e animações | 10 / 12 | inativo |
+| Produção | Artista 3D | cria cenas em 3D, quando a peça pede | cria cenas em 3D, / quando a peça pede | 17 / 18 | inativo |
+| Qualidade | Revisor | confere tudo e dá nota | confere tudo / e dá nota | 12 / 9 | recebe a fatia |
 
-Rótulos de interface fora da contagem, como no horizontal: "Você" e `PESSOA` (figura da pessoa), "Publicar" (pílula apagada), números 1–4 dos nós. A figura "Você" e o rótulo "Agente de IA" seguem a direção de arte (`criacao/art-direction.md` §6).
+- **Encurtamento (registrado):** Designer, "monta posts e carrosséis no tamanho de cada rede" (48 caracteres, 3 linhas) → "monta posts e carrosséis" (24). **Sai "no tamanho de cada rede"** (5 palavras). O fato continua verdadeiro ([RS] F1). O mesmo corte vai para a L3 do carrossel v04 (C1), então vídeo e carrossel continuam com o mesmo texto.
+- **Redator, 19 caracteres:** não encurtei. A única quebra com sentido é "escreve títulos, / legendas e roteiros", e cortar tiraria uma das três coisas que ele faz. Em Inter 400 a 34 px, a linha mede ≈ 310–320 px (HIPÓTESE; conferir no render). Se não couber, a coluna do rótulo passa a ≥ 330 px.
+- **Nomes a 44 px:** "Diretor de vídeo" (16) e "Diretor de arte" (15) medem ≈ 370–390 px em Inter 600 (HIPÓTESE), mais largos que a coluna das funções. Para o art-director: coluna de ≥ 390 px ou nomes a 40 px. Nomes não foram encurtados.
+- **Diretor no topo:** mantém o rótulo "Diretor · agente de IA" da tela 3, sem a função "seu único contato; distribui o trabalho" da L3. O que ele faz aqui está na ação e na cartela, e assim são 7 palavras a menos.
 
-## Tempo mínimo de leitura por cartela
+### Como o diretor distribui as tarefas
 
-Regra: 0,5 s + 0,3 s por palavra; mínimo absoluto de 2 s por cartela.
+- **Um grupo por vez**, na ordem da L3 e do trabalho real ([OC] etapas 2 → 3 → 5 → 6): Estratégia, Criação, Produção, Qualidade.
+- **A tarefa que viaja é uma fatia da própria peça** (o papel que veio do balão), **sem texto**. Ela sai do diretor, desce pelo conector até o grupo (`power2.inOut`, 0,6 s) e, ao chegar, o grupo acende e a função de quem recebeu aparece. Sugestão para o art-director: a peça junto ao diretor perde uma faixa a cada envio. A decisão visual é dele.
+- **Sem "etiqueta de tarefa" em texto.** Motivos: (1) a função de cada especialista já é a tarefa, e uma etiqueta repetiria a ideia ("fatos e público" ao lado de "levanta os fatos"); (2) cada etiqueta custa 2–3 palavras, ≈ +2,7 s no total; (3) a L3, que o usuário pediu como modelo, não tem etiquetas.
+- **Se o CD quiser etiquetas** (todas refletem funções CONFIRMADAS em [RS] F1 e no roteamento de [OC] etapa 4):
 
-| Tela | Cartela | Palavras | Mínimo | Em tela (v01) | Folga |
-|---|---|---:|---:|---:|---:|
-| 1 | Estúdio criativo da Movix | 4 | 2,0 s | 4,2 s | 2,2 s |
-| 1 | Do pedido à peça pronta, o que acontece? | 8 | 2,9 s | 3,7 s | 0,8 s |
-| 2a | Quero um carrossel do Movix Track no Instagram. Até sexta. + Exemplo ilustrativo | 10 + 2 | 4,1 s | 4,3 s | 0,2 s |
-| 2b | Um diretor de IA recebe o pedido | 7 | 2,6 s | 2,9 s | 0,3 s |
-| 2b | Agente de IA (rótulo) | 3 | 2,0 s | fica com o diretor | — |
-| 2c | e pergunta o que falta. | 5 | 2,0 s | 2,3 s | 0,3 s |
-| 3a | Ele escolhe quem participa. | 4 | 2,0 s | 2,3 s | 0,3 s |
-| 3a | Estratégia · Criação · Produção (rótulos) | 3 | 2,0 s | ficam até o fim da cena 3 | — |
-| 3b | Especialistas de IA, cada um com uma função. | 8 | 2,9 s | 3,3 s | 0,4 s |
-| 3c | Texto e visual, ao mesmo tempo. (+ Texto · Visual) | 6 + 2 | 2,3 s (2,9 s com os rótulos) | 3,3 s | 0,4 s |
-| 4a | Um revisor confere tudo. (+ Qualidade) | 4 + 1 | 2,0 s | 2,2 s | 0,2 s |
-| 4b | Se precisar, quem fez corrige. | 5 | 2,0 s | 2,8 s | 0,8 s |
-| 5a | A única pessoa nesta história é você. | 7 | 2,6 s | 3,2 s | 0,6 s |
-| 5b | E decide: [Aprovar] [Pedir ajuste] | 2 + 3 | 2,0 s | 3,2 s | 1,2 s |
-| 5c | Publicar? Só com sua autorização. | 5 | 2,0 s | 2,4 s | 0,4 s |
-| 6a | A palavra final é sua. | 5 | 2,0 s | 2,5 s | 0,5 s |
-| 6b | Passo a passo completo no carrossel. (+ logo) | 6 | 2,3 s | 3,4 s (parada ≥ 2 s) | 1,1 s |
-
-As folgas menores (2a, 4a) são as primeiras a conferir no teste com o vídeo animado. Se faltar tempo, tirar da tela 1 (sobretítulo) ou da 5b, nunca do balão.
-
-## Versões de assinatura (tela 6b)
-
-| Destino | Texto na tela 6b | Palavras no vídeo |
+| Grupo | Etiqueta | Base |
 |---|---|---|
-| LinkedIn (vídeo vertical nativo), com o carrossel já publicado | Logo + "Passo a passo completo / no carrossel." | 104 |
-| Sem CTA: LinkedIn antes do carrossel sair, Instagram Reels, TikTok, Facebook, site, apresentações | Só o logo (sem CTA de ação, [ST]) | 98 |
+| Estratégia | fatos e público | Pesquisador levanta os fatos; Estrategista define público (e o público veio da sua resposta na tela 4) |
+| Criação | texto e visual | Redator e Diretor de arte, em paralelo ([RS] F1, F2) |
+| Produção | o carrossel | Roteamento "Carrossel → graphic-designer" ([OC] etapa 4) |
+| Qualidade | a revisão | Revisão obrigatória antes da entrega ([RS] F4) |
 
-Na versão sem CTA, manter o tempo da cena 6 e deixar o logo mais tempo parado. No Instagram, no TikTok e no Facebook o carrossel não existe (ele é um PDF do LinkedIn), então o CTA "no carrossel" não se aplica: usar sempre a versão sem CTA nessas redes. A legenda do post para essas redes não faz parte deste pedido (PENDENTE, se o CD decidir publicar lá).
+- **Inativos (Diretor de vídeo, Artista 3D):** é verdade para este exemplo, porque o roteamento de carrossel usa só copywriter e graphic-designer na produção ([OC] etapa 4). Ficam legíveis, com nome e função, em cor inativa sólida, nunca por opacidade baixa ([CR]).
 
-**Laço (RECOMENDAÇÃO, não aprovada):** a cena 6a pode manter a figura "Você" no mesmo lugar em que ela está no primeiro quadro. Quando o vídeo recomeça sozinho no feed, a pergunta da abertura volta sobre a mesma figura e a emenda fica natural.
+## Microcopy nova da v02 (RECOMENDAÇÃO, não aprovada)
 
-## Texto na tela, em sequência (com as quebras sugeridas)
+| Item | Texto | Onde | Observação |
+|---|---|---|---|
+| (a) Pergunta do diretor | **Para qual público?** (3 palavras, 18 caracteres) | Mini-balão que sobe do diretor até você, tela 4 | O pedido curto não diz o público, e identificar o público é uma das perguntas do briefing ([OC] etapa 1). |
+| (a) Sua resposta | **Quem tem carro.** (3 palavras, 15 caracteres) | Mini-balão que desce de você até o diretor, tela 4 | Mesmo público do pedido longo da L6 ("para quem tem carro"): as três peças contam o mesmo exemplo. Preferi a forma da L6 a "Donos de carro". Alternativa: "Qual o tom?" → "Premium." (tom da L6). |
+| (a) Selo | **EXEMPLO ILUSTRATIVO** | Junto ao mini-balão da pergunta, visível enquanto os dois balões estiverem na tela | Um selo para o par. |
+| (b) Checklist da revisão | **Marca ✓ · Formato ✓ · Texto · ajustar** → **Texto ✓** | Ao lado da peça, tela 7 | Os três itens estão na conferência do QA: consistência de marca, formato e dimensões, texto cortado/ortografia ([QA] "Checklist de verificação"). "ajustar" em azul de agente, sem vermelho. Os ✓ da revisão são azuis; o teal fica só para a sua aprovação ([CR]). |
+| (c) Selo da revisão | **Revisado** | Na peça, em azul, ao fim da tela 7 | Sem nota na tela. Alternativa: "Conferido". |
+| (d) Rótulo do diretor | **Diretor · agente de IA** | Abaixo do diretor, da tela 3 à 5f | Substitui "Agente de IA" mono (v01). Mesmo componente no carrossel e no horizontal (C4). |
+| (e) Linha sob "Publicar" | **aguardando você** | Sob o botão bloqueado, tela 10 | Diz em duas palavras que a decisão de publicar é sua ([RS] F3, F5). Alternativa: "só com seu pedido". |
+| (f) Indicador de etapas | **Entender · Planejar · Criar · Revisar** | Abaixo do palco (única exceção ao "nada abaixo de y 1300"), telas 3 a 10 | Mesmos nomes do carrossel, sem números. Entender nas telas 3–4, Planejar na 5, Criar na 6, Revisar da 7 à 10. Sai na 11, para o final ficar igual à capa. Etapas futuras em cor sólida, nunca por opacidade. |
+| Pessoa | **Você** | Abaixo da figura, 52 px teal | **Sai o rótulo mono "PESSOA".** |
+
+## Revisão (tela 7): o que o motion-director anima
+
+Uma tela só, **8,5 s** (58,6 → 67,1). A cartela fica completa às 60,3 e não troca. Em ordem:
+
+1. **60,5–61,1** — uma linha de leitura (ou lupa) passa pela peça, a partir do revisor.
+2. **60,6 / 60,9 / 61,2** — os itens entram, um por vez: **Marca ✓**, **Formato ✓**, **Texto · ajustar**. Junto com "ajustar", a **linha de título da peça**, que passa da borda direita do cartão (texto cortado), ganha uma marca azul. O selo **EXEMPLO ILUSTRATIVO** entra com o terceiro item.
+3. **62,0–62,6** — a peça desce até os blocos da Criação, abaixo (mesma regra de direção, em escala menor).
+4. **62,6–63,4** — **só o Redator acende** (texto é com ele, [QA] "texto/fato → copywriter"). A linha marcada é refeita à vista: encolhe e vira **duas linhas mais curtas, dentro da margem**. O resto da peça não muda.
+5. **63,4–64,0** — a peça sobe de volta para junto do revisor.
+6. **64,1–64,4** — "ajustar" vira **Texto ✓**.
+7. **64,5–64,9** — o selo **Revisado** (azul) pousa na peça. Tudo parado até 67,1.
+
+O erro e a correção são ilustrativos (selo na tela). Sem vermelho, sem ícone de erro, sem nota, sem número de rodadas.
+
+## Texto na tela, em sequência
 
 ```
-[1]  Estúdio criativo
-     da Movix
-
-     Do pedido
+[1]  Do pedido
      à peça pronta,
      o que acontece?
-                                (Você)
+                                  (Você)
 
-[2a] 1 Entender
-     "Quero um carrossel
+[2]  "Quero um carrossel
       do Movix Track
       no Instagram.
       Até sexta."
-     [EXEMPLO
-      ILUSTRATIVO]
+      EXEMPLO ILUSTRATIVO
 
-[2b] Um diretor de IA
+[3]  Um diretor de IA
      recebe o pedido
-                                (Agente de IA)
+                                  (Diretor · agente de IA)
+     [indicador: Entender · Planejar · Criar · Revisar]
 
-[2c] e pergunta
+[4]  e pergunta
      o que falta.
+       ↑ "Para qual público?"     EXEMPLO ILUSTRATIVO
+       ↓ "Quem tem carro."
 
-[3a] Ele escolhe
+[5a] Ele escolhe
      quem participa.
-     Estratégia · Criação · Produção · (Qualidade, apagada)
+     Estratégia · Criação · Produção · Qualidade
 
-[3b] 2 Planejar
-     Especialistas
+[5b] Estratégia
+       Pesquisador       levanta os fatos
+       Estrategista      define mensagem, / público e canal
+[5c] Criação
+       Redator           escreve títulos, / legendas e roteiros
+       Diretor de arte   define como / a peça vai parecer
+[5d] Produção
+       Designer          monta posts / e carrosséis
+       Diretor de vídeo  faz vídeos / e animações          (inativo)
+       Artista 3D        cria cenas em 3D, / quando a peça pede   (inativo)
+[5e] Qualidade
+       Revisor           confere tudo / e dá nota
+
+[5f] Especialistas
      de IA, cada um
      com uma função.
 
-[3c] 3 Criar
-     Texto e visual,
+[6]  Texto e visual,
      ao mesmo tempo.
      Texto · Visual
 
-[4a] 4 Revisar
-     Qualidade
-     Um revisor
-     confere tudo.
-
-[4b] Se precisar,
+[7]  Um revisor confere.
+     Se precisar,
      quem fez corrige.
+     (Revisor)  Marca ✓  Formato ✓  Texto · ajustar → Texto ✓
+     EXEMPLO ILUSTRATIVO          [na peça] Revisado
 
-[5a] A única pessoa
+[8]  A única pessoa
      nesta história
      é você.
 
-[5b] E decide:
+[9]  E decide:
      [Aprovar]
      [Pedir ajuste]
 
-[5c] Publicar?
+[10] Publicar?
      Só com sua
      autorização.
-                                (Publicar, apagado)
+     [Publicar 🔒]
+     aguardando você
 
-[6a] A palavra final
+[11] A palavra final
      é sua.
+                                  (Você)
 
-[6b] [logo Movix Track]
+[12] [logo Movix Track]
      Passo a passo completo
-     no carrossel.              (só na versão LinkedIn)
+     no carrossel.                (só na versão LinkedIn)
 ```
 
-Maior linha de cartela: "Quero um carrossel" e "quem fez corrige." (18 e 17 caracteres). Exceções conscientes: o selo em fonte mono ("EXEMPLO ILUSTRATIVO", 19 caracteres, quebrado em duas linhas se a mono ficar larga demais) e o CTA "Passo a passo completo" (22 caracteres), que vai em corpo secundário, menor que as cartelas. Se o CTA tiver de usar o corpo das cartelas, quebrar em três linhas: "Passo a passo / completo / no carrossel.".
+Maior linha de cartela a 88 px: "Um revisor confere." (19). A 104 px: "o que acontece?" (15). O CTA "Passo a passo completo" (22) vai em corpo secundário (≤ 52 px); se tiver de usar o corpo das cartelas, quebrar em "Passo a passo / completo / no carrossel.".
 
-### O que mudou em relação ao horizontal (e por quê)
+### O que mudou em relação ao v01 (e por quê)
 
-| Ponto | Horizontal v03 | Vertical v01 | Motivo |
+| Ponto | v01 | v02 | Motivo |
 |---|---|---|---|
-| Texto das cartelas | — | **Igual**, palavra por palavra | Consistência entre as peças; todas as cartelas já tinham até 8 palavras |
-| Quebras de linha | Coluna de ~700 px ao lado do anel | Coluna de ~768 px acima do desenho, linhas de até 18 caracteres | Tela em pé |
-| Telas | Cartelas sobre um plano contínuo | 14 telas, uma ideia cada; a frase anterior sai antes da nova entrar | Pedido do usuário: menos coisa por vez, sem amontoar |
-| Balão | Uma linha longa | 4 linhas curtas, como mensagem de celular | Coluna estreita; reforça que é uma mensagem |
-| Grupos | Em volta do anel | Em coluna ou grade 2×2 abaixo do diretor | Largura da tela |
-| Botões | Lado a lado | Um embaixo do outro | Largura da tela; área de toque maior |
-| Duração | 47,2 s (v02 renderizada) | 45,0 s | ~45 s pedido pelo usuário; mesmas cartelas com telas mais enxutas |
+| Telas | 14, cinco eixos | 12, eixo único x 540 | [CR] causa raiz do "desalinhado" |
+| Capa | Sobretítulo + pergunta | Só a pergunta (104 px) + Você | Capa lida em < 3 s; faixa de texto comporta 3 linhas |
+| Progresso | "1 Entender" numerado no alto | Indicador com 4 nomes abaixo do palco | [CR]: sobretítulo numerado proibido pelo piso Impeccable |
+| Diretor | Rótulo mono "Agente de IA" | "Diretor · agente de IA" em Inter | C4 / [CR] pergunta 3 |
+| Perguntas | Troca sem texto | Dois mini-balões com texto, selo | [CR] tela 4 |
+| Equipe | 4 grupos, sem nomes; Qualidade apagada | Organograma da L3: 8 especialistas com nome e função; distribuição grupo a grupo; dois inativos neste exemplo | Pedido do usuário ([ES] 2026-12-09) |
+| Revisão | "Um revisor confere tudo." + "Se precisar, quem fez corrige." em duas telas | Uma tela: checklist, correção visível, selo "Revisado"; uma cartela de 8 palavras | Queixa do usuário sobre a tela da revisão; [CR] tela 7 |
+| Publicar | Pílula apagada | Botão com cadeado + "aguardando você" | [CR] tela 10; estado por cor, não por opacidade |
+| Duração | 45,0 s | 88,7 s | Regra nova + equipe legível (ver "Duração") |
+
+## Versões de assinatura (tela 12)
+
+| Destino | Texto na tela 12 | Palavras no vídeo |
+|---|---|---|
+| LinkedIn (vídeo vertical nativo), com o carrossel já publicado | Logo + "Passo a passo completo / no carrossel." | 169 (+4 do indicador) |
+| Sem CTA: LinkedIn antes do carrossel sair, Instagram Reels, TikTok, Facebook, site, apresentações | Só o logo | 163 (+4 do indicador) |
+
+Na versão sem CTA, a tela 12 mantém o tempo e o logo fica parado mais tempo. Nas redes em que o carrossel não existe (Instagram, TikTok, Facebook), usar sempre a versão sem CTA. Legenda do post para essas redes: PENDENTE (não pedida).
+
+**Laço:** a tela 11 deixa Você no mesmo lugar e tamanho da capa. Quando o vídeo recomeça, a pergunta volta sobre a mesma figura.
 
 ## Legendas (.srt)
 
-Como no horizontal: o vídeo não tem fala e todo o texto já está na tela. Recomendação: **não gerar `.srt`**. Se o CD ou o QA exigirem por acessibilidade, o arquivo reproduz o bloco acima, com os mesmos tempos. — RECOMENDAÇÃO (não aprovada)
+O vídeo não tem fala e todo o texto já está na tela. Recomendação: **não gerar `.srt`**. Se o CD ou o QA exigirem por acessibilidade, o arquivo reproduz o bloco "Texto na tela, em sequência", com os tempos da tabela. — RECOMENDAÇÃO (não aprovada)
 
 ## Verificação de fatos
 
 | Afirmação | Etiqueta | Fonte |
 |---|---|---|
-| O diretor é um agente de IA e recebe o pedido | CONFIRMADO | [RS] F1 |
-| O diretor pergunta o que falta | CONFIRMADO | [RS] F3 |
-| O diretor escolhe quem participa | CONFIRMADO | [RS] F1, fatos complementares |
-| Especialistas de IA com uma função cada, em grupos (Estratégia, Criação, Produção, Qualidade) | CONFIRMADO | [RS] F1 |
-| Texto e visual feitos ao mesmo tempo | CONFIRMADO | [RS] F1, F2 |
-| Um revisor confere tudo; quem fez corrige | CONFIRMADO | [RS] F4 |
+| O diretor é um agente de IA, recebe o pedido e pergunta o que falta | CONFIRMADO | [RS] F1, F3 |
+| O diretor escolhe quem participa e distribui o trabalho | CONFIRMADO | [RS] F1 ("decide quem participa, distribui as tarefas") |
+| 8 especialistas em 4 grupos, com as funções da L3 | CONFIRMADO | [RS] F1 |
+| Para um carrossel, Diretor de vídeo e Artista 3D não participam | CONFIRMADO para o roteamento de carrossel | [OC] etapa 4 ("Carrossel → copywriter + graphic-designer") |
+| Especialistas de IA, cada um com uma função | CONFIRMADO | [RS] F1 |
+| Texto e visual ao mesmo tempo | CONFIRMADO | [RS] F1, F2 |
+| O revisor confere marca, formato e texto | CONFIRMADO (itens da conferência do QA) | [QA] "Checklist de verificação" |
+| Se precisar, quem fez corrige; texto volta para o Redator | CONFIRMADO | [RS] F4; [QA] "texto/fato → copywriter" |
+| O erro de texto e a correção mostrados | **Exemplo ilustrativo**, com selo na tela | [CR] pergunta 2 |
+| "Para qual público?" / "Quem tem carro." | **Exemplo ilustrativo**, com selo na tela · perguntar o público: CONFIRMADO ([OC] etapa 1) · "quem tem carro": mesmo público fictício da L6 | [OC]; `criacao/copy.md` L6 |
 | A única pessoa é quem pede; ela aprova ou pede ajuste | CONFIRMADO | [RS] F3; [ES] |
-| Publicar só com autorização | CONFIRMADO (como regra) | [RS] F5 |
-| "A palavra final é sua." | CONFIRMADO como regra de processo · redação: RECOMENDAÇÃO (não aprovada) | [RS] F3, F5; [ST] ideia central |
-| "Quero um carrossel do Movix Track no Instagram. Até sexta." | Pedido: **Exemplo ilustrativo**, identificado na tela com selo · "Movix Track" (solução da Movix para o consumidor): CONFIRMADO · canal e prazo: fictícios, parte da ilustração · sem números, promessas, clientes ou "rastreador" | [BR] seção 4; [ES] 2026-12-08 (rodada v03); versão longa em `criacao/copy.md` (lâmina 6) |
+| Publicar só com autorização ("aguardando você") | CONFIRMADO (como regra) | [RS] F3, F5 |
+| "A palavra final é sua." | CONFIRMADO como regra de processo · redação: RECOMENDAÇÃO (não aprovada) | [RS] F3, F5; [ST] |
+| "Quero um carrossel do Movix Track no Instagram. Até sexta." | **Exemplo ilustrativo**, com selo · "Movix Track": CONFIRMADO · canal e prazo: fictícios · sem números, promessas, clientes ou "rastreador" | [BR] seção 4; [ES] |
 
-Ausentes de propósito: tempo, custo, volume, nota mínima, número de rodadas, "autônomo", "sozinho", afirmações sobre o produto Movix Track (o nome aparece só no pedido ilustrativo), "rastreador", fornecedor da tecnologia, taglines da Movix ([RS] "O que NÃO afirmar"; [ST]).
+Ausentes de propósito: nota, número de rodadas, tempo, custo, volume, "autônomo", "sozinho", afirmações sobre o produto Movix Track (ele aparece só no pedido ilustrativo), "rastreador", fornecedor da tecnologia, taglines da Movix ([RS] "O que NÃO afirmar"; [ST]).
 
 ## Passe de estilo
 
-- [x] Cartelas com no máximo 8 palavras; uma ideia por tela; o balão de exemplo (10) é a exceção registrada
-- [x] Linhas de até 18 caracteres nas cartelas; quebras na unidade de sentido, sem palavra sozinha por falta de espaço
-- [x] Média ≈ 2,3 palavras/s, abaixo do teto de 3
-- [x] Mesmo texto do horizontal v03: nenhuma frase, número, claim ou termo técnico novo
-- [x] Sem jargão; "de IA" em texto grande para o diretor e para a equipe
-- [x] Ortografia e regência revisadas ("nesta história", "com sua autorização", "à peça pronta")
-- [x] CTA único na versão LinkedIn; nenhum CTA na versão sem CTA
-- [ ] Teste de leitura com o vídeo animado (motion-director / QA), começando pelas telas 2a e 4a
+- [x] Cartelas com até 8 palavras; o balão do pedido (10) é a exceção registrada
+- [x] Linhas de cartela com até 19 caracteres a 88 px e até 15 a 104 px; quebras na unidade de sentido
+- [x] Rótulos da equipe idênticos à L3; um encurtamento registrado (Designer), o mesmo do carrossel v04
+- [x] Microcopy nova curta (1 a 3 palavras), sem jargão ("checklist", "QA" e "briefing" não aparecem na tela)
+- [x] Nenhum número de nota ou de rodadas; nenhum claim novo
+- [x] Ortografia e regência revisadas ("à peça pronta", "nesta história", "com sua autorização", "Para qual público?")
+- [x] Todo exemplo com selo: pedido (tela 2), perguntas (tela 4), erro e correção (tela 7)
+- [x] CTA único na versão LinkedIn; nenhum na versão sem CTA
+- [ ] Decisão do CD sobre a duração (88,7 s × alvo de 50–56 s)
+- [ ] Teste de leitura com o vídeo animado, começando pelas telas 5c, 5d e 7 (as de maior carga)
 - [ ] Aprovação da voz pelo usuário (tom de voz PROVISÓRIO)
 
 ## Dúvidas abertas
 
-1. **Destinos além do LinkedIn:** o [ES] prevê validação para Reels e TikTok. Se o vídeo for publicado no Instagram, no TikTok ou no Facebook, falta a legenda do post para essas redes (não pedida nesta rodada). A versão a usar lá é a sem CTA.
-2. Logo da Movix Track num vídeo sobre o estúdio (ver dúvida 1 em `criacao/copy.md`).
-3. **Duração:** 45,0 s, dentro do pedido. As telas 2a e 4a têm só 0,2 s de folga; se o teste de leitura pedir mais, o vídeo vai a ~45,5 s ou tira tempo do sobretítulo (tela 1).
+1. **Duração (decisão do CD):** 88,7 s pela regra; cortes e recomendação em "Duração".
+2. **Sobretítulo "Estúdio criativo da Movix":** saiu da capa. Se o CD quiser o nome no vídeo, entra na tela 12 (+1,0 s).
+3. **Inativos na Produção:** mostrar Diretor de vídeo e Artista 3D sem tarefa é verdadeiro para um carrossel e mostra "nem todo pedido usa a equipe toda" sem gastar uma cartela. Se o CD preferir todos ativos, a ideia de escolha fica só na cartela.
+4. **Larguras dos rótulos:** "legendas e roteiros" (19 caracteres a 34 px) e os nomes "Diretor de vídeo" e "Diretor de arte" a 44 px precisam de conferência no render (art-director).
+5. **Destinos além do LinkedIn:** com ~89 s, a retenção em Reels e TikTok tende a cair (`short-form-video-script`: retenção manda). Se o vídeo for para lá, vale considerar os cortes 1 e 2. Legenda dessas redes: PENDENTE.
+6. Logo da Movix Track num vídeo sobre o estúdio (ver dúvida 1 em `criacao/copy.md`).
