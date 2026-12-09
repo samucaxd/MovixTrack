@@ -29,8 +29,9 @@ const GRUPOS = [
   { g: "Produção", col: 745, y: 960, nomes: ["Designer", "Diretor de vídeo", "Artista 3D"] },
   { g: "Qualidade", col: 745, y: 1180, nomes: ["Revisor"] },
 ];
+const FORA_DO_EXEMPLO = ["Diretor de vídeo", "Artista 3D"]; // pedido = carrossel: não participam (roteiro v02, 5d)
 function organograma(ativos) {
-  const cols = GRUPOS.map((gr, i) => `<div class="coluna${ativos.includes(i) ? "" : " inativo"}" data-grupo="${i}" style="left:${gr.col}px;top:${gr.y}px;--g-tam:44px;--n-tam:40px;gap:4px"><span class="grupo" style="margin-bottom:4px">${gr.g}</span>${gr.nomes.map((n) => `<span class="nome">${n}</span>`).join("")}</div>`).join("");
+  const cols = GRUPOS.map((gr, i) => `<div class="coluna${ativos.includes(i) ? "" : " inativo"}" data-grupo="${i}" style="left:${gr.col}px;top:${gr.y}px;--g-tam:44px;--n-tam:40px;gap:4px"><span class="grupo" style="margin-bottom:8px">${gr.g}</span>${gr.nomes.map((n) => `<span class="nome"${FORA_DO_EXEMPLO.includes(n) ? ' style="color:var(--cor-inativo)"' : ""}>${n}</span>`).join("")}</div>`).join("");
   // Espinha e ramos: desenhados depois de medir os títulos (script abaixo), 16 px antes do texto.
   const ramos = GRUPOS.map((gr, i) => `<path data-ramo="${i}" class="${ativos.includes(i) ? "l-ativa" : "l-inativa"}" d=""/>`).join("");
   const fimEspinha = Math.max(...ativos.map((i) => GRUPOS[i].y + 24), 936);
@@ -39,24 +40,23 @@ function organograma(ativos) {
   return `<svg class="linhas" width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true">${espinha}${ramos}</svg>${cols}${script}`;
 }
 
-// ---------- Quadros-chave ----------
+// ---------- Quadros-chave (textos do roteiro-motion-vertical.md v02) ----------
 const Q = [];
 const q = (id, titulo, corpo) => Q.push({ id, titulo, corpo });
+const seloExemplo = (y) => `<span class="abs selo-exemplo" style="left:${X}px;top:${y}px;transform:translateX(-50%);color:var(--cor-texto-3)">Exemplo ilustrativo</span>`;
 
-q("01-capa", "Capa (quadro 0)", [
-  C.cartela({ texto: "Do pedido à peça pronta, o que acontece?", destaque: true }),
+q("01-capa", "1 · Capa (quadro 0)", [
+  C.cartela({ texto: "Do pedido<br>à peça pronta,<br>o que acontece?", destaque: true }),
   C.voce({ cx: X, y: VT, lado: VG, rotulo: true }),
-  trilho(909, 969, "l-inativa"),
+  C.linhas([[`M${X} 909V969`, "l-inativa l-tracejada"]]),
   C.bloco({ cx: X, cy: DIR_Y + DIR_L / 2, lado: DIR_L, g: "diretor", diretor: true, estado: "inativo" }),
-  rotDiretor(DIR_Y + DIR_L + 20, true),
 ]);
-q("02-pedido", "O pedido", [
+q("02-pedido", "2 · O pedido", [
   C.voce({ cx: X, y: VT, lado: VG, rotulo: true }),
-  C.balao({ cx: X, y: 941, w: 680, texto: "Quero um carrossel do Movix Track no Instagram. Até sexta." }),
-  ind(0),
+  C.balao({ cx: X, y: 941, w: 680, texto: "Quero um carrossel<br>do Movix Track<br>no Instagram.<br>Até sexta." }),
 ]);
-q("03-diretor", "O diretor recebe", [
-  C.cartela({ texto: "Um diretor de IA recebe o pedido" }),
+q("03-diretor", "3 · O diretor recebe", [
+  C.cartela({ texto: "Um diretor de IA<br>recebe o pedido" }),
   C.voce({ cx: X, y: VT, lado: VP }),
   trilho(784, 969),
   C.peca({ cx: X, y: 852, w: 160, conteudo: "pedido" }),
@@ -64,34 +64,36 @@ q("03-diretor", "O diretor recebe", [
   rotDiretor(DIR_Y + DIR_L + 20),
   ind(0),
 ]);
-q("04-perguntas", "Perguntas", [
-  C.cartela({ texto: "e pergunta o que falta." }),
+// Tela 4: o diretor passa a 160 (rótulo fica no mesmo lugar) para abrir o corredor das perguntas (776–1057).
+q("04-perguntas", "4 · Perguntas", [
+  C.cartela({ texto: "e pergunta<br>o que falta." }),
   C.voce({ cx: X, y: VT, lado: VP }),
-  trilho(784, 969),
-  C.mini({ cx: X, y: 812, texto: "Qual é o público?", de: "diretor" }),
-  C.bloco({ cx: X, cy: DIR_Y + DIR_L / 2, lado: DIR_L, g: "diretor", diretor: true }),
-  rotDiretor(DIR_Y + DIR_L + 20),
+  trilho(784, 1049),
+  C.mini({ cx: X, y: 800, texto: "Para qual público?", de: "diretor", selo: true }),
+  C.mini({ cx: X, y: 949, texto: "Quem tem carro.", de: "voce" }),
+  C.bloco({ cx: X, cy: 1137, lado: 160, g: "diretor", diretor: true }),
+  rotDiretor(1237),
   ind(0),
 ]);
-q("05a-equipe-grupo1", "Equipe · 1º grupo recebe a tarefa", [
-  C.cartela({ texto: "Levanta os fatos e define a mensagem." }),
+q("05a-equipe-grupo1", "5b · Equipe: Estratégia recebe a tarefa", [
+  C.cartela({ texto: "Ele escolhe<br>quem participa." }),
   C.voce({ cx: X, y: VT, lado: VP }),
   trilho(784, 808),
   C.bloco({ cx: X, cy: 872, lado: 112, g: "diretor", diretor: true }),
   organograma([0]),
-  C.fatia({ cx: 500, cy: 984, w: 40 }),
+  C.fatia({ cx: 498, cy: 984, w: 40 }),
   ind(1),
 ]);
-q("05b-equipe-organograma", "Equipe · organograma completo", [
-  C.cartela({ texto: "Especialistas de IA, cada um com uma função." }),
+q("05b-equipe-organograma", "5f · Equipe completa", [
+  C.cartela({ texto: "Especialistas<br>de IA, cada um<br>com uma função." }),
   C.voce({ cx: X, y: VT, lado: VP }),
   trilho(784, 808),
   C.bloco({ cx: X, cy: 872, lado: 112, g: "diretor", diretor: true }),
   organograma([0, 1, 2, 3]),
   ind(1),
 ]);
-q("06-texto-visual", "Texto e visual ao mesmo tempo", [
-  C.cartela({ texto: "Texto e visual, ao mesmo tempo." }),
+q("06-texto-visual", "6 · Texto e visual", [
+  C.cartela({ texto: "Texto e visual,<br>ao mesmo tempo." }),
   C.voce({ cx: X, y: VT, lado: VP }),
   trilho(784, 808),
   C.peca({ cx: 360, y: PECA_Y, w: 320, conteudo: "texto" }),
@@ -100,47 +102,46 @@ q("06-texto-visual", "Texto e visual ao mesmo tempo", [
   C.rotuloH({ cx: 720, y: 1236, r: "Visual" }),
   ind(2),
 ]);
+const CART7 = "Um revisor confere.<br>Se precisar,<br>quem fez corrige.";
 const revisor = [C.bloco({ cx: 276, cy: 872, lado: 160, g: "revisor" }), C.rotuloH({ cx: 276, y: 972, r: "Revisor" })];
-q("07a-revisao-ajustar", "Revisão · ajustar", [
-  C.cartela({ texto: "Um revisor confere tudo." }),
+const lista = (fim) => C.checklist({ x: 724, y: 896, g: 36, itens: [{ t: "Marca", estado: "ok" }, { t: "Formato", estado: "ok" }, fim ? { t: "Texto", estado: "ok" } : { t: "Texto", estado: "ajustar", sub: "ajustar" }] });
+q("07a-revisao-ajustar", "7 · Revisão: ajustar", [
+  C.cartela({ texto: CART7 }),
   C.voce({ cx: X, y: VT, lado: VP }),
   trilho(784, 808),
   C.peca({ cx: X, y: PECA_Y, w: 320, ajustar: true }),
-  ...revisor,
-  C.checklist({ x: 724, y: 769, itens: [{ t: "Imagem", estado: "ok" }, { t: "Texto", estado: "ok" }, { t: "Título", estado: "ajustar", sub: "ajustar" }] }),
+  ...revisor, lista(false), seloExemplo(1240),
   ind(3),
 ]);
-q("07b-revisao-correcao", "Revisão · ida até Criação (extra)", [
-  C.cartela({ texto: "Se precisar, quem fez corrige." }),
+q("07b-revisao-correcao", "7 · Revisão: correção na Criação (extra)", [
+  C.cartela({ texto: CART7 }),
   C.voce({ cx: X, y: VT, lado: VP }),
   trilho(784, 1012),
-  ...revisor,
-  C.checklist({ x: 724, y: 769, itens: [{ t: "Imagem", estado: "ok" }, { t: "Texto", estado: "ok" }, { t: "Título", estado: "ajustar", sub: "ajustar" }] }),
+  ...revisor, lista(false),
   C.bloco({ cx: 380, cy: 1120, lado: 112, g: "redator" }),
   C.bloco({ cx: 700, cy: 1120, lado: 112, g: "diretor-arte", estado: "inativo" }),
-  C.peca({ cx: X, y: 1020, w: 160, ajustar: true }),
-  C.rotuloH({ cx: X, y: 1240, r: "Criação" }),
+  C.peca({ cx: X, y: 1020, w: 160, refeito: true }),
+  seloExemplo(1240),
   ind(3),
 ]);
-q("07c-revisao-revisado", "Revisão · Revisado", [
-  C.cartela({ texto: "Se precisar, quem fez corrige." }),
+q("07c-revisao-revisado", "7 · Revisão: Revisado", [
+  C.cartela({ texto: CART7 }),
   C.voce({ cx: X, y: VT, lado: VP }),
   trilho(784, 808),
   C.peca({ cx: X, y: PECA_Y, w: 320, refeito: true }),
-  ...revisor,
-  C.checklist({ x: 724, y: 769, itens: [{ t: "Imagem", estado: "ok" }, { t: "Texto", estado: "ok" }, { t: "Título", estado: "ok" }] }),
+  ...revisor, lista(true), seloExemplo(1240),
   C.seloRevisado({ x: 700 - 36, y: PECA_Y + 400 - 28 - 56 }),
   ind(3),
 ]);
 const pecaComVoce = [C.peca({ cx: X, y: 800, w: 160, refeito: true }), C.seloRevisado({ x: 620 - 36, y: 1000 - 28 - 56 })];
-q("08-volta", "Volta para você", [
-  C.cartela({ texto: 'A única pessoa nesta história é <span class="cor-voce">você</span>.' }),
+q("08-volta", "8 · Volta para você", [
+  C.cartela({ texto: 'A única pessoa<br>nesta história<br>é <span class="cor-voce">você</span>.' }),
   C.voce({ cx: X, y: VT, lado: VP }),
   trilho(784, 1240, "l-voce"),
   ...pecaComVoce,
-  ind(4),
+  ind(3),
 ]);
-q("09-decisao", "Você decide", [
+q("09-decisao", "9 · Você decide (toque em Aprovar)", [
   C.cartela({ texto: "E decide:" }),
   C.voce({ cx: X, y: VT, lado: VP }),
   ...pecaComVoce,
@@ -148,20 +149,22 @@ q("09-decisao", "Você decide", [
   `<div class="anel-toque" style="left:${X - 252}px;top:${1040 - 12}px;width:504px;height:136px"></div>`,
   C.botao({ cx: X, y: 1040, w: 480, h: 112, texto: "Aprovar", tipo: "aprovar tocado" }),
   C.botao({ cx: X, y: 1176, w: 480, h: 112, texto: "Pedir ajuste" }),
+  ind(3),
 ]);
-q("10-publicar", "Publicar", [
-  C.cartela({ texto: "Publicar? Só com sua autorização." }),
+q("10-publicar", "10 · Publicar", [
+  C.cartela({ texto: "Publicar?<br>Só com sua<br>autorização." }),
   C.voce({ cx: X, y: VT, lado: VP }),
   ...pecaComVoce,
   C.checkAprovado({ cx: X, cy: 900 }),
   C.botao({ cx: X, y: 1040, w: 480, h: 112, texto: "Publicar", tipo: "bloqueado", glifoNome: "cadeado" }),
-  C.rotuloH({ cx: X, y: 1172, r: '<span class="cat" style="color:var(--cor-texto-2);font-weight:400">aguardando você</span>', tam: 36 }),
+  C.rotuloH({ cx: X, y: 1172, r: '<span class="cat">aguardando você</span>', tam: 36 }),
+  ind(3),
 ]);
-q("11-final", "Final", [
-  C.cartela({ texto: 'A palavra final é <span class="cor-voce">sua</span>.', destaque: true }),
+q("11-final", "11 · Final", [
+  C.cartela({ texto: 'A palavra final<br>é <span class="cor-voce">sua</span>.', destaque: true }),
   C.voce({ cx: X, y: VT, lado: VG, rotulo: true }),
 ]);
-q("12-assinatura", "Assinatura (versão LinkedIn)", [
+q("12-assinatura", "12 · Assinatura (versão LinkedIn)", [
   `<img class="logo" src="../../producao/recursos/logotipos/logo-preto.png" alt="Movix Track" style="left:270px;top:924px;width:540px">`,
   `<p class="abs" style="left:150px;width:780px;top:1064px;margin:0;text-align:center;text-wrap:balance;font:400 44px/1.2 var(--fonte-texto);color:var(--cor-texto-2)">Passo a passo completo no carrossel.</p>`,
 ]);
@@ -215,12 +218,12 @@ for (const c of Q) {
   await pg.goto(pathToFileURL(join(AQUI, `${c.id}.html`)).href);
   await pg.evaluate(() => document.fonts.ready);
   await pg.waitForTimeout(150);
-  const fontes = await pg.evaluate(() => [...document.fonts].filter((f) => f.family.includes("MX")).map((f) => `${f.family.replaceAll('"', "")} ${f.weight} ${f.status}`));
-  const usadas = await pg.evaluate(() => ["600 88px 'MX Display'", "600 44px 'MX Texto'", "500 48px 'MX Texto'", "400 36px 'MX Texto'", "500 32px 'MX Mono'"].map((f) => `${f}: ${document.fonts.check(f)}`));
+  const fontes = await pg.evaluate(() => [...document.fonts].filter((f) => f.status === "loaded").map((f) => `${f.family.replaceAll('"', "")} ${f.weight}`));
+  const usadas = await pg.evaluate(() => { const fora = []; document.querySelectorAll("main *:not(script)").forEach((e) => { if ([...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) { const cs = getComputedStyle(e); const fam = cs.fontFamily.split(",")[0].replaceAll('"', "").trim(); if (!fam.startsWith("MX")) fora.push(fam + ":" + e.textContent.trim().slice(0, 20)); else if (!document.fonts.check(`${cs.fontWeight} ${cs.fontSize} "${fam}"`)) fora.push("não carregada:" + fam + " " + cs.fontWeight); } }); return fora; });
   // Caixas de texto: nada fora de x 150–930 nem abaixo de y 1300 (exceto o indicador); nada sobreposto.
   const caixas = await pg.evaluate(() => {
     const out = [];
-    document.querySelectorAll(".cartela,.rotulo,.coluna .grupo,.coluna .nome,.balao,.mini,.botao,.checklist .t,.selo-revisado,.et,p.abs").forEach((e) => {
+    document.querySelectorAll(".cartela,.rotulo,.coluna .grupo,.coluna .nome,.balao,.mini,.botao,.checklist .t,.selo-revisado,.et,p.abs,span.selo-exemplo").forEach((e) => {
       const r = e.getBoundingClientRect();
       out.push({ cls: e.className.baseVal ?? e.className, txt: (e.textContent || "").trim().slice(0, 28), x0: Math.round(r.left), x1: Math.round(r.right), y0: Math.round(r.top), y1: Math.round(r.bottom) });
     });
@@ -236,10 +239,10 @@ for (const c of Q) {
 for (const [nome, suf] of [["folha", ""], ["folha-grade", "-grade"]]) {
   const cel = Q.map((c) => `<figure><img src="${c.id}${suf}.png" width="360" height="640"><figcaption>${c.id}</figcaption></figure>`).join("");
   const html = `<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../componentes.css"><style>
-  body{margin:0;padding:32px;background:#1b1f2a;display:grid;grid-template-columns:repeat(7,360px);gap:32px 24px;width:max-content}
+  body{margin:0;padding:32px;background:#1b1f2a;display:grid;grid-template-columns:repeat(5,360px);gap:32px 24px;width:max-content}
   figure{margin:0}img{display:block;border:1px solid #3a4256}figcaption{font:500 20px/1.4 var(--fonte-mono);color:#c9d2e6;margin-top:8px}</style></head><body>${cel}</body></html>`;
   writeFileSync(join(AQUI, `_${nome}.html`), html);
-  const p2 = await nav.newPage({ viewport: { width: 7 * 360 + 6 * 24 + 64, height: 800 } });
+  const p2 = await nav.newPage({ viewport: { width: 5 * 360 + 4 * 24 + 64, height: 800 } });
   await p2.goto(pathToFileURL(join(AQUI, `_${nome}.html`)).href);
   await p2.evaluate(() => document.fonts.ready);
   await p2.screenshot({ path: join(AQUI, `${nome}.png`), fullPage: true });
@@ -247,4 +250,4 @@ for (const [nome, suf] of [["folha", ""], ["folha-grade", "-grade"]]) {
 }
 await nav.close();
 writeFileSync(join(AQUI, "_verificacao.json"), JSON.stringify(relatorio, null, 2));
-for (const r of relatorio) console.log(r.id, "| fontes:", r.fontes.every((f) => f.endsWith("loaded")) ? "ok" : r.fontes, "| check:", r.usadas.every((u) => u.endsWith("true")) ? "ok" : r.usadas, "| fora:", r.fora.length ? JSON.stringify(r.fora) : "0");
+for (const r of relatorio) console.log(r.id, "| carregadas:", r.fontes.join(", "), "| texto fora das fontes do projeto:", r.usadas.length ? r.usadas : 0, "| fora:", r.fora.length ? JSON.stringify(r.fora) : "0");

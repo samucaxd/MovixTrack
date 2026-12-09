@@ -67,7 +67,7 @@ export function peca({ cx, y, w, conteudo = "completa", ajustar = false, refeito
     const a2 = r1(tb * 0.72);
     titulo = `<div style="display:flex;flex-direction:column;gap:${r1(tb * 0.32)}px;flex:none">${barra(80, a2)}${barra(52, a2)}</div>`;
   } else if (ajustar) {
-    const tw = r1(inner * 1.14);
+    const tw = r1(inner * 1.1);
     titulo = `<div class="titulo" style="height:${tb}px;width:${tw}px;border-radius:${tb / 2}px">${marcaAjustar(tw, tb, k)}</div>`;
   } else titulo = barra(72, tb);
   const linhas = (ws) => ws.map((p) => `<div class="ln" style="height:${ln}px;width:${p}%;border-radius:${ln / 2}px"></div>`).join("");

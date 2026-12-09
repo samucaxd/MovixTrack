@@ -86,7 +86,7 @@ svg.linhas path, svg.linhas line { fill: none; stroke-width: var(--traco-linha);
 
 /* ---------- Checklist da revisão ---------- */
 .checklist { position: absolute; display: flex; flex-direction: column; gap: 16px; }
-.checklist .item { display: flex; align-items: flex-start; gap: 12px; }
+.checklist .item { display: flex; align-items: flex-start; gap: 10px; }
 .checklist .item .t { font: 600 var(--ck-tam, 40px)/1.1 var(--fonte-texto); color: var(--cor-texto); white-space: nowrap; }
 .checklist .item .t small { display: block; font-size: var(--ck-sub, 36px); color: var(--cor-ajustar); margin-top: 2px; }
 
