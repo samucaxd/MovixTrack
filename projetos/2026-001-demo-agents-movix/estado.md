@@ -7,9 +7,9 @@
 
 | Campo | Valor |
 |---|---|
-| Etapa atual | 7 — Entrega (rodada v03) |
-| Status | aguardando aprovação humana |
-| Próxima ação | Aprovação humana da rodada v03 (nada publicado) |
+| Etapa atual | 3 — Revisão de design (rodada v04 / vertical v02) |
+| Status | em andamento — vertical reprovado pelo usuário |
+| Próxima ação | Crítica Impeccable (A design ∥ motion review; B detector) → redesenho do vertical (art-director) → produção → revisão Impeccable + creative-qa |
 | Bloqueios | — |
 
 ## Etapas
@@ -110,3 +110,5 @@
 | 2026-12-09 | Os dois motion-director foram interrompidos pelo limite de uso da conta (horizontal antes de editar a composição; vertical no render) e retomados com o contexto após o reinício | Limite de uso |
 | 2026-12-09 | Motion vertical v01 renderizado e validado (45,0 s; LinkedIn com CTA, versão sem CTA, capa; check 0 erros). Revisão do CD antes do QA: objetos usavam ~metade da zona segura → passada de escala pedida ao motion-director (sem mudar texto nem tempos); renders v01 serão substituídos (ainda não entregues nem avaliados) | Pedido do usuário: valorizar os espaços da tela |
 | 2026-12-09 | Rodada v03 entregue para aprovação (`entrega/relatorio-de-entrega.md` atualizado). Apontamentos BAIXA do QA não aplicados automaticamente: os visuais pediriam o último ciclo automático; ficam como opção para o usuário | Nota acima do mínimo, sem falha crítica |
+| 2026-12-09 | **Usuário reprovou o motion vertical v01:** "ficou mt ruim, está desalinhado com a tela, não tá intuitivo e algumas telas como a que mostra a revisão da peça tá ruim"; pediu usar a Impeccable e os agentes para revisar e validar tudo, com rigor de design e componentes | Pedido do usuário |
+| 2026-12-09 | CD: vertical será redesenhado como v02 (v01 preservado); crítica Impeccable em todas as peças (vertical em profundidade, carrossel v03 e horizontal v03 em revisão rigorosa); diagnóstico preliminar do CD: eixo da composição em x≈470 (centro da zona segura assimétrica x 120–888), não no centro da tela 540 | Pedido do usuário |
