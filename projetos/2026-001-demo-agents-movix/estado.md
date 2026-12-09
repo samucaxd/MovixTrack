@@ -7,9 +7,9 @@
 
 | Campo | Valor |
 |---|---|
-| Etapa atual | 5 — Produção (rodada v03) |
+| Etapa atual | 6 — QA (rodada v03) |
 | Status | em andamento — ajustes pedidos pelo usuário |
-| Próxima ação | graphic-designer (carrossel v03) ∥ motion-director (horizontal v03) ∥ motion-director (vertical v01) → QA |
+| Próxima ação | creative-qa: QA da rodada v03 (carrossel v03, motion horizontal v03, motion vertical v01) |
 | Bloqueios | — |
 
 ## Etapas
@@ -43,6 +43,7 @@
 | 2026-12-08 | art-director | Direção de arte v03 + storyboard vertical | L5 redesenhada como fluxograma (laço "até 2 rodadas", saídas rotuladas, glifo novo `corrige`); L6 balão 768 px com selo dentro; L8 recomposta; adendo de escala do horizontal (anel r280, blocos 104 px, rótulos 52 px, frases 80 px); `storyboard-motion-vertical.md` |
 | 2026-12-08 | graphic-designer | Carrossel v03 | Glifo `corrige.svg`; L5 fluxograma, L6 balão realista com selo dentro, L8 sem CTA; PDF v03 + 8 PNGs validados (0 erros); PNGs v02 movidos para `v02/`; v01/v02 intactos (sha256) |
 | 2026-12-09 | motion-director | Motion horizontal v03 | Nova escala/grade (anel maior, blocos 104 px, rótulos 52 px, frases 76–80 px), balão realista curto (4,1 s), 47,2 s; com CTA, sem CTA e capa v03 validados; check 0 erros; 14 desvios de posição registrados no relatório do agente (folgas e legibilidade) |
+| 2026-12-09 | motion-director | Motion vertical v01 (com passada de escala) | 45,0 s, 1080×1920; LinkedIn com CTA + versão sem CTA (Reels/TikTok/Facebook) + capa; objetos ampliados (diretor 220 px, equipe em grade 2×2 com rótulos 52 px, botões 52 px); validado em linkedin-video-vertical, instagram-reels, tiktok-video, tiktok-capa; check 0 erros |
 
 ## Skills utilizadas
 
