@@ -73,3 +73,4 @@ producao/renderizacoes/**
 
 # Pastas temporárias de render do HyperFrames dentro das entregas
 projetos/*/entrega/finais/**/work-*/
+projetos/*/entrega/finais/**/.*.hf-transaction-*/
