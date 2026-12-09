@@ -7,9 +7,9 @@
 
 | Campo | Valor |
 |---|---|
-| Etapa atual | 6 — QA (rodada v03) |
-| Status | em andamento — ajustes pedidos pelo usuário |
-| Próxima ação | creative-qa: QA da rodada v03 (carrossel v03, motion horizontal v03, motion vertical v01) |
+| Etapa atual | 7 — Entrega (rodada v03) |
+| Status | aguardando aprovação humana |
+| Próxima ação | Aprovação humana da rodada v03 (nada publicado) |
 | Bloqueios | — |
 
 ## Etapas
@@ -44,6 +44,7 @@
 | 2026-12-08 | graphic-designer | Carrossel v03 | Glifo `corrige.svg`; L5 fluxograma, L6 balão realista com selo dentro, L8 sem CTA; PDF v03 + 8 PNGs validados (0 erros); PNGs v02 movidos para `v02/`; v01/v02 intactos (sha256) |
 | 2026-12-09 | motion-director | Motion horizontal v03 | Nova escala/grade (anel maior, blocos 104 px, rótulos 52 px, frases 76–80 px), balão realista curto (4,1 s), 47,2 s; com CTA, sem CTA e capa v03 validados; check 0 erros; 14 desvios de posição registrados no relatório do agente (folgas e legibilidade) |
 | 2026-12-09 | motion-director | Motion vertical v01 (com passada de escala) | 45,0 s, 1080×1920; LinkedIn com CTA + versão sem CTA (Reels/TikTok/Facebook) + capa; objetos ampliados (diretor 220 px, equipe em grade 2×2 com rótulos 52 px, botões 52 px); validado em linkedin-video-vertical, instagram-reels, tiktok-video, tiktok-capa; check 0 erros |
+| 2026-12-09 | creative-qa | QA rodada v03 — ciclo 1 | 93/100 (carrossel 93 · horizontal 93 · vertical 94), APROVADO; 14 apontamentos (1 MÉDIA de documentação, 13 BAIXA) |
 
 ## Skills utilizadas
 
@@ -59,6 +60,7 @@
 
 | Ciclo | Data | Nota | Falhas críticas | Decisão |
 |---|---|---|---|---|
+| v03-1 | 2026-12-09 | 93/100 (carrossel 93 · horizontal 93 · vertical 94) | nenhuma | APROVADO — ajustes BAIXA ficam opcionais, a pedido do usuário |
 | 2 | 2026-12-08 | 92/100 (carrossel 93 · motion 92) | nenhuma | APROVADO — último ciclo automático |
 | 1 | 2026-12-08 | 88/100 (carrossel 91 · motion 86) | nenhuma | APROVADO — ciclo 2 aberto para clareza (#1–#4) e itens baratos (#6, #7, #8, #11, #12) |
 
@@ -107,3 +109,4 @@
 | 2026-12-08 | Dois motion-director em paralelo (horizontal e vertical), em pastas separadas | Prazo; sem dependência entre as duas peças |
 | 2026-12-09 | Os dois motion-director foram interrompidos pelo limite de uso da conta (horizontal antes de editar a composição; vertical no render) e retomados com o contexto após o reinício | Limite de uso |
 | 2026-12-09 | Motion vertical v01 renderizado e validado (45,0 s; LinkedIn com CTA, versão sem CTA, capa; check 0 erros). Revisão do CD antes do QA: objetos usavam ~metade da zona segura → passada de escala pedida ao motion-director (sem mudar texto nem tempos); renders v01 serão substituídos (ainda não entregues nem avaliados) | Pedido do usuário: valorizar os espaços da tela |
+| 2026-12-09 | Rodada v03 entregue para aprovação (`entrega/relatorio-de-entrega.md` atualizado). Apontamentos BAIXA do QA não aplicados automaticamente: os visuais pediriam o último ciclo automático; ficam como opção para o usuário | Nota acima do mínimo, sem falha crítica |

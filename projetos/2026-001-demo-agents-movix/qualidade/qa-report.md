@@ -235,3 +235,165 @@ Pendências que seguem para a entrega (relatório de entrega do Creative Directo
 5. Link do carrossel para o primeiro comentário do motion: `[LINK PENDENTE]`. Quem publica (página ou perfil pessoal): HIPÓTESE.
 6. Ajustes de baixa severidade opcionais: C2-3, C2-4, C2-5, C2-6.
 7. Nada foi publicado ou agendado. Publicar exige pedido explícito do usuário.
+
+---
+
+## Rodada v03 — ciclo 1 — 2026-12-09
+
+Escopo: pedidos do usuário na rodada v03. No carrossel: (a) tirar o CTA de comentário da L8, (b) refazer o desenho da L5, (c) usar um pedido realista na L6. No motion horizontal: melhorar espaçamento e visibilidade. Novo: motion vertical didático, que aproveite a tela sem apertar conteúdo, para um público não técnico.
+
+Lidos: `estado.md` (histórico da v03 e decisões do CD), `briefing/briefing.md`, `criacao/copy.md` v03, `criacao/roteiro-motion.md` v03, `criacao/roteiro-motion-vertical.md` v01, `criacao/art-direction.md` (§14), `criacao/storyboard-motion-horizontal.md` (adendo v03), `criacao/storyboard-motion-vertical.md`, `producao/recursos/LICENCAS.md` e os ciclos 1 e 2 deste relatório. Também conferi as fontes das composições (`motion-horizontal/compositions/circuito.html`, `motion-vertical/compositions/historia.html`, `index.html`) para tirar tempos e tamanhos reais.
+
+Specs: `ferramentas/formatos.json`, `verificado_em` 2026-12-08 (1 dia, dentro dos 90). Zona segura vertical: x 120–888, y 288–1248; abaixo de y 840, x ≤ 780.
+
+Inspeção visual (arquivos descartáveis em `/tmp/claude-0/s/748292194660/scratchpad/qa-v03/`):
+- Carrossel: as 8 lâminas v03 em tamanho real. L5, L6 e L8 lado a lado com a v02 e reduzidas a 390 px. Páginas do PDF rasterizadas e comparadas com os PNGs.
+- Horizontal v03: 26 quadros (0; 2; 4,5; 6; 7,5; 9,0; 9,6; 11; 13,2; 16; 17,5; 19; 20; 21,5; 23; 24,5; 26,5; 28; 29; 31; 35; 38,5; 41; 43,5; 46,5; 47,1 s) e o último quadro da versão sem CTA. Comparação com a v02 em 24,5, 28 e 38,5 s. Reduções a 390 px.
+- Vertical v01: 20 quadros, um por tela (0; 2,5; 5; 7; 9,3; 10,8; 13,3; 15,9; 18,8; 22,3; 25,3; 28; 31,2; 34; 35,4; 37,4; 40; 43,5; 44,95 s, mais o fim da versão sem CTA), com a zona segura desenhada por cima. Reduções a 390 px. Varredura automática de 180 quadros (4 por segundo) procurando pixel claro fora da zona segura.
+
+### Entregáveis verificados (comando → resultado)
+
+| Peça | Arquivo | Validação |
+|---|---|---|
+| Carrossel v03 (PDF) | `entrega/finais/carrossel-linkedin/carrossel-linkedin-v03.pdf` | `validar-midia.mjs --formato linkedin-documento-retrato` → **APROVADO** (8 páginas; 1,275 MB; 810×1013,04 pt). `pdfinfo`: PDF 1.4, sem criptografia. `pdffonts`: nenhuma fonte (continua rasterizado). Páginas × PNGs: diferença média de 0,95 a 2,02, o que indica conteúdo igual |
+| Carrossel v03 (PNG) | `slide-01…08.png` (raiz) | `--formato linkedin-imagem-retrato` → **APROVADO** nas 8 (1080×1350). `cmp` com `v02/`: só a **5, a 6 e a 8** mudaram; 1–4 e 7 são idênticas byte a byte, sem regressão. v01 e v02 preservadas (`v01/`, `v02/` e os dois PDFs) |
+| Horizontal v03 | `motion-horizontal/motion-horizontal-v03.mp4` | `--formato video-horizontal-1080p --sem-loudness` → **APROVADO** (1920×1080; H.264 High; yuv420p; 30 fps; 47,2 s; 1416 quadros; 14,1 MB; aviso de vídeo sem áudio, intencional). `moov` antes de `mdat`; `ffmpeg -f null` decodifica sem erro |
+| Horizontal v03 sem CTA | `motion-horizontal-v03-sem-cta.mp4` | Mesmo formato → **APROVADO** (47,2 s; 14,0 MB); faststart; decodifica sem erro. O último quadro tem só o logo |
+| Capa horizontal v03 | `motion-horizontal-capa-v03.png` | `--formato capa-video-horizontal` → **APROVADO** (1920×1080) |
+| Vertical v01 (LinkedIn) | `motion-vertical/motion-vertical-v01.mp4` | `--formato linkedin-video-vertical`, `instagram-reels` e `tiktok-video` (`--sem-loudness`) → **APROVADO** nos 3 (1080×1920; H.264 High; yuv420p; 30 fps; 45,0 s; 1350 quadros; 10,5 MB). Faststart; decodifica sem erro |
+| Vertical v01 sem CTA | `motion-vertical-v01-sem-cta.mp4` | Os mesmos 3 formatos → **APROVADO** (45,0 s; 10,4 MB). Faststart; decodifica sem erro |
+| Capa vertical | `motion-vertical-capa-v01.png` | `--formato tiktok-capa` → **APROVADO** (1080×1920). Igual ao quadro 0 do vídeo (diferença média 1,49) |
+| Composição horizontal | `producao/arquivos-fonte/motion/motion-horizontal/` (v01 e v02 em `_versoes/`) | `npx hyperframes@0.10.23 check` → **Check passed**. Lint: 0 erros, 2 avisos (arquivo grande e trilha densa, já aceitos). Runtime, Layout (9 amostras) e Motion: 0. Contraste: 3 avisos nos números 1, 2 e 4 dos nós (1,5:1 em t = 34,09 s), por causa do recuo proposital a 28% na cena 5, igual à v02. Craft: `film_silent` |
+| Composição vertical | `producao/arquivos-fonte/motion/motion-vertical/` | `npx hyperframes@0.10.23 check` → **Check passed**. Lint: 0 erros, 2 avisos (arquivo grande e trilha densa). Runtime, Layout (9 amostras) e Motion: 0. **Contraste: 29/29 AA.** Craft: `film_silent` e `text_below_floor` (`EXEMPLO ILUSTRATIVO` chega a 6 px por 0,5 s em t = 9,375 s, enquanto o balão inteiro encolhe até virar o cartão; é transição, não leitura; ver V3-8) |
+| Estúdio | — | `node ferramentas/validar-estudio.mjs` → **0 erros, 1 aviso** (Blender não instalado; não se aplica) |
+| Zona segura vertical | `motion-vertical-v01.mp4` | Varredura dos 180 quadros (luminância > 70 fora de x 120–888 / y 288–1248 / x ≤ 780 abaixo de y 840): **0 quadros com conteúdo fora da zona**. O conteúdo ocupa de x 120 a 859 e de y 296 a 1240 |
+
+Assets do vertical: fontes e textos de licença, `logo-preto.png` e os 13 glifos são cópias exatas, conferidas com `cmp`, de `producao/recursos/` e `marca/logotipos/movix-track/`. `local()` só aparece em comentários. GSAP 3.15.0 fica local (`package.json`). Nenhuma credencial nos fontes (o "token" encontrado está em código minificado de preview gerado pela ferramenta). `corrige.svg` só é usado na L5, registrado em LICENCAS.md. Nada foi publicado nem agendado.
+
+### Os pedidos do usuário foram atendidos?
+
+| Pedido | Atendido | Evidência |
+|---|---|---|
+| (a) L8 sem a frase de comentário | **Sim** | Em `slide-08.png` v03 a linha "Que parte você quer ver em detalhe? Conte nos comentários." sumiu. O título subiu para 104 px ("A palavra / final é **sua**.") e o anel cresceu (raio 200). Não há buraco: o apoio fica em y ~1000–1100 e o logo em y 1199–1254. A pergunta continua só na legenda do post (decisão do CD; `entrega/legendas/carrossel-linkedin.txt` é idêntico à `copy.md`) |
+| (b) L5 menos confusa | **Sim** | `slide-05.png` v03 virou um fluxograma de cima para baixo: A peça → Revisor confere e dá nota → **Passou** (85 ou mais, sem erro grave) → Você. O laço à direita traz Não passou → Quem fez corrige → Confere de novo, com "até 2 rodadas" dentro. Uma saída teal tracejada leva a "Ainda não passou? Você decide.". Toda seta tem rótulo e ponta no destino, nenhuma linha cruza outra, e "85" e "2" agora aparecem no desenho. "Erro grave reprova…" foi para o cabeçalho. O glifo novo `corrige` (folha + caneta) entrou no lugar do glifo de imagem (resolve C2-6). A 390 px, o menor texto tem ≈ 10,8 px. Ressalva de lógica na saída do impasse: V3-2 |
+| (c) L6 com prompt realista | **Sim** | Balão de 768 px com o texto: "Quero um carrossel no Instagram apresentando o Movix Track para quem tem carro. Localização, rotas e bloqueio num só lugar. Tom premium, até sexta." É literal da `copy.md` v03 (24 palavras, 4 linhas, Inter 500 28 px). O selo `EXEMPLO ILUSTRATIVO` fica **dentro** do balão (mono 28 px, #3F5482 sobre papel, 6,98:1; ≈ 10 px no celular). O ritmo dos passos 2–5 ficou uniforme e a pílula "Publicar" foi para a linha do passo 5 |
+| Horizontal: espaçamento e visibilidade | **Sim** | Comparação v02 × v03 nos mesmos tempos. Os blocos de agente passaram de 72 para 104 px, e os glifos agora se reconhecem a 390 px. O anel cresceu (raio 280). Os grupos estão separados: Estratégia à direita do nó 2, Criação e Produção abaixo do nó 3, Qualidade fora do anel. "Você · PESSOA" foi para cima da figura e não cai mais sobre o anel. Indicador com 64 px e números dos nós com 44 px. A coluna de texto encostou na margem (x 96) e as frases cresceram para 80 px. O balão tem texto de 44 px com o selo dentro, e o selo agora sai junto com o balão (**C2-3 resolvido**). Duração mantida em 47,2 s |
+| Vertical novo: didático, intuitivo, espaço bem usado, sem apertar | **Sim** | São 14 telas com uma ideia cada, sempre com a frase em cima e o objeto embaixo. O texto é igual ao horizontal. A pessoa aparece no mesmo lugar na abertura, na volta e no fim (laço). Escala grande: cartela 80 px, destaque 96, balão 48, rótulos 52, mono 44, diretor ≈ 220 px na tela 2b, botões empilhados. Tudo dentro da zona segura e ocupando quase toda a largura útil. A faixa de baixo (y > 1248) fica vazia de propósito, para a interface da rede. Pontos de acabamento: V3-6 e V3-7 |
+
+### Coerência do exemplo de pedido entre as 3 peças
+
+| Peça | Texto | Selo | Legível? |
+|---|---|---|---|
+| Carrossel L6 | "Quero um carrossel no Instagram apresentando o Movix Track para quem tem carro. Localização, rotas e bloqueio num só lugar. Tom premium, até sexta." | `EXEMPLO ILUSTRATIVO` dentro do balão, mono 28 px | Sim (≈ 10 px no celular, 6,98:1) |
+| Horizontal | "Quero um carrossel do / Movix Track no Instagram. / Até sexta." (5,2–9,3 s) | Dentro do balão, mono 40 px no mundo (≈ 46 px na tela em C2); entra em 5,5 s e sai com o balão | Sim (≈ 9 px em caixa alta no feed 16:9; o menor texto do vídeo, mas nítido) |
+| Vertical | "Quero um carrossel / do Movix Track / no Instagram. / Até sexta." (4,7–9,0 s) | Dentro do balão, mono 32 px | Sim (≈ 11,5 px no celular) |
+
+O pedido é o mesmo, encurtado nos motions como o CD decidiu, e tem selo nas três peças.
+
+**Afirmações:** as únicas funções citadas são localização, rotas e bloqueio, e "num só lugar" equivale a "gestão em um único lugar". Todas estão na lista que o usuário enviou (briefing §2: "localização, histórico, rotas, comandos, bloqueio/desbloqueio e gestão em um único lugar"). Não há número, promessa de resultado, cliente, "rastreador" ou comparação. Canal, público ("quem tem carro"), tom e prazo fazem parte da ilustração e estão registrados assim na `copy.md`. O exemplo não afirma nada além das funções confirmadas.
+
+### Leitura (tempos medidos nas composições)
+
+Regra: 0,5 s + 0,3 s por palavra; mínimo de 2 s; balão com selo, 4,1 s.
+
+- **Horizontal v03** (`circuito.html`): balão 5,2–9,3 s = **4,1 s** (no mínimo; o texto fica legível a partir de ~5,4 s, por causa da entrada `expo.out`, e ainda se lê no começo da viagem, até ~9,5 s). Diretor de IA 9,4–12,4 (3,0 / mín. 2,6). Pergunta 12,5–14,8 (2,3 / 2,0). "Ele escolhe" 15,15–17,55 (2,4 / 2,0; o 0,8 s que o balão ganhou saiu daqui, como o roteiro recomendou). Especialistas 17,8–21,85 (4,05 / 2,9). Texto e visual 22,3–25,9 (3,6 / 2,3). Revisor 26,6–29,4 (2,8). Corrige 29,55–32,95 (3,4). Única pessoa 33,4–36,5 (3,1 / 2,6). E decide 36,5–39,7 (3,2). Publicar 39,85–42,2 (2,35). Palavra final 42,5–44,7 (2,2). CTA 44,8–47,2, com 2,0 s parado. Todas as cartelas atingem o mínimo. São 104 palavras em 47,2 s, ≈ 2,2 palavras/s.
+- **Vertical v01** (`historia.html`): abertura 0–4,5 s, composta já no quadro 0 (decisão do CD). Balão 4,7–9,0 = **4,3 s** (mín. 4,1). Diretor 9,1–12,0 (2,9 / 2,6). Pergunta 12,1–14,45 (2,35). Escolhe 14,6–16,95 (2,35). Especialistas 17,1–20,45 (3,35 / 2,9). Texto e visual 20,6–23,95 (3,35 / 2,9 com os rótulos). Revisor 24,2–26,45 (2,25 / 2,0). Corrige 26,6–29,45 (2,85). Única pessoa 29,6–32,85 (3,25 / 2,6). E decide 32,9–36,15 (3,25). Publicar 36,2–38,65 (2,45). Palavra final 38,8–41,35 (2,55). CTA 41,6–45,0 (3,4), com o logo parado desde ~43 s. Todas atingem o mínimo. As menores folgas são as do roteiro, telas 2a e 4a (+0,2 s e +0,25 s). São 104 palavras em 45 s, ≈ 2,3 palavras/s, abaixo do teto de 3.
+
+### Desvios registrados pelos agentes
+
+- **Horizontal: 14 desvios de posição.** Eles existem só no relatório do motion-director, que não está no repositório. O `storyboard-motion-horizontal.md` continua com cabeçalho "Versão v02". A tabela "Leitura" ainda mostra o balão v02 ("Quero um post de boas-vindas.", 5,3–8,5 s). O "Histórico" só tem a entrada v03 do art-director (o adendo), sem a produção. Um desvio que encontrei só num comentário de código: a cartela "Texto e visual, ao mesmo tempo." tem **76 px** (`circuito.html` l. 125), abaixo do mínimo de 80 px do adendo; o motivo é deixar 48 px até "Qualidade". Por isso o QA conferiu o resultado nos quadros, e não cada desvio contra a justificativa. Visualmente não há sobreposição, texto fora da área de título nem linha cruzando rótulo nos quadros parados. Nos quadros de transição, o cartão passa por cima dos nós 2 e 3 (20,0 s e 26,5 s), o que é esperado num percurso pelo anel. Ver V3-1.
+- **Vertical: grade 2×2 no lugar da árvore** (tela 3a, `v-15.9.png`). O roteiro permite "em coluna ou em grade 2×2". A ordem de leitura em Z (Estratégia → Criação / Produção → Qualidade) segue a ordem do processo. Um tronco tracejado sai do diretor e tem ramos curtos até cada grupo, e Qualidade aparece apagada. Para um leigo, a leitura é boa e mais compacta que a árvore, com rótulos de 52 px em vez de 44. A troca está no `estado.md`, mas o `storyboard-motion-vertical.md` ainda descreve a árvore e a escala antiga (diretor 160 px, rótulos 44, mono 32). Ver V3-3.
+
+### Pontuação — Peça 1 · Carrossel LinkedIn v03
+
+| Critério | Peso | Nota | Justificativa |
+|---|---:|---:|---|
+| Aderência ao briefing | 25 | 24 | Os três pedidos foram atendidos. Os 4 critérios de sucesso estão claros, e a L5 agora se lê numa passada |
+| Identidade da marca | 20 | 18 | Sistema sem mudança: teal só para a pessoa, glifo novo no mesmo traço e na mesma grade. Continuam a voz PROVISÓRIA e o logo "Movix Track" sobre o estúdio |
+| Qualidade visual | 20 | 18 | L5 limpa, com setas rotuladas e sem cruzamentos. L6 com balão legível e ritmo uniforme. L8 com fechamento forte, espelhando a capa. Ressalva: a saída do impasse na L5 parte de "quem fez" (V3-2) |
+| Qualidade da comunicação | 15 | 14 | Sem erros de português, CTA só na legenda, exemplo com selo e sem afirmações além do que o usuário confirmou |
+| Qualidade técnica | 15 | 14 | Arquivos válidos, v01 e v02 preservadas, lâminas sem mudança idênticas. O PDF continua rasterizado (C2-1) |
+| Adequação à plataforma | 5 | 5 | Documento 4:5 nativo, tudo dentro de x 96–984 |
+| **Total** | **100** | **93** | v02: 93 |
+
+### Pontuação — Peça 2 · Motion horizontal v03 (com e sem CTA)
+
+| Critério | Peso | Nota | Justificativa |
+|---|---:|---:|---|
+| Aderência ao briefing | 25 | 24 | O pedido de espaçamento e visibilidade foi atendido de forma visível, e o balão realista é coerente com a L6. "Responder às perguntas" continua implícito, como nas versões anteriores, por ser a visão geral |
+| Identidade da marca | 20 | 18 | Sem mudança; logo oficial a 720 px com respiro |
+| Qualidade visual | 20 | 18 | No celular, blocos e glifos agora se leem; os grupos respiram; os rótulos não colidem mais com o anel. Ressalvas: o glifo `volta` fica solto em 31 s (V3-5); a cartela de 76 px é exceção, mas legível |
+| Qualidade da comunicação | 15 | 14 | Todas as cartelas acima do mínimo, ≈ 2,2 palavras/s; o balão de 4,1 s está no limite da regra com selo |
+| Qualidade técnica | 15 | 14 | As duas versões válidas e íntegras, `check` aprovado, v01 e v02 preservadas. Perde porque o storyboard não documenta a produção v03 e os 14 desvios (V3-1) |
+| Adequação à plataforma | 5 | 5 | Texto dentro da área de título de 90%; versão com e sem CTA; capa válida |
+| **Total** | **100** | **93** | v02: 92 |
+
+### Pontuação — Peça 3 · Motion vertical v01 (com e sem CTA)
+
+| Critério | Peso | Nota | Justificativa |
+|---|---:|---:|---|
+| Aderência ao briefing | 25 | 24 | Uma ideia por tela, mesma história e mesmo texto do horizontal, pergunta no quadro 0, 45,0 s. Didático para leigos. "Responder" continua implícito (tela 2c, troca de pílulas) |
+| Identidade da marca | 20 | 18 | Mesmo sistema, mesmos glifos e mesmas fontes; logo oficial a 540 px. Mesmas pendências de marca |
+| Qualidade visual | 20 | 18 | Escala generosa e tudo dentro da zona segura, sem amontoado. Ressalvas: a tela 4b tem a alça pequena, com o cartão cobrindo o glifo `volta` e encostado em Criação (V3-6); algumas telas (4b, 6a) deixam metade da faixa útil vazia (V3-7) |
+| Qualidade da comunicação | 15 | 14 | Todas as cartelas acima do mínimo, ≈ 2,3 palavras/s; sem erros; CTA só na versão do LinkedIn |
+| Qualidade técnica | 15 | 15 | As duas versões válidas nos 3 formatos verticais, faststart, decodificação limpa, contraste 29/29, capa igual ao quadro 0, assets idênticos aos originais. Storyboard defasado (V3-3, documental) |
+| Adequação à plataforma | 5 | 5 | Zona segura cumprida em 100% dos quadros; versão sem CTA para Reels, TikTok e Facebook; capa no formato `tiktok-capa` |
+| **Total** | **100** | **94** | Primeira avaliação |
+
+### Pontuação — Geral (pacote v03)
+
+| Critério | Peso | Nota | Justificativa |
+|---|---:|---:|---|
+| Aderência ao briefing | 25 | 24 | Os cinco pedidos da rodada foram atendidos; todos os entregáveis existem (carrossel, 2 motions com e sem CTA, 2 capas, legendas) |
+| Identidade da marca | 20 | 18 | Um sistema único nas três peças; pendências de marca do usuário (logo "Movix", Lufga, Iconsax, voz) |
+| Qualidade visual | 20 | 18 | Média das peças |
+| Qualidade da comunicação | 15 | 14 | Exemplo coerente nas três peças, com selo e só funções confirmadas; mensagem central igual |
+| Qualidade técnica | 15 | 14 | Tudo validado; storyboards defasados e PDF rasterizado |
+| Adequação à plataforma | 5 | 5 | Formatos e versões por destino corretos |
+| **Total** | **100** | **93** | v02: 92 |
+
+### Falhas críticas
+
+- [x] Nenhuma
+
+Verifiquei as 10:
+1. Nenhum fato novo: o exemplo tem selo nas três peças e cita só funções confirmadas.
+2. Nenhum erro de português em títulos, rótulos, balões ou CTA.
+3. Dimensões, proporções e codecs corretos; todos os arquivos decodificam.
+4. Nada cortado. O carrossel fica dentro da área segura. O vertical tem 0 quadros fora da zona segura e o horizontal fica dentro da área de título.
+5. Nenhum asset novo sem licença (`corrige.svg` é produção própria, registrada).
+6. Nenhuma cópia de concorrente.
+7. Nenhuma credencial.
+8. Nenhum entregável faltando.
+9. Não há dados de demonstração; o exemplo está identificado.
+10. Nada foi publicado.
+
+### Apontamentos (nenhum bloqueante)
+
+| # | Peça | Evidência | Severidade | Agente responsável | Bloqueante | Correção sugerida |
+|---|---|---|---|---|---|---|
+| V3-1 | Horizontal (documento) | `storyboard-motion-horizontal.md`: cabeçalho "Versão v02"; tabela "Leitura" com o balão v02 (5,3–8,5 s, "Quero um post de boas-vindas."); "Histórico" sem a produção v03. Os 14 desvios de posição só existem no relatório do agente; a cartela de 76 px só num comentário de `circuito.html` l. 125 | MÉDIA | motion-director | Não (recomendado antes da entrega final) | Registrar no storyboard a produção v03: tempos reais do balão (5,2–9,3 s) e de "Ele escolhe" (15,15–17,55 s), os 14 desvios com motivo e a exceção de 76 px. Atualizar a tabela de leitura e o histórico |
+| V3-2 | Carrossel L5 | `slide-05.png`: a seta teal tracejada "Ainda não passou? Você decide." sai do bloco **"quem fez"** (x 888, y ~832) e vai até Você. Na lógica do processo, o impasse acontece depois de a **revisão** reprovar pela 2ª vez; do jeito que está, o desenho sugere que quem corrigiu entrega direto para você, sem conferir de novo | BAIXA | art-director (desenho §14.1, item 10) → graphic-designer | Não | Opcional: fazer a saída partir do arco "Confere de novo" ou do revisor (depois da 2ª conferência), sem cruzar linhas. Se não couber sem cruzamento, manter: o rótulo e o texto de apoio já explicam o caso |
+| V3-3 | Vertical (documento) | `storyboard-motion-vertical.md` v01 descreve a equipe em árvore e a escala antiga (diretor 160 px, rótulos 44, mono 32). O vídeo usa grade 2×2, diretor ≈ 220 px, rótulos 52 e mono 44 (`historia.html` l. 62, 100), conforme o `estado.md` | BAIXA | motion-director (registro) / art-director (validação) | Não | Acrescentar uma entrada v01.1 ou "produção" no storyboard com a grade 2×2 e a passada de escala |
+| V3-4 | Horizontal | Balão em tela de 5,2 a 9,3 s = 4,1 s, exatamente o mínimo com selo. A entrada `expo.out` de 0,8 s come ~0,2 s do começo da leitura | BAIXA | motion-director | Não | Opcional: +0,3 s de balão numa próxima versão, tirando do fim de "Especialistas…" (4,05 s, mínimo de 2,9) |
+| V3-5 | Horizontal | Em 31,0 s, o glifo `volta` (≈ x 810, y 690) fica solto à esquerda do cartão, longe da alça tracejada. A alça se lê fraca perto de Produção | BAIXA | motion-director | Não | Opcional: centrar o glifo na alça ou aproximá-lo do trajeto do cartão |
+| V3-6 | Vertical | Tela 4b (`v-28.0.png`): a alça oval tem ~260×90 px; o cartão cobre o glifo `volta` e fica a ~3 px dos blocos de Criação (cartão até y ~1122, blocos a partir de y ~1125) | BAIXA | motion-director | Não | Opcional: alça maior (largura útil de ~500 px), glifo fora do trajeto do cartão e ≥ 16 px entre cartão e blocos |
+| V3-7 | Vertical | Telas 4a e 4b (revisão) e 6a (palavra final): o conteúdo ocupa a metade esquerda e a parte de cima da faixa do circuito (4b: x 120–712; 6a: nada abaixo de y 787 dentro da zona) | BAIXA | motion-director | Não | Opcional: centrar a composição da revisão no eixo x 470 e aumentar a escala; na 6a o vazio é proposital (rima com a capa) e pode ficar |
+| V3-8 | Vertical | `hyperframes check`, `text_below_floor`: `EXEMPLO ILUSTRATIVO` com 6 px por 0,5 s em t = 9,375 s, enquanto o balão encolhe até virar o cartão. O selo é legível durante os 4,3 s de leitura | BAIXA | motion-director | Não | Aceitar como transição ou marcar `data-layout-ignore` durante o encolhimento, para o check ficar limpo |
+| V3-9 | Documentos (= C2-4, não corrigido) | `copy.md` l. 144 (L8, Assinatura) e `roteiro-motion.md` l. 54 (cena 6) ainda dizem "`logo-branco.png` em fundo escuro", o inverso do `marca/logotipos/LEIAME.md`. As peças usam o arquivo certo (`logo-preto.png`, conferido com `cmp`) | BAIXA | copywriter | Não | Corrigir o texto de referência |
+| V3-10 | Documentos (= C2-5, não corrigido) | `roteiro-motion.md` v03 ainda mostra as cenas 5–6 em 0:33–0:46 e total de ~46 s; o vídeo tem 47,2 s | BAIXA | copywriter | Não | Alinhar os tempos indicativos com o storyboard e o vídeo |
+| V3-11 | Carrossel (= C2-1) | PDF v03 rasterizado (`pdffonts` vazio): o texto não é selecionável nem lido por leitor de tela | BAIXA | graphic-designer | Não | Pendência conhecida da entrega |
+| V3-12 | LICENCAS.md | A linha das cópias de trabalho do horizontal ainda diz "Onde é usado: `motion-horizontal-v01.mp4` e capa". Os assets são os mesmos na v02 e na v03 | BAIXA | motion-director | Não | Atualizar o campo para v01–v03 |
+| V3-13 | Pacote (= C2-2) | Logo "Movix Track" assina peças sobre o estúdio; o logo "Movix" sozinho está PENDENTE | BAIXA (risco de marca) | Creative Director → usuário | Não | Perguntar ao usuário na entrega |
+| V3-14 | Pacote | O vertical sem CTA foi feito para Reels, TikTok e Facebook, mas não há legenda de post para essas redes (o roteiro vertical já registra isso como PENDENTE; não foi pedido nesta rodada) | BAIXA | Creative Director (decide) → copywriter | Não | Só se o usuário quiser publicar fora do LinkedIn |
+
+Outras observações:
+- Os renders `motion-vertical-v01*` entregues são os da passada de escala, como o CD decidiu no `estado.md` em 2026-12-09. Os renders anteriores à passada não foram preservados; o CD registrou que não tinham sido entregues nem avaliados.
+- O `hyperframes check` deste ciclo gravou relatórios novos em `.hyperframes/artifacts/checks/` dos dois projetos de motion. É um efeito da ferramenta, não uma edição das peças.
+- Correções de ciclos anteriores confirmadas nesta rodada: **C2-3** (selo some antes do balão) e **C2-6** (glifo "designer" no "quem fez") estão resolvidos.
+
+### Decisão
+
+**APROVADO**, com nota geral **93/100**: carrossel **93**, motion horizontal **93**, motion vertical **94**. Nenhuma falha crítica.
+
+Todos os pedidos da rodada v03 foram atendidos e a melhora se vê nos quadros e nas lâminas. O exemplo de pedido é coerente entre as três peças, tem o selo legível e não afirma nada além das funções que o usuário confirmou. Todas as validações técnicas passaram: `validar-midia` em todos os arquivos e formatos, `validar-estudio`, `hyperframes check` nos dois projetos e a zona segura vertical em 100% dos quadros. Nenhum apontamento bloqueia. Antes da entrega final, recomendo resolver o V3-1 (registro da produção v03 e dos 14 desvios no storyboard horizontal), porque hoje o documento descreve uma versão que não existe mais. Os demais são opcionais ou documentais. Se o CD aplicar correções visuais (V3-2, V3-5, V3-6, V3-7), elas exigem o ciclo 2 desta rodada, que é o último automático.
