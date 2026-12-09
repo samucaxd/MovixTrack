@@ -113,16 +113,16 @@
     .peca-rot { position: absolute; top: 692px; width: 224px; text-align: center; font: 600 56px/60px var(--fonte-texto); color: var(--cor-texto); opacity: 0; }
     #c-texto-rot { left: 96px; }
     #c-visual-rot { left: 352px; }
-    /* ---------- revisão: estação abaixo de Qualidade (874, 504) ---------- */
-    #c-cantos { position: absolute; left: 808px; top: 426px; width: 132px; height: 156px; color: var(--cor-linha); opacity: 0; }
-    #c-volta { position: absolute; left: 790px; top: 646px; width: 48px; height: 48px; color: var(--cor-linha); opacity: 0; }
-    #c-publicar { position: absolute; left: 760px; top: 176px; height: 88px; padding: 0 32px; border-radius: 999px; border: 2px solid var(--cor-linha-inativa);
+    /* ---------- revisão: estação abaixo de Qualidade (874, 534) ---------- */
+    #c-cantos { position: absolute; left: 808px; top: 456px; width: 132px; height: 156px; color: var(--cor-linha); opacity: 0; }
+    #c-volta { position: absolute; left: 788px; top: 668px; width: 48px; height: 48px; color: var(--cor-linha); opacity: 0; }
+    #c-publicar { position: absolute; left: 750px; top: 176px; height: 88px; padding: 0 32px; border-radius: 999px; border: 2px solid var(--cor-linha-inativa);
       font: 600 52px/84px var(--fonte-texto); color: var(--cor-texto-3); opacity: 0; white-space: nowrap; }
     /* ---------- camada de tela: coluna de texto x 96–696, y 200–760, frases centradas em y 480 ---------- */
     .cartela { position: absolute; left: 96px; top: 200px; width: 640px; height: 560px; display: flex; flex-direction: column; justify-content: center;
       font: 600 80px/1.06 var(--fonte-display); letter-spacing: -0.02em; color: var(--cor-texto); white-space: nowrap; }
     #c-abertura { width: 900px; }
-    #c-t-simultaneo { height: auto; justify-content: flex-start; }
+    #c-t-simultaneo { height: auto; justify-content: flex-start; font-size: 76px; } /* v03: 76 px para "ao mesmo tempo." ficar a >= 48 px de "Qualidade" */
     #c-pergunta { font-size: 96px; line-height: 1.06; letter-spacing: -0.025em; }
     #c-sobre { margin-top: 32px; font: 500 48px/1.2 var(--fonte-texto); letter-spacing: 0; color: var(--cor-texto-2); opacity: 0; }
     #c-botoes { display: flex; gap: 24px; margin-top: 48px; }
@@ -161,15 +161,15 @@
         <defs>
               <mask id="c-m-raio-q" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path id="c-mt-raio-q" d="M1194,478 L1023.7,413.5 L934,352" class="mascara" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask>
               <mask id="c-m-raio-e" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path id="c-mt-raio-e" d="M1398,505 C1540,540 1525,560 1454.6,726.5 L1552,786" class="mascara" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask>
-              <mask id="c-m-raio-c" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path id="c-mt-raio-c" d="M1182,505 C1040,540 1055,560 1125.4,726.5 L1125.4,806" class="mascara" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask>
-              <mask id="c-m-raio-p" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path id="c-mt-raio-p" d="M1125.4,726.5 L912,806" class="mascara" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask>
-              <mask id="c-m-loop" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path id="c-mt-loop" d="M874,592 C874,662 905,720 960,752 S1002,822 1014,843" class="mascara" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask>
+              <mask id="c-m-raio-c" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path id="c-mt-raio-c" d="M1182,505 C1040,540 1055,560 1125.4,726.5 L1125.4,790" class="mascara" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask>
+              <mask id="c-m-raio-p" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path id="c-mt-raio-p" d="M1125.4,726.5 L935,797.4" class="mascara" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask>
+              <mask id="c-m-loop" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path id="c-mt-loop" d="M874,622 C874,680 912,720 968,738 S998,822 1006,840" class="mascara" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask>
         </defs>
         <g id="c-raios">
             <path id="c-raio-q" class="raio" d="M1194,478 L1023.7,413.5 L934,352" mask="url(#c-m-raio-q)"/>
             <path id="c-raio-e" class="raio" d="M1398,505 C1540,540 1525,560 1454.6,726.5 L1552,786" mask="url(#c-m-raio-e)"/>
-            <path id="c-raio-c" class="raio" d="M1182,505 C1040,540 1055,560 1125.4,726.5 L1125.4,806" mask="url(#c-m-raio-c)"/>
-            <path id="c-raio-p" class="raio" d="M1125.4,726.5 L912,806" mask="url(#c-m-raio-p)"/>
+            <path id="c-raio-c" class="raio" d="M1182,505 C1040,540 1055,560 1125.4,726.5 L1125.4,790" mask="url(#c-m-raio-c)"/>
+            <path id="c-raio-p" class="raio" d="M1125.4,726.5 L935,797.4" mask="url(#c-m-raio-p)"/>
         </g>
         <g id="c-anel">
             <path id="c-seg-1" class="anel anel-voce" d="M1403.9,244.2 A280,280 0 0 1 1537.2,368.5" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
@@ -189,7 +189,7 @@
             <path id="c-chev-4" class="chev" d="M1036.3,589.8 L1020.9,577.9 L1015.4,596.6"/>
             <path id="c-chev-5" class="chev" d="M1101.4,308 L1105.6,289.1 L1086.4,291.9"/>
         </g>
-        <path id="c-loop" d="M874,592 C874,662 905,720 960,752 S1002,822 1014,843" mask="url(#c-m-loop)"/>
+        <path id="c-loop" d="M874,622 C874,680 912,720 968,738 S998,822 1006,840" mask="url(#c-m-loop)"/>
         <g id="c-nos">
             <g id="c-no-1" class="no"><circle class="no-c" cx="1556.3" cy="413.5" r="40"/><text class="no-t" data-layout-allow-occlusion x="1556.3" y="414.5">1</text></g>
             <g id="c-no-2" class="no"><circle class="no-c" cx="1454.6" cy="726.5" r="40"/><text class="no-t" data-layout-allow-occlusion x="1454.6" y="727.5">2</text></g>
@@ -227,7 +227,7 @@
       <div id="c-selo"><svg class="glifo" viewBox="0 0 48 48" aria-hidden="true"><use href="#gl-aprovado"/></svg></div>
 
       <!-- o pedido (roteiro v03) + selo de exemplo dentro do balão -->
-      <div id="c-balao"><div id="c-balao-txt">Quero um carrossel do<br>Movix Track no Instagram.<br>Até sexta.</div><div id="c-exemplo">EXEMPLO ILUSTRATIVO</div><svg id="c-balao-cauda" viewBox="0 0 26 30" aria-hidden="true"><path d="M0 0 L26 11 L0 30 Z" fill="#f4f7fc"/></svg></div>
+      <div id="c-balao" data-hold><div id="c-balao-txt">Quero um carrossel do<br>Movix Track no Instagram.<br>Até sexta.</div><div id="c-exemplo">EXEMPLO ILUSTRATIVO</div><svg id="c-balao-cauda" viewBox="0 0 26 30" aria-hidden="true"><path d="M0 0 L26 11 L0 30 Z" fill="#f4f7fc"/></svg></div>
       <div id="c-pq-1" class="pilula"><i></i><b></b></div>
       <div id="c-pq-2" class="pilula"><i></i><b></b></div>
       <div id="c-pr-1" class="pilula resposta"><i></i><b></b></div>
@@ -329,9 +329,9 @@
       const DOCK = { x: 1130, y: 320 }; // ao lado do diretor (cena 2)
       const PARK1 = "1678.2,373.9"; // estaciona por fora do anel, 24 px do nó 1
       const PARK2 = "1454.6,850.5"; // abaixo do nó 2, por fora
-      const ESTACAO = "874,504"; // revisão: abaixo do bloco de Qualidade
-      const PARADA = "960,752"; // ponta do cartão na alça, junto de Criação
-      const FIM = "1152,220"; // ao lado da pessoa
+      const ESTACAO = "874,534"; // revisão: abaixo do bloco de Qualidade
+      const PARADA = "968,738"; // ponta do cartão na alça, junto de Criação
+      const FIM = "1142.4,262"; // sobre o anel (328°), à esquerda da pessoa e >= 40 px abaixo do rótulo
 
       gsap.set("#c-mundo", { transformOrigin: "0 0", ...CAM.c1 });
       gsap.set("#c-cartao", DOCK);
@@ -458,6 +458,7 @@
       desenha("#c-prog-3", 22.25, 0.8);
       tl.to("#c-chev-3", { stroke: "#4a7ff3", duration: 0.3 }, 22.6);
       preencheNo(3, 23.1);
+      tl.to("#c-cartao", { scale: 0.7, duration: 0.45, ease: "power2.inOut" }, 22.75);
       tl.to("#c-cartao", { opacity: 0, duration: 0.15, ease: "power1.in" }, 23.2);
       [["#c-texto", 208], ["#c-visual", 464]].forEach(([s, cx]) => {
         tl.fromTo(s, { opacity: 0, x: 1125.4 - cx, y: 726.5 - 536, scale: 0.3 }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.75, ease: "power2.inOut", immediateRender: false }, 23.2);
@@ -493,6 +494,7 @@
       acendeGrupo("q", 26.4);
       // o cartão percorre o trecho 3→4 e sai do anel até a estação do revisor (abaixo de Qualidade)
       viagem("M" + N3 + " " + ARCO + N4 + " L" + ESTACAO, 26.15, 1.4);
+      tl.to("#c-cartao", { scale: 1, duration: 0.5, ease: "power2.inOut" }, 26.7);
       desenha("#c-prog-4", 26.35, 0.75);
       tl.to("#c-chev-4", { stroke: "#4a7ff3", duration: 0.3 }, 26.65);
       preencheNo(4, 27.0);
@@ -504,7 +506,7 @@
       tl.fromTo("#c-volta", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.5, ease: "expo.out", immediateRender: false }, 29.8);
       entraPalavras("#c-t-corrige", 29.6);
       tl.to("#c-cantos", { opacity: 0, scale: 1.2, duration: 0.3, ease: "power3.in" }, 29.8);
-      const ALCA = "M" + ESTACAO + " L874,592 C874,662 905,720 " + PARADA;
+      const ALCA = "M" + ESTACAO + " L874,622 C874,680 912,720 " + PARADA;
       viagem(ALCA, 29.85, 1.0);
       destaque("#c-b-redator", 30.65, true);
       destaque("#c-b-diretor-arte", 30.65, true);
@@ -522,7 +524,7 @@
       tl.to([".grupo-nome", "#c-diretor-rot", ".bloco"], { opacity: 0, duration: 0.5, ease: "power2.inOut" }, 33.0);
       tl.to(["#c-diretor", "#c-diretor-anel", "#c-brilho", "#c-raios", "#c-nos", "#c-seg-2", "#c-seg-3", "#c-seg-4", "#c-prog-2", "#c-prog-3", "#c-prog-4", "#c-chev-2", "#c-chev-3", "#c-chev-4"], { opacity: 0.28, duration: 0.6, ease: "power2.inOut" }, 33.0);
       camera(CAM.c5, 33.0, 1.4);
-      viagem("M" + ESTACAO + " L" + N4 + " " + ARCO + "1176.1,244.2 L" + FIM, 33.05, 1.5);
+      viagem("M" + ESTACAO + " L" + N4 + " " + ARCO + FIM, 33.05, 1.5);
       tl.to("#c-cartao", { scale: 1.3, duration: 0.55, ease: "power2.inOut" }, 34.0);
       desenha("#c-prog-5", 33.45, 0.75);
       // inundação de cor: o último trecho vira teal quando o cartão chega a você
