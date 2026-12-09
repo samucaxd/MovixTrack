@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait" data-composition-variables='[{"id":"cta","type":"string","label":"CTA da assinatura (vazio = versão sem CTA para Reels, TikTok, Facebook e site)","default":"Passo a passo completo no carrossel."}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Do pedido à aprovação · motion vertical 9:16 v02 · 2026-001-demo-agents-movix</title>
+    <!-- GERADO por gerar.mjs (v02). GSAP 3.15.0 local (licença Standard "no charge"); a CDN não é usada -->
+    <script src="node_modules/gsap/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "MX Texto"; src: url("assets/fontes/Inter-Regular.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: block; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #061335; }
+      #root { position: relative; width: 100%; height: 100%; }
+      /* fundo LISO (--fundo-cena), sem brilho radial nem vinheta */
+      #fundo { position: absolute; inset: 0; background: #061335; }
+      #historia { z-index: 1; }
+      /* grão estático neutro (~2%) contra faixas no H.264; abaixo da assinatura (o logo não recebe textura) */
+      #grao { position: absolute; inset: 0; z-index: 2; pointer-events: none; background-image: url("assets/textura/grao-512.png"); background-size: 512px 512px; }
+      #assinatura { z-index: 3; }
+      /* CTA (variável "cta"): comp 12 — x 150–930, topo y 1112, 44 px Inter 400 --cor-texto-2, centrado no eixo 540 */
+      #cta { position: absolute; left: 150px; top: 1112px; width: 780px; z-index: 4; text-align: center; text-wrap: balance;
+        font: 400 44px/1.2 "MX Texto", sans-serif; color: #bfcbe2; }
+      #cta-texto { display: block; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="72.6" data-width="1080" data-height="1920">
+      <div id="fundo"></div>
+      <div id="historia" data-composition-id="historia" data-composition-src="compositions/historia.html" data-start="0" data-duration="69.5" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="assinatura" data-composition-id="assinatura" data-composition-src="compositions/assinatura.html" data-start="69.1" data-duration="3.5" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="grao" data-layout-ignore></div>
+      <div id="cta" class="clip" data-start="69.8" data-duration="2.8" data-track-index="2"><span id="cta-texto" data-var-text="cta">Passo a passo completo no carrossel.</span></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#cta-texto", { opacity: 0, y: 12, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, ease: "power2.out", immediateRender: false }, 69.9);
+        window.__timelines["main"] = tl;
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,432 @@
+<template>
+  <!-- motion-horizontal · v04 (2026-12-09) · adendo v04 de criacao/storyboard-motion-horizontal.md + art-direction §15.
+       Gerado por gen.mjs (fora do repositório) e depois editável à mão. v03 preservada em ../_versoes/motion-horizontal-v03/.
+       Mundo 1920×1080, câmera em escala 1 (empurrão 1,0 → 1,06 só na cena 5). Anel centro (1290, 516), raio 280. -->
+  <style>
+  @font-face { font-family: "MX Display"; src: url("assets/fontes/InterDisplay-SemiBold.otf") format("opentype"); font-weight: 600; font-style: normal; font-display: block; }
+  @font-face { font-family: "MX Texto"; src: url("assets/fontes/Inter-Regular.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: block; }
+  @font-face { font-family: "MX Texto"; src: url("assets/fontes/Inter-Medium.otf") format("opentype"); font-weight: 500; font-style: normal; font-display: block; }
+  @font-face { font-family: "MX Texto"; src: url("assets/fontes/Inter-SemiBold.otf") format("opentype"); font-weight: 600; font-style: normal; font-display: block; }
+  @font-face { font-family: "MX Mono"; src: url("assets/fontes/JetBrainsMono-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: block; }
+  #root {
+    position: absolute; inset: 0; overflow: hidden;
+    /* tokens.css v04 (criacao/tokens.css, bloco "Sistema de componentes" e "Horizontal v04") */
+    --cor-fundo: #061335; --cor-superficie: #0e2d8c; --cor-superficie-sutil: #0b1d4c;
+    --cor-linha: #4a7ff3; --cor-inativo: #4c67a3;
+    --cor-texto: #f4f7fc; --cor-texto-2: #bfcbe2; --cor-texto-3: #95a5c5;
+    --cor-voce: #2dd4bf; --cor-sobre-voce: #061335;
+    --cor-papel: #f4f7fc; --cor-papel-texto: #0e2d8c; --cor-papel-texto-2: #3f5482; --cor-papel-linha: #d1d8e5;
+    --fonte-display: "MX Display", sans-serif; --fonte-texto: "MX Texto", sans-serif; --fonte-mono: "MX Mono", monospace;
+    --escala-h4-destaque: 120px; --escala-h4-cartela: 80px; --escala-h4-voce: 64px; --escala-h4-rotulo: 52px; --escala-h4-sub: 40px;
+    --escala-h4-balao: 44px; --escala-h4-mini: 40px; --escala-h4-botao: 40px; --escala-h4-mono: 40px; --escala-h4-check: 44px;
+    --tracking-mono: 0.04em; --tracejado: 4 12;
+    font-family: var(--fonte-texto); color: var(--cor-texto);
+  }
+  #root i { position: absolute; display: block; }
+  .glifo { display: block; overflow: visible; }
+  .glifo * { vector-effect: non-scaling-stroke; }
+  .voce-txt { color: var(--cor-voce); }
+  /* ---------- mundo (câmera = transform deste contêiner; escala 1 até o empurrão da cena 5) ---------- */
+  #c-mundo { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+  #c-rede { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+  #c-rede path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .anel { stroke-width: 6; }
+  .anel-base { stroke: var(--cor-inativo); }
+  .anel-prog { stroke: var(--cor-linha); }
+  .chev { stroke: var(--cor-inativo); stroke-width: 4; opacity: 0; }
+  .raio-trac { stroke: var(--cor-inativo); stroke-width: 4; stroke-dasharray: 4 12; opacity: 0; }
+  .raio-ativo { stroke: var(--cor-linha); stroke-width: 4; }
+  .no { opacity: 0; }
+  .no-c { fill: var(--cor-fundo); stroke: var(--cor-inativo); stroke-width: 4; }
+  .no-t { fill: var(--cor-inativo); font: 500 44px var(--fonte-mono); text-anchor: middle; dominant-baseline: central; }
+  .no-atual { fill: none; stroke: var(--cor-linha); stroke-width: 4; opacity: 0; }
+  #c-caminho { stroke: var(--cor-linha); stroke-width: 4; stroke-dasharray: 4 12; }
+  .mascara { fill: none; stroke: #fff; stroke-width: 16; stroke-linecap: butt; }
+  /* ---------- rótulos (§15: abaixo do objeto, centrado, Inter 600; sem mono) ---------- */
+  .rotulo { position: absolute; text-align: center; white-space: nowrap; font: 600 var(--escala-h4-rotulo)/1.1 var(--fonte-texto); color: var(--cor-texto); opacity: 0; }
+  .rotulo .cat { font-weight: 400; color: var(--cor-texto-2); }
+  .grupo-nome { position: absolute; white-space: nowrap; font: 600 52px/57px var(--fonte-texto); color: var(--cor-inativo); opacity: 0; }
+  /* ---------- objetos ---------- */
+  .bloco { position: absolute; opacity: 0; }
+  .bloco svg { display: block; overflow: visible; }
+  #c-voce { position: absolute; left: 1210px; top: 440px; width: 160px; height: 160px; }
+  #c-voce-rot { left: 1090px; top: 620px; width: 400px; font-size: var(--escala-h4-voce); color: var(--cor-voce); opacity: 1; }
+  #c-diretor { opacity: 0; }
+  #c-diretor-rot { left: 940px; top: 620px; width: 700px; }
+  .peca { position: absolute; background: var(--cor-papel); overflow: visible; }
+  .peca .titulo { background: var(--cor-papel-texto); }
+  .peca .ln-p { background: var(--cor-papel-linha); }
+  .peca .img { background: var(--cor-papel-linha); }
+  .peca-g { width: 240px; height: 300px; border-radius: 19px; opacity: 0; }
+  #c-texto { left: 96px; top: 330px; }
+  #c-visual { left: 360px; top: 330px; }
+  #c-peca { left: 96px; top: 330px; }
+  #c-peca .refeito { opacity: 0; }
+  #c-marca { opacity: 0; }
+  #c-pedido { left: 1210px; top: 365px; width: 160px; height: 200px; border-radius: 13px; opacity: 0; }
+  .fatia { position: absolute; left: -18px; top: -22.5px; width: 36px; height: 45px; border-radius: 6px; background: var(--cor-papel); opacity: 0; }
+  .fatia i { left: 6px; top: 6px; width: 24px; height: 5px; border-radius: 3px; background: var(--cor-papel-texto); }
+  /* balão do pedido (§15: 760, texto 44, cauda 44×24 no eixo, selo dentro) */
+  #c-balao { position: absolute; left: 910px; top: 320px; width: 760px; padding: 36px 44px 30px; border-radius: 28px; background: var(--cor-papel); color: var(--cor-papel-texto); display: flex; flex-direction: column; gap: 16px; opacity: 0; }
+  #c-balao-txt { margin: 0; font: 500 var(--escala-h4-balao)/1.25 var(--fonte-texto); }
+  .selo-exemplo { font: 500 var(--escala-h4-mono)/1.1 var(--fonte-mono); letter-spacing: var(--tracking-mono); text-transform: uppercase; white-space: nowrap; }
+  #c-balao .selo-exemplo { color: var(--cor-papel-texto-2); align-self: flex-end; }
+  #c-cauda { position: absolute; left: 358px; top: -22px; }
+  /* mini-balões (§15: ≥ 360×88, texto 40, raio 28; do diretor = azul de agente + borda 3; seu = papel) */
+  .mini { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 18px 32px 16px; border-radius: 28px; opacity: 0; }
+  .mini .txt { font: 600 var(--escala-h4-mini)/1.2 var(--fonte-texto); white-space: nowrap; }
+  #c-mini-q { left: 618px; top: 300px; width: 548px; background: var(--cor-superficie-sutil); border: 3px solid var(--cor-linha); color: var(--cor-texto); }
+  #c-mini-q .selo-exemplo { color: var(--cor-texto-3); }
+  #c-mini-r { left: 1414px; top: 472px; width: 400px; min-height: 88px; justify-content: center; background: var(--cor-papel); color: var(--cor-papel-texto); }
+  /* bancada (revisão) */
+  .peca-rot { left: 0; top: 650px; width: 240px; }
+  #c-texto-rot { left: 96px; }
+  #c-visual-rot { left: 360px; }
+  #c-revisor-rot { left: 302px; top: 486px; width: 300px; }
+  #c-leitura { position: absolute; left: 80px; top: 338px; width: 296px; height: 4px; border-radius: 2px; background: var(--cor-linha); opacity: 0; }
+  .checklist { position: absolute; left: 96px; top: 694px; display: flex; flex-direction: column; gap: 16px; }
+  .ck { display: flex; align-items: flex-start; gap: 10px; opacity: 0; }
+  .ck .gl { position: relative; width: 40px; height: 48px; flex: none; }
+  .ck .gl svg { position: absolute; left: 0; top: 4px; }
+  .ck .t { font: 600 var(--escala-h4-check)/48px var(--fonte-texto); color: var(--cor-texto); white-space: nowrap; }
+  .ck .t small { display: block; font-size: 40px; line-height: 44px; color: var(--cor-linha); }
+  #c-ck-ok { opacity: 0; }
+  #c-exemplo-rev { position: absolute; left: 96px; top: 950px; color: var(--cor-texto-3); opacity: 0; }
+  /* selo "Revisado" (§15: 56 de altura, texto 36 #061335 sobre #4a7ff3) — filho da peça, no canto inferior direito */
+  #c-revisado { position: absolute; left: 204px; top: 244px; height: 56px; padding: 0 25px 0 18px; display: flex; align-items: center; gap: 10px; border-radius: 999px; background: var(--cor-linha); color: var(--cor-fundo); font: 600 36px/1 var(--fonte-texto); white-space: nowrap; opacity: 0; }
+  /* decisão (H3/H6): botões 280×80 empilhados sob a peça; pílula bloqueada no lugar do "Aprovar" */
+  .botao { position: absolute; left: 1150px; width: 280px; height: 80px; display: flex; align-items: center; justify-content: center; gap: 14px; border-radius: 999px; border: 4px solid var(--cor-texto-2); color: var(--cor-texto); font: 600 var(--escala-h4-botao)/1 var(--fonte-texto); white-space: nowrap; opacity: 0; }
+  #c-aprovar { top: 544px; border-color: var(--cor-voce); color: var(--cor-voce); background-color: rgb(45 212 191 / 0); }
+  #c-ajuste { top: 648px; color: var(--cor-texto-2); }
+  #c-toque { position: absolute; left: 1138px; top: 532px; width: 304px; height: 104px; border-radius: 999px; border: 4px solid var(--cor-voce); opacity: 0; }
+  #c-publicar { top: 544px; border-color: var(--cor-inativo); color: var(--cor-inativo); }
+  #c-aguardando { position: absolute; left: 1040px; top: 648px; width: 500px; text-align: center; font: 400 40px/48px var(--fonte-texto); color: var(--cor-texto-2); opacity: 0; }
+  #c-check { position: absolute; left: 1248px; top: 368px; opacity: 0; }
+  /* ---------- texto de cena (tela): coluna x 96–696, centrada em y 480; Criar/Revisar no topo ---------- */
+  .cartela { position: absolute; left: 96px; top: 200px; width: 900px; height: 560px; display: flex; flex-direction: column; justify-content: center;
+    font: 600 var(--escala-h4-cartela)/1.06 var(--fonte-display); letter-spacing: -0.025em; color: var(--cor-texto); white-space: nowrap; }
+  .cartela .ln { display: block; opacity: 0; }
+  .cartela.topo { top: 104px; height: 170px; justify-content: flex-start; }
+  #c-abertura { top: 327px; height: auto; justify-content: flex-start; font-size: 96px; line-height: 1.06; }
+  #c-abertura .ln { opacity: 1; }
+  #c-sobre { display: block; margin-top: 32px; font: 500 40px/48px var(--fonte-texto); letter-spacing: 0; color: var(--cor-texto-2); }
+  #c-t-final { font-size: var(--escala-h4-destaque); line-height: 1.02; letter-spacing: -0.03em; }
+  </style>
+  <div id="root" data-composition-id="circuito" data-width="1920" data-height="1080">
+    <div id="c-mundo" data-layout-allow-overflow>
+      <svg id="c-rede" viewBox="0 0 1920 1080" aria-hidden="true">
+        <defs>
+          <mask id="c-m-caminho" maskUnits="userSpaceOnUse" x="0" y="0" width="1920" height="1080"><path id="c-mt-caminho" class="mascara" d="M340,600 H820 V936 H846" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/></mask>
+        </defs>
+        <g id="c-raios">
+          <path id="c-rt-e" class="raio-trac" d="M1355.7,606.5 L1426.4,703.7 M1482.8,781.3 L1494.6,797.5"/>
+          <path id="c-rt-c" class="raio-trac" d="M1224.3,606.5 L1153.6,703.7 M1097.2,781.3 L1085.4,797.5"/>
+          <path id="c-rt-p" class="raio-trac" d="M1146.0,785.8 L1166.3,828.2"/>
+          <path id="c-rt-q" class="raio-trac" d="M1198.4,486.2 L1069.4,444.3"/>
+          <path id="c-ra-e" class="raio-ativo" d="M1355.7,606.5 L1426.4,703.7 M1482.8,781.3 L1494.6,797.5" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+          <path id="c-ra-c" class="raio-ativo" d="M1224.3,606.5 L1153.6,703.7 M1097.2,781.3 L1085.4,797.5" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+          <path id="c-ra-p" class="raio-ativo" d="M1146.0,785.8 L1166.3,828.2" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+          <path id="c-ra-q" class="raio-ativo" d="M1198.4,486.2 L1069.4,444.3" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+        </g>
+        <g id="c-anel">
+          <path id="c-seg-1" class="anel anel-base" d="M1403.9,260.2 A280,280 0 0 1 1537.2,384.5" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+          <path id="c-seg-2" class="anel anel-base" d="M1567.3,477.0 A280,280 0 0 1 1491.4,710.5" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+          <path id="c-seg-3" class="anel anel-base" d="M1412.7,767.7 A280,280 0 0 1 1167.3,767.7" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+          <path id="c-seg-4" class="anel anel-base" d="M1088.6,710.5 A280,280 0 0 1 1012.7,477.0" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+          <path id="c-seg-5" class="anel anel-base" d="M1042.8,384.5 A280,280 0 0 1 1176.1,260.2" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+          <path id="c-prog-1" class="anel anel-prog" d="M1403.9,260.2 A280,280 0 0 1 1537.2,384.5" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+          <path id="c-prog-2" class="anel anel-prog" d="M1567.3,477.0 A280,280 0 0 1 1491.4,710.5" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+          <path id="c-prog-3" class="anel anel-prog" d="M1412.7,767.7 A280,280 0 0 1 1167.3,767.7" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+          <path id="c-prog-4" class="anel anel-prog" d="M1088.6,710.5 A280,280 0 0 1 1012.7,477.0" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+          <path id="c-prog-5" class="anel anel-prog" d="M1042.8,384.5 A280,280 0 0 1 1176.1,260.2" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+        </g>
+        <g id="c-chevs"><path id="c-chev-1" class="chev" d="M1483.3,297.0 L1486.8,316.7 L1466.9,314.5"/><path id="c-chev-2" class="chev" d="M1570.2,598.6 L1553.8,610.1 L1547.4,591.2"/><path id="c-chev-3" class="chev" d="M1298.0,808.0 L1282.0,796.0 L1298.0,784.0"/><path id="c-chev-4" class="chev" d="M1014.8,613.8 L1021.2,594.9 L1037.6,606.4"/><path id="c-chev-5" class="chev" d="M1085.0,307.9 L1104.9,305.8 L1101.4,325.5"/></g>
+        <path id="c-caminho" d="M340,600 H820 V936 H846" mask="url(#c-m-caminho)"/>
+        <g id="c-nos">
+          <g id="c-no-1" class="no"><circle class="no-atual" cx="1556.3" cy="429.5" r="50"/><circle class="no-c" cx="1556.3" cy="429.5" r="40"/><text class="no-t" data-layout-allow-occlusion x="1556.3" y="430.5">1</text></g>
+          <g id="c-no-2" class="no"><circle class="no-atual" cx="1454.6" cy="742.5" r="50"/><circle class="no-c" cx="1454.6" cy="742.5" r="40"/><text class="no-t" data-layout-allow-occlusion x="1454.6" y="743.5">2</text></g>
+          <g id="c-no-3" class="no"><circle class="no-atual" cx="1125.4" cy="742.5" r="50"/><circle class="no-c" cx="1125.4" cy="742.5" r="40"/><text class="no-t" data-layout-allow-occlusion x="1125.4" y="743.5">3</text></g>
+          <g id="c-no-4" class="no"><circle class="no-atual" cx="1023.7" cy="429.5" r="50"/><circle class="no-c" cx="1023.7" cy="429.5" r="40"/><text class="no-t" data-layout-allow-occlusion x="1023.7" y="430.5">4</text></g>
+        </g>
+      </svg>
+
+      <!-- grupos: nome a ~40 px do nó, na direção do nó (H4); só o grupo ativo mostra blocos -->
+      <div id="c-g-q" class="grupo-nome" style="left:680px;top:316px;width:400px;text-align:center">Qualidade</div>
+      <div id="c-g-e" class="grupo-nome" style="left:1502px;top:807px">Estratégia</div>
+      <div id="c-g-c" class="grupo-nome" style="left:778px;top:807px;width:300px;text-align:right">Criação</div>
+      <div id="c-g-p" class="grupo-nome" style="left:1090px;top:836px;width:400px;text-align:center">Produção</div>
+      <div id="c-b-pesquisador" class="bloco" style="left:1502px;top:884px;width:104px;height:104px"><svg width="104" height="104" viewBox="0 0 104 104" aria-hidden="true"><rect class="b-r" x="1.5" y="1.5" width="101" height="101" rx="28" fill="#0b1d4c" stroke="#4a7ff3" stroke-width="3"/><g class="b-g glifo" transform="translate(23.5 23.5) scale(1.1875)" fill="none" stroke="#f4f7fc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="color:#f4f7fc;stroke:#f4f7fc"><circle cx="21" cy="21" r="11"/><path d="M29.5 29.5 39 39"/></g></svg></div>
+      <div id="c-b-estrategista" class="bloco" style="left:1622px;top:884px;width:104px;height:104px"><svg width="104" height="104" viewBox="0 0 104 104" aria-hidden="true"><rect class="b-r" x="1.5" y="1.5" width="101" height="101" rx="28" fill="#0b1d4c" stroke="#4a7ff3" stroke-width="3"/><g class="b-g glifo" transform="translate(23.5 23.5) scale(1.1875)" fill="none" stroke="#f4f7fc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="color:#f4f7fc;stroke:#f4f7fc"><path d="M19 14h19M19 24h19M19 34h11"/><circle cx="11" cy="14" r="2.5" fill="currentColor" stroke="none"/><circle cx="11" cy="24" r="2.5" fill="currentColor" stroke="none"/><circle cx="11" cy="34" r="2.5" fill="currentColor" stroke="none"/></g></svg></div>
+      <div id="c-b-redator" class="bloco" style="left:854px;top:884px;width:104px;height:104px"><svg width="104" height="104" viewBox="0 0 104 104" aria-hidden="true"><rect class="b-r" x="1.5" y="1.5" width="101" height="101" rx="28" fill="#0b1d4c" stroke="#4a7ff3" stroke-width="3"/><g class="b-g glifo" transform="translate(23.5 23.5) scale(1.1875)" fill="none" stroke="#f4f7fc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="color:#f4f7fc;stroke:#f4f7fc"><path d="M13 35 31 17a2.8 2.8 0 0 1 4 4L17 39l-6 2z"/><path d="M27 41h11"/></g></svg></div>
+      <div id="c-b-diretor-arte" class="bloco" style="left:974px;top:884px;width:104px;height:104px"><svg width="104" height="104" viewBox="0 0 104 104" aria-hidden="true"><rect class="b-r" x="1.5" y="1.5" width="101" height="101" rx="28" fill="#0b1d4c" stroke="#4a7ff3" stroke-width="3"/><g class="b-g glifo" transform="translate(23.5 23.5) scale(1.1875)" fill="none" stroke="#f4f7fc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="color:#f4f7fc;stroke:#f4f7fc"><circle cx="18" cy="19" r="10"/><rect x="22" y="22" width="17" height="17" rx="2"/></g></svg></div>
+      <div id="c-b-designer" class="bloco" style="left:1118px;top:913px;width:104px;height:104px"><svg width="104" height="104" viewBox="0 0 104 104" aria-hidden="true"><rect class="b-r" x="1.5" y="1.5" width="101" height="101" rx="28" fill="#0b1d4c" stroke="#4a7ff3" stroke-width="3"/><g class="b-g glifo" transform="translate(23.5 23.5) scale(1.1875)" fill="none" stroke="#f4f7fc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="color:#f4f7fc;stroke:#f4f7fc"><rect x="11" y="7" width="26" height="34" rx="3"/><path d="m15 34 7-8 5 5 3-3 4 6"/><circle cx="29" cy="16" r="2.5"/></g></svg></div>
+      <div id="c-b-video" class="bloco" style="left:1238px;top:913px;width:104px;height:104px"><svg width="104" height="104" viewBox="0 0 104 104" aria-hidden="true"><rect class="b-r" x="1.5" y="1.5" width="101" height="101" rx="28" fill="#061335" stroke="#4c67a3" stroke-width="3"/><g class="b-g glifo" transform="translate(23.5 23.5) scale(1.1875)" fill="none" stroke="#4c67a3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="color:#4c67a3;stroke:#4c67a3"><rect x="6" y="12" width="36" height="24" rx="3"/><path d="m21 19 8 5-8 5z"/></g></svg></div>
+      <div id="c-b-3d" class="bloco" style="left:1358px;top:913px;width:104px;height:104px"><svg width="104" height="104" viewBox="0 0 104 104" aria-hidden="true"><rect class="b-r" x="1.5" y="1.5" width="101" height="101" rx="28" fill="#061335" stroke="#4c67a3" stroke-width="3" stroke-dasharray="4 12" stroke-linecap="round"/><g class="b-g glifo" transform="translate(23.5 23.5) scale(1.1875)" fill="none" stroke="#4c67a3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="color:#4c67a3;stroke:#4c67a3"><path d="M24 7 38 15v18L24 41 10 33V15z"/><path d="m10 15 14 8 14-8M24 23v18"/></g></svg></div>
+
+      <!-- fatias: a tarefa que vai do diretor ao grupo (36×45) -->
+      <div id="c-f-e" class="fatia"><i></i></div><div id="c-f-c" class="fatia"><i></i></div><div id="c-f-q" class="fatia"><i></i></div>
+
+      <!-- o pedido vira peça (P 160×200) e entra no diretor -->
+      <div id="c-pedido" class="peca"><i class="titulo" style="left:12px;top:12px;width:97.9px;height:14px;border-radius:7px"></i><i class="ln-p" style="left:12px;top:38px;width:122.4px;height:7px;border-radius:3.5px"></i><i class="ln-p" style="left:12px;top:53px;width:95.2px;height:7px;border-radius:3.5px"></i><i class="img" style="left:12px;top:72px;width:136px;height:80px;border-radius:6px"></i><i class="ln-p" style="left:12px;top:166px;width:108.8px;height:7px;border-radius:3.5px"></i><i class="ln-p" style="left:12px;top:181px;width:68px;height:7px;border-radius:3.5px"></i></div>
+      <!-- pergunta do diretor (sai de trás dele) -->
+      <div id="c-mini-q" class="mini" data-layout-allow-overlap><span class="txt">Para qual público?</span><span class="selo-exemplo">Exemplo ilustrativo</span></div>
+      <div id="c-diretor" class="bloco" style="left:1206px;top:432px;width:168px;height:168px"><svg width="168" height="168" viewBox="0 0 168 168" aria-hidden="true"><rect class="b-r" x="1.5" y="1.5" width="165" height="165" rx="45" fill="#061335" stroke="#4c67a3" stroke-width="3"/><g class="b-g glifo" transform="translate(38 38) scale(1.9167)" fill="none" stroke="#4c67a3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="color:#4c67a3;stroke:#4c67a3"><circle cx="24" cy="10" r="4.5" fill="currentColor" stroke="none"/><path d="M24 15v8M24 23l-13 10M24 23v10M24 23l13 10"/><circle cx="10" cy="37" r="3.5"/><circle cx="24" cy="37" r="3.5"/><circle cx="38" cy="37" r="3.5"/></g></svg></div>
+      <div id="c-diretor-rot" class="rotulo">Diretor<span class="cat"> · agente de IA</span></div>
+
+      <!-- você: a única pessoa (160 herói na capa → 120 no anel) -->
+      <div id="c-mini-r" class="mini" data-layout-allow-overlap><span class="txt">Quem tem carro.</span></div>
+      <div id="c-voce"><svg class="glifo" viewBox="0 0 48 48" width="160" height="160" fill="none" stroke="#2dd4bf" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="color:#2dd4bf" aria-hidden="true"><circle cx="24" cy="14" r="7" fill="currentColor" stroke="none"/><path d="M10 41a14 14 0 0 1 28 0z" fill="currentColor" stroke="none"/></svg></div>
+      <div id="c-voce-rot" class="rotulo">Você</div>
+
+      <!-- balão do pedido (roteiro v04) -->
+      <div id="c-balao" data-layout-allow-overlap data-hold><svg id="c-cauda" width="44" height="24" viewBox="0 0 44 24" aria-hidden="true"><path d="M0 24 L22 0 L44 24 Z" fill="#f4f7fc"/></svg><p id="c-balao-txt">Quero um carrossel do<br>Movix Track no Instagram.<br>Até sexta.</p><span class="selo-exemplo">Exemplo ilustrativo</span></div>
+
+      <!-- bancada: Texto e Visual ao mesmo tempo → uma peça → revisão -->
+      <div id="c-texto" class="peca peca-g"><i class="titulo t-barra" style="left:18px;top:26px;width:146.9px;height:21px;border-radius:10.5px"></i><i class="ln-p t-linha" style="left:18px;top:71px;width:191.8px;height:11px;border-radius:5.5px"></i><i class="ln-p t-linha" style="left:18px;top:96px;width:179.5px;height:11px;border-radius:5.5px"></i><i class="ln-p t-linha" style="left:18px;top:121px;width:187.7px;height:11px;border-radius:5.5px"></i><i class="ln-p t-linha" style="left:18px;top:146px;width:142.8px;height:11px;border-radius:5.5px"></i><i class="ln-p t-linha" style="left:18px;top:171px;width:183.6px;height:11px;border-radius:5.5px"></i><i class="ln-p t-linha" style="left:18px;top:196px;width:114.2px;height:11px;border-radius:5.5px"></i></div>
+      <div id="c-visual" class="peca peca-g"><i class="img v-img" style="left:18px;top:18px;width:204px;height:164px;border-radius:9px"></i><i class="titulo v-barra" style="left:18px;top:200px;width:146.9px;height:21px;border-radius:10.5px"></i><i class="ln-p v-linha" style="left:18px;top:237px;width:187.7px;height:11px;border-radius:5.5px"></i><i class="ln-p v-linha" style="left:18px;top:256px;width:130.6px;height:11px;border-radius:5.5px"></i></div>
+      <div id="c-texto-rot" class="rotulo peca-rot">Texto</div>
+      <div id="c-visual-rot" class="rotulo peca-rot">Visual</div>
+      <div id="c-peca" class="peca peca-g"><i id="c-erro" class="titulo" style="left:18px;top:28px;width:224.4px;height:21px;border-radius:10.5px"></i><svg id="c-marca" style="position:absolute;left:8px;top:18px;overflow:visible" width="244.4" height="41" viewBox="0 0 244.4 41" aria-hidden="true"><rect x="2" y="2" width="240.4" height="37" rx="18.5" fill="none" stroke="#4a7ff3" stroke-width="4" stroke-dasharray="4 12" stroke-linecap="round"/></svg><i class="titulo refeito" style="left:18px;top:23px;width:163.2px;height:15px;border-radius:7.5px"></i><i class="titulo refeito" style="left:18px;top:45px;width:106.1px;height:15px;border-radius:7.5px"></i><i class="img" style="left:18px;top:72px;width:204px;height:163px;border-radius:9px"></i><i class="ln-p" style="left:18px;top:247px;width:187.7px;height:11px;border-radius:5.5px"></i><i class="ln-p" style="left:18px;top:266px;width:130.6px;height:11px;border-radius:5.5px"></i><div id="c-revisado"><svg class="glifo" viewBox="0 0 48 48" width="34" height="34" fill="none" stroke="#061335" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="color:#061335" aria-hidden="true"><path d="m11 25 8 8 18-19"/></svg><span>Revisado</span></div></div>
+      <div id="c-leitura"></div>
+      <div id="c-revisor" class="bloco" style="left:384px;top:330px;width:136px;height:136px"><svg width="136" height="136" viewBox="0 0 136 136" aria-hidden="true"><rect class="b-r" x="1.5" y="1.5" width="133" height="133" rx="37" fill="#0b1d4c" stroke="#4a7ff3" stroke-width="3"/><g class="b-g glifo" transform="translate(30.5 30.5) scale(1.5625)" fill="none" stroke="#f4f7fc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="color:#f4f7fc;stroke:#f4f7fc"><path d="M8 16v-6a2 2 0 0 1 2-2h6M32 8h6a2 2 0 0 1 2 2v6M40 32v6a2 2 0 0 1-2 2h-6M16 40h-6a2 2 0 0 1-2-2v-6"/><path d="m16 24 6 6 11-12"/></g></svg></div>
+      <div id="c-revisor-rot" class="rotulo">Revisor</div>
+      <div class="checklist">
+        <div id="c-ck-1" class="ck"><span class="gl"><svg class="glifo" viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="#4a7ff3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="color:#4a7ff3" aria-hidden="true"><path d="m11 25 8 8 18-19"/></svg></span><span class="t">Marca</span></div>
+        <div id="c-ck-2" class="ck"><span class="gl"><svg class="glifo" viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="#4a7ff3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="color:#4a7ff3" aria-hidden="true"><path d="m11 25 8 8 18-19"/></svg></span><span class="t">Formato</span></div>
+        <div id="c-ck-3" class="ck"><span class="gl"><span id="c-ck-volta"><svg class="glifo" viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="#4a7ff3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="color:#4a7ff3" aria-hidden="true"><path d="M36 30a13 13 0 1 1-1.5-13"/><path d="M36 9v8h-8"/></svg></span><span id="c-ck-ok"><svg class="glifo" viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="#4a7ff3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="color:#4a7ff3" aria-hidden="true"><path d="m11 25 8 8 18-19"/></svg></span></span><span class="t">Texto<small id="c-ajustar">ajustar</small></span></div>
+      </div>
+      <span id="c-exemplo-rev" class="selo-exemplo">Exemplo ilustrativo</span>
+      <div id="c-f-r" class="fatia"><i></i></div>
+
+      <!-- decisão: controles sob a pessoa e a peça, no mesmo ponto (H3); um check só (H6) -->
+      <div id="c-toque"></div>
+      <div id="c-aprovar" class="botao">Aprovar</div>
+      <div id="c-ajuste" class="botao">Pedir ajuste</div>
+      <div id="c-publicar" class="botao"><svg class="glifo" viewBox="0 0 48 48" width="40" height="40" fill="none" stroke="#4c67a3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="color:#4c67a3" aria-hidden="true"><rect x="10" y="21" width="28" height="21" rx="4"/><path d="M16 21v-5a8 8 0 0 1 16 0v5"/></svg><span>Publicar</span></div>
+      <div id="c-aguardando">aguardando você</div>
+      <svg id="c-check" width="84" height="84" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="42" fill="#061335"/><circle cx="42" cy="42" r="36" fill="#2dd4bf"/><g transform="translate(18.96 18.96) scale(0.96)" class="glifo" fill="none" stroke="#061335" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="m11 25 8 8 18-19"/></g></svg>
+    </div>
+
+    <!-- ================= TELA: cartelas (entrada por linha) ================= -->
+    <div id="c-abertura" data-hold class="cartela clip" data-start="0" data-duration="6" data-track-index="1"><span class="ln">Do pedido</span><span class="ln">à peça pronta,</span><span class="ln">o que acontece?</span><span id="c-sobre" class="ln">Estúdio criativo da Movix</span></div>
+    <div id="c-t-diretor" class="cartela  clip" data-start="11.75" data-duration="3.47" data-track-index="1"><span class="ln">Um diretor de IA</span><span class="ln">recebe o pedido</span></div>
+    <div id="c-t-pergunta" class="cartela  clip" data-start="15.15" data-duration="3.87" data-track-index="1"><span class="ln">e pergunta</span><span class="ln">o que falta.</span></div>
+    <div id="c-t-escolhe" class="cartela  clip" data-start="20.05" data-duration="2.67" data-track-index="1"><span class="ln">Ele escolhe</span><span class="ln">quem participa.</span></div>
+    <div id="c-t-espec" class="cartela  clip" data-start="22.9" data-duration="3.87" data-track-index="1"><span class="ln">Especialistas</span><span class="ln">de IA, cada um</span><span class="ln">com uma função.</span></div>
+    <div id="c-t-simult" class="cartela topo clip" data-start="28.55" data-duration="3.17" data-track-index="1"><span class="ln">Texto e visual,</span><span class="ln">ao mesmo tempo.</span></div>
+    <div id="c-t-revisor" class="cartela topo clip" data-start="33.55" data-duration="6.12" data-track-index="1"><span class="ln">Um revisor</span><span class="ln">confere tudo.</span></div>
+    <div id="c-t-corrige" class="cartela topo clip" data-start="39.6" data-duration="4.82" data-track-index="1"><span class="ln">Se precisar,</span><span class="ln">quem fez corrige.</span></div>
+    <div id="c-t-pessoa" class="cartela  clip" data-start="45" data-duration="3.57" data-track-index="1"><span class="ln">A única pessoa</span><span class="ln">nesta história</span><span class="ln">é <span class="voce-txt">você</span>.</span></div>
+    <div id="c-t-decide" class="cartela  clip" data-start="48.55" data-duration="3.22" data-track-index="1"><span class="ln">E decide:</span></div>
+    <div id="c-t-publicar" class="cartela  clip" data-start="52.1" data-duration="2.97" data-track-index="1"><span class="ln">Publicar?</span><span class="ln">Só com sua</span><span class="ln">autorização.</span></div>
+    <div id="c-t-final" class="cartela  clip" data-start="55" data-duration="2.87" data-track-index="1"><span class="ln">A palavra</span><span class="ln">final é <span class="voce-txt">sua</span>.</span></div>
+  </div>
+  <script>
+    (function () {
+      if (window.MotionPathPlugin) gsap.registerPlugin(MotionPathPlugin);
+      const tl = gsap.timeline({ paused: true });
+      const T = {"capaSai":5.6,"voceSobe":5.72,"balao":6.55,"balaoSai":11.15,"diretorEntra":11.45,"tDiretor":11.75,"pecaEntra":11.75,"diretorAcende":12.2,"rotDiretor":12.45,"tDiretorSai":14.85,"tPergunta":15.15,"miniQ":15.85,"miniR":16.7,"perguntaSai":18.65,"anel":18.85,"nomes":19.75,"tEscolhe":20.05,"no1":20.45,"raiosTrac":20.75,"raiosAtivos":21.1,"tEscolheSai":22.35,"planejar":22.15,"tEspec":22.9,"tEspecSai":26.4,"criar":26.5,"cartoes":27.45,"tSimult":28.55,"tSimultSai":31.35,"juncao":31.45,"revisar":31.5,"revisorAnel":32.05,"revisorVem":32.45,"rotRevisor":33.3,"tRevisor":33.55,"leitura":34.15,"check1":35.15,"check2":35.45,"check3":35.75,"tRevisorSai":39.3,"tCorrige":39.6,"criacaoRev":39.85,"caminho":40.2,"fatiaVai":40.4,"corrige":41.1,"fatiaVolta":41.75,"textoOk":42.5,"revisado":42.8,"tCorrigeSai":44.05,"recua":44.05,"pecaViaja":44.1,"tPessoa":45,"teal":44.85,"camera":45.8,"tPessoaSai":48.2,"botoes":48.25,"tDecide":48.55,"toque":50.15,"check":50.5,"tDecideSai":51.4,"publicar":51.6,"aguardando":51.85,"tPublicar":52.1,"tPublicarSai":54.7,"tFinal":55,"tudoSai":57.5,"assinatura":57.9,"cta":58.15,"fim":60.6};
+      const AZUL = "#4a7ff3", INATIVO = "#4c67a3", FUNDO = "#061335", TEAL = "#2dd4bf", BRANCO = "#f4f7fc";
+      const IN = (d = 0.6) => ({ duration: d, ease: "expo.out", immediateRender: false });
+
+      // ---------- auxiliares ----------
+      // texto: entrada por linha (0,35 s, stagger 0,1 s, power2.out, desfoque ≤ 4 px); saída 0,28 s power3.in
+      const entraLinhas = (sel, t) => tl.fromTo(sel + " .ln", { opacity: 0, y: 14, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, stagger: 0.1, ease: "power2.out", immediateRender: false }, t);
+      const saiLinhas = (sel, t) => tl.to(sel + " .ln", { opacity: 0, filter: "blur(4px)", duration: 0.28, stagger: 0.03, ease: "power3.in" }, t);
+      const entraRot = (sel, t) => tl.fromTo(sel, { opacity: 0, y: 10, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "power2.out", immediateRender: false }, t);
+      // objetos: entrada expo.out sem desfoque; saída power3.in ≤ 0,3 s
+      const entra = (sel, t, de = { scale: 0.8 }, d = 0.5, st = 0) => tl.fromTo(sel, { opacity: 0, ...de }, { opacity: 1, scale: 1, x: 0, y: 0, ...IN(d), stagger: st }, t);
+      const sai = (sel, t, d = 0.28) => tl.to(sel, { opacity: 0, duration: d, ease: "power3.in" }, t);
+      const desenha = (sel, t, d, ease = "power2.inOut") => tl.fromTo(sel, { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: d, ease: ease, immediateRender: false }, t);
+      const estadoBloco = (sel, est, t, d = 0.3) => {
+        const c = { ativo: [AZUL, "#0b1d4c", BRANCO], diretor: [AZUL, "#0e2d8c", BRANCO], inativo: [INATIVO, FUNDO, INATIVO] }[est];
+        tl.to(sel + " .b-r", { attr: { stroke: c[0], fill: c[1] }, duration: d, ease: "power2.inOut" }, t);
+        tl.to(sel + " .b-g", { stroke: c[2], color: c[2], duration: d, ease: "power2.inOut" }, t);
+      };
+      const noAtual = (n, t) => {
+        tl.to("#c-no-" + n + " .no-c", { attr: { fill: AZUL, stroke: AZUL }, duration: 0.3, ease: "power2.inOut" }, t);
+        tl.to("#c-no-" + n + " .no-t", { attr: { fill: FUNDO }, duration: 0.3, ease: "power2.inOut" }, t);
+        tl.fromTo("#c-no-" + n + " .no-atual", { opacity: 0, scale: 0.85, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, ...IN(0.5) }, t);
+      };
+      const noFeito = (n, t) => tl.to("#c-no-" + n + " .no-atual", { opacity: 0, duration: 0.25, ease: "power3.in" }, t);
+      const nomeGrupo = (g, cor, t) => tl.to("#c-g-" + g, { color: cor, duration: 0.3, ease: "power2.inOut" }, t);
+      const viaFatia = (sel, path, t, d) => {
+        tl.set(sel, { opacity: 1 }, t);
+        tl.to(sel, { motionPath: { path: path }, duration: d, ease: "power2.inOut", immediateRender: false }, t);
+      };
+
+      gsap.set(".fatia", { x: 1290, y: 516 });
+      // os cartões viajam vazios e se montam na bancada
+      gsap.set(["#c-texto .t-barra", "#c-texto .t-linha", "#c-visual .v-barra", "#c-visual .v-linha"], { scaleX: 0, transformOrigin: "0% 50%" });
+      gsap.set("#c-visual .v-img", { clipPath: "inset(100% 0% 0% 0%)" });
+
+      // =========================== CENA 1 · Capa (quadro 0 já composto) ===========================
+      saiLinhas("#c-abertura", T.capaSai);
+      sai("#c-voce-rot", T.capaSai, 0.25);
+      // a mesma pessoa sobe para o topo do anel e passa a coadjuvante (160 → 120)
+      tl.to("#c-voce", { y: -284, scale: 0.75, transformOrigin: "50% 50%", duration: 1.0, ease: "power2.inOut" }, T.voceSobe);
+
+      // =========================== CENA 2 · O pedido chega ao diretor ===========================
+      tl.fromTo("#c-balao", { opacity: 0, scale: 0.35, transformOrigin: "50% 0%" }, { opacity: 1, scale: 1, duration: 0.8, ease: "expo.out", immediateRender: false }, T.balao);
+      // o balão vira a peça do pedido (P 160×200) no mesmo lugar
+      tl.to("#c-balao", { opacity: 0, scale: 0.3, transformOrigin: "50% 50%", duration: 0.35, ease: "power2.inOut" }, T.balaoSai);
+      tl.fromTo("#c-pedido", { opacity: 0, scale: 1.25, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, T.balaoSai + 0.1);
+      // o diretor aparece (inativo) e a peça desce por trás dele; ele acende no contato
+      entra("#c-diretor", T.diretorEntra, { scale: 0.92 }, 0.4);
+      tl.to("#c-pedido", { y: 51, scale: 0.7, duration: 0.45, ease: "power2.inOut" }, T.pecaEntra);
+      tl.set("#c-pedido", { opacity: 0 }, T.pecaEntra + 0.46); // fica com o diretor (escondida atrás dele)
+      estadoBloco("#c-diretor", "diretor", T.diretorAcende);
+      entraRot("#c-diretor-rot", T.rotDiretor);
+      entraLinhas("#c-t-diretor", T.tDiretor);
+      saiLinhas("#c-t-diretor", T.tDiretorSai);
+      // e pergunta o que falta: a pergunta sobe do diretor; a sua resposta desce de você
+      entraLinhas("#c-t-pergunta", T.tPergunta);
+      tl.fromTo("#c-mini-q", { opacity: 0, x: 398, y: 150, scale: 0.6 }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.55, ease: "power2.inOut", immediateRender: false }, T.miniQ);
+      tl.fromTo("#c-mini-r", { opacity: 0, x: -321, y: -280, scale: 0.6 }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.55, ease: "power2.inOut", immediateRender: false }, T.miniR);
+      saiLinhas("#c-t-pergunta", T.perguntaSai);
+      sai(["#c-mini-q", "#c-mini-r", "#c-diretor-rot"], T.perguntaSai);
+
+      // =========================== CENA 3 · A equipe ===========================
+      // o anel nasce a partir de você, no sentido horário; cada nó entra quando o traço chega nele
+      [1, 2, 3, 4, 5].forEach((n, i) => {
+        desenha("#c-seg-" + n, T.anel + i * 0.32, 0.32, "none");
+        tl.fromTo("#c-chev-" + n, { opacity: 0 }, { opacity: 1, duration: 0.2, ease: "power1.out", immediateRender: false }, T.anel + i * 0.32 + 0.16);
+        if (n < 5) tl.fromTo("#c-no-" + n, { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, ...IN(0.45) }, T.anel + (i + 1) * 0.32 - 0.04);
+      });
+      tl.fromTo([".grupo-nome"], { opacity: 0, y: 10 }, { opacity: 1, y: 0, ...IN(0.5) }, T.nomes);
+      entraLinhas("#c-t-escolhe", T.tEscolhe);
+      noAtual(1, T.no1);
+      desenha("#c-prog-1", T.no1, 0.3);
+      tl.to("#c-chev-1", { stroke: AZUL, duration: 0.3 }, T.no1);
+      // linhas possíveis até os quatro grupos; ele escolhe três (Qualidade espera a vez)
+      tl.to(".raio-trac", { opacity: 1, duration: 0.3, ease: "power1.out" }, T.raiosTrac);
+      desenha("#c-ra-e", T.raiosAtivos, 0.45);
+      desenha("#c-ra-c", T.raiosAtivos + 0.12, 0.45);
+      desenha("#c-ra-p", T.raiosAtivos + 0.36, 0.3);
+      saiLinhas("#c-t-escolhe", T.tEscolheSai);
+
+      // fase 2 · Planejar: a tarefa vai para a Estratégia
+      noFeito(1, T.planejar); noAtual(2, T.planejar + 0.55);
+      desenha("#c-prog-2", T.planejar, 0.6);
+      tl.to("#c-chev-2", { stroke: AZUL, duration: 0.3 }, T.planejar + 0.3);
+      viaFatia("#c-f-e", "M1290,516 L1454.6,742.5 L1486,786", T.planejar, 0.6);
+      sai("#c-f-e", T.planejar + 0.55, 0.15);
+      nomeGrupo("e", AZUL, T.planejar + 0.6);
+      entra(["#c-b-pesquisador", "#c-b-estrategista"], T.planejar + 0.6, { scale: 0.8 }, 0.5, 0.06);
+      entraLinhas("#c-t-espec", T.tEspec);
+      saiLinhas("#c-t-espec", T.tEspecSai);
+      sai(["#c-b-pesquisador", "#c-b-estrategista"], T.tEspecSai);
+      nomeGrupo("e", INATIVO, T.tEspecSai);
+
+      // fase 3 · Criar: Criação e Produção; texto e visual ao mesmo tempo, na bancada
+      noFeito(2, T.criar); noAtual(3, T.criar + 0.5);
+      desenha("#c-prog-3", T.criar, 0.55);
+      tl.to("#c-chev-3", { stroke: AZUL, duration: 0.3 }, T.criar + 0.25);
+      viaFatia("#c-f-c", "M1290,516 L1125.4,742.5", T.criar, 0.55);
+      sai("#c-f-c", T.criar + 0.5, 0.15);
+      nomeGrupo("c", AZUL, T.criar + 0.55); nomeGrupo("p", AZUL, T.criar + 0.55);
+      entra(["#c-b-redator", "#c-b-diretor-arte", "#c-b-designer", "#c-b-video", "#c-b-3d"], T.criar + 0.55, { scale: 0.8 }, 0.5, 0.06);
+      // os cartões nascem no nó 3 e vão à bancada por fora do anel (0,8 s, power2.inOut, sem desfoque)
+      [["#c-texto", 216], ["#c-visual", 480]].forEach(([s, cx]) => {
+        tl.fromTo(s, { opacity: 0, x: 1040 - cx, y: 720 - 480, scale: 0.25, transformOrigin: "50% 50%" }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.8, ease: "power2.inOut", immediateRender: false }, T.cartoes);
+      });
+      const pronto = T.cartoes + 0.8;
+      entraRot(["#c-texto-rot", "#c-visual-rot"], pronto);
+      tl.fromTo("#c-texto .t-barra", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, ...IN(0.45) }, pronto);
+      tl.fromTo("#c-texto .t-linha", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, ...IN(0.45), stagger: 0.1 }, pronto + 0.15);
+      tl.fromTo("#c-visual .v-img", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.7, ease: "power2.inOut", immediateRender: false }, pronto);
+      tl.fromTo("#c-visual .v-barra", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, ...IN(0.45) }, pronto + 0.5);
+      tl.fromTo("#c-visual .v-linha", { scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, ...IN(0.45), stagger: 0.1 }, pronto + 0.6);
+      entraLinhas("#c-t-simult", T.tSimult);
+      saiLinhas("#c-t-simult", T.tSimultSai);
+      sai(["#c-texto-rot", "#c-visual-rot", "#c-b-redator", "#c-b-diretor-arte", "#c-b-designer", "#c-b-video", "#c-b-3d"], T.tSimultSai);
+      nomeGrupo("c", INATIVO, T.tSimultSai); nomeGrupo("p", INATIVO, T.tSimultSai);
+
+      // =========================== CENA 4 · A revisão (bancada) ===========================
+      // junção: o Visual desliza sobre o Texto e os dois viram uma peça só (G 240×300)
+      tl.to("#c-visual", { x: -264, duration: 0.6, ease: "power2.inOut" }, T.juncao);
+      tl.set("#c-peca", { opacity: 1 }, T.juncao + 0.6);
+      tl.set(["#c-texto", "#c-visual"], { opacity: 0 }, T.juncao + 0.6);
+      // fase 4 · Revisar: a tarefa vai para a Qualidade; o revisor sai do anel e vem até a peça (104 → 136)
+      noFeito(3, T.revisar); noAtual(4, T.revisar + 0.5);
+      desenha("#c-prog-4", T.revisar, 0.55);
+      tl.to("#c-chev-4", { stroke: AZUL, duration: 0.3 }, T.revisar + 0.25);
+      desenha("#c-ra-q", T.revisar, 0.5);
+      viaFatia("#c-f-q", "M1290,516 L1023.7,429.5", T.revisar, 0.55);
+      sai("#c-f-q", T.revisar + 0.5, 0.15);
+      nomeGrupo("q", AZUL, T.revisorAnel);
+      tl.fromTo("#c-revisor", { opacity: 0, x: 428, y: 47, scale: 0.62, transformOrigin: "50% 50%" }, { opacity: 1, scale: 0.765, duration: 0.4, ease: "expo.out", immediateRender: false }, T.revisorAnel);
+      tl.to("#c-revisor", { motionPath: { path: [{ x: 428, y: 47 }, { x: 250, y: 47 }, { x: 0, y: 0 }], curviness: 1.1 }, scale: 1, duration: 0.75, ease: "power2.inOut" }, T.revisorVem);
+      entraRot("#c-revisor-rot", T.rotRevisor);
+      entraLinhas("#c-t-revisor", T.tRevisor);
+      // linha de leitura: atravessa a peça de cima a baixo
+      tl.fromTo("#c-leitura", { opacity: 0, scaleX: 0, transformOrigin: "100% 50%" }, { opacity: 1, scaleX: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, T.leitura);
+      tl.to("#c-leitura", { y: 284, duration: 0.65, ease: "power2.inOut" }, T.leitura + 0.3);
+      sai("#c-leitura", T.leitura + 0.95, 0.2);
+      // checklist, um item por vez; no terceiro, a marca azul no título que vaza e o selo de exemplo
+      [["#c-ck-1", T.check1], ["#c-ck-2", T.check2], ["#c-ck-3", T.check3]].forEach(([s, t]) => entra(s, t, { x: -12, scale: 1 }, 0.35));
+      tl.fromTo("#c-marca", { opacity: 0, scale: 1.08, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, ...IN(0.4) }, T.check3);
+      entraRot("#c-exemplo-rev", T.check3);
+      saiLinhas("#c-t-revisor", T.tRevisorSai);
+      // se precisar, quem fez corrige: a tarefa volta à Criação, o Redator refaz o título, a peça recebe o selo
+      entraLinhas("#c-t-corrige", T.tCorrige);
+      nomeGrupo("c", AZUL, T.criacaoRev);
+      estadoBloco("#c-b-redator", "inativo", T.criacaoRev - 0.01, 0.01);
+      estadoBloco("#c-b-diretor-arte", "inativo", T.criacaoRev - 0.01, 0.01);
+      entra(["#c-b-redator", "#c-b-diretor-arte"], T.criacaoRev, { scale: 0.8 }, 0.5, 0.06);
+      desenha("#c-mt-caminho", T.caminho, 0.3, "power1.inOut");
+      tl.set("#c-f-r", { x: 340, y: 600 }, T.fatiaVai - 0.01);
+      viaFatia("#c-f-r", "M340,600 H820 V936 H846", T.fatiaVai, 0.7);
+      estadoBloco("#c-b-redator", "ativo", T.corrige);
+      tl.to(["#c-erro", "#c-marca"], { opacity: 0, duration: 0.25, ease: "power3.in" }, T.corrige);
+      tl.fromTo("#c-peca .refeito", { opacity: 1, scaleX: 0, transformOrigin: "0% 50%" }, { scaleX: 1, ...IN(0.5), stagger: 0.1 }, T.corrige + 0.15);
+      tl.to("#c-f-r", { motionPath: { path: "M340,600 H820 V936 H846", start: 1, end: 0 }, duration: 0.7, ease: "power2.inOut" }, T.fatiaVolta);
+      sai("#c-f-r", T.fatiaVolta + 0.62, 0.12);
+      sai("#c-caminho", T.fatiaVolta + 0.7, 0.25);
+      tl.to("#c-ck-volta", { opacity: 0, duration: 0.15, ease: "power3.in" }, T.textoOk);
+      tl.fromTo("#c-ck-ok", { opacity: 0, scale: 0.7, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, ...IN(0.35) }, T.textoOk + 0.1);
+      sai("#c-ajustar", T.textoOk, 0.2);
+      tl.fromTo("#c-revisado", { opacity: 0, y: -14, scale: 1.1, transformOrigin: "0% 50%" }, { opacity: 1, y: 0, scale: 1, ...IN(0.4) }, T.revisado);
+      saiLinhas("#c-t-corrige", T.tCorrigeSai);
+
+      // =========================== CENA 5 · A decisão é sua ===========================
+      // todo o resto sai ou vira inativo; o diretor sai; só ficam você, o anel e a peça
+      sai(["#c-ck-1", "#c-ck-2", "#c-ck-3", "#c-exemplo-rev", "#c-revisor", "#c-revisor-rot", "#c-b-redator", "#c-b-diretor-arte", ".grupo-nome", "#c-raios"], T.recua);
+      tl.to("#c-diretor", { opacity: 0, scale: 0.9, transformOrigin: "50% 50%", duration: 0.3, ease: "power3.in" }, T.recua);
+      tl.to([".anel-prog", ".chev"], { stroke: INATIVO, duration: 0.4, ease: "power2.inOut" }, T.recua);
+      tl.to(".no-c", { attr: { fill: FUNDO, stroke: INATIVO }, duration: 0.4, ease: "power2.inOut" }, T.recua);
+      tl.to(".no-t", { attr: { fill: INATIVO }, duration: 0.4, ease: "power2.inOut" }, T.recua);
+      tl.to(".no-atual", { opacity: 0, duration: 0.25, ease: "power3.in" }, T.recua);
+      // a peça sai da bancada, entra no anel pelo nó 4 e chega sob você (G 240 → P 160); o trecho que chega a você fica teal
+      tl.to("#c-peca", { motionPath: { path: "M0,0 C420,-10 780,-40 1114,-10" }, scale: 0.6667, transformOrigin: "0% 0%", duration: 1.5, ease: "power2.inOut" }, T.pecaViaja);
+      // o selo "Revisado" fica do mesmo tamanho e vai para o canto da peça pequena
+      tl.to("#c-revisado", { x: -99, y: -14, scale: 1.5, transformOrigin: "0% 50%", duration: 1.5, ease: "power2.inOut" }, T.pecaViaja);
+      desenha("#c-prog-5", T.teal, 0.9);
+      tl.to(["#c-prog-5", "#c-chev-5"], { stroke: TEAL, duration: 0.01 }, T.teal);
+      entraLinhas("#c-t-pessoa", T.tPessoa);
+      // empurrão de câmera DEPOIS da chegada da peça (não compete com a viagem)
+      tl.to("#c-mundo", { scale: 1.06, x: -77.4, y: -14.16, transformOrigin: "0% 0%", duration: 0.8, ease: "power2.inOut" }, T.camera);
+      saiLinhas("#c-t-pessoa", T.tPessoaSai);
+      // e decide: os botões aparecem sob a peça
+      entra(["#c-aprovar", "#c-ajuste"], T.botoes, { scale: 0.92 }, 0.5, 0.1);
+      entraLinhas("#c-t-decide", T.tDecide);
+      tl.fromTo("#c-toque", { opacity: 1, scale: 0.92, transformOrigin: "50% 50%" }, { opacity: 0, scale: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, T.toque);
+      tl.to("#c-aprovar", { scale: 0.96, duration: 0.1, ease: "power2.in" }, T.toque);
+      tl.to("#c-aprovar", { scale: 1, backgroundColor: "rgb(45 212 191 / 1)", color: FUNDO, duration: 0.25, ease: "power2.out" }, T.toque + 0.1);
+      tl.fromTo("#c-check", { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.2)", immediateRender: false }, T.check);
+      saiLinhas("#c-t-decide", T.tDecideSai);
+      sai(["#c-aprovar", "#c-ajuste"], T.tDecideSai, 0.25);
+      // publicar só com autorização: a pílula bloqueada entra no lugar do "Aprovar"
+      entra("#c-publicar", T.publicar, { scale: 0.92 }, 0.5);
+      entraRot("#c-aguardando", T.aguardando);
+      entraLinhas("#c-t-publicar", T.tPublicar);
+      saiLinhas("#c-t-publicar", T.tPublicarSai);
+      // frase final à esquerda, com o anel ainda na tela (H7); depois tudo sai e a assinatura entra centrada
+      entraLinhas("#c-t-final", T.tFinal);
+      saiLinhas("#c-t-final", T.tudoSai);
+      tl.to("#c-mundo", { opacity: 0, duration: 0.35, ease: "power3.in" }, T.tudoSai);
+
+      window.__timelines["circuito"] = tl;
+    })();
+  </script>
+</template>

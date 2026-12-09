@@ -47,7 +47,7 @@ Cada HTML: `<html>` com `width`/`height` fixos em px iguais ao formato, `overflo
 ## Regras de composição (base; o brandbook prevalece)
 
 - Margem mínima de 64 px em 1080 px de largura.
-- Verticais 1080×1920 (Stories, capas de Reels/TikTok): texto e produto dentro da zona segura comum documentada pelo HyperFrames — **y 288–1248 px, x 120–888 px** (estreitando para 780 px abaixo de y 840 por causa da barra de ações do TikTok). Fora dela, só textura/decoração. Ver `documentacao/formatos-redes-sociais.md`.
+- Verticais 1080×1920 (Stories, capas de Reels/TikTok): texto e produto dentro da zona segura comum documentada pelo HyperFrames — **y 288–1248 px, x 120–888 px** (estreitando para 780 px abaixo de y 840 por causa da barra de ações do TikTok). Fora dela, só textura/decoração. Ver `documentacao/formatos-redes-sociais.md`. A zona é **limite**, não caixa para centralizar: o eixo da composição é o centro do canvas (x 540), com margens simétricas.
 - Hierarquia: 1 mensagem dominante por peça/slide.
 - Corpo ≥ 28 px; headline 64–120 px em 1080 px de largura.
 - Carrossel: capa promete; slides com numeração/progressão; último slide com CTA e marca.

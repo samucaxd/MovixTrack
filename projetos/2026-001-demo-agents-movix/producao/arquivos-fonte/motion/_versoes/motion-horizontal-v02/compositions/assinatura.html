@@ -1,0 +1,58 @@
+<template>
+  <style>
+      @font-face { font-family: "MX Display"; src: url("assets/fontes/InterDisplay-Medium.otf") format("opentype"); font-weight: 500; font-style: normal; font-display: block; }
+      @font-face { font-family: "MX Display"; src: url("assets/fontes/InterDisplay-SemiBold.otf") format("opentype"); font-weight: 600; font-style: normal; font-display: block; }
+      @font-face { font-family: "MX Texto"; src: url("assets/fontes/Inter-Medium.otf") format("opentype"); font-weight: 500; font-style: normal; font-display: block; }
+      @font-face { font-family: "MX Texto"; src: url("assets/fontes/Inter-SemiBold.otf") format("opentype"); font-weight: 600; font-style: normal; font-display: block; }
+      @font-face { font-family: "MX Mono"; src: url("assets/fontes/JetBrainsMono-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: block; }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+        --cor-fundo: #061335;
+        --cor-fundo-profundo: #030a26;
+        --cor-superficie: #0e2d8c;
+        --cor-superficie-sutil: #0b1d4c;
+        --cor-linha: #4a7ff3;
+        --cor-linha-inativa: #4c67a3;
+        --cor-texto: #f4f7fc;
+        --cor-texto-2: #bfcbe2;
+        --cor-texto-3: #95a5c5;
+        --cor-texto-agente: #4a7ff3;
+        --cor-voce: #2dd4bf;
+        --cor-sobre-voce: #061335;
+        --cor-papel: #f4f7fc;
+        --cor-papel-texto: #0e2d8c;
+        --cor-papel-texto-2: #3f5482;
+        --cor-papel-linha: #d1d8e5;
+        --cor-voce-sobre-papel: #007467;
+        --fonte-display: "MX Display", sans-serif;
+        --fonte-texto: "MX Texto", sans-serif;
+        --fonte-mono: "MX Mono", monospace;
+      font-family: var(--fonte-texto);
+      color: var(--cor-texto);
+    }
+    #root .w { display: inline-block; opacity: 0; }
+    #root .voce-txt { color: var(--cor-voce); }
+    #a-frase { position: absolute; left: 160px; top: 108px; width: 1600px; height: 864px; display: flex; align-items: center; justify-content: center;
+      font: 600 88px/1.06 var(--fonte-display); letter-spacing: -0.025em; text-align: center; }
+    /* logo oficial: 640 px de largura, respiro >= 0,5 x a altura (55 px) livre em volta */
+    #a-logo { position: absolute; left: 640px; top: 440px; width: 640px; height: auto; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="assinatura" data-width="1920" data-height="1080">
+    <div id="a-frase" class="clip" data-start="0" data-duration="2.2" data-track-index="1">
+      <div><span class="w">A</span> <span class="w">palavra</span> <span class="w">final</span> <span class="w">é</span> <span class="w"><span class="voce-txt">sua</span>.</span></div>
+    </div>
+    <img id="a-logo" src="assets/logo/logo-preto.png" alt="Movix Track" />
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#a-frase .w", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.13, stagger: 0.067, ease: "power2.out", immediateRender: false }, 0.05);
+      tl.to("#a-frase .w", { opacity: 0, filter: "blur(8px)", duration: 0.18, stagger: 0.012, ease: "power3.in" }, 1.95);
+      // logo: só opacidade, desfoque e escala uniforme na entrada
+      tl.fromTo("#a-logo", { opacity: 0, filter: "blur(8px)", scale: 1.03 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.5, ease: "expo.out", immediateRender: false }, 2.2);
+      window.__timelines["assinatura"] = tl;
+    })();
+  </script>
+</template>

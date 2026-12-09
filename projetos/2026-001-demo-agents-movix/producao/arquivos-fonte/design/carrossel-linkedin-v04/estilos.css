@@ -1,0 +1,62 @@
+/* Carrossel LinkedIn 4:5 — 2026-001-demo-agents-movix · v04 (2026-12-09)
+   Sistema: criacao/art-direction.md §15 (componentes) e §16 (carrossel v04) + tokens v04 (--c4-*).
+   Componentes: criacao/componentes.css (classes) e criacao/componentes.mjs (geradores), importados
+   sem cópia. Este arquivo só acrescenta o que é da página do carrossel (cabeçalho, escala de texto 4:5,
+   nós do anel, lista da L3, passos da L6, regras da L7).
+   Fundo LISO (--fundo-cena), sem brilho radial: --cor-brilho está obsoleto desde a v04.
+   Tamanhos de texto em px literais iguais aos tokens --escala-c4-* (anotados ao lado), para o detector
+   da Impeccable medir a hierarquia real.
+   As lâminas (slide-NN.html) são geradas por montar.mjs. Estilo: aqui. Conteúdo/posição: montar.mjs. */
+@import url("../../../../criacao/componentes.css");
+
+html, body { width: 1080px; height: 1350px; overflow: hidden; }
+.lamina { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--fundo-cena); }
+::selection { background: var(--cor-linha); color: var(--cor-fundo); }
+
+/* ---------- Cabeçalho (zona x 96–984, topo 112) ---------- */
+.cabeca { position: absolute; left: 96px; top: 112px; width: 888px; }
+.t-capa { margin: 0; font: 600 104px/1.02 var(--fonte-display);           /* --escala-c4-capa */
+  letter-spacing: -0.03em; text-wrap: balance; color: var(--cor-texto); }
+.t-titulo { margin: 0; font: 600 72px/1.08 var(--fonte-display);          /* --escala-c4-titulo */
+  letter-spacing: -0.025em; text-wrap: balance; color: var(--cor-texto); }
+.t-corpo { margin: 28px 0 0; max-width: 888px; font: 400 34px/1.36 var(--fonte-texto); /* --escala-c4-corpo (C1) */
+  color: var(--cor-texto-2); text-wrap: pretty; }
+
+/* ---------- Texto de diagrama ---------- */
+.t-grupo { margin: 0; font: 500 48px/1.15 var(--fonte-display);          /* --escala-c4-grupo */
+  letter-spacing: -0.015em; color: var(--cor-texto-agente); white-space: nowrap; }
+.t-nome { font: 600 38px/1.2 var(--fonte-texto); color: var(--cor-texto); }        /* --escala-c4-nome / rotulo */
+.t-nome .cat { font-weight: 400; color: var(--cor-texto-2); }                        /* "· agente de IA" */
+.t-funcao { font: 400 30px/1.25 var(--fonte-texto); color: var(--cor-texto-2); text-wrap: pretty; } /* --escala-c4-funcao */
+.t-passo { margin: 0; font: 500 44px/1.18 var(--fonte-display); letter-spacing: -0.015em; color: var(--cor-texto); }
+.t-nota { font: 400 30px/1.3 var(--fonte-texto); color: var(--cor-texto-2); white-space: nowrap; }
+.t-nota.forte { font-weight: 600; color: var(--cor-texto); }
+.t-nota.voce { font-weight: 600; color: var(--cor-voce); }
+.fase { position: absolute; display: flex; flex-direction: column; gap: 2px; }
+.fase.dir { align-items: flex-end; text-align: right; }
+
+/* Rótulo (componente §15): tamanhos 4:5 — nome 38, sub 30, "Você" 40 */
+.rotulo { --r-tam: 38px; --s-tam: 30px; }
+.rotulo.voce { --r-tam: 40px; }
+
+/* Selo "EXEMPLO ILUSTRATIVO" no 4:5: mono 28 (componente usa 32 no 9:16) */
+.balao .selo-exemplo { font-size: 28px; }
+.balao.mini-capa { padding: 30px 28px; gap: 16px; justify-content: center; }
+.balao.mini-capa .ln { height: 14px; border-radius: 7px; background: var(--cor-papel-linha); }
+
+/* ---------- Nó de fase do anel (4:5): 48 px, borda 4, número mono 500 28 ---------- */
+.no { position: absolute; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+  transform: translate(-50%, -50%); background: var(--cor-fundo); border: 4px solid var(--cor-linha);
+  font: 500 28px/1 var(--fonte-mono); color: var(--cor-texto); font-variant-numeric: tabular-nums; }
+.no.inativo { border-color: var(--cor-inativo); color: var(--cor-texto-2); }       /* capa: discreto, sem preenchimento */
+.no.voce { background: var(--cor-voce); border-color: var(--cor-voce); color: var(--cor-sobre-voce); }
+
+/* ---------- Pílula bloqueada "Publicar" (componente .botao.bloqueado, 300×80 no 4:5) ---------- */
+.botao.bloqueado { --bt-tam: 34px; gap: 12px; }
+.aguardando { position: absolute; transform: translateX(-50%); white-space: nowrap;
+  font: 400 30px/1.2 var(--fonte-texto); color: var(--cor-texto-2); }
+
+/* ---------- Rodapé ---------- */
+.deslize { position: absolute; display: flex; align-items: center; gap: 8px;
+  font: 500 30px/1 var(--fonte-texto); color: var(--cor-texto-2); }
+.t-capa.capa-96 { font-size: 96px; }   /* capa: 104 px não cabe em 3 linhas com a copy aprovada (ver montar.mjs) */

@@ -70,3 +70,7 @@ producao/renderizacoes/**
 # --- Sequências de frames (regeneráveis a partir da fonte) ---
 **/sequencia-frames/
 **/*.exr
+
+# Pastas temporárias de render do HyperFrames dentro das entregas
+projetos/*/entrega/finais/**/work-*/
+projetos/*/entrega/finais/**/.*.hf-transaction-*/
