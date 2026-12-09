@@ -1,22 +1,25 @@
 #!/usr/bin/env node
-// Gera slide-01.html … slide-08.html do carrossel LinkedIn (1080×1350) — v03 (rodada v03 do usuário:
-// L5 diagrama novo, L6 pedido realista com selo no balão, L8 sem CTA; art-direction.md §14; copy.md v03).
-// Lâminas 1–4 e 7: iguais à v02. A v01 fica intacta em ../carrossel-linkedin/ e a v02 em ../carrossel-linkedin-v02/.
+// Gera slide-01.html … slide-08.html do carrossel LinkedIn (1080×1350) — v04 (2026-12-09).
+// Rodada v04: crítica Impeccable de 2026-12-09 (C1–C7 + detector), art-direction.md §15 e §16, copy.md v04.
+// A v03 fica intacta em ../carrossel-linkedin-v03/ (v02 e v01 também, nas pastas delas).
 // Uso: node montar.mjs   (a partir de qualquer pasta)
-// - Texto: literal de criacao/copy.md (Peça 1). Não reescrever aqui.
-// - Geometria, cores e componentes: criacao/art-direction.md §3, §6 e §7.
-// - Glifos: lidos de producao/recursos/glifos/*.svg e embutidos inline (currentColor),
-//   porque <use>/fetch entre arquivos não funcionam em file:// no Chromium.
-// - Os HTML gerados são autocontidos (só estilos.css → tokens.css → fontes do projeto; logo local).
+// - Texto: literal de criacao/copy.md v04 (Peça 1). Não reescrever aqui.
+// - Componentes: criacao/componentes.mjs (geradores) + criacao/componentes.css (classes), importados
+//   sem cópia: bloco de agente, Você, rótulo, peça, balão, check de aprovação, linhas, glifos (traço 4 px renderizado).
+// - L3 e L5 seguem os comps aprovados (criacao/comps-carrossel-v04/).
+// - Fundo liso em todas as lâminas (sem brilho radial).
+// - Os HTML gerados são autocontidos (estilos.css → componentes.css → tokens.css → fontes do projeto; logo local).
 
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import * as C from "../../../../criacao/componentes.mjs";
 
 const AQUI = dirname(fileURLToPath(import.meta.url));
 const GLIFOS = join(AQUI, "../../../recursos/glifos");
 const LOGO = "../../../recursos/logotipos/logo-preto.png";
 const ICONE = "../../../recursos/logotipos/icon-preto.png";
+const W = 1080, H = 1350, X = 540;
 
 // ---------------------------------------------------------------- utilidades
 const f = (n) => Math.round(n * 10) / 10;
@@ -25,141 +28,61 @@ const grau = (r) => (r * 180) / Math.PI;
 /** Ponto no círculo: ângulo em graus, 0° no topo, sentido horário. */
 const pt = (cx, cy, r, a) => [cx + r * Math.sin(rad(a)), cy - r * Math.cos(rad(a))];
 
-function glifo(nome, tam, estilo = "") {
-  let s = readFileSync(join(GLIFOS, `${nome}.svg`), "utf8");
-  s = s.replace(/<!--[\s\S]*?-->/g, "").replace(/\s*\n\s*/g, " ").trim();
-  s = s.replace(/ role="img" aria-label="[^"]*"/, "");
-  s = s.replace('width="48" height="48"', `width="${tam}" height="${tam}" class="glifo" aria-hidden="true"${estilo ? ` style="${estilo}"` : ""}`);
-  return s;
+/** Glifo lido de producao/recursos/glifos/ (os que não estão em componentes.mjs), no mesmo
+ *  formato de C.glifo: traço de 4 px renderizado (vector-effect via .glifo em componentes.css). */
+function glifoArquivo(nome, tam, cor = "currentColor") {
+  const s = readFileSync(join(GLIFOS, `${nome}.svg`), "utf8").replace(/<!--[\s\S]*?-->/g, "");
+  const miolo = s.slice(s.indexOf(">") + 1, s.lastIndexOf("</svg>")).replace(/\s*\n\s*/g, "").trim();
+  return `<svg class="glifo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="${tam}" height="${tam}" fill="none" stroke="${cor}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" style="color:${cor}" aria-hidden="true">${miolo}</svg>`;
 }
 
-const traco = (d, cor, { w = 4, dash = "", cap = "round", extra = "" } = {}) =>
-  `<path d="${d}" fill="none" style="stroke:var(${cor})" stroke-width="${w}" stroke-linecap="${cap}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ""}${extra}/>`;
+const svg = (conteudo) => `<svg class="linhas" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">${conteudo}</svg>`;
+const p = (d, cls) => `<path d="${d}" class="${cls}"/>`;
+/** Ponta de seta (a mesma dos comps): chevron aberto de 16 px, ponta exatamente em (x, y). */
+const seta = (x, y, ang, cls) => `<path d="M-9 -8 0 0 -9 8" transform="translate(${f(x)} ${f(y)}) rotate(${f(ang)})" class="${cls}"/>`;
+/** Chevron de direção no meio de um arco do anel (12 px de altura). */
+const chevron = (x, y, ang, cls) => `<path d="M-3 -6 3 0 -3 6" transform="translate(${f(x)} ${f(y)}) rotate(${f(ang)})" class="${cls}"/>`;
 
 function arcoD(cx, cy, r, a0, a1) {
-  const [x0, y0] = pt(cx, cy, r, a0);
-  const [x1, y1] = pt(cx, cy, r, a1);
+  const [x0, y0] = pt(cx, cy, r, a0), [x1, y1] = pt(cx, cy, r, a1);
   return `M${f(x0)} ${f(y0)}A${r} ${r} 0 ${a1 - a0 > 180 ? 1 : 0} 1 ${f(x1)} ${f(y1)}`;
 }
-
-/** Chevron de 12 px de altura apontando na direção `rot` (graus; 0 = para a direita). */
-const chevron = (x, y, rot, cor) =>
-  `<path d="M-3 -6 3 0 -3 6" transform="translate(${f(x)} ${f(y)}) rotate(${f(rot)})" fill="none" style="stroke:var(${cor})" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
-
-const svg = (conteudo) => `<svg class="linhas" viewBox="0 0 1080 1350" aria-hidden="true">${conteudo}</svg>`;
-
-/**
- * Anel com 5 posições (0° = você; 72°, 144°, 216°, 288° = fases 1–4).
- * folgas[i]: px livres em volta do nó i (o anel é interrompido ali).
- * cores[i]: token do trecho do nó i para o nó i+1. duplo: índices de trechos desenhados como duas linhas paralelas.
- */
-function anel({ cx, cy, r, folgas, cores, w = 4, setas = true, duplo = [] }) {
+/** Anel de 5 posições (0° = você; 72°…288° = fases 1–4). folgas[i] = px livres em volta da posição i.
+ *  cls[i] = classe do trecho da posição i até a i+1. Traço 4 px (componentes.css). */
+function anel({ cx, cy, r, folgas, cls }) {
   let out = "";
   for (let i = 0; i < 5; i++) {
     const a0 = 72 * i + grau(folgas[i] / r);
     const a1 = 72 * (i + 1) - grau(folgas[(i + 1) % 5] / r);
     const meio = (a0 + a1) / 2;
-    if (duplo.includes(i)) {
-      for (const dr of [-7, 7]) {
-        const rr = r + dr;
-        const b0 = 72 * i + grau(folgas[i] / rr);
-        const b1 = 72 * (i + 1) - grau(folgas[(i + 1) % 5] / rr);
-        out += traco(arcoD(cx, cy, rr, b0, b1), cores[i], { w: 3 });
-      }
-      if (setas) { const [x, y] = pt(cx, cy, r + 7, meio); out += chevron(x, y, meio, cores[i]); }
-    } else {
-      out += traco(arcoD(cx, cy, r, a0, a1), cores[i], { w });
-      if (setas) { const [x, y] = pt(cx, cy, r, meio); out += chevron(x, y, meio, cores[i]); }
-    }
+    out += p(arcoD(cx, cy, r, a0, a1), cls[i]);
+    const [x, y] = pt(cx, cy, r, meio);
+    out += chevron(x, y, meio, cls[i]);
   }
   return out;
 }
+const no = (x, y, txt, cls = "") => `<div class="no ${cls}" style="left:${f(x)}px;top:${f(y)}px">${txt}</div>`;
+const nosFase = (cx, cy, r, cls = "") => [72, 144, 216, 288].map((a, i) => no(...pt(cx, cy, r, a), String(i + 1), cls)).join("");
 
-/** Raio tracejado do Diretor (bloco 120 + anel externo de 12 px) até 30 px antes de um nó de 44 px. */
-function raio(cx, cy, r, a, { inicioExtra = 0 } = {}) {
-  const s = Math.abs(Math.sin(rad(a))), c = Math.abs(Math.cos(rad(a)));
-  const ini = 72 / Math.max(s, c) + 16 + inicioExtra;
-  const fim = r - 22 - 30;
-  const [x0, y0] = pt(cx, cy, ini, a);
-  const [x1, y1] = pt(cx, cy, fim, a);
-  return traco(`M${f(x0)} ${f(y0)}L${f(x1)} ${f(y1)}`, "--cor-linha-inativa", { w: 2, dash: "2 10" });
-}
-
-// ---------------------------------------------------------------- componentes
-/** corteY: y absoluto a partir do qual o brilho some (respiro do logo: nenhum brilho na área livre). */
-const brilho = (x, y, raioPx = 420, corteY = null) => {
-  let mask = "";
-  if (corteY) {
-    const fim = ((corteY - (y - raioPx)) / (raioPx * 2)) * 100;
-    const ini = fim - 12;
-    mask = `;-webkit-mask-image:linear-gradient(to bottom,#000 ${f(ini)}%,transparent ${f(fim)}%);mask-image:linear-gradient(to bottom,#000 ${f(ini)}%,transparent ${f(fim)}%)`;
-  }
-  return `<div class="brilho" style="left:${x - raioPx}px;top:${y - raioPx}px;width:${raioPx * 2}px;height:${raioPx * 2}px${mask}"></div>`;
-};
-
-const diretor = (x, y) =>
-  `<div class="bloco diretor" style="left:${x - 60}px;top:${y - 60}px">${glifo("diretor", 72)}</div>`;
-
-const agente = (x, y, nome, { tam = 96, fraco = false, tracejado = false, vazio = false } = {}) => {
-  const g = tam === 96 ? 56 : 36;
-  return `<div class="bloco a${tam}${fraco ? " fraco" : ""}${tracejado ? " tracejado" : ""}" style="left:${x - tam / 2}px;top:${y - tam / 2}px">${vazio ? "" : glifo(nome, g)}</div>`;
-};
-
-const pessoa = (x, y, tam) =>
-  `<div class="abs centro cor-voce" style="left:${x}px;top:${y}px">${glifo("voce", tam)}</div>`;
-
-/** Selo de aprovado encostado no ombro direito da figura (centro x,y; tamanho da figura tam). */
-const selo = (x, y, tam, s = 40) => {
-  const sx = x + tam * 0.36 + s * 0.22, sy = y + tam * 0.2;
-  return `<div class="abs centro cor-voce" style="left:${f(sx)}px;top:${f(sy)}px;padding:4px;border-radius:50%;background:var(--cor-fundo)">${glifo("aprovado", s)}</div>`;
-};
-
-const no = (x, y, txt = "", cls = "") => `<div class="no ${cls}" style="left:${f(x)}px;top:${f(y)}px">${txt}</div>`;
-
-/** Rótulo (pilha nome + mono). alinhamento: "esq" | "dir" | "meio". Para "dir", x = borda direita. */
-function rotulo(x, y, linhas, alinhamento = "esq", largura = null) {
-  const pos = alinhamento === "dir" ? `right:${f(1080 - x)}px` : alinhamento === "meio" ? `left:${f(x)}px;transform:translateX(-50%)` : `left:${f(x)}px`;
-  const w = largura ? `;width:${largura}px` : "";
-  return `<div class="rot ${alinhamento === "dir" ? "dir" : alinhamento === "meio" ? "meio" : ""}" style="${pos};top:${f(y)}px${w}">${linhas.join("")}</div>`;
-}
-const R = (t, cls = "") => `<span class="t-rotulo ${cls}">${t}</span>`;
-const D = (t, cls = "") => `<span class="t-desc ${cls}">${t}</span>`;
-const M = (t, cls = "") => `<span class="t-mono ${cls}">${t}</span>`;
-
-/** Balão de papel com cauda (pontos absolutos da cauda: base1, base2, ponta). */
-function balao({ x, y, w, h = null, conteudo, cauda, cls = "" }) {
-  const alt = h ? `;height:${h}px` : "";
-  const [b1, b2, p] = cauda;
-  return `<svg class="cauda" style="left:0;top:0" width="1080" height="1350" aria-hidden="true"><path d="M${b1[0]} ${b1[1]}L${p[0]} ${p[1]}L${b2[0]} ${b2[1]}Z" style="fill:var(--cor-papel)" stroke-linejoin="round"/></svg>` +
-    `<div class="papel balao${cls ? " " + cls : ""}" style="left:${x}px;top:${y}px;width:${w}px${alt}">${conteudo}</div>`;
-}
-const linhasSimuladas = (larguras) => larguras.map((l) => `<div class="linha-sim" style="width:${l}%"></div>`).join("");
-
-/** Cartão-peça 4:5 (Etapa 3 em diante). check: selo da revisão (teal escurecido sobre papel). */
-function cartao(x, y, w, { check = false, carimbo = "" } = {}) {
-  const h = Math.round(w * 1.25);
-  const ck = check
-    ? `<svg class="abs" style="right:-12px;top:-12px" width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" style="fill:var(--cor-voce-sobre-papel);stroke:var(--cor-fundo)" stroke-width="4"/><path d="m15 24 6 6 12-12" fill="none" style="stroke:var(--cor-papel)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`
-    : "";
-  const cb = carimbo ? `<div class="abs" style="left:50%;bottom:22%;transform:translateX(-50%)"><span class="carimbo" style="background:var(--cor-papel)">${carimbo}</span></div>` : "";
-  return `<div class="papel cartao" style="left:${f(x)}px;top:${f(y)}px;width:${w}px;height:${h}px"><div class="barra"></div><div class="img"></div><div class="ls" style="width:90%"></div><div class="ls" style="width:64%"></div>${ck}${cb}</div>`;
-}
-
-const pilula = (x, y) => `<div class="pilula" style="left:${x}px;top:${y}px">Publicar</div>`;
+/** Pílula bloqueada "Publicar" (componente .botao.bloqueado, §15.3, 4:5 = 300×80, cadeado 36, texto 34). */
+const pilula = (cx, y) =>
+  `<div class="botao bloqueado" style="left:${cx - 150}px;top:${y}px;width:300px;height:80px">${C.glifo("cadeado", 36, "currentColor")}<span>Publicar</span></div>`;
 
 const logo = () => `<img class="logo" src="${LOGO}" alt="Movix Track" style="left:96px;top:${f(1254 - 320 / 5.791)}px;width:320px">`;
 const icone = () => `<img class="logo" src="${ICONE}" alt="Movix Track" style="left:96px;top:1210px;width:44px">`;
 
-const cabeca = (titulo, apoio = "", { capa = false, tam = null } = {}) =>
-  `<header class="cabeca"><h1 class="${capa ? "t-capa" : "t-titulo"}"${tam ? ` style="font-size:${tam}px"` : ""}>${titulo}</h1>${apoio ? `<p class="t-corpo">${apoio}</p>` : ""}</header>`;
+const cabeca = (titulo, apoio = "", { capa = false, cls = "" } = {}) =>
+  `<header class="cabeca"><h1 class="${capa ? "t-capa" : "t-titulo"}${cls ? " " + cls : ""}">${titulo}</h1>${apoio ? `<p class="t-corpo">${apoio}</p>` : ""}</header>`;
+/** Texto centrado num x (sem quebra). */
+const centrado = (cx, y, html, cls) => `<div class="abs ${cls}" style="left:${cx}px;top:${y}px;transform:translateX(-50%)">${html}</div>`;
 
 function pagina(n, nome, corpo) {
   return `<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<!-- GERADO por montar.mjs — não edite à mão: edite montar.mjs e rode "node montar.mjs". -->
-<title>Carrossel LinkedIn · lâmina ${n} · ${nome}</title>
+<!-- GERADO por montar.mjs (v04) — não edite à mão: edite montar.mjs e rode "node montar.mjs". -->
+<title>Carrossel LinkedIn v04 · lâmina ${n} · ${nome}</title>
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
@@ -172,265 +95,226 @@ ${corpo}
 }
 
 const lam = {};
-const TAM_CAPA = Number(process.env.TAM_CAPA || 96); // 104 não cabe em 3 linhas com a copy aprovada (10 palavras)
+const VOCE = 96;      // --c4-voce-p: a pessoa no mesmo tamanho em todas as lâminas
+const DIRETOR = 136;  // --c4-bloco-g: diretor como centro (L1, L2, L4); na L3 (lista) é M 112, como no comp
+const BLOCO = 80;     // --c4-bloco-p: especialistas (L2, L3, L5)
 
-// ================================================================ 1 · Capa
+// ================================================================ 1 · Capa (C7)
 {
-  const cx = 540, cy = 930, r = 230;
-  const fol = [46, 34, 34, 34, 34];
-  const nos = [72, 144, 216, 288].map((a) => no(...pt(cx, cy, r, a), "", "inativo")).join("");
+  // Anel r 230 com o diretor no centro; nós numerados 1–4 discretos (mono 28, #BFCBE2, sem preenchimento).
+  // Balão afastado ≥ 40 px do traço do anel (medido ao traço, inclusive a cauda).
+  // Título em 96 px (classe .capa-96): a 104 px "Quem decide é você." mede ≈ 923 px e não cabe na medida de 888,
+  // o título vai a 4 linhas (mesmo desvio aceito na v01–v03).
+  const cx = X, cy = 930, r = 230;
+  const fol = [72, 38, 38, 38, 38];
   const [px, py] = pt(cx, cy, r, 0);
+  const b = { x: 680, y: 572, w: 200, h: 112 };
+  const cauda = [[b.x + 6, 630], [b.x + 44, b.y + b.h - 2], [620, 668]];   // canto inferior esquerdo → ponta perto da cabeça
   lam[1] = [
-    brilho(cx, cy, 420, 1254 - 320 / 5.791 - 28 - 6),
-    svg(anel({ cx, cy, r, folgas: fol, cores: ["--cor-voce", "--cor-linha-inativa", "--cor-linha-inativa", "--cor-linha-inativa", "--cor-voce"] })),
-    nos,
-    diretor(cx, cy),
-    pessoa(px, py, 68),
-    balao({ x: 712, y: 584, w: 200, h: 128, conteudo: linhasSimuladas([100, 62]),
-      cauda: [[730, 706], [768, 706], [694, 734]] }),
+    svg(anel({ cx, cy, r, folgas: fol, cls: ["l-voce", "l-inativa", "l-inativa", "l-inativa", "l-voce"] })),
+    nosFase(cx, cy, r, "inativo"),
+    C.bloco({ cx, cy, lado: DIRETOR, g: "diretor", diretor: true }),
+    C.voce({ cx: px, y: py - VOCE / 2, lado: VOCE }),
+    `<svg class="cauda" style="left:0;top:0" width="${W}" height="${H}" aria-hidden="true"><path d="M${cauda[0].join(" ")}L${cauda[2].join(" ")}L${cauda[1].join(" ")}Z" fill="var(--cor-papel)"/></svg>`,
+    `<div class="balao mini-capa" style="left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px;border-radius:20px"><div class="ln" style="width:100%"></div><div class="ln" style="width:62%"></div></div>`,
     cabeca(`Uma equipe de agentes de IA.<br>Quem decide é <span class="cor-voce">você</span>.`,
-      "Como funciona o estúdio criativo da Movix, sem jargão, e onde você entra.", { capa: true, tam: TAM_CAPA }),
+      "Como funciona o estúdio criativo da Movix,<br>sem jargão, e onde você entra.", { capa: true, cls: "capa-96" }),
     logo(),
-    `<div class="abs" style="right:96px;top:1206px;height:40px;display:flex;align-items:center;gap:6px;color:var(--cor-texto-3)">${M("Deslize")}${glifo("chevron", 32)}</div>`,
+    `<div class="deslize" style="right:96px;top:1206px;height:40px">Deslize${glifoArquivo("chevron", 32)}</div>`,
   ].join("\n");
 }
 
-// ================================================================ 2 · A ideia
+// ================================================================ 2 · A ideia (C3, C4)
 {
-  const y = 820, dx = 540;
-  const fan = [];
-  const n = 8, phi0 = -64, phi1 = 32;
-  const nomes = ["pesquisador", "estrategista", "redator", "diretor-arte", "designer", "motion", "artista-3d", "revisor"];
-  let raios = "";
-  for (let k = 0; k < n; k++) {
-    const phi = phi0 + ((phi1 - phi0) * k) / (n - 1);
-    const a = 90 + phi; // converte para o ângulo do pt() (0 = topo)
-    const [bx, by] = pt(dx, y, 330, a);
-    fan.push(agente(bx, by, nomes[k], { tam: 64, fraco: true }));
-    const s = Math.abs(Math.sin(rad(a))), c = Math.abs(Math.cos(rad(a)));
-    const ini = 72 / Math.max(s, c) + 16;
-    const fim = 330 - 32 / Math.max(s, c) - 12;
-    const [x0, y0] = pt(dx, y, ini, a), [x1, y1] = pt(dx, y, fim, a);
-    raios += traco(`M${f(x0)} ${f(y0)}L${f(x1)} ${f(y1)}`, "--cor-linha-inativa", { w: 2, dash: "2 10" });
-  }
-  const linhaVoce = traco(`M226 ${y}L452 ${y}`, "--cor-voce") + chevron(339, y, 0, "--cor-voce");
+  // Eixo x 540: Você → (teal) → Diretor (L 136, centro 540, 772). Quatro grupos nomeados, simétricos em
+  // torno do eixo e do centro do diretor: Estratégia (acima, esq.), Criação (acima, dir.), Produção (abaixo,
+  // esq.), Qualidade (abaixo, dir.). Ligação em "H": do diretor sai uma linha para cada lado até a coluna do
+  // grupo (x 250 / 830) e sobe/desce até a fila de blocos. Nome do grupo para fora (acima nos grupos de cima,
+  // abaixo nos de baixo), para nenhuma linha passar por texto. Sem nomes individuais (ficam na L3).
+  const cyD = 772, xL = 250, xR = 1080 - 250;
+  const filaCima = 560, filaBaixo = 984;            // centros das filas de blocos (simétricos a 212 px do diretor)
+  const fila = (xc, yc, glifos, tracejado = []) => {
+    const n = glifos.length, passo = BLOCO + 16, x0 = xc - ((n - 1) * passo) / 2;
+    return glifos.map((g, i) => C.bloco({ cx: x0 + i * passo, cy: yc, lado: BLOCO, g, tracejado: tracejado.includes(g) })).join("");
+  };
+  const gCima = (xc, nome) => `<h2 class="abs t-grupo" style="left:${xc}px;top:${filaCima - BLOCO / 2 - 16 - 55}px;transform:translateX(-50%)">${nome}</h2>`;
+  const gBaixo = (xc, nome) => `<h2 class="abs t-grupo" style="left:${xc}px;top:${filaBaixo + BLOCO / 2 + 16}px;transform:translateX(-50%)">${nome}</h2>`;
+  const topoD = cyD - DIRETOR / 2;
+  // Chave (como na L3): barra de 4 px a 12 px da fila, do centro do 1º ao centro do último bloco;
+  // a linha do diretor chega no meio dela. Grupo de um bloco só (Qualidade) não precisa.
+  const chave = (xc, y, n) => { const m = ((n - 1) * (BLOCO + 16)) / 2; return p(`M${xc - m} ${y}H${xc + m}`, "l-ativa"); };
   lam[2] = [
-    brilho(dx, y),
-    svg(linhaVoce + raios),
-    pessoa(180, y, 88),
-    rotulo(180, y + 56, [R("Você", "cor-voce"), M("Pessoa")], "meio"),
-    balao({ x: 230, y: y - 186, w: 200, h: 130, conteudo: linhasSimuladas([100, 62]),
-      cauda: [[246, y - 58], [282, y - 58], [214, y - 34]] }),
-    diretor(dx, y),
-    rotulo(dx, y + 88, [R("Diretor Criativo"), M("Agente de IA", "cor-agente")], "meio"),
-    fan.join(""),
-    rotulo(984, y + 236, [R("Equipe de especialistas"), M("Agentes de IA", "cor-agente")], "dir"),
-    cabeca("Funciona como uma agência.",
-      "Cada especialista é um agente de IA, com uma função. Você fala só com o diretor, também um agente. A única pessoa é você."),
-    icone(),
-  ].join("\n");
-}
-
-// ================================================================ 3 · A equipe
-{
-  const item = (g, nome, desc, opc = {}) =>
-    `<div style="display:flex;gap:20px;align-items:flex-start">` +
-    `<div class="bloco a64${opc.tracejado ? " tracejado" : ""}" style="position:relative;flex:none">${glifo(g, 36)}</div>` +
-    `<div style="display:flex;flex-direction:column;gap:2px;padding-top:2px">${R(nome)}${D(desc)}</div></div>`;
-  const camada = (nome, itens) =>
-    `<section style="display:flex;flex-direction:column;gap:12px"><h2 class="t-sub cor-agente">${nome}</h2>${itens.join("")}</section>`;
-  const col = (x, camadas) =>
-    `<div class="abs" style="left:${x}px;top:562px;width:420px;display:flex;flex-direction:column;gap:30px">${camadas.join("")}</div>`;
-  const yd = 420; // centro do bloco do diretor
-  lam[3] = [
-    brilho(156, yd, 300),
     svg(
-      traco(`M156 ${yd + 88}V530`, "--cor-linha", { w: 2 }) +
-      traco(`M96 530H984`, "--cor-linha", { w: 2 }) +
-      traco(`M540 566V1150`, "--cor-linha-inativa", { w: 2 })
+      p(`M${X} 628V${topoD - 8}`, "l-voce") + seta(X, topoD - 8, 90, "l-voce") +
+      p(`M${X - DIRETOR / 2 - 8} ${cyD}H${xL}`, "l-ativa") + p(`M${X + DIRETOR / 2 + 8} ${cyD}H${xR}`, "l-ativa") +
+      p(`M${xL} ${filaCima + BLOCO / 2 + 12}V${filaBaixo - BLOCO / 2 - 12}`, "l-ativa") +
+      p(`M${xR} ${filaCima + BLOCO / 2 + 12}V${filaBaixo - BLOCO / 2 - 12}`, "l-ativa") +
+      chave(xL, filaCima + BLOCO / 2 + 12, 2) + chave(xR, filaCima + BLOCO / 2 + 12, 2) +
+      chave(xL, filaBaixo - BLOCO / 2 - 12, 3)
     ),
-    diretor(156, yd),
-    rotulo(252, yd - 58, [R("Diretor Criativo"), D("seu único contato; distribui o trabalho"), M("Agente de IA", "cor-agente")], "esq"),
-    col(96, [
-      camada("Estratégia", [item("pesquisador", "Pesquisador", "levanta os fatos"), item("estrategista", "Estrategista", "define mensagem, público e canal")]),
-      camada("Criação", [item("redator", "Redator", "escreve títulos, legendas e roteiros"), item("diretor-arte", "Diretor de arte", "define como a peça vai parecer")]),
-    ]),
-    col(564, [
-      camada("Produção", [
-        item("designer", "Designer", "monta posts e carrosséis no tamanho de cada rede"),
-        item("motion", "Diretor de vídeo", "faz vídeos e animações"),
-        item("artista-3d", "Artista 3D", "cria cenas em 3D, quando a peça pede", { tracejado: true }),
-      ]),
-      camada("Qualidade", [item("revisor", "Revisor", "confere tudo e dá nota")]),
-    ]),
-    cabeca("Quem faz o quê.", "O diretor escolhe quem participa de cada pedido. Nem todo pedido usa a equipe toda."),
+    C.voce({ cx: X, y: 436, lado: VOCE, rotulo: true, tamRotulo: 40, gap: 16 }),
+    C.bloco({ cx: X, cy: cyD, lado: DIRETOR, g: "diretor", diretor: true }),
+    C.rotuloH({ cx: X, y: cyD + DIRETOR / 2 + 16, r: "Diretor", cat: " · agente de IA", tam: 38, tamS: 30 }),
+    fila(xL, filaCima, ["pesquisador", "estrategista"]), gCima(xL, "Estratégia"),
+    fila(xR, filaCima, ["redator", "diretor-arte"]), gCima(xR, "Criação"),
+    fila(xL, filaBaixo, ["designer", "motion", "artista-3d"], ["artista-3d"]), gBaixo(xL, "Produção"),
+    fila(xR, filaBaixo, ["revisor"]), gBaixo(xR, "Qualidade"),
+    C.rotuloH({ cx: X, y: filaBaixo + BLOCO / 2 + 16 + 55 + 38, r: "Especialistas", cat: " · agentes de IA", tam: 38, tamS: 30 }),
+    cabeca("Funciona como uma agência.", "Cada especialista é um agente de IA. Você fala só com o diretor. A única pessoa é você."),
     icone(),
   ].join("\n");
 }
 
-// ================================================================ 4 · O caminho
+// ================================================================ 3 · A equipe (C1, C4, detector: hierarquia) — comp L3
 {
-  const cx = 540, cy = 850, r = 230;
-  const fol = [46, 34, 34, 34, 34];
+  // Degraus 72 / 48 / 38 / 30 (título / grupo / nome / função). Geometria do comp aprovado.
+  const item = (g, nome, funcao, opt = {}) => `<div style="display:flex;gap:16px;align-items:flex-start">
+<div style="position:relative;width:${BLOCO}px;height:${BLOCO}px;flex:none">${C.bloco({ cx: BLOCO / 2, cy: BLOCO / 2, lado: BLOCO, g, tracejado: !!opt.tracejado })}</div>
+<div style="display:flex;flex-direction:column;gap:2px;padding-top:4px;min-width:0"><span class="t-nome">${nome}</span><span class="t-funcao">${funcao}</span></div></div>`;
+  const grupo = (nome, itens) => `<section style="display:flex;flex-direction:column;gap:14px"><h2 class="t-grupo" style="margin-bottom:-4px">${nome}</h2>${itens.join("")}</section>`;
+  const coluna = (x, grupos) => `<div class="abs" style="left:${x}px;top:525px;width:428px;display:flex;flex-direction:column;gap:32px">${grupos.join("")}</div>`;
+  lam[3] = [
+    cabeca("Quem faz o quê.", "O diretor escolhe quem participa de cada pedido. Nem todo pedido usa a equipe toda."),
+    `<div class="abs" style="left:96px;top:345px;display:flex;gap:24px;align-items:center;width:888px">
+<div style="position:relative;width:112px;height:112px;flex:none">${C.bloco({ cx: 56, cy: 56, lado: 112, g: "diretor", diretor: true })}</div>
+<div style="display:flex;flex-direction:column;gap:2px"><span class="t-nome">Diretor<span class="cat"> · agente de IA</span></span><span class="t-funcao">seu único contato; distribui o trabalho</span></div></div>`,
+    svg(p("M152 473V497", "l-ativa") + p("M96 497H984", "l-ativa")),
+    coluna(96, [
+      grupo("Estratégia", [item("pesquisador", "Pesquisador", "levanta os fatos"), item("estrategista", "Estrategista", "define mensagem, público e canal")]),
+      grupo("Criação", [item("redator", "Redator", "escreve títulos, legendas e roteiros"), item("diretor-arte", "Diretor de arte", "define como a peça vai parecer")]),
+    ]),
+    coluna(556, [
+      grupo("Produção", [item("designer", "Designer", "monta posts e carrosséis"), item("motion", "Diretor de vídeo", "faz vídeos e animações"),
+        item("artista-3d", "Artista 3D", "cria cenas em 3D, quando a peça pede", { tracejado: true })]),
+      grupo("Qualidade", [item("revisor", "Revisor", "confere tudo e dá nota")]),
+    ]),
+    icone(),
+  ].join("\n");
+}
+
+// ================================================================ 4 · O caminho (C1, C4)
+{
+  // Anel r 230. Você no topo (rótulo abaixo, dentro do anel); diretor L 136 logo abaixo, rótulo abaixo.
+  // O rótulo do diretor usa a forma nome + sub do componente ("Diretor" / "agente de IA"): em uma linha
+  // (≈ 445 px) ele não cabe dentro do anel (diâmetro interno 456 px) com o respiro mínimo de 32 px.
+  // Sem os raios tracejados da v03 (cruzariam o rótulo do diretor e eram linhas de 2 px fora do sistema).
+  // Sem "pede"/"aprova" (não estão na copy v04; colidiam com os rótulos das fases 1 e 4, e os arcos teal
+  // e as funções "o pedido, com você" / "e entregar para você aprovar" já dizem isso).
+  const cx = X, cy = 750, r = 230;   // conjunto centrado no espaço entre o apoio (y 307) e o fim da zona (1184)
+  const fol = [72, 38, 38, 38, 38];
   const P = [72, 144, 216, 288].map((a) => pt(cx, cy, r, a));
   const [px, py] = pt(cx, cy, r, 0);
-  const [pedeX, pedeY] = pt(cx, cy, r + 44, 26);
-  const [aprX, aprY] = pt(cx, cy, r + 44, -26);
+  const DIR4 = 112, cyD = cy - r + 48 + 16 + 48 + 32 + DIR4 / 2;   // M 112: aqui o assunto são as fases; topo 32 px abaixo do rótulo "Você"
   lam[4] = [
-    brilho(cx, cy),
-    svg(
-      anel({ cx, cy, r, folgas: fol, cores: ["--cor-voce", "--cor-linha", "--cor-linha", "--cor-linha", "--cor-voce"] }) + // v02: sem linha dupla 3→4 (QA item 7)
-      [72, 144, 216, 288].map((a) => raio(cx, cy, r, a)).join("")
-    ),
-    P.map(([x, y], i) => no(x, y, String(i + 1))).join(""),
-    diretor(cx, cy),
-    rotulo(cx, cy - 72 - 16 - 74, [R("Diretor Criativo"), M("Agente de IA", "cor-agente")], "meio"),
-    pessoa(px, py, 68),
-    rotulo(px, py - 34 - 8 - 40, [R("Você", "cor-voce")], "meio"),
-    `<div class="abs centro t-rotulo cor-voce" style="left:${f(pedeX)}px;top:${f(pedeY)}px">pede</div>`,
-    `<div class="abs centro t-rotulo cor-voce" style="left:${f(aprX)}px;top:${f(aprY)}px">aprova</div>`,
-    // fases do alto: rótulo acima do nó, para fora; fases de baixo: ao lado, para fora
-    `<div class="rot" style="left:${f(P[0][0])}px;bottom:${f(1350 - (P[0][1] - 44))}px;width:${f(984 - P[0][0])}px">${R("Entender")}${D("o pedido, com você")}</div>`,
-    `<div class="rot" style="left:${f(P[1][0] + 58)}px;top:${f(P[1][1] - 19)}px;width:${f(984 - P[1][0] - 58)}px">${R("Planejar")}${D("fatos, mensagem e público")}</div>`,
-    `<div class="rot dir" style="right:${f(1080 - (P[2][0] - 58))}px;top:${f(P[2][1] - 19)}px;width:${f(P[2][0] - 58 - 96)}px">${R("Criar")}${D("texto, visual e produção")}</div>`,
-    `<div class="rot dir" style="right:${f(1080 - P[3][0])}px;bottom:${f(1350 - (P[3][1] - 44))}px;width:${f(P[3][0] - 96)}px">${R("Revisar")}${D("e entregar para você aprovar")}</div>`,
-    cabeca("O caminho, em quatro fases.",
-      "Você participa no começo, no fim e num impasse. No meio, a equipe trabalha, e texto e visual nascem ao mesmo tempo."),
+    svg(anel({ cx, cy, r, folgas: fol, cls: ["l-voce", "l-ativa", "l-ativa", "l-ativa", "l-voce"] })),
+    nosFase(cx, cy, r),
+    C.voce({ cx: px, y: py - VOCE / 2, lado: VOCE, rotulo: true, tamRotulo: 40, gap: 16 }),
+    C.bloco({ cx, cy: cyD, lado: DIR4, g: "diretor", diretor: true }),
+    C.rotuloH({ cx, y: cyD + DIR4 / 2 + 16, r: "Diretor", s: "agente de IA", tam: 38, tamS: 30 }),
+    // fases de cima: rótulo acima do nó, para fora; fases de baixo: ao lado do nó, para fora
+    `<div class="fase" style="left:${f(P[0][0])}px;bottom:${f(H - (P[0][1] - 24 - 28))}px;width:${f(984 - P[0][0])}px"><span class="t-nome">Entender</span><span class="t-funcao">o pedido, com você</span></div>`,
+    `<div class="fase" style="left:${f(P[1][0] + 24 + 20)}px;top:${f(P[1][1] - 23)}px;width:${f(984 - P[1][0] - 44)}px"><span class="t-nome">Planejar</span><span class="t-funcao">fatos, mensagem e público</span></div>`,
+    `<div class="fase dir" style="right:${f(W - (P[2][0] - 24 - 20))}px;top:${f(P[2][1] - 23)}px;width:${f(P[2][0] - 44 - 96)}px"><span class="t-nome">Criar</span><span class="t-funcao">texto, visual e produção</span></div>`,
+    `<div class="fase dir" style="right:${f(W - P[3][0])}px;bottom:${f(H - (P[3][1] - 24 - 28))}px;width:${f(P[3][0] - 96)}px"><span class="t-nome">Revisar</span><span class="t-funcao">e entregar para você aprovar</span></div>`,
+    cabeca("O caminho, em quatro fases.", "Você participa no começo, no fim e num impasse. Texto e visual nascem ao mesmo tempo."),
     icone(),
   ].join("\n");
 }
 
-// ================================================================ 5 · A revisão (v03)
+// ================================================================ 5 · A revisão (C2) — comp L5
 {
-  // v03 (art-direction §14.1): fluxograma de cima para baixo. Caminho principal reto no eixo x 488
-  // (peça → revisor → você); laço de correção à direita (revisor ⇄ quem fez, "até 2 rodadas");
-  // saída de impasse teal tracejada de "quem fez" até você. Nenhuma linha cruza outra; toda seta tem
-  // ponta no destino. Ajuste do CD sobre o protótipo: "Confere de novo" fica colado ao arco de baixo
-  // do laço e o rótulo do impasse fica colado ao trecho horizontal teal, com um vão claro entre os dois.
-  const EX = 488;                       // eixo principal (--c5-eixo-x)
-  const ARCO_CIMA = [[562, 746], [592, 654], [800, 654], [830, 746]];
-  const ARCO_BAIXO = [[830, 790], [800, 882], [592, 882], [562, 790]];
-  const IMPASSE = "M888 832V1086Q888 1110 864 1110H556";
-
-  // comprimento numérico de curvas (para o tracejado terminar num traço, não num vão, junto da ponta)
-  const bez = (P, t) => {
-    const u = 1 - t;
-    if (P.length === 4) return [0, 1].map((k) => u * u * u * P[0][k] + 3 * u * u * t * P[1][k] + 3 * u * t * t * P[2][k] + t * t * t * P[3][k]);
-    return [0, 1].map((k) => u * u * P[0][k] + 2 * u * t * P[1][k] + t * t * P[2][k]);
-  };
-  const comp = (P) => { let L = 0, a = P[0]; for (let i = 1; i <= 400; i++) { const b = bez(P, i / 400); L += Math.hypot(b[0] - a[0], b[1] - a[1]); a = b; } return L; };
-  // pathLength = n·20 + 10: o tracejado "10 10" começa e termina num traço inteiro (sem pontinho solto
-  // na saída nem vão junto da ponta); o passo real varia menos de 3% em relação a 10/10.
-  const passoInteiro = (L) => 20 * Math.max(1, Math.round((L - 10) / 20)) + 10;
-  const cD = (P) => `M${P[0].join(" ")}C${P[1].join(" ")} ${P[2].join(" ")} ${P[3].join(" ")}`;
-  const tracejado = (d, cor, L) => traco(d, cor, { dash: "10 10", extra: ` pathLength="${passoInteiro(L)}"` });
-
-  /** Ponta de seta: chevron aberto 16 px de altura, traço 3,5, ponta exatamente no fim da linha. */
-  const ponta = (x, y, ang, cor) =>
-    `<path d="M-9 -8 0 0 -9 8" transform="translate(${f(x)} ${f(y)}) rotate(${f(ang)})" fill="none" style="stroke:var(${cor})" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>`;
-  const angFim = (P) => grau(Math.atan2(P[3][1] - P[2][1], P[3][0] - P[2][0]));
-
-  const Limpasse = (1086 - 832) + comp([[888, 1086], [888, 1110], [864, 1110]]) + (864 - 556);
-  const linhas =
-    traco(`M${EX} 658V694`, "--cor-linha") + ponta(EX, 694, 90, "--cor-linha") +
-    tracejado(cD(ARCO_CIMA), "--cor-linha", comp(ARCO_CIMA)) + ponta(...ARCO_CIMA[3], angFim(ARCO_CIMA), "--cor-linha") +
-    tracejado(cD(ARCO_BAIXO), "--cor-linha", comp(ARCO_BAIXO)) + ponta(...ARCO_BAIXO[3], angFim(ARCO_BAIXO), "--cor-linha") +
-    traco(`M${EX} 842V1048`, "--cor-voce") + ponta(EX, 1048, 90, "--cor-voce") +
-    tracejado(IMPASSE, "--cor-voce", Limpasse) + ponta(556, 1110, 180, "--cor-voce");
-
-  // ponto mais baixo do arco de baixo (t = 0,5): o rótulo "Confere de novo" se apoia nele
-  const [xFundo, yFundo] = bez(ARCO_BAIXO, 0.5);
-
-  const no5 = (html, estilo, cls = "t-no") => `<div class="abs ${cls}" style="${estilo}">${html}</div>`;
+  // Fluxo vertical no eixo 540, 3 nós (peça → revisor → você), um desvio lateral (quem fez = blocos da
+  // Criação), 5 textos. Geometria do comp aprovado. "A&nbsp;decisão": evita o "A" sozinho no fim da linha.
   lam[5] = [
-    svg(linhas),
-    cartao(EX - 36, 556, 72),
-    no5("A peça", `right:${1080 - 424}px;top:${f(601 - 21.6)}px;text-align:right`),
-    `<div class="bloco a120" style="left:${EX - 60}px;top:708px">${glifo("revisor", 68)}</div>`,
-    no5("Revisor confere<br>e dá nota", `right:${1080 - 404}px;top:725px;text-align:right`),
-    no5("Não passou", `left:680px;top:611px;transform:translateX(-50%);white-space:nowrap`, "t-ramo"),
-    agente(888, 768, "corrige"),
-    no5("Quem fez<br>corrige", `left:888px;top:610px;transform:translateX(-50%);text-align:center;white-space:nowrap`),
-    `<div class="abs" style="left:${f(xFundo)}px;top:722px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px">` +
-      `<span style="color:var(--cor-texto-2)">${glifo("volta", 40)}</span><span class="t-cond forte">até 2 rodadas</span></div>`,
-    no5("Confere de novo", `left:${f(xFundo)}px;top:${f(yFundo + 2 + 4)}px;transform:translateX(-50%);white-space:nowrap`, "t-ramo"),
-    `<div class="abs" style="right:${1080 - 464}px;top:${f(yFundo + 2 + 4)}px;text-align:right"><div class="t-ramo">Passou</div><div class="t-cond">85 ou mais,<br>sem erro grave</div></div>`,
-    pessoa(EX, 1110, 96),
-    no5("Você", `right:${1080 - 440}px;top:${f(1110 - 21.6)}px;color:var(--cor-voce)`),
-    `<div class="abs" style="right:${1080 - 860}px;bottom:${1350 - (1110 - 2 - 24)}px;text-align:right"><div class="t-ramo">Ainda não passou?</div><div class="t-ramo cor-voce">Você decide.</div></div>`,
-    `<header class="cabeca"><h1 class="t-titulo">Nenhuma peça chega a você sem revisão.</h1>` +
-      `<p class="t-corpo medida-larga">O revisor confere e dá nota. Abaixo de 85 em 100, volta para quem fez. Não passou em duas rodadas? A decisão volta para você.</p>` +
-      `<p class="t-micro">Erro grave reprova, mesmo com nota alta.</p></header>`,
+    cabeca("Nenhuma peça chega a você sem revisão.", "O revisor confere e dá nota. Abaixo de 85 em 100, volta para quem fez. Não passou em duas rodadas? A&nbsp;decisão volta para você."),
+    C.peca({ cx: X, y: 500, w: 96 }),
+    svg(
+      p(`M${X} 636V680`, "l-ativa") + seta(X, 684, 90, "l-ativa") +
+      p("M612 740H728", "l-ativa l-tracejada") + seta(732, 740, 0, "l-ativa") +
+      p("M728 772H616", "l-ativa l-tracejada") + seta(612, 772, 180, "l-ativa") +
+      p(`M${X} 942V1014`, "l-voce") + seta(X, 1018, 90, "l-voce")
+    ),
+    C.bloco({ cx: X, cy: 756, lado: 112, g: "revisor" }),
+    C.rotuloH({ cx: X, y: 828, r: "Revisor", s: "confere e dá nota", tam: 38, tamS: 30 }),
+    C.bloco({ cx: 792, cy: 756, lado: BLOCO, g: "redator" }),
+    C.bloco({ cx: 888, cy: 756, lado: BLOCO, g: "diretor-arte" }),
+    `<div class="rotulo" style="left:840px;top:828px"><span class="r">Não passou:</span><span class="s">quem fez corrige</span><span class="s" style="margin-top:0">(até 2 rodadas)</span></div>`,
+    `<div class="abs" style="right:${W - 516}px;top:944px;text-align:right"><div class="t-nota forte">Passou: 85 ou mais,</div><div class="t-nota">sem erro grave</div></div>`,
+    C.voce({ cx: X, y: 1030, lado: VOCE, rotulo: true, tamRotulo: 40, gap: 16 }),
+    `<div class="abs" style="left:620px;top:1046px"><div class="t-nota">Ainda não passou?</div><div class="t-nota voce">Você decide.</div></div>`,
     icone(),
   ].join("\n");
 }
 
-// ================================================================ 6 · Sua parte (v03)
+// ================================================================ 6 · Sua parte (C1)
 {
-  // v03 (art-direction §14.2): balão de 768 px com o pedido realista (copy v03, texto principal) e o selo
-  // EXEMPLO ILUSTRATIVO dentro do balão, alinhado à direita; ritmo uniforme dos passos; pílula na linha do passo 5.
-  const x = 150, tx = 216;
-  const yP = 282;
-  const Y = [380, 750, 902, 1006, 1110];     // centros dos nós
-  const TOPO = [354, 724, 876, 980, 1084];   // topo de cada passo
-  const PILULA_X = 800;
-  const passo = (i, html, largura = 984 - tx) => `<div class="abs t-sub" style="left:${tx}px;top:${TOPO[i]}px;width:${largura}px">${html}</div>`;
+  // Linha do tempo teal no x 150 (nós 48 com número), passos em Display 44 no x 216. Balão do componente
+  // (768 de largura, texto 34, selo mono 28 dentro) sob o passo 1, cauda para o passo. Passo 5 separado:
+  // nó aberto tracejado (4 12) e a pílula bloqueada "Publicar" (o mesmo componente da L8) logo abaixo.
+  const x = 150, tx = 216, LH = 52;            // 44 × 1.18
+  const TOPO = [270, 684, 828, 920, 1012];     // topo de cada passo (passo 2 tem 2 linhas)
+  const Y = TOPO.map((t) => t + LH / 2);       // centro dos nós = centro da 1ª linha
+  const passo = (i, html) => `<p class="abs t-passo" style="left:${tx}px;top:${TOPO[i]}px;width:${984 - tx}px">${html}</p>`;
+  const no5 = `<circle cx="${x}" cy="${Y[4]}" r="22" fill="var(--cor-fundo)" stroke="var(--cor-voce)" stroke-width="4" stroke-dasharray="4 12" stroke-linecap="round"/>`;
   lam[6] = [
-    svg(
-      traco(`M${x} ${yP + 48}V${Y[3]}`, "--cor-voce") +
-      traco(`M${x} ${Y[3] + 30}V${Y[4] - 30}`, "--cor-voce", { w: 3, dash: "3 10" })
-    ),
-    pessoa(x, yP, 88),
-    no(x, Y[0], "1", "voce"), no(x, Y[1], "2", "voce"), no(x, Y[2], "3", "voce"), no(x, Y[3], "4", "voce"), no(x, Y[4], "5", "voce-aberto"),
+    svg(p(`M${x} ${Y[0]}V${Y[3]}`, "l-voce") + p(`M${x} ${Y[3] + 24 + 12}V${Y[4] - 24 - 12}`, "l-voce l-tracejada") + no5),
+    no(x, Y[0], "1", "voce"), no(x, Y[1], "2", "voce"), no(x, Y[2], "3", "voce"), no(x, Y[3], "4", "voce"),
+    `<div class="no" style="left:${x}px;top:${Y[4]}px;background:none;border-color:transparent;color:var(--cor-voce)">5</div>`,
     passo(0, "Peça com suas palavras."),
-    balao({ x: tx, y: 432, w: 768,
-      conteudo: `<p class="pedido">Quero um carrossel no Instagram apresentando o Movix Track para quem tem carro. Localização, rotas e bloqueio num só lugar. Tom premium, até sexta.</p>` +
-        `<span class="t-mono exemplo selo-balao">Exemplo ilustrativo</span>`,
-      cauda: [[218, 456], [218, 488], [190, 460]], cls: "v03" }),
+    C.balao({ cx: tx + 384, y: TOPO[0] + LH + 24 + 22, w: 768, tam: 34, raio: 20, pad: [28, 36, 24, 36],
+      texto: "Quero um carrossel no Instagram apresentando o Movix Track para quem tem carro. Localização, rotas e bloqueio num só lugar. Tom premium, até sexta." }),
     passo(1, "Responda às perguntas:<br>no máximo 3 por vez."),
     passo(2, "Receba as peças já revisadas."),
     passo(3, "Aprove ou peça ajustes."),
-    passo(4, "Publicar é um pedido à parte.", PILULA_X - 24 - tx),
-    pilula(PILULA_X, 1082),
+    passo(4, "Publicar é um pedido à parte."),
+    pilula(tx + 150, TOPO[4] + LH + 24),
     cabeca("Sua parte, passo a passo."),
     icone(),
   ].join("\n");
 }
 
-// ================================================================ 7 · Regras da casa
+// ================================================================ 7 · Regras da casa (C6)
 {
-  const tx = 400, b1 = 470, b2 = 930;
+  // Caixa de ilustração 180×180 (--c4-ilustracao) nas duas regras, mesmo alinhamento e mesma escala de
+  // objeto (~0,55 da caixa: Você 96; peça P 96×120). A caixa é medida de layout, não moldura: como ela não
+  // aparece, a caixa é CENTRADA no bloco de texto da regra (2 linhas = 104 px). Com "topo da caixa = topo do
+  // texto" o objeto ficava 37 px abaixo do texto e a lâmina parecia desalinhada (desvio registrado).
+  // Regra 2: a peça com a área que falta marcada em tracejado inativo (4 12): "o que falta fica marcado".
+  const cx = 96 + 90, tx = 96 + 180 + 40, R1 = 430, R2 = 790, TXT = 104, meio = (R) => R + TXT / 2;
+  // Área de imagem da peça P (fórmulas de C.peca com w 96: padding 7, título 8, gaps 5, linhas 6+3+6) = 82×73.
+  const IW = 82, IH = 73;
+  const pecaPendente = C.peca({ cx, y: meio(R2) - 60, w: 96 }).replace(/<div class="img" style="border-radius:(\d+)px"><\/div>/,
+    (_, r) => `<svg style="flex:none;display:block;overflow:visible" width="${IW}" height="${IH}" viewBox="0 0 ${IW} ${IH}" aria-hidden="true"><rect x="2" y="2" width="${IW - 4}" height="${IH - 4}" rx="${r}" fill="none" stroke="var(--cor-inativo)" stroke-width="4" stroke-dasharray="4 12" stroke-linecap="round"/></svg>`);
   lam[7] = [
-    svg(traco(`M96 700H984`, "--cor-linha-inativa", { w: 2 })),
-    pessoa(236, b1 - 40, 104),
-    pilula(148, b1 + 34),
-    `<p class="abs t-sub" style="left:${tx}px;top:${b1 - 56}px;width:584px;margin:0">Nada é publicado ou agendado sem a sua autorização.</p>`,
-    cartao(136, b2 - 125, 200, { carimbo: "Pendente" }),
-    `<p class="abs t-sub" style="left:${tx}px;top:${b2 - 56}px;width:584px;margin:0">Não inventar. O que falta fica marcado como pendente.</p>`,
+    C.voce({ cx, y: meio(R1) - VOCE / 2, lado: VOCE }),
+    `<p class="abs t-passo" style="left:${tx}px;top:${R1}px;width:${984 - tx}px">Nada é publicado ou agendado sem a sua autorização.</p>`,
+    pecaPendente,
+    `<p class="abs t-passo" style="left:${tx}px;top:${R2}px;width:${984 - tx}px">Não inventar. O que falta fica marcado como pendente.</p>`,
     cabeca("Regras da casa."),
     icone(),
   ].join("\n");
 }
 
-// ================================================================ 8 · Fechamento (v03)
+// ================================================================ 8 · Fechamento (C5)
 {
-  // v03 (art-direction §14.3): sem CTA. Fechamento espelhado da capa: anel maior em cima (raio 200),
-  // frase final no tamanho da capa (104 px), apoio, logo no canto.
-  // Folga do nó "você" = 78 px (≈ 22°), para o anel começar fora do selo de aprovado no ombro da figura.
-  const cx = 540, cy = 482, r = 200;
-  const fol = [78, 34, 34, 34, 34];
-  const P = [72, 144, 216, 288].map((a) => pt(cx, cy, r, a));
+  // O circuito fechado: anel r 240 com Você no topo; a peça M 128×160 logo abaixo da pessoa com UM check
+  // teal no centro (anel de 6 px na cor do fundo); nenhum selo na pessoa; pílula bloqueada 300×80
+  // centrada 24 px abaixo da peça e a linha "aguardando você" logo abaixo. O diretor sai do centro do
+  // anel, que agora é ocupado pela peça que voltou para você.
+  const cx = X, cy = 510, r = 240;
+  const fol = [72, 38, 38, 38, 38];
   const [px, py] = pt(cx, cy, r, 0);
+  const yPeca = py + VOCE / 2 + 16, hPeca = 160;
+  const yPil = yPeca + hPeca + 24;
   lam[8] = [
-    brilho(cx, cy, 380),
-    svg(anel({ cx, cy, r, folgas: fol, cores: ["--cor-voce", "--cor-linha", "--cor-linha", "--cor-linha", "--cor-voce"] })),
-    P.map(([x, y], i) => no(x, y, String(i + 1))).join(""),
-    diretor(cx, cy),
-    pessoa(px, py, 76),
-    selo(px, py, 76, 40),
-    cartao(404, 162, 80, { check: true }),
-    pilula(612, 184),
-    `<div class="abs" style="left:96px;top:754px;width:888px">` +
+    svg(anel({ cx, cy, r, folgas: fol, cls: ["l-voce", "l-ativa", "l-ativa", "l-ativa", "l-voce"] })),
+    nosFase(cx, cy, r),
+    C.voce({ cx: px, y: py - VOCE / 2, lado: VOCE }),
+    C.peca({ cx, y: yPeca, w: 128 }),
+    C.checkAprovado({ cx, cy: yPeca + hPeca / 2, tam: 48 }),
+    pilula(cx, yPil),
+    `<div class="aguardando" style="left:${cx}px;top:${yPil + 80 + 12}px">aguardando você</div>`,
+    `<div class="abs" style="left:96px;top:800px;width:888px">` +
       `<h1 class="t-capa">A palavra final é <span class="cor-voce">sua</span>.</h1>` +
       `<p class="t-corpo" style="margin-top:32px">Você fala com um diretor. Uma equipe de especialistas faz o trabalho.</p>` +
     `</div>`,
@@ -438,10 +322,6 @@ const TAM_CAPA = Number(process.env.TAM_CAPA || 96); // 104 não cabe em 3 linha
   ].join("\n");
 }
 
-
 const nomes = { 1: "Capa", 2: "A ideia", 3: "A equipe", 4: "O caminho", 5: "A revisão", 6: "Sua parte", 7: "Regras da casa", 8: "Fechamento" };
-for (let n = 1; n <= 8; n++) {
-  const arq = join(AQUI, `slide-${String(n).padStart(2, "0")}.html`);
-  writeFileSync(arq, pagina(n, nomes[n], lam[n]));
-}
-console.log("8 lâminas geradas em", AQUI);
+for (let n = 1; n <= 8; n++) writeFileSync(join(AQUI, `slide-${String(n).padStart(2, "0")}.html`), pagina(n, nomes[n], lam[n]));
+console.log("8 lâminas v04 geradas em", AQUI);

@@ -1,110 +1,62 @@
-/* Carrossel LinkedIn 4:5 — 2026-001-demo-agents-movix
-   Sistema: criacao/art-direction.md + criacao/tokens.css (fontes "MX …" só dos arquivos do projeto, sem local()).
-   As lâminas (slide-NN.html) são geradas por montar.mjs. Ajustes de estilo: aqui. Ajustes de conteúdo/posição: montar.mjs. */
-@import url("../../../../criacao/tokens.css");
+/* Carrossel LinkedIn 4:5 — 2026-001-demo-agents-movix · v04 (2026-12-09)
+   Sistema: criacao/art-direction.md §15 (componentes) e §16 (carrossel v04) + tokens v04 (--c4-*).
+   Componentes: criacao/componentes.css (classes) e criacao/componentes.mjs (geradores), importados
+   sem cópia. Este arquivo só acrescenta o que é da página do carrossel (cabeçalho, escala de texto 4:5,
+   nós do anel, lista da L3, passos da L6, regras da L7).
+   Fundo LISO (--fundo-cena), sem brilho radial: --cor-brilho está obsoleto desde a v04.
+   Tamanhos de texto em px literais iguais aos tokens --escala-c4-* (anotados ao lado), para o detector
+   da Impeccable medir a hierarquia real.
+   As lâminas (slide-NN.html) são geradas por montar.mjs. Estilo: aqui. Conteúdo/posição: montar.mjs. */
+@import url("../../../../criacao/componentes.css");
 
-*, *::before, *::after { box-sizing: border-box; }
+html, body { width: 1080px; height: 1350px; overflow: hidden; }
+.lamina { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--fundo-cena); }
+::selection { background: var(--cor-linha); color: var(--cor-fundo); }
 
-html, body {
-  margin: 0;
-  width: var(--c-largura);
-  height: var(--c-altura);
-  overflow: hidden;
-  background: var(--cor-fundo);
-  color: var(--cor-texto);
-  font-family: var(--fonte-texto);
-  -webkit-font-smoothing: antialiased;
-  text-rendering: geometricPrecision;
-  font-kerning: normal;
-}
+/* ---------- Cabeçalho (zona x 96–984, topo 112) ---------- */
+.cabeca { position: absolute; left: 96px; top: 112px; width: 888px; }
+.t-capa { margin: 0; font: 600 104px/1.02 var(--fonte-display);           /* --escala-c4-capa */
+  letter-spacing: -0.03em; text-wrap: balance; color: var(--cor-texto); }
+.t-titulo { margin: 0; font: 600 72px/1.08 var(--fonte-display);          /* --escala-c4-titulo */
+  letter-spacing: -0.025em; text-wrap: balance; color: var(--cor-texto); }
+.t-corpo { margin: 28px 0 0; max-width: 888px; font: 400 34px/1.36 var(--fonte-texto); /* --escala-c4-corpo (C1) */
+  color: var(--cor-texto-2); text-wrap: pretty; }
 
-.lamina { position: relative; width: var(--c-largura); height: var(--c-altura); overflow: hidden; }
-.abs { position: absolute; }
-.centro { transform: translate(-50%, -50%); }
+/* ---------- Texto de diagrama ---------- */
+.t-grupo { margin: 0; font: 500 48px/1.15 var(--fonte-display);          /* --escala-c4-grupo */
+  letter-spacing: -0.015em; color: var(--cor-texto-agente); white-space: nowrap; }
+.t-nome { font: 600 38px/1.2 var(--fonte-texto); color: var(--cor-texto); }        /* --escala-c4-nome / rotulo */
+.t-nome .cat { font-weight: 400; color: var(--cor-texto-2); }                        /* "· agente de IA" */
+.t-funcao { font: 400 30px/1.25 var(--fonte-texto); color: var(--cor-texto-2); text-wrap: pretty; } /* --escala-c4-funcao */
+.t-passo { margin: 0; font: 500 44px/1.18 var(--fonte-display); letter-spacing: -0.015em; color: var(--cor-texto); }
+.t-nota { font: 400 30px/1.3 var(--fonte-texto); color: var(--cor-texto-2); white-space: nowrap; }
+.t-nota.forte { font-weight: 600; color: var(--cor-texto); }
+.t-nota.voce { font-weight: 600; color: var(--cor-voce); }
+.fase { position: absolute; display: flex; flex-direction: column; gap: 2px; }
+.fase.dir { align-items: flex-end; text-align: right; }
 
-/* Brilho radial único, atrás do Diretor */
-.brilho { position: absolute; border-radius: 50%; pointer-events: none;
-  background: radial-gradient(closest-side, var(--cor-brilho), rgb(14 45 140 / 0.22) 55%, transparent); }
+/* Rótulo (componente §15): tamanhos 4:5 — nome 38, sub 30, "Você" 40 */
+.rotulo { --r-tam: 38px; --s-tam: 30px; }
+.rotulo.voce { --r-tam: 40px; }
 
-/* Camada de linhas (anel, raios, alças) */
-svg.linhas { position: absolute; left: 0; top: 0; width: 1080px; height: 1350px; overflow: visible; }
+/* Selo "EXEMPLO ILUSTRATIVO" no 4:5: mono 28 (componente usa 32 no 9:16) */
+.balao .selo-exemplo { font-size: 28px; }
+.balao.mini-capa { padding: 30px 28px; gap: 16px; justify-content: center; }
+.balao.mini-capa .ln { height: 14px; border-radius: 7px; background: var(--cor-papel-linha); }
 
-/* ---------- Tipografia ---------- */
-.cabeca { position: absolute; left: var(--c-margem-x); top: var(--c-margem-topo); width: 888px; }
-.t-capa { margin: 0; font: 600 var(--escala-c-capa)/var(--entrelinha-capa) var(--fonte-display);
-  letter-spacing: var(--tracking-capa); text-wrap: balance; color: var(--cor-texto); }
-.t-titulo { margin: 0; font: 600 var(--escala-c-titulo)/var(--entrelinha-titulo) var(--fonte-display);
-  letter-spacing: var(--tracking-titulo); text-wrap: balance; color: var(--cor-texto); }
-.t-sub { margin: 0; font: 500 var(--escala-c-subtitulo)/var(--entrelinha-subtitulo) var(--fonte-display);
-  letter-spacing: var(--tracking-subtitulo); text-wrap: balance; color: var(--cor-texto); }
-.t-corpo { margin: 0; font: 400 var(--escala-c-corpo)/var(--entrelinha-corpo) var(--fonte-texto);
-  color: var(--cor-texto-2); text-wrap: pretty; max-width: 760px; }
-.cabeca .t-corpo { margin-top: 28px; }
-.t-rotulo { font: 600 var(--escala-c-rotulo)/var(--entrelinha-rotulo) var(--fonte-texto); color: var(--cor-texto); }
-.t-desc { font: 400 var(--escala-c-rotulo)/1.2 var(--fonte-texto); color: var(--cor-texto-2); text-wrap: pretty; }
-.t-mono { font: 500 var(--escala-c-mono)/1.2 var(--fonte-mono); letter-spacing: var(--tracking-mono);
-  text-transform: uppercase; color: var(--cor-texto-3); white-space: nowrap; }
-.t-mono.exemplo { font-size: 28px; }
-.cor-voce { color: var(--cor-voce); }
-.cor-agente { color: var(--cor-texto-agente); }
-.rot { position: absolute; display: flex; flex-direction: column; gap: 4px; }
-.rot.dir { align-items: flex-end; text-align: right; }
-.rot.meio { align-items: center; text-align: center; }
-
-/* ---------- Glifos ---------- */
-.glifo { display: block; flex: none; }
-
-/* ---------- Blocos (agentes) ---------- */
-.bloco { position: absolute; display: grid; place-items: center;
-  background: var(--cor-superficie-sutil); border: var(--traco-borda-agente) solid var(--cor-linha);
-  color: var(--cor-texto); }
-.bloco.a96 { width: 96px; height: 96px; border-radius: var(--raio-agente); }
-.bloco.a64 { width: 64px; height: 64px; border-radius: 16px; }
-.bloco.fraco { border-color: var(--cor-linha-inativa); color: var(--cor-texto-3); }
-.bloco.tracejado { border-style: dashed; }
-.bloco.diretor { width: 120px; height: 120px; border-radius: var(--raio-diretor); background: var(--cor-superficie); }
-.bloco.diretor::after { content: ""; position: absolute; inset: -12px; border-radius: 44px;
-  border: 2px solid var(--cor-linha-inativa); }
-
-/* ---------- Nós de etapa ---------- */
-.no { position: absolute; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
-  background: var(--cor-fundo); border: 3px solid var(--cor-linha); transform: translate(-50%, -50%);
-  font: 500 26px/1 var(--fonte-mono); color: var(--cor-texto); }
-.no.inativo { border-color: var(--cor-linha-inativa); }
+/* ---------- Nó de fase do anel (4:5): 48 px, borda 4, número mono 500 28 ---------- */
+.no { position: absolute; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+  transform: translate(-50%, -50%); background: var(--cor-fundo); border: 4px solid var(--cor-linha);
+  font: 500 28px/1 var(--fonte-mono); color: var(--cor-texto); font-variant-numeric: tabular-nums; }
+.no.inativo { border-color: var(--cor-inativo); color: var(--cor-texto-2); }       /* capa: discreto, sem preenchimento */
 .no.voce { background: var(--cor-voce); border-color: var(--cor-voce); color: var(--cor-sobre-voce); }
-.no.voce-aberto { background: var(--cor-fundo); border: 3px dashed var(--cor-voce); color: var(--cor-voce); }
 
-/* ---------- Papel: balão do pedido e cartão da peça ---------- */
-.papel { position: absolute; background: var(--cor-papel); color: var(--cor-papel-texto); }
-.balao { border-radius: var(--raio-cartao); padding: 28px 26px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
-.balao .linha-sim { height: 14px; border-radius: 7px; background: var(--cor-papel-linha); }
-.balao .pedido { font: 500 28px/1.32 var(--fonte-texto); color: var(--cor-papel-texto); text-wrap: pretty; }
-.cauda { position: absolute; overflow: visible; }
-.cartao { border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
-.cartao .barra { height: 10px; border-radius: 5px; background: var(--cor-papel-texto); width: 62%; flex: none; }
-.cartao .img { flex: 1; border-radius: 8px; background: var(--cor-papel-linha); }
-.cartao .ls { height: 7px; border-radius: 4px; background: var(--cor-papel-linha); flex: none; }
-.carimbo { font: 500 26px/1 var(--fonte-mono); letter-spacing: var(--tracking-mono); text-transform: uppercase;
-  color: var(--cor-papel-texto-2); border: 2px solid var(--cor-papel-texto-2); border-radius: 8px; padding: 9px 12px 8px; }
+/* ---------- Pílula bloqueada "Publicar" (componente .botao.bloqueado, 300×80 no 4:5) ---------- */
+.botao.bloqueado { --bt-tam: 34px; gap: 12px; }
+.aguardando { position: absolute; transform: translateX(-50%); white-space: nowrap;
+  font: 400 30px/1.2 var(--fonte-texto); color: var(--cor-texto-2); }
 
-/* ---------- Pílula "Publicar" (sempre apagada) ---------- */
-.pilula { position: absolute; border: 2px solid var(--cor-linha-inativa); border-radius: var(--raio-pilula);
-  padding: 12px 28px 13px; font: 600 30px/1 var(--fonte-texto); color: var(--cor-texto-3); white-space: nowrap; }
-
-/* ---------- Logo e ícone (arquivos oficiais, sem filtro) ---------- */
-.logo { position: absolute; display: block; height: auto; }
-
-/* =================== v03 (art-direction §14; tokens --c5-*, --c6-*) =================== */
-/* Lâmina 5: cabeçalho com apoio em medida 888 px e microtexto; rótulos do fluxograma */
-.cabeca .t-corpo.medida-larga { max-width: 888px; }
-.t-micro { margin: 16px 0 0; font: 500 30px/1.3 var(--fonte-texto); color: var(--cor-texto); }
-.t-no { font: 600 var(--c5-rotulo-no)/1.2 var(--fonte-texto); color: var(--cor-texto); }
-.t-ramo { font: 600 var(--c5-rotulo-ramo)/1.2 var(--fonte-texto); color: var(--cor-texto); }
-.t-cond { font: 400 var(--c5-condicao)/1.3 var(--fonte-texto); color: var(--cor-texto-2); }
-.t-cond.forte { font-weight: 600; color: var(--cor-texto); white-space: nowrap; }
-.bloco.a120 { width: var(--c5-revisor); height: var(--c5-revisor); border-radius: 30px; }
-
-/* Lâmina 6: balão largo com o pedido e o selo dentro (rodapé da mensagem) */
-.balao.v03 { padding: 26px 30px 22px; gap: 10px; justify-content: flex-start; }
-.balao.v03 .pedido { margin: 0; font: 500 var(--c6-balao-corpo)/var(--c6-balao-entrelinha) var(--fonte-texto); }
-.balao.v03 .selo-balao { align-self: flex-end; color: var(--cor-papel-texto-2); }
+/* ---------- Rodapé ---------- */
+.deslize { position: absolute; display: flex; align-items: center; gap: 8px;
+  font: 500 30px/1 var(--fonte-texto); color: var(--cor-texto-2); }
+.t-capa.capa-96 { font-size: 96px; }   /* capa: 104 px não cabe em 3 linhas com a copy aprovada (ver montar.mjs) */
