@@ -6,7 +6,8 @@
       "MX Texto 600"
     ],
     "usadas": [],
-    "fora": []
+    "fora": [],
+    "caixas": []
   },
   {
     "id": "02-pedido",
@@ -16,7 +17,8 @@
       "MX Mono 500"
     ],
     "usadas": [],
-    "fora": []
+    "fora": [],
+    "caixas": []
   },
   {
     "id": "03-diretor",
@@ -26,7 +28,41 @@
       "MX Texto 600"
     ],
     "usadas": [],
-    "fora": []
+    "fora": [],
+    "caixas": [
+      {
+        "cls": "et atual",
+        "txt": "Entender",
+        "x0": 169,
+        "x1": 326,
+        "y0": 1414,
+        "y1": 1457
+      },
+      {
+        "cls": "et futura",
+        "txt": "Planejar",
+        "x0": 372,
+        "x1": 513,
+        "y0": 1414,
+        "y1": 1457
+      },
+      {
+        "cls": "et futura",
+        "txt": "Criar",
+        "x0": 595,
+        "x1": 680,
+        "y0": 1414,
+        "y1": 1457
+      },
+      {
+        "cls": "et futura",
+        "txt": "Revisar",
+        "x0": 768,
+        "x1": 897,
+        "y0": 1414,
+        "y1": 1457
+      }
+    ]
   },
   {
     "id": "04-perguntas",
@@ -37,25 +73,399 @@
       "MX Mono 500"
     ],
     "usadas": [],
-    "fora": []
+    "fora": [],
+    "caixas": [
+      {
+        "cls": "mini do-diretor",
+        "txt": "Para qual público?Exemplo il",
+        "x0": 310,
+        "x1": 770,
+        "y0": 848,
+        "y1": 977
+      },
+      {
+        "cls": "et atual",
+        "txt": "Entender",
+        "x0": 169,
+        "x1": 326,
+        "y0": 1414,
+        "y1": 1457
+      },
+      {
+        "cls": "et futura",
+        "txt": "Planejar",
+        "x0": 372,
+        "x1": 513,
+        "y0": 1414,
+        "y1": 1457
+      },
+      {
+        "cls": "et futura",
+        "txt": "Criar",
+        "x0": 595,
+        "x1": 680,
+        "y0": 1414,
+        "y1": 1457
+      },
+      {
+        "cls": "et futura",
+        "txt": "Revisar",
+        "x0": 768,
+        "x1": 897,
+        "y0": 1414,
+        "y1": 1457
+      }
+    ]
   },
   {
-    "id": "05a-equipe-grupo1",
+    "id": "05b-cartao-estrategia",
     "fontes": [
+      "MX Display 500",
       "MX Display 600",
+      "MX Texto 400",
       "MX Texto 600"
     ],
     "usadas": [],
-    "fora": []
+    "fora": [],
+    "caixas": [
+      {
+        "cls": "abs cartao-titulo",
+        "txt": "Estratégia",
+        "x0": 176,
+        "x1": 418,
+        "y0": 992,
+        "y1": 1054
+      },
+      {
+        "cls": "cartao-nome",
+        "txt": "Pesquisador",
+        "x0": 312,
+        "x1": 577,
+        "y0": 1088,
+        "y1": 1136
+      },
+      {
+        "cls": "cartao-funcao",
+        "txt": "levanta os fatos",
+        "x0": 312,
+        "x1": 577,
+        "y0": 1140,
+        "y1": 1180
+      },
+      {
+        "cls": "cartao-nome",
+        "txt": "Estrategista",
+        "x0": 312,
+        "x1": 830,
+        "y0": 1212,
+        "y1": 1260
+      },
+      {
+        "cls": "cartao-funcao",
+        "txt": "define mensagem, público e c",
+        "x0": 312,
+        "x1": 830,
+        "y0": 1264,
+        "y1": 1304
+      }
+    ]
   },
   {
-    "id": "05b-equipe-organograma",
+    "id": "05c-cartao-criacao",
     "fontes": [
+      "MX Display 500",
       "MX Display 600",
+      "MX Texto 400",
       "MX Texto 600"
     ],
     "usadas": [],
-    "fora": []
+    "fora": [],
+    "caixas": [
+      {
+        "cls": "abs cartao-titulo",
+        "txt": "Criação",
+        "x0": 176,
+        "x1": 363,
+        "y0": 992,
+        "y1": 1054
+      },
+      {
+        "cls": "cartao-nome",
+        "txt": "Redator",
+        "x0": 312,
+        "x1": 840,
+        "y0": 1088,
+        "y1": 1136
+      },
+      {
+        "cls": "cartao-funcao",
+        "txt": "escreve títulos, legendas e ",
+        "x0": 312,
+        "x1": 840,
+        "y0": 1140,
+        "y1": 1180
+      },
+      {
+        "cls": "cartao-nome",
+        "txt": "Diretor de arte",
+        "x0": 312,
+        "x1": 790,
+        "y0": 1212,
+        "y1": 1260
+      },
+      {
+        "cls": "cartao-funcao",
+        "txt": "define como a peça vai parec",
+        "x0": 312,
+        "x1": 790,
+        "y0": 1264,
+        "y1": 1304
+      }
+    ]
+  },
+  {
+    "id": "05d-cartao-producao",
+    "fontes": [
+      "MX Display 500",
+      "MX Display 600",
+      "MX Texto 400",
+      "MX Texto 600"
+    ],
+    "usadas": [],
+    "fora": [],
+    "caixas": [
+      {
+        "cls": "abs cartao-titulo",
+        "txt": "Produção",
+        "x0": 176,
+        "x1": 408,
+        "y0": 992,
+        "y1": 1054
+      },
+      {
+        "cls": "cartao-nome",
+        "txt": "Designer",
+        "x0": 312,
+        "x1": 692,
+        "y0": 1088,
+        "y1": 1136
+      },
+      {
+        "cls": "cartao-funcao",
+        "txt": "monta posts e carrosséis",
+        "x0": 312,
+        "x1": 692,
+        "y0": 1140,
+        "y1": 1180
+      },
+      {
+        "cls": "cartao-nome",
+        "txt": "Diretor de vídeo",
+        "x0": 312,
+        "x1": 668,
+        "y0": 1212,
+        "y1": 1260
+      },
+      {
+        "cls": "cartao-funcao",
+        "txt": "faz vídeos e animações",
+        "x0": 312,
+        "x1": 668,
+        "y0": 1264,
+        "y1": 1304
+      },
+      {
+        "cls": "cartao-nome",
+        "txt": "Artista 3D",
+        "x0": 312,
+        "x1": 903,
+        "y0": 1336,
+        "y1": 1384
+      },
+      {
+        "cls": "cartao-funcao",
+        "txt": "cria cenas em 3D, quando a p",
+        "x0": 312,
+        "x1": 903,
+        "y0": 1388,
+        "y1": 1428
+      }
+    ]
+  },
+  {
+    "id": "05e-cartao-qualidade",
+    "fontes": [
+      "MX Display 500",
+      "MX Display 600",
+      "MX Texto 400",
+      "MX Texto 600"
+    ],
+    "usadas": [],
+    "fora": [],
+    "caixas": [
+      {
+        "cls": "abs cartao-titulo",
+        "txt": "Qualidade",
+        "x0": 176,
+        "x1": 421,
+        "y0": 992,
+        "y1": 1054
+      },
+      {
+        "cls": "cartao-nome",
+        "txt": "Revisor",
+        "x0": 312,
+        "x1": 655,
+        "y0": 1088,
+        "y1": 1136
+      },
+      {
+        "cls": "cartao-funcao",
+        "txt": "confere tudo e dá nota",
+        "x0": 312,
+        "x1": 655,
+        "y0": 1140,
+        "y1": 1180
+      }
+    ]
+  },
+  {
+    "id": "05f-equipe-organograma",
+    "fontes": [
+      "MX Texto 600"
+    ],
+    "usadas": [],
+    "fora": [],
+    "caixas": [
+      {
+        "cls": "grupo",
+        "txt": "Estratégia",
+        "x0": 228,
+        "x1": 442,
+        "y0": 1008,
+        "y1": 1056
+      },
+      {
+        "cls": "nome",
+        "txt": "Pesquisador",
+        "x0": 214,
+        "x1": 456,
+        "y0": 1068,
+        "y1": 1112
+      },
+      {
+        "cls": "nome",
+        "txt": "Estrategista",
+        "x0": 220,
+        "x1": 450,
+        "y0": 1116,
+        "y1": 1160
+      },
+      {
+        "cls": "grupo",
+        "txt": "Criação",
+        "x0": 252,
+        "x1": 418,
+        "y0": 1180,
+        "y1": 1228
+      },
+      {
+        "cls": "nome",
+        "txt": "Redator",
+        "x0": 259,
+        "x1": 411,
+        "y0": 1240,
+        "y1": 1284
+      },
+      {
+        "cls": "nome",
+        "txt": "Diretor de arte",
+        "x0": 196,
+        "x1": 474,
+        "y0": 1288,
+        "y1": 1332
+      },
+      {
+        "cls": "grupo",
+        "txt": "Produção",
+        "x0": 643,
+        "x1": 847,
+        "y0": 1008,
+        "y1": 1056
+      },
+      {
+        "cls": "nome",
+        "txt": "Designer",
+        "x0": 658,
+        "x1": 832,
+        "y0": 1068,
+        "y1": 1112
+      },
+      {
+        "cls": "nome",
+        "txt": "Diretor de vídeo",
+        "x0": 591,
+        "x1": 899,
+        "y0": 1116,
+        "y1": 1160
+      },
+      {
+        "cls": "nome",
+        "txt": "Artista 3D",
+        "x0": 648,
+        "x1": 842,
+        "y0": 1164,
+        "y1": 1208
+      },
+      {
+        "cls": "grupo",
+        "txt": "Qualidade",
+        "x0": 637,
+        "x1": 853,
+        "y0": 1228,
+        "y1": 1276
+      },
+      {
+        "cls": "nome",
+        "txt": "Revisor",
+        "x0": 673,
+        "x1": 817,
+        "y0": 1288,
+        "y1": 1332
+      },
+      {
+        "cls": "et feita",
+        "txt": "Entender",
+        "x0": 169,
+        "x1": 326,
+        "y0": 1414,
+        "y1": 1457
+      },
+      {
+        "cls": "et atual",
+        "txt": "Planejar",
+        "x0": 372,
+        "x1": 513,
+        "y0": 1414,
+        "y1": 1457
+      },
+      {
+        "cls": "et futura",
+        "txt": "Criar",
+        "x0": 595,
+        "x1": 680,
+        "y0": 1414,
+        "y1": 1457
+      },
+      {
+        "cls": "et futura",
+        "txt": "Revisar",
+        "x0": 768,
+        "x1": 897,
+        "y0": 1414,
+        "y1": 1457
+      }
+    ]
   },
   {
     "id": "06-texto-visual",
@@ -64,7 +474,41 @@
       "MX Texto 600"
     ],
     "usadas": [],
-    "fora": []
+    "fora": [],
+    "caixas": [
+      {
+        "cls": "et feita",
+        "txt": "Entender",
+        "x0": 169,
+        "x1": 326,
+        "y0": 1414,
+        "y1": 1457
+      },
+      {
+        "cls": "et feita",
+        "txt": "Planejar",
+        "x0": 372,
+        "x1": 513,
+        "y0": 1414,
+        "y1": 1457
+      },
+      {
+        "cls": "et atual",
+        "txt": "Criar",
+        "x0": 595,
+        "x1": 680,
+        "y0": 1414,
+        "y1": 1457
+      },
+      {
+        "cls": "et futura",
+        "txt": "Revisar",
+        "x0": 768,
+        "x1": 897,
+        "y0": 1414,
+        "y1": 1457
+      }
+    ]
   },
   {
     "id": "07a-revisao-ajustar",
@@ -74,7 +518,41 @@
       "MX Mono 500"
     ],
     "usadas": [],
-    "fora": []
+    "fora": [],
+    "caixas": [
+      {
+        "cls": "et feita",
+        "txt": "Entender",
+        "x0": 169,
+        "x1": 326,
+        "y0": 1414,
+        "y1": 1457
+      },
+      {
+        "cls": "et feita",
+        "txt": "Planejar",
+        "x0": 372,
+        "x1": 513,
+        "y0": 1414,
+        "y1": 1457
+      },
+      {
+        "cls": "et feita",
+        "txt": "Criar",
+        "x0": 595,
+        "x1": 680,
+        "y0": 1414,
+        "y1": 1457
+      },
+      {
+        "cls": "et atual",
+        "txt": "Revisar",
+        "x0": 768,
+        "x1": 897,
+        "y0": 1414,
+        "y1": 1457
+      }
+    ]
   },
   {
     "id": "07b-revisao-correcao",
@@ -84,7 +562,41 @@
       "MX Mono 500"
     ],
     "usadas": [],
-    "fora": []
+    "fora": [],
+    "caixas": [
+      {
+        "cls": "et feita",
+        "txt": "Entender",
+        "x0": 169,
+        "x1": 326,
+        "y0": 1414,
+        "y1": 1457
+      },
+      {
+        "cls": "et feita",
+        "txt": "Planejar",
+        "x0": 372,
+        "x1": 513,
+        "y0": 1414,
+        "y1": 1457
+      },
+      {
+        "cls": "et feita",
+        "txt": "Criar",
+        "x0": 595,
+        "x1": 680,
+        "y0": 1414,
+        "y1": 1457
+      },
+      {
+        "cls": "et atual",
+        "txt": "Revisar",
+        "x0": 768,
+        "x1": 897,
+        "y0": 1414,
+        "y1": 1457
+      }
+    ]
   },
   {
     "id": "07c-revisao-revisado",
@@ -94,7 +606,41 @@
       "MX Mono 500"
     ],
     "usadas": [],
-    "fora": []
+    "fora": [],
+    "caixas": [
+      {
+        "cls": "et feita",
+        "txt": "Entender",
+        "x0": 169,
+        "x1": 326,
+        "y0": 1414,
+        "y1": 1457
+      },
+      {
+        "cls": "et feita",
+        "txt": "Planejar",
+        "x0": 372,
+        "x1": 513,
+        "y0": 1414,
+        "y1": 1457
+      },
+      {
+        "cls": "et feita",
+        "txt": "Criar",
+        "x0": 595,
+        "x1": 680,
+        "y0": 1414,
+        "y1": 1457
+      },
+      {
+        "cls": "et atual",
+        "txt": "Revisar",
+        "x0": 768,
+        "x1": 897,
+        "y0": 1414,
+        "y1": 1457
+      }
+    ]
   },
   {
     "id": "08-volta",
@@ -103,7 +649,41 @@
       "MX Texto 600"
     ],
     "usadas": [],
-    "fora": []
+    "fora": [],
+    "caixas": [
+      {
+        "cls": "et feita",
+        "txt": "Entender",
+        "x0": 169,
+        "x1": 326,
+        "y0": 1414,
+        "y1": 1457
+      },
+      {
+        "cls": "et feita",
+        "txt": "Planejar",
+        "x0": 372,
+        "x1": 513,
+        "y0": 1414,
+        "y1": 1457
+      },
+      {
+        "cls": "et feita",
+        "txt": "Criar",
+        "x0": 595,
+        "x1": 680,
+        "y0": 1414,
+        "y1": 1457
+      },
+      {
+        "cls": "et atual",
+        "txt": "Revisar",
+        "x0": 768,
+        "x1": 897,
+        "y0": 1414,
+        "y1": 1457
+      }
+    ]
   },
   {
     "id": "09-decisao",
@@ -112,7 +692,41 @@
       "MX Texto 600"
     ],
     "usadas": [],
-    "fora": []
+    "fora": [],
+    "caixas": [
+      {
+        "cls": "et feita",
+        "txt": "Entender",
+        "x0": 169,
+        "x1": 326,
+        "y0": 1414,
+        "y1": 1457
+      },
+      {
+        "cls": "et feita",
+        "txt": "Planejar",
+        "x0": 372,
+        "x1": 513,
+        "y0": 1414,
+        "y1": 1457
+      },
+      {
+        "cls": "et feita",
+        "txt": "Criar",
+        "x0": 595,
+        "x1": 680,
+        "y0": 1414,
+        "y1": 1457
+      },
+      {
+        "cls": "et atual",
+        "txt": "Revisar",
+        "x0": 768,
+        "x1": 897,
+        "y0": 1414,
+        "y1": 1457
+      }
+    ]
   },
   {
     "id": "10-publicar",
@@ -122,7 +736,41 @@
       "MX Texto 600"
     ],
     "usadas": [],
-    "fora": []
+    "fora": [],
+    "caixas": [
+      {
+        "cls": "et feita",
+        "txt": "Entender",
+        "x0": 169,
+        "x1": 326,
+        "y0": 1414,
+        "y1": 1457
+      },
+      {
+        "cls": "et feita",
+        "txt": "Planejar",
+        "x0": 372,
+        "x1": 513,
+        "y0": 1414,
+        "y1": 1457
+      },
+      {
+        "cls": "et feita",
+        "txt": "Criar",
+        "x0": 595,
+        "x1": 680,
+        "y0": 1414,
+        "y1": 1457
+      },
+      {
+        "cls": "et atual",
+        "txt": "Revisar",
+        "x0": 768,
+        "x1": 897,
+        "y0": 1414,
+        "y1": 1457
+      }
+    ]
   },
   {
     "id": "11-final",
@@ -131,7 +779,8 @@
       "MX Texto 600"
     ],
     "usadas": [],
-    "fora": []
+    "fora": [],
+    "caixas": []
   },
   {
     "id": "12-assinatura",
@@ -139,6 +788,7 @@
       "MX Texto 400"
     ],
     "usadas": [],
-    "fora": []
+    "fora": [],
+    "caixas": []
   }
 ]

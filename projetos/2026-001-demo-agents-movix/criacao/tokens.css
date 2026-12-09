@@ -282,10 +282,18 @@
 
   /* ---------- Vertical v02 (1080×1920) ---------- */
   --v2-eixo: 540px; --v2-margem: 150px;              /* área viva x 150–930 */
-  --v2-texto-base: 580px;                            /* cartela ancorada pela BASE; sobe até y 300 (3 linhas) */
-  --v2-palco-y0: 640px; --v2-palco-y1: 1300px; --v2-palco-cy: 970px;
-  --v2-suave-y1: 1460px;                             /* 1300–1460: só o indicador */
-  --v2-voce-topo: 664px;                             /* âncora da pessoa (topo do glifo) */
+  /* Rodada 2 (CD, 2026-12-09): grade inteira +48 px (centro óptico). Valores da rodada 1: base 580, palco 640–1300/970, voce 664. */
+  --v2-texto-base: 628px;                            /* cartela ancorada pela BASE; sobe até y 348 (3 linhas) */
+  --v2-palco-y0: 688px; --v2-palco-y1: 1348px; --v2-palco-cy: 1018px;
+  --v2-suave-y1: 1460px;                             /* 1348–1460: só o indicador */
+  --v2-indicador-y: 1388px;                          /* centro dos nós; nomes até 1457 */
+  --v2-voce-topo: 712px;                             /* âncora da pessoa (topo do glifo) */
+  /* Cartão de grupo (tela 5b–5e): indicador fora de cena, palco até 1440 */
+  --v2-cartao-y1: 1440px; --v2-cartao-x0: 176px;
+  --v2-voce-cartao: 96px;                            /* Você P, só durante os cartões */
+  --v2-cartao-titulo: 56px;                          /* Display 500, azul */
+  --v2-cartao-nome: 44px; --v2-cartao-funcao: 32px;  /* função numa linha só */
+  --v2-cartao-gap-linha: 12px; --v2-cartao-gap-texto: 24px;
   --escala-v2-destaque: 104px;  /* Display 600 · lh 1.02 · -0.03em */
   --escala-v2-cartela: 88px;    /* Display 600 · lh 1.06 · -0.025em · ≤ 3 linhas */
   --escala-v2-voce: 52px;       /* "Você" Texto 600 teal (só com a pessoa herói) */
