@@ -54,21 +54,29 @@ export function rotuloH({ cx, y, r, cat = "", s = "", tam = 44, tamS = 36, voce 
   return `<div class="${cls}" style="left:${cx}px;top:${y}px;--r-tam:${tam}px;--s-tam:${tamS}px"><span class="r">${r}${cat ? `<span class="cat">${cat}</span>` : ""}</span>${s ? `<span class="s">${s}</span>` : ""}</div>`;
 }
 
-// Peça (papel 4:5). conteudo: "completa" | "texto" | "visual" | "pedido". ajustar: contorno tracejado azul no título.
-export function peca({ cx, y, w, conteudo = "completa", ajustar = false, refeito = false, sombra = false }) {
+// Peça (papel 4:5). conteudo: "completa" | "texto" | "visual" | "pedido".
+// ajustar: o título VAZA da margem direita (texto cortado, erro ilustrativo) e recebe contorno tracejado azul.
+// refeito: o título vira duas linhas mais curtas, dentro da margem (a correção visível).
+export function peca({ cx, y, w, conteudo = "completa", ajustar = false, refeito = false }) {
   const h = w * 1.25, k = w / 320;
   const pad = r1(24 * k), raio = r1(w * 0.08), gap = r1(16 * k);
-  const tb = r1(28 * k), ln = Math.max(6, r1(14 * k));
-  const tituloW = refeito ? 58 : 72;
-  let inner = "";
-  const tw = r1(((w - 2 * pad) * tituloW) / 100);
-  const titulo = `<div class="titulo" style="height:${tb}px;width:${tw}px;border-radius:${tb / 2}px">${ajustar ? marcaAjustar(tw, tb, k) : ""}</div>`;
+  const tb = r1(28 * k), ln = Math.max(6, r1(14 * k)), inner = w - 2 * pad;
+  const barra = (pct, alt) => `<div class="titulo" style="height:${alt}px;width:${r1((inner * pct) / 100)}px;border-radius:${alt / 2}px"></div>`;
+  let titulo;
+  if (refeito) {
+    const a2 = r1(tb * 0.72);
+    titulo = `<div style="display:flex;flex-direction:column;gap:${r1(tb * 0.32)}px;flex:none">${barra(80, a2)}${barra(52, a2)}</div>`;
+  } else if (ajustar) {
+    const tw = r1(inner * 1.14);
+    titulo = `<div class="titulo" style="height:${tb}px;width:${tw}px;border-radius:${tb / 2}px">${marcaAjustar(tw, tb, k)}</div>`;
+  } else titulo = barra(72, tb);
   const linhas = (ws) => ws.map((p) => `<div class="ln" style="height:${ln}px;width:${p}%;border-radius:${ln / 2}px"></div>`).join("");
-  if (conteudo === "completa") inner = `${titulo}<div class="img" style="border-radius:${r1(12 * k)}px"></div><div style="display:flex;flex-direction:column;gap:${r1(10 * k)}px">${linhas([92, 64])}</div>`;
-  if (conteudo === "texto") inner = `${titulo}<div style="display:flex;flex-direction:column;gap:${r1(14 * k)}px;margin-top:${r1(8 * k)}px">${linhas([94, 88, 92, 70, 90, 56])}</div>`;
-  if (conteudo === "visual") inner = `<div class="img" style="border-radius:${r1(12 * k)}px"></div>${titulo}`;
-  if (conteudo === "pedido") inner = `${titulo}<div style="display:flex;flex-direction:column;gap:${r1(10 * k)}px">${linhas([90, 70])}</div>`;
-  return `<div class="peca" style="left:${cx - w / 2}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${raio}px;padding:${pad}px;gap:${gap}px">${inner}</div>`;
+  let corpo = "";
+  if (conteudo === "completa") corpo = `${titulo}<div class="img" style="border-radius:${r1(12 * k)}px"></div><div style="display:flex;flex-direction:column;gap:${r1(10 * k)}px">${linhas([92, 64])}</div>`;
+  if (conteudo === "texto") corpo = `${titulo}<div style="display:flex;flex-direction:column;gap:${r1(14 * k)}px;margin-top:${r1(8 * k)}px">${linhas([94, 88, 92, 70, 90, 56])}</div>`;
+  if (conteudo === "visual") corpo = `<div class="img" style="border-radius:${r1(12 * k)}px"></div>${titulo}`;
+  if (conteudo === "pedido") corpo = `${titulo}<div style="display:flex;flex-direction:column;gap:${r1(10 * k)}px">${linhas([90, 70])}</div>`;
+  return `<div class="peca" style="left:${cx - w / 2}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${raio}px;padding:${pad}px;gap:${gap}px">${corpo}</div>`;
 }
 function marcaAjustar(tw, tb, k) {
   const o = Math.max(6, r1(10 * k)), W = tw + 2 * o, H = tb + 2 * o;
@@ -88,14 +96,11 @@ export function balao({ cx, y, w, texto, tam = 48, pad = [36, 44, 30, 44], raio 
 <p class="txt">${texto}</p>${selo ? '<span class="selo-exemplo">Exemplo ilustrativo</span>' : ""}</div>`;
 }
 
-// Mini-balão: pergunta do diretor (azul, cauda para baixo) ou resposta sua (papel, cauda para cima).
-export function mini({ cx, y, texto, de = "diretor", tam = 40, minL = 360 }) {
+// Mini-balão: pergunta do diretor (azul de agente) ou resposta sua (papel, como o seu balão).
+// Sem cauda: quem fala é dito pela cor e pelo movimento (sai do diretor e sobe / sai de você e desce).
+export function mini({ cx, y, texto, de = "diretor", tam = 40, minL = 360, selo = false }) {
   const cls = de === "diretor" ? "do-diretor" : "sua";
-  const caudaCor = de === "diretor" ? "var(--cor-superficie-sutil)" : "var(--cor-papel)";
-  const cauda = de === "diretor"
-    ? `<svg class="cauda" style="left:calc(50% - 18px);top:100%" width="36" height="22" viewBox="0 0 36 22" aria-hidden="true"><path d="M1.5 0 L18 19 L34.5 0 Z" fill="${caudaCor}"/><path d="M1.5 1.5 L18 19 L34.5 1.5" fill="none" stroke="var(--cor-linha)" stroke-width="3" stroke-linejoin="round"/><rect x="3" y="-3" width="30" height="4.5" fill="${caudaCor}"/></svg>`
-    : `<svg class="cauda" style="left:calc(50% - 18px);top:-18px" width="36" height="20" viewBox="0 0 36 20" aria-hidden="true"><path d="M0 20 L18 2 L36 20 Z" fill="${caudaCor}"/></svg>`;
-  return `<div class="mini ${cls}" style="left:${cx}px;top:${y}px;transform:translateX(-50%);min-width:${minL}px;border-radius:28px;padding:18px 32px 16px;gap:6px;--b-tam:${tam}px">${cauda}<span class="txt">${texto}</span><span class="selo-exemplo">Exemplo ilustrativo</span></div>`;
+  return `<div class="mini ${cls}" style="left:${cx}px;top:${y}px;transform:translateX(-50%);min-width:${minL}px;border-radius:28px;padding:18px 32px 16px;gap:6px;--b-tam:${tam}px"><span class="txt">${texto}</span>${selo ? '<span class="selo-exemplo">Exemplo ilustrativo</span>' : ""}</div>`;
 }
 
 export function botao({ cx, y, w, h, texto, tipo = "", tam = 52, glifoNome = "" }) {
