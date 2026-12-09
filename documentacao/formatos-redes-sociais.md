@@ -61,6 +61,7 @@ Fonte: HyperFrames `references/types/vertical.md` — área livre comum a TikTok
 - Vertical: **y 288 → 1248 px**
 - Horizontal: **x 120 → 888 px**, estreitando para **780 px** abaixo de y 840 (barra de ações do TikTok)
 - Fora disso, só textura/decoração. `npx hyperframes check` avisa `outside_safe_zone`; para uma plataforma específica, `--safe-zone tiktok|reels|shorts`.
+- **A zona segura é limite, não caixa de composição.** O eixo de composição de uma peça 9:16 é o **centro do canvas (x 540)**, com margens simétricas (ex.: 150/150, que já livram o trilho de ações à direita). Centralizar objetos no meio da zona segura (x ≈ 470–504) deixa a peça visivelmente torta — erro real do projeto `2026-001-demo-agents-movix` (vertical v01, reprovado pelo usuário em 2026-12-09). Ver `projetos/2026-001-demo-agents-movix/qualidade/critica-impeccable-2026-12-09.md`.
 
 ## Padrão técnico de entrega de vídeo (estúdio)
 

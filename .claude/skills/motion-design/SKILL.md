@@ -65,7 +65,12 @@ npm install --save-exact gsap@3.15.0
 - Hook nos primeiros 1–3 s. Cada cena com uma ideia.
 - Easing consistente com o brandbook (ex.: `power3.out` para entradas, `power2.inOut` para movimentos de câmera); evitar `linear` exceto em loops.
 - Texto: ≈ 3 palavras/s de leitura; mínimo ~1,2 s em tela por cartela curta.
-- Zonas seguras da plataforma (UI do Reels/TikTok) — ver `documentacao/formatos-redes-sociais.md`.
+- Zonas seguras da plataforma (UI do Reels/TikTok) — ver `documentacao/formatos-redes-sociais.md`. A zona segura é **limite**, não caixa: componha no **eixo do centro do canvas** (x 540 no 9:16), com margens simétricas.
+- **Continuidade de objetos:** quem conta a história (a pessoa, o pedido/peça, o diretor) é um objeto persistente, com um tamanho por papel; nada de "palco que se esvazia e remonta" a cada tela, troca de proporção no meio de um cross-fade ou o mesmo componente em tamanhos diferentes sem motivo.
+- **Uma novidade por vez:** primeiro o objeto chega, depois a cartela; encadeie em degraus de 0,25–0,35 s. Sem blur em objetos que se deslocam (blur ≤ 4 px só em entrada de texto).
+- **Leitura medida com a frase completa na tela:** 0,5 s + 0,3 s/palavra, + 1,5 s por objeto novo a decodificar. Entrada por linha, não palavra a palavra, em vídeos de feed.
+- **Sem sobretítulo numerado** ("① Etapa") acima da cartela; progresso por indicador próprio ou pelo próprio diagrama.
+- Antes do QA, rode uma revisão Impeccable: `impeccable-motion-reviewer` (continuidade/timing) e crítica de design (skill `impeccable`, `critique`).
 - Som: sincronize cortes e acentos com a batida (marque os tempos no storyboard). Música e SFX somente com licença; a `media-use` traz alguns SFX — verifique a licença do arquivo antes de usar.
 - 30 fps por padrão; 60 fps só se o briefing pedir.
 
