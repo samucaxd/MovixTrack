@@ -12,6 +12,7 @@
 | v01 | 2026-12-08 | Direção inicial (paleta, tipografia, grid, glifos, componentes, planta do carrossel, motion) | Etapa 3 |
 | v02 | 2026-12-08 | Sem mudança neste arquivo (ajustes de v02 ficaram na produção e no storyboard) | QA ciclo 1 |
 | v03 | 2026-12-08 | **§14 nova** (rodada v03 do usuário): lâmina 5 redesenhada (fluxo de cima para baixo com bifurcação rotulada, laço "até 2 rodadas", saída de impasse; microtexto vai para o cabeçalho); lâmina 6 com balão largo para pedido de 18–28 palavras e selo dentro do balão; lâmina 8 sem CTA, com anel maior e título em 104 px; glifo novo `corrige` (§5); escala e grade v03 do motion horizontal (resumo; detalhe no adendo v03 de `storyboard-motion-horizontal.md`); grade, zona segura e escala do **motion vertical 9:16** (detalhe em `storyboard-motion-vertical.md`). §7 linhas 5, 6 e 8 apontam para §14. O texto de v01/v02 foi mantido para referência | Pedido do usuário (rodada v03) |
+| v04 | 2026-12-09 | **§15 nova:** sistema de componentes compartilhado pelas três peças (Você, bloco de agente em 3 tamanhos, peça em 3 tamanhos, fatia, balão, mini-balão, botão, pílula bloqueada com cadeado, rótulo, linhas, check de aprovação, selo "Revisado", checklist, indicador de 4 etapas), com medidas por formato, raio, borda e cores por estado; inativo por cor sólida ≥ 3:1; glifo com traço renderizado de 4 px; **fundo liso sem brilho radial** (`--cor-brilho` obsoleto). **§16:** carrossel v04 (C1–C7 + detector) em números; comps L3 e L5 em `criacao/comps-carrossel-v04/`. **§17:** resumo do horizontal v04 (detalhe no adendo v04 de `storyboard-motion-horizontal.md`). **§14.5 substituída** pelo vertical v02 (`storyboard-motion-vertical.md` v02, comps em `criacao/comps-vertical-v02/`). Tokens: bloco v04 de `tokens.css`; implementação de referência em `criacao/componentes.css` e `componentes.mjs`. §1–§14 mantidas para referência | Crítica Impeccable 2026-12-09 [CR]; reprovação do vertical pelo usuário |
 
 ---
 
@@ -542,3 +543,90 @@ Detalhe completo em `criacao/storyboard-motion-vertical.md`.
 | Faixa do circuito | y 664–1248 |
 | Escala de texto | destaque (abertura, frase final) 96 px · cartela 80 px (≤ 3 linhas, ≤ 5 palavras por linha) · balão 48 px · rótulo 44 px ("Você" 48) · mono 32 px · botões 44 px. Fator de leitura no celular ≈ 0,36 (o vídeo ocupa a tela toda): 80 px ≈ 29 px na tela; 32 px ≈ 11,5 px |
 | Anel | centro (470, 1030), **raio 220**, traço 5; nós 64 px; diretor 128 px (glifo 72); pessoa 96 px no topo |
+
+> **v04 (2026-12-09): esta §14.5 está substituída.** O vertical v02 usa eixo x 540, margens 150/150, cartela centrada ancorada em y 580, palco y 640–1300 e trilho vertical em vez do anel. Ver `storyboard-motion-vertical.md` v02 e a §15.
+
+## 15. Sistema de componentes compartilhado (v04, 2026-12-09)
+
+Origem: crítica Impeccable de 2026-12-09 ([CR]), tabela "um componente por função". **Regra: cada ideia tem um componente; cada componente tem um tamanho por papel; nada muda de forma entre as peças, só de escala.** Tokens no bloco v04 de `tokens.css` (`--v2-*` vertical, `--h4-*` horizontal, `--c4-*` carrossel, mais os estados e fatores comuns). Implementação de referência: `criacao/componentes.css` (classes) e `criacao/componentes.mjs` (geradores com as fórmulas). Status: `RECOMENDAÇÃO (não aprovada)` até o CD aprovar os comps.
+
+### 15.1 Fundo
+
+- **Liso**, `--fundo-cena` (= `--cor-fundo` `#061335`) nas três peças. **Sem brilho radial e sem halo da cor de destaque** atrás do diretor, do anel ou do título (achado do detector nas L1, 2, 3, 4 e 8). `--cor-brilho` fica **obsoleto**: não usar em peça nova.
+- Motion: grão neutro estático de 2% (`--fundo-grao`), sem cor, só para evitar faixas no H.264. Carrossel: liso, sem grão.
+- A profundidade vem de escala e ordem (herói grande, coadjuvante pequeno), não de luz.
+
+### 15.2 Fatores comuns
+
+| Item | Regra |
+|---|---|
+| Raio do bloco de agente | 0,27 × lado (240 → 65 · 160 → 43 · 112 → 30 · 168 → 45 · 136 → 37 · 104 → 28 · 80 → 22) |
+| Glifo no bloco | 0,55 × lado; **traço renderizado de 4 px em qualquer tamanho** (`stroke-width: 4` + `vector-effect: non-scaling-stroke`). Glifo mínimo 40 px |
+| Borda do bloco | 3 px nos três formatos |
+| Raio da peça (papel 4:5) | 0,08 × largura (320 → 26 · 240 → 19 · 200 → 16 · 160 → 13 · 96 → 8) |
+| Linhas de conexão | **4 px** nos três formatos; ponta arredondada. Tracejado **`4 12`** (o mesmo em todas as peças) |
+| Espaço rótulo ↔ objeto | 20 px (motion) · 16 px (carrossel). Rótulo ↔ qualquer outra coisa ≥ 40 px (motion) · 32 px (carrossel) |
+| Conector | termina 8 px antes do objeto |
+| Inativo | **cor sólida** `#4C67A3` (borda, glifo e texto) sobre o preenchimento do fundo `#061335` = **3,28:1**. Nunca opacidade baixa para dizer "inativo"; opacidade só em entrada e saída. (Sobre `#0B1D4C` daria 2,92:1, por isso o inativo usa o preenchimento do fundo) |
+
+### 15.3 Componentes
+
+Medidas em px do canvas: **9:16** = 1080×1920 · **16:9** = 1920×1080 (câmera em escala 1) · **4:5** = carrossel 1080×1350.
+
+| Componente (função) | 9:16 | 16:9 | 4:5 | Raio · borda | Cores por estado |
+|---|---|---|---|---|---|
+| **Você** (a pessoa; única silhueta teal) | 160 herói · 112 coadjuvante | 160 · 120 | 136 · 96 | glifo `voce`, sem caixa | sempre `--cor-voce` `#2DD4BF` (contraste 9,79:1 no fundo). Nunca inativo, nunca some da história |
+| **Bloco de agente** L / M / S | 240 / 160 / 112 | 168 / 136 / 104 (mínimo 72 só em visão de conjunto) | 136 / 112 / 80 | 0,27 × lado · 3 px | **ativo:** borda `#4A7FF3`, preenchimento `#0B1D4C`, glifo `#F4F7FC` · **diretor:** preenchimento `#0E2D8C`, borda `#4A7FF3` · **inativo:** borda e glifo `#4C67A3`, preenchimento `#061335` · **fora do pedido** (Artista 3D no carrossel): inativo + borda tracejada `4 12` |
+| **Peça** (papel 4:5) G / M / P | 320×400 / 220×275 / 160×200 | 240×300 / 176×220 / 160×200 (revisão nunca abaixo de 160×200) | 200×250 / 128×160 / 96×120 | 0,08 × largura · sem borda | papel `#F4F7FC`; barra de título `#0E2D8C`; imagem `#D1D8E5`; linhas `#D1D8E5` |
+| **Fatia** (a tarefa que viaja) | 40×50 | 36×45 | — | 0,08 × largura | papel `#F4F7FC`, sem conteúdo |
+| **Balão** (o pedido, sua voz) | 680 de largura · texto 48 · cauda 44×24 no eixo | 760 · texto 44 | 768 · texto 34 | 28 / 28 / 20 · sem borda | papel + texto `#0E2D8C`; selo `EXEMPLO ILUSTRATIVO` dentro, mono (32 / 40 / 28), `#3F5482` (6,98:1 no papel), alinhado à direita |
+| **Mini-balão** (pergunta / resposta) | mín. 360×88 · texto 40 | 360×88 · 40 | — | 24 · do diretor: 3 px | **do diretor:** preenchimento `#0B1D4C`, borda `#4A7FF3`, texto `#F4F7FC` · **seu:** papel, texto `#0E2D8C`. Sem cauda: quem fala é dito pela cor e pela direção do movimento |
+| **Botão** | 480×112 · texto 52 · gap 24 | 280×80 · 40 · gap 24 (empilhados dentro do anel) | — | pílula · 4 px | **Aprovar:** borda e texto teal → tocado: preenchimento teal, texto `#061335` (9,79:1) · **Pedir ajuste:** borda e texto `#BFCBE2` · anel de toque +24 px, some em 0,3 s |
+| **Pílula bloqueada "Publicar"** | 480×112 + cadeado 48 + linha "aguardando você" 36 | 280×80 + cadeado 40 + linha 40 | 300×80 + cadeado 36 + linha 30 | pílula · 4 px | borda, texto e cadeado `#4C67A3` (inativo, 3,28:1); linha `#BFCBE2`. Fica **no lugar dos botões**, nunca num terceiro ponto. Desenho calmo: sem vermelho, sem alerta |
+| **Rótulo** | 44 (sub 36); "Você" 52 só no herói; nome em grupo 40, função 32 | 52 (sub 40); "Você" 64; nome 44, função 36 | 38 (sub 30); "Você" 40; nome 38, função 30; grupo 48 | — | **sempre abaixo do objeto, centrado, Inter 600**; sub Inter 400 `#BFCBE2`. Sem mono "PESSOA" / "AGENTE DE IA". Diretor = **"Diretor · agente de IA"** ("· agente de IA" em 400 `#BFCBE2`). Inativo: `#4C67A3`. Exceção: em lista (L3 do carrossel) o nome fica à direita do bloco, com a função embaixo dele |
+| **Linhas** | 4 px | 4 px (o anel, que é a imagem e não um conector, segue 6 px) | 4 px | ponta redonda | **ativa:** `#4A7FF3` sólida · **o que chega a você:** teal sólida · **inativa ou possível:** `#4C67A3` tracejada `4 12` · **correção:** azul tracejada `4 12` |
+| **Check de aprovação** | 64 | 72 | 48 | círculo · anel de 6 px na cor do fundo | teal, glifo `check` `#061335`. **Só um, só na aprovação, pousando na peça.** Nunca na pessoa (lia como "usuário verificado") |
+| **Selo "Revisado"** | altura 56, texto 36 | 56 · 36 | 48 · 30 | pílula · sem borda | preenchimento `#4A7FF3`, texto `#061335` 600 (**4,88:1**). Adesivo no canto inferior direito da peça, entrando ~36 px nela |
+| **Checklist** (revisão) | itens 40, glifo 36, 16 entre itens | itens 44, glifo 40, 16 | (não usado; se usar, 34 / 30) | — | ✓ `#4A7FF3`; texto `#F4F7FC`; "ajustar" em `#4A7FF3` com glifo `volta`. Sem vermelho, sem "X" |
+| **Erro ilustrativo** ("ajustar") | título da peça vaza 10% da margem; contorno tracejado `4 12`, 4 px, 10 px de afastamento | igual, proporcional | — | — | azul `#4A7FF3`. Corrigido = duas barras dentro da margem (80% e 52% da largura útil) |
+| **Indicador de 4 etapas** (Entender · Planejar · Criar · Revisar) | nós 20 (atual 28), nomes 36, faixa suave y 1356; x 150–930 | os 4 nós do próprio anel (80 px, número mono 44); sem sobretítulo | nós do anel da capa numerados 1–4 (mono 28) | círculo · 4 px | **feita:** nó 20 preenchido `#4A7FF3`, nome `#BFCBE2` · **atual:** nó 28 preenchido `#4A7FF3`, nome `#F4F7FC` 600 · **futura:** contorno `#4C67A3`, nome `#4C67A3`. Teal nunca (é só de você); trecho entre nós feito = linha ativa, por fazer = linha inativa |
+| **Cartela** (texto de cena) | 88 / destaque 104; centrada no eixo 540, base y 580, largura 780 | 80 / destaque 120; coluna x 96–696 | título 72 / capa 104 | — | Display 600 `#F4F7FC`; palavra "sua"/"você" em teal |
+
+Contrastes conferidos (WCAG): texto `#F4F7FC` no fundo 16,97:1; `#BFCBE2` 11,16:1; teal 9,79:1; azul `#4A7FF3` 4,88:1; `#95A5C5` no `#0B1D4C` 6,54:1; inativo 3,28:1 (só texto ≥ 30 px e objetos); teal sobre papel 1,73:1, por isso o check tem o anel de 6 px na cor do fundo; `#4A7FF3` sobre papel 3,48:1 (só traço e texto ≥ 30 px em negrito).
+
+### 15.4 Glifos novos
+
+`check` e `cadeado`, no mesmo desenho dos 13 existentes (grade 48, traço 4, pontas redondas). Desenho em `criacao/componentes.mjs`; o `graphic-designer` cria `producao/recursos/glifos/check.svg` e `cadeado.svg`. **Nota:** o cadeado foi pedido pelo CD e contraria o Faça/Não faça da §11 (cadeado = imaginário de rastreamento); por isso ele só aparece **dentro da pílula bloqueada**, em cor inativa, sem animação de alerta.
+
+## 16. Carrossel v04 (C1–C7 + detector), 2026-12-09
+
+Textos: `copy.md` v04. Comps: `criacao/comps-carrossel-v04/` (`L3-equipe-v04.png`, `L5-revisao-v04.png`, `folha-390.png`; gerados por `node criacao/comps-carrossel-v04/montar.mjs`). Zona de conteúdo: x 96–984, y 112–1200; ícone em (96, 1210). Fundo liso em todas as lâminas.
+
+| # | Achado | Instrução de produção |
+|---|---|---|
+| **C1** | Corpo ~30 e descrições ~26 ficam 9–11 px no feed | **Corpo (apoio) 34 px**, lh 1,36, `#BFCBE2`, medida 888 · **descrições 30 px** · nada essencial abaixo de 30 px. Cortes já feitos pela copy v04 (L2, L3 Designer, L4, L5 microtexto). Não dividir lâminas |
+| **C1 / detector** | L3 com hierarquia achatada (< 1,25×) | Degraus **72 / 48 / 38 / 30** (título / grupo / nome / função = 1,5× · 1,26× · 1,27×). L3 conforme o comp: título 72 (y 112); apoio 34 (y 218–314); linha do diretor com bloco 112 em x 96, topo 345, "Diretor · agente de IA" 38 + "seu único contato; distribui o trabalho" 30; chave M152 473 V497 e M96 497 H984; duas colunas em x 96 e 556, largura 428, topo 525; grupo Display 500 48 `#4A7FF3`; item = bloco 80 + nome 38 + função 30, 16 px entre itens; Artista 3D com borda tracejada `4 12`; o conteúdo termina em y 1184 |
+| **C2** | L5 sobrecarregada | **Fluxo vertical centrado no eixo x 540, 3 nós, 1 desvio, 5 textos** (comp): peça P 96×120, topo y 500 · seta azul 4 px, y 636 → 680 · Revisor bloco 112, centro (540, 756), rótulo "Revisor" 38 / "confere e dá nota" 30 em y 828 · desvio à direita, ida tracejada azul M612 740 H728 e volta M728 772 H616 · "quem fez" = blocos da Criação Redator e Diretor de arte, 80 px, centros (792, 756) e (888, 756), rótulo centrado em x 840, y 828: "Não passou:" / "quem fez corrige" / "(até 2 rodadas)" · seta teal y 930 → 1014 com "Passou: 85 ou mais," / "sem erro grave" (30 px) alinhado à direita em x 516, topo 944 · Você 96, topo y 1030, "Você" 40 · nota "Ainda não passou?" (30, `#BFCBE2`) / "Você decide." (30 600 teal) em x 620, topo 1046. Setas com ponta no destino. Rótulos a ≥ 54 px um do outro (não se leem como uma frase só) |
+| **C3** | L2: leque de 8 blocos sem nome | Diretor bloco L 136 no centro (540, ~800); **4 grupos nomeados** (rótulo de grupo 48 Display 500 azul + blocos P 80 do grupo em fila, 16 px) em cruz, a 40 px das linhas: Estratégia acima à esquerda, Criação acima à direita, Produção abaixo à esquerda, Qualidade abaixo à direita, simétricos em torno do eixo 540 e do centro do diretor. Linhas 4 px do diretor a cada grupo. Sem nomes individuais (ficam na L3) |
+| **C4** | Rótulo da pessoa e do diretor varia | Componente Rótulo da §15 em todas as lâminas: abaixo, centrado, Inter 600 38 (sub 30); "Você" 40 teal; "Diretor · agente de IA". Sai todo mono "PESSOA" / "AGENTE DE IA" |
+| **C5** | L8 com dois checks e pílula solta | Peça M 128×160 sob o Você; **um** check 48 teal no centro da peça (com anel de 6 px na cor do fundo); nenhum selo na pessoa; **pílula bloqueada 300×80** centrada **24 px abaixo da peça**, com cadeado 36 e linha "aguardando você" 30 logo abaixo |
+| **C6** | L7: ilustrações em escalas diferentes | **Caixa de ilustração 180×180** nas duas regras, mesmo alinhamento (topo do texto da regra = topo da caixa), glifo/objeto ocupando 0,55 da caixa |
+| **C7** | Capa: nós vazios e balão invadindo o arco | Nós do anel com número 1–4, mono 500 28, `#BFCBE2` (discreto, sem preenchimento); balão afastado **≥ 40 px** do traço do anel (medir ao traço, não ao nó) |
+| **Detector** | Brilho radial de destaque nas L1, 2, 3, 4 e 8 | Remover o brilho: fundo liso `--fundo-cena`. O diretor ganha destaque só pelo preenchimento `#0E2D8C` e pelo tamanho |
+| **Detector** | L1: frase inteira em display | Aceitável numa capa de carrossel (é a pergunta que a peça responde). Manter 104 px, no máximo 3 linhas |
+
+Produção: o `graphic-designer` cria `carrossel-linkedin-v04/` sem tocar na v03; reaproveita os componentes da §15. Conferência obrigatória a 390 px.
+
+## 17. Motion horizontal v04 (resumo), 2026-12-09
+
+Detalhe com números no adendo v04 de `criacao/storyboard-motion-horizontal.md`. Em uma linha cada:
+
+- **H1** a pergunta da abertura já composta no quadro 0 (capa = quadro 0).
+- **H2** sem sobretítulo "① Entender"; o progresso é o anel: nó feito e nó atual azuis (o atual com anel externo), futuro inativo; teal só no trecho que chega a você.
+- **H3** na cena 5 o diretor sai e a decisão acontece dentro do anel, sob a pessoa: peça P 160×200, 24 px abaixo dela os botões 280×80 empilhados; a pílula bloqueada entra no lugar do "Aprovar".
+- **H4** grupo a 40 px do seu nó, na direção radial do nó; só o grupo ativo mostra blocos (104); os outros ficam só com o nome, inativo.
+- **H5** revisão na bancada (coluna da esquerda), com a linguagem do vertical: peça G 240×300, revisor 136 encostado, checklist, erro "ajustar", fatia até a Criação e de volta, correção visível, selo "Revisado".
+- **H6** um único check teal, na peça, na aprovação.
+- **H7** frase final à esquerda, na coluna de texto (sem trocar de alinhamento no fim).
+- **H8** conjunto do anel desce 16 px (centro y 500 → 516).
+- **Motion:** cartões Texto/Visual por fora do anel, 0,8 s, `power2.inOut`, sem desfoque; empurrão de câmera separado da viagem da peça.

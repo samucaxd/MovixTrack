@@ -193,6 +193,125 @@ Frase final 120 px centrada em y ~420; logo `logo-preto.png` com **720 px** de l
 4. Glifo `corrige` não é usado no horizontal (o "quem fez" da cena 4 continua sendo o grupo Criação).
 5. Versionar como `motion-horizontal-v03.mp4` (+ `-sem-cta`) e capa v03; não sobrescrever a v02.
 
+## Adendo v04 — sistema de componentes, H1–H8 e motion (art-director, 2026-12-09)
+
+> Status: `RECOMENDAÇÃO (não aprovada)`. Base: `qualidade/critica-impeccable-2026-12-09.md` (H1–H8 + motion) e o sistema de componentes de `art-direction.md` §15 (tokens `--h4-*` em `tokens.css`). **Onde este adendo diz uma medida, ela substitui a do adendo v03; o resto da v03 continua valendo** (área de título x 96–1824 / y 60–1020, coluna de texto x 96–696, espaços mínimos). Narrativa e cartelas: roteiro atual. A v03 não é sobrescrita: produzir como `motion-horizontal-v04`.
+> Medidas em px de tela a 1920×1080. **Câmera em escala 1 em todas as cenas**, salvo o empurrão da cena 5 (1,0 → 1,06). Sem câmera aproximando, o tamanho de cada componente na tela é o da §15, sem conta.
+
+### Regras novas (valem para o filme inteiro)
+
+1. **Fundo liso** `--fundo-cena` + grão neutro 2%. **Sai o brilho radial do diretor** e o anel externo dele. O diretor se destaca pelo preenchimento `#0E2D8C` e pelo tamanho (168).
+2. **Rótulos sem mono:** saem `PESSOA` e `AGENTE DE IA`. Rótulo abaixo do objeto, centrado, Inter 600 52 (sub 40 `#BFCBE2`). O diretor tem "Diretor" 52 + "agente de IA" 40 (duas linhas, abaixo do bloco) **só na cena 2**; sai quando o anel nasce (a cartela já o nomeou e o rótulo cairia entre os nós 2 e 3).
+3. **Você:** 160 com "Você" 64 teal embaixo na abertura (H1) e no fim; 120 sem rótulo no anel.
+4. **Inativo = cor sólida** `#4C67A3` (3,28:1). Nada de opacidade 28% para "recuar": recuar = virar inativo ou sair.
+5. **Um objeto viajante:** balão → peça → cartões Texto/Visual → peça → você. A tarefa que vai para um grupo é a **fatia** (36×45).
+6. **Bancada:** nas fases Criar e Revisar, o trabalho acontece na coluna da esquerda (cartões e revisão); o anel à direita mostra em que etapa estamos. A cartela dessas duas fases sobe para o topo (y 120) para dar lugar à bancada.
+
+### Geometria v04 (H8: conjunto descido 16 px)
+
+| Elemento | Posição / medida |
+|---|---|
+| Anel | centro **(1290, 516)** (v03: 500), raio 280, traço 6; interrompido ±10° nos nós e ±24° na pessoa |
+| Você | 120 em **(1290, 236)** (y 176–296), sem rótulo no anel |
+| Nós (80, número mono 44) | 1 (1556, 429) · 2 (1455, 743) · 3 (1125, 743) · 4 (1024, 429) |
+| Diretor | 168 em (1290, 516), y 432–600 |
+| **Estratégia** (nó 2, 144°) | nome 52 a 40 px do nó, na direção do nó: canto superior esquerdo em **(1502, 807)**, x 1502–1755, y 807–864. Blocos (Pesquisador, Estrategista) 104, gap 16: x 1502–1726, y 884–988 |
+| **Criação** (nó 3, 216°) | nome alinhado à direita em **x 1078**, y 807–864 (x 883–1078). Blocos (Redator, Diretor de arte) x 854–1078, y 884–988 |
+| **Produção** (pendurada no nó 3, pelo lado de baixo) | nome centrado em x 1290, y 836–893 (x 1170–1411). Blocos (Designer, Diretor de vídeo, Artista 3D tracejado) x 1118–1462, y 913–1017. 40 px até os blocos de Criação e de Estratégia |
+| **Qualidade** (nó 4, 288°) | nome centrado em x 880, y 316–373 (x 752–1008, 41 px do anel). Bloco Revisor 104 x 828–932, y 393–497 (52 px do nó 4) |
+| Raios do diretor | linha ativa 4 px `#4A7FF3` quando o grupo acende (inativa `#4C67A3` tracejada `4 12` antes); do diretor até o nó, depois 40 px do nó ao nome do grupo |
+
+Conferência: nome de grupo ↔ nó ≥ 39 px; ↔ anel ≥ 41 px; grupo ↔ grupo ≥ 40 px; nada de texto fora de y 60–1020; blocos até y 1017 (ação segura 1042).
+
+### H1 · Quadro 0 com a pergunta
+
+- Quadro 0 = capa: pergunta **Display 600 96 px**, lh 1,06, 3 linhas "Do pedido / à peça pronta, / o que acontece?", alinhada à esquerda em x 96, centrada em y 480 (y 327–633). **Exceção de largura só na abertura:** coluna x 96–816 (a linha maior mede 703 px; na v03 ela quebrava em 4 linhas na coluna de 600). A pessoa fica a ~390 px da coluna.
+- "Estúdio criativo da Movix" Inter 500 40 `#BFCBE2`, 32 px abaixo da pergunta.
+- Você 160 (herói) centrado em (1290, 520) + "Você" 64 teal, 20 px abaixo. Sem desfoque no quadro 0: a figura já está nítida.
+- 4,6–5,8: em vez da câmera descer (C1/C2 da v03 deixam de existir: câmera em escala 1), **a pessoa sobe** para (1290, 236) e passa a 120 (1,2 s `power2.inOut`); "Você" 64 sai antes (0,25 s). É o mesmo gesto do vertical (160 → 112).
+
+### Cena 2 · Pedido e perguntas (sem anel ainda)
+
+| Elemento | Posição |
+|---|---|
+| Balão | 760 × ~285, x 910–1670, topo y 320 (24 px abaixo da pessoa), cauda 44×24 no eixo x 1290 apontando para ela; texto 44, selo mono 40 dentro, à direita. Nasce da cauda (escala 0,35 → 1, 0,8 s `expo.out`) |
+| Balão → peça | o balão encolhe para a peça P (160×200) e desce até o centro (1290, 516), por trás do diretor, que acende no contato (inativo → ativo, cor sólida 0,3 s) |
+| Diretor | 168 em (1290, 516); rótulo "Diretor" 52 + "agente de IA" 40, y 620–725, só nesta cena |
+| Mini-balões | lado a lado, y 320–408 (24 px da pessoa e do diretor): pergunta do diretor (azul de agente) x 906–1266, sobe do diretor; resposta sua (papel) x 1314–1674, desce da pessoa. Sem cauda |
+| Cartelas | na coluna, centradas em y 480 (como na v03) |
+
+### H2 · Sem sobretítulo; progresso pelo anel
+
+- Sai o indicador "① Entender" do canto. Os 4 nós do anel são o indicador: **feito** = preenchido `#4A7FF3`, número `#061335` · **atual** = preenchido `#4A7FF3` + anel externo de 4 px a 8 px do nó · **futuro** = contorno `#4C67A3`, número `#4C67A3`. Troca em 0,3 s, no mesmo instante em que a peça chega ao nó.
+- Antes do anel nascer (cena 2) não há indicador; a cartela diz o que acontece.
+
+### H3 · Controles sob a pessoa e a peça, no mesmo ponto (cena 5)
+
+| Elemento | Posição |
+|---|---|
+| Diretor | **sai** em 33,0–33,35 (`power3.in`, escala 1 → 0,9 + opacidade). Nós, anel e raios ficam inativos (`#4C67A3`). Grupos já saíram |
+| Peça P 160×200 | x 1210–1370, y 320–520 (24 px abaixo da pessoa), dentro do anel |
+| Selo "Revisado" | 56 de altura, ~200 de largura, canto inferior direito da peça: x 1320–1519, y 436–492 (46 px do anel) |
+| "Aprovar" | 280×80, texto 40, x 1150–1430, y 544–624 |
+| "Pedir ajuste" | 280×80, x 1150–1430, y 648–728 (43 px do anel na base) |
+| Check teal 72 | pousa no centro da peça (1290, 420) no toque, `back.out(1.2)` |
+| Pílula bloqueada "Publicar" | 280×80 + cadeado 40, **no lugar do "Aprovar"** (y 544–624), depois que os dois botões saem (0,25 s); linha "aguardando você" Inter 400 40 `#BFCBE2` em y 648–696 (no lugar do "Pedir ajuste"). Não muda mais |
+
+Por que 280×80 e não 400×96: dois botões de 400 não cabem dentro do anel abaixo da peça (a largura útil em y 728 é 366 px). Com 280×80 cabem empilhados, com ≥ 40 px de folga até o traço. Tokens atualizados (`--h4-botao-*`).
+
+### H4 · Grupos na posição do nó; só o ativo mostra blocos
+
+- Os quatro **nomes** entram juntos quando o anel nasce, em `#4C67A3` (inativo). Só o grupo da fase atual mostra os **blocos 104** (entram com escala 0,8 → 1, 0,5 s `expo.out`, stagger 60 ms) e o nome fica `#4A7FF3`.
+- Fase Planejar: Estratégia. Fase Criar: Criação e Produção (Designer aceso; Diretor de vídeo e Artista 3D inativos, borda tracejada no 3D). Fase Revisar: Qualidade.
+- Quando a fase acaba, os blocos saem (0,3 s) e o nome volta a inativo. Nunca mais de 5 blocos na tela.
+- A tarefa vai ao grupo como **fatia** 36×45: sai do diretor, corre o raio (0,6 s `power2.inOut`), o grupo acende ao toque.
+
+### H5 · Revisão com a linguagem do vertical (bancada)
+
+Cartela "Um revisor / confere tudo." no topo da coluna, x 96, y 120–290. Depois "Se precisar, / quem fez corrige." no mesmo lugar.
+
+| Elemento | Medida / posição |
+|---|---|
+| Peça G | 240×300, x 312–552, y 330–630 (nasce da junção dos cartões Texto/Visual, que já estão na bancada) |
+| Revisor | o bloco de Qualidade **sai do anel e vem até a peça**, crescendo de 104 para 136 (0,7 s `power2.inOut`): x 126–262, y 330–466, encostado (50 px da peça, contando o rótulo). Rótulo "Revisor" 52, y 486–543, x 100–288 |
+| Linha de leitura | 4 px azul, da borda direita do revisor até 16 px além da peça, desce sobre a peça (0,6 s) |
+| Checklist | sob a peça, x 312, topo y 654: **Marca ✓ · Formato ✓ · Texto / ajustar** (itens 44, glifo 40, 16 entre itens; "ajustar" 40 azul com o glifo `volta` na linha de baixo, até y 878) |
+| Erro ilustrativo | barra de título da peça vaza 10% à direita (até x 576), contorno tracejado azul `4 12`, 10 px de afastamento |
+| Selo de exemplo | `EXEMPLO ILUSTRATIVO`, mono 500 40 `#95A5C5`, x 96, y 918–962 |
+| Ida até a Criação | **fatia** 36×45 sai da peça pela linha tracejada azul `M552 560 H836 V936 H846` (passa 46–47 px entre o nome de Produção e o de Criação) até os blocos de Criação, que aparecem (Redator aceso, Diretor de arte inativo). 0,8 s `power2.inOut` |
+| Correção visível | Redator acende; na peça, a barra que vazava vira duas barras dentro da margem (80% e 52%), 0,6 s. A fatia volta pelo mesmo caminho (0,8 s) |
+| Selo "Revisado" | "ajustar" vira **Texto ✓**; o selo azul (56, texto 36 `#061335` sobre `#4A7FF3`) pousa no canto inferior direito da peça: x 516–715, y 546–602 |
+| Saída | revisor volta ao anel (104) e Qualidade fica `#4A7FF3`; checklist e selo de exemplo saem (0,3 s) |
+
+### H6 · Um check só
+
+Sai o selo de aprovado da pessoa. **Um** check teal 72 (anel de 6 px na cor do fundo), no centro da peça, no toque em "Aprovar". Nada mais de check no filme.
+
+### H7 · Frase final
+
+"A palavra / final é **sua**." Display 600 **120**, lh 1,02, **à esquerda** em x 96, centrada em y 480 (y 358–603), como todas as cartelas. Entra com o anel ainda na tela (inativo, com você e a peça aprovada): a frase continua do lado das frases e o anel explica o "sua". Em 44,6 tudo sai (0,35 s) e a assinatura entra **centrada** num palco limpo (logo 720 em x 960; CTA 52 `#BFCBE2`): a troca de alinhamento acontece junto com a troca de cena, então é motivada.
+
+### H8 · Respiro
+
+Conjunto descido 16 px (centro 500 → 516, base 8). Medidas na tabela de geometria.
+
+### Motion
+
+| Ponto | Instrução |
+|---|---|
+| Cartões Texto/Visual (fase Criar) | Nascem no nó 3 (do lado de fora do anel, em (1061, 743)) e vão à bancada **por fora do anel**, em linha reta para a esquerda e para cima, **0,8 s `power2.inOut`, sem desfoque**, chegando juntos a x 96–336 e 360–600, y 330–630 (240×300, peça G); rótulos "Texto" e "Visual" 52 em y 650–707. Cartela "Texto e visual, / ao mesmo tempo." no topo (y 120–290). O caminho passa acima dos nomes de Produção e Criação (y ≥ 807) e longe do bloco de Qualidade (≥ 160 px) |
+| Junção | os dois cartões deslizam um sobre o outro até a peça G em x 312–552 (0,6 s `power2.inOut`) no começo da revisão |
+| Empurrão de câmera × viagem da peça | **33,0–33,8:** câmera 1,0 → 1,06 centrada na pessoa (`power2.inOut`), o diretor sai, tudo vira inativo. **A partir de 33,6:** a peça (G → P) sai da bancada, entra no anel pelo nó 4 e percorre o trecho 288° → 360° até sob a pessoa (1,5 s `power2.inOut`); o trecho percorrido fica teal. A câmera já está desacelerando quando a peça parte: os dois movimentos não competem |
+| Curvas | iguais às do vertical: entradas `expo.out` 0,5–0,8 s; saídas `power3.in` ≤ 0,35 s; deslocamentos `power2.inOut`; única mola no check |
+| Desfoque | só na entrada do texto (≤ 4 px). Nenhum objeto que viaja ganha desfoque |
+
+### Checklist do motion-director para a v04
+
+1. Quadros de inspeção em 0, 7, 12, 17, 21, 24,5, 28, 31, 35, 38,5, 41 e 46 s reduzidos a 390 px: nenhum texto fora de x 96–1824 / y 60–1020; nenhuma linha atravessando rótulo; folgas acima.
+2. Conferir: zero brilho radial; zero mono `PESSOA` / `AGENTE DE IA`; um check só; o indicador do canto não existe.
+3. `hyperframes check`; `node ferramentas/validar-midia.mjs <arquivo> --formato video-horizontal-1080p`.
+4. Versionar como `motion-horizontal-v04.mp4` (+ `-sem-cta`) e capa v04 (quadro 0 com a pergunta).
+
 ## Histórico
 
 | Versão | Data | Mudança | Origem |
@@ -204,3 +323,4 @@ Frase final 120 px centrada em y ~420; logo `logo-preto.png` com **720 px** de l
 | v02 | 2026-12-08 | **#5 (baixa):** textos maiores para celular: indicador de fase (nó 64→72 px, nome 48→60 px), "AGENTE DE IA" (48→52 px), nomes dos grupos (48→56 px), "Você" (48→56 px), `PESSOA` (40→48 px), rótulos Texto/Visual (48→56 px). | QA ciclo 2 |
 | v02 | 2026-12-08 | **#6 (baixa):** CTA vira a variável `cta` em `index.html`; render extra `motion-horizontal-v02-sem-cta.mp4` com `--variables '{"cta":""}'`. Capa v02 gerada de novo (os rótulos da pessoa cresceram). Fonte da v01 preservada em `_versoes/motion-horizontal-v01/`. | QA ciclo 2 |
 | v03 | 2026-12-08 | **Adendo v03 (art-director), só layout e escala:** área de título 90% (x 96–1824, y 60–1020); coluna de texto x 96–696; anel centro (1290, 500), raio 280, traço 6; nós 80 px; blocos 104 px com glifo 60; cartela 80 px, abertura 96, rótulos ≥ 52, mono 44; "Você · PESSOA" numa linha acima da figura; grupos redistribuídos (Estratégia à direita do nó 2, Criação e Produção abaixo do nó 3 com 64 px entre si, Qualidade acima e à esquerda do nó 4, ≥ 48 px do anel); raios passam pelo nó; balão 640 px com texto 44 e selo dentro; logo 720 px. Narrativa, tempos e animações da v02 mantidos. A produção da v03 é do motion-director | Pedido do usuário (rodada v03) |
+| v04 | 2026-12-09 | **Adendo v04 (art-director):** componentes da §15 da direção de arte; fundo liso sem brilho; rótulos sem mono; H1 pergunta no quadro 0 (96 px, coluna de abertura 720); H2 sem sobretítulo, progresso pelos nós; H3 decisão dentro do anel, sob a pessoa (diretor sai; peça P 160×200; botões 280×80 empilhados; pílula no lugar do "Aprovar"); H4 grupos a 40 px do nó, só o ativo com blocos 104, Produção pendurada no nó 3 por baixo; H5 revisão na bancada (peça 240×300, revisor 136, checklist, fatia até a Criação, selo "Revisado"); H6 um check; H7 frase final à esquerda, assinatura centrada em cena limpa; H8 conjunto −16 px (centro 516); cartões por fora do anel (0,8 s, sem desfoque); empurrão 33,0–33,8 separado da viagem da peça (≥ 33,6) | Crítica Impeccable 2026-12-09 [CR] |

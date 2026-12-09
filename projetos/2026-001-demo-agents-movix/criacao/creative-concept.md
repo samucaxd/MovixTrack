@@ -12,6 +12,7 @@
 |---|---|---|---|
 | v01 | 2026-12-08 | Conceito "O circuito" e desdobramento em carrossel + motion 16:9 | Etapa 3 |
 | v03 | 2026-12-08 | Nova peça 3 no desdobramento: **motion vertical 9:16** (mesmo conceito, recomposto em telas empilhadas; o anel abre e fecha o filme). Coerência entre peças passa a valer para as três. Conceito, territórios e crítica sem mudança. Ajustes de layout do carrossel (lâminas 5, 6, 8) e do horizontal em `art-direction.md` §14 | Pedido do usuário (rodada v03) |
+| v04 | 2026-12-09 | Conceito sem mudança. No **vertical v02** o anel sai: trilho vertical com "Você" ancorado no topo, estação que troca de conteúdo e indicador de 4 etapas (decisão do CD na crítica Impeccable). O anel continua sendo a imagem do horizontal e do carrossel. As três peças passam a usar um único sistema de componentes (`art-direction.md` §15) e fundo liso, sem brilho | Crítica Impeccable 2026-12-09 [CR] |
 
 ## Territórios avaliados
 

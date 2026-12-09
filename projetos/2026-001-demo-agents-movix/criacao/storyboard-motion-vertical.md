@@ -1,115 +1,150 @@
-# Storyboard — Motion vertical "Do pedido à aprovação" (9:16)
+# Storyboard — Motion vertical "Do pedido à aprovação" (9:16) · v02
 
-> Projeto: `2026-001-demo-agents-movix` · Agente: art-director (composição, escala e movimento) · Skills: `direcao-de-arte`, `hyperframes` (`references/types/vertical.md`), `impeccable` (crítica) · Data: 2026-12-08 · Versão: **v01**
-> Formato: **1080×1920**, 30 fps, **sem áudio** (trilha licenciada PENDENTE) · Duração: **45,0 s** (roteiro vertical v01) · Validar em `linkedin-video-vertical` e `instagram-reels` (zona segura `zona_segura_vertical`); serve também a `tiktok-video`
-> Base: **`criacao/roteiro-motion-vertical.md` v01 (texto literal, quebras de linha e tempos: ele manda)**, `criacao/creative-concept.md` (conceito "O circuito: começa em você, termina em você"), `criacao/art-direction.md` §1–§8 e §14.5, `criacao/tokens.css` (tokens `--v-*`, `--escala-v-*`, `--anel-v-*`), `criacao/storyboard-motion-horizontal.md` (v02 + adendo v03), `ferramentas/formatos.json`.
-> Este documento define **composição, escala e movimento**; o texto e os tempos são os do roteiro (citados abaixo só para posicionar). Se o roteiro mudar, as posições continuam valendo enquanto o texto couber nas capacidades da tabela "Escala".
-> Status: **RECOMENDAÇÃO (não aprovada)**. Produção: `motion-director` (HyperFrames + GSAP, mesmos glifos e tokens do horizontal).
-> Prova: os quadros-chave (capa, balão, equipe, decisão) foram prototipados em HTML com os tokens e as fontes do projeto e renderizados a 1080×1920 (arquivos de teste fora do repositório). As medidas abaixo saíram desse protótipo.
-
-## Ideia de composição
-
-**Não é o horizontal encolhido.** No 16:9 o anel inteiro fica ao lado das frases e a câmera passeia por ele. No 9:16 a área que a interface das redes deixa livre é quase um retângulo 4:5 (768×960 px), então a história vira **uma sequência de telas empilhadas, uma ideia por tela** (as 14 telas do roteiro): **frase em cima, um objeto grande embaixo**. O anel é o **mapa** que abre o filme (a promessa, na capa) e reaparece inteiro quando a peça volta para você (a resposta). No meio, a câmera "entra" e mostra cada parte em tela própria: o diretor, a equipe em coluna, o texto e o visual, a revisão.
-
-Mesma linguagem do horizontal: fundo azul-noite, teal só para a pessoa e a decisão dela, blocos azuis para todos os agentes (o diretor também), o cartão de papel que ganha forma, os mesmos glifos (`producao/recursos/glifos/`), as mesmas curvas e durações (`art-direction.md` §8). A pessoa ocupa **o mesmo lugar** no primeiro quadro, na volta da peça (5a) e na frase final (6a), o que fecha o ciclo e faz o laço do feed emendar (recomendação do roteiro).
-
-## Zona segura e grade (1080×1920)
-
-| Zona | Medida | Uso |
-|---|---|---|
-| **Zona segura** (`formatos.json` → `zona_segura_vertical`) | **x 120–888, y 288–1248; abaixo de y 840, x ≤ 780** (trilho de botões do TikTok) | **Tudo** o que é lido ou faz parte da história: texto, rótulos, pessoa, diretor, nós numerados, cartão, botões, logo |
-| Faixa superior (y 0–288) | barra de status e busca | Só fundo e vinheta |
-| Faixa inferior (y 1248–1920) | legenda do post, nome da conta, botões | Só fundo, vinheta e o brilho do diretor (decoração). Fica escura de propósito: é onde a plataforma escreve a legenda, e o escuro a deixa legível |
-| Faixa direita (x > 888; x > 780 abaixo de y 840) | trilho de ações | Nada essencial |
-| **Faixa de texto** | x 120–888, **y 288–640** | Indicador de fase em y 296–360 (nó 64 px centrado em (152, 328), número mono 34; nome Inter 600 48 px a partir de x 200). Cartela a partir de **y 384** (ou y 300 quando não há indicador), alinhada à esquerda em x 120 |
-| **Faixa do circuito** | x 120–780 (888 acima de y 840), **y 664–1248** | O objeto da tela |
-| Eixo dos objetos | **x 470** | Todo objeto centrado usa esse eixo (centro útil entre a margem de 120 e o limite de 780 + folga). O texto fica alinhado à esquerda em x 120 |
-
-Espaços mínimos: rótulo ↔ o próprio objeto 16–24 px; rótulo ↔ qualquer outra linha ou objeto 32 px; faixa de texto ↔ circuito 24 px. Nada que é lido encosta na borda da zona segura.
-
-## Escala (px reais no canvas 1080×1920)
-
-O vídeo vertical ocupa a tela inteira do celular (~390 px de largura, fator ≈ 0,36): os valores são menores que os do horizontal em px de canvas, mas bem maiores na tela do telefone.
-
-| Token | Uso | Família / peso | Tamanho | No celular | Capacidade |
-|---|---|---|---:|---:|---|
-| `--escala-v-destaque` | Pergunta de abertura (tela 1), frase final (6a) | Display 600, lh 1,02, -0,03em | **96 px** | ≈ 35 px | ≤ 3 linhas, ≤ 16 caracteres por linha ("à peça pronta," e "A palavra final" cabem) |
-| `--escala-v-cartela` | Cartelas | Display 600, lh 1,06, -0,025em | **80 px** | ≈ 29 px | **≤ 3 linhas, ≤ 20 caracteres por linha** (medida 768 px). 3 linhas a partir de y 384 terminam em y ~640. As quebras do roteiro (≤ 18 caracteres) cabem |
-| `--escala-v-indicador` | Nome da fase | Texto 600 | **48 px** | ≈ 17 px | 1 palavra |
-| `--escala-v-voce` | "Você" | Texto 600, teal | **48 px** | ≈ 17 px | — |
-| `--escala-v-balao` | Pedido no balão | Texto 500, lh 1,2, `--cor-papel-texto` | **48 px** | ≈ 17 px | 4 linhas curtas (≤ 18 caracteres), como no roteiro |
-| `--escala-v-rotulo` | Grupos, "Texto"/"Visual", botões, "Publicar" | Texto 600 | **44 px** | ≈ 16 px | 1–2 palavras |
-| `--escala-v-mono` | `PESSOA`, `AGENTE DE IA`, `EXEMPLO ILUSTRATIVO` | Mono 500, caixa alta, 0,04em | **32 px** | ≈ 11,5 px | 1 linha ("EXEMPLO ILUSTRATIVO" ≈ 390 px: cabe numa linha dentro do balão; não precisa quebrar) |
-| Sobretítulo e CTA | "Estúdio criativo da Movix"; "Passo a passo completo no carrossel." | Texto 500, `--cor-texto-2` | **40 px** | ≈ 14 px | Sobretítulo: 1 linha (≈ 470 px; a quebra em 2 linhas do roteiro é opcional). CTA: 2 linhas, ≤ 620 px de largura |
-
-Nada abaixo de 32 px (a referência do HyperFrames pede ≥ 28 px). Objetos: anel traço 5 px · nós 64 px · blocos de agente 80 px (glifo 48, raio 22) na tela da equipe e 96 px (glifo 56) na revisão · diretor 160 px (glifo 92) na tela 2b–2c, 112 px na equipe, 128 px no mapa · pessoa 96 px · cartão 72×90 no mapa, 96×120 na revisão · selo de aprovado 64 px.
-
-## Geometria do mapa (o anel no 9:16)
-
-| Elemento | Posição / medida |
-|---|---|
-| Anel | centro **(470, 1030)**, **raio 220**, traço 5; interrompido ±10° nos nós e ±24° na pessoa; chevron 16 px no meio de cada trecho |
-| Você (0°) | figura 96 px em **(470, 810)** (y 762–858). Rótulo numa linha **acima** da figura, centrado em x 470: "Você" (48 px teal) + `PESSOA` (mono 32, alinhado pela linha de base, 20 px de espaço), y ~694–742 |
-| Nós | 1 (679, 962) · 2 (599, 1208) · 3 (341, 1208) · 4 (261, 962). Base dos nós 2 e 3 em y 1240 (dentro da zona) |
-| Diretor | bloco 128 em (470, 1030), anel externo a 10 px, brilho radial de 720 px (pode passar da zona: é decoração) |
-| `AGENTE DE IA` | mono 32, `--cor-linha`, **acima** do diretor, centrado, y ~898–936 (40 px abaixo da figura, 30 px acima do bloco, dentro do anel) |
-| Cartão no anel | 72×90; quando para num nó, estaciona do lado de fora, ≥ 16 px do nó, sempre com x ≤ 780 abaixo de y 840 |
-
-## Plano de cenas (14 telas do roteiro)
-
-| Tela | Tempo (roteiro) | Composição (posições aproximadas em px) | Texto (roteiro, resumido) | Tamanhos | Movimento e transição |
-|---|---|---|---|---|---|
-| **1 · Abertura / capa** | 0,0–4,5 | **Quadro 0 = capa** (ver "Capa"). Faixa de texto: pergunta em x 120, topo y 300, 3 linhas (y 300–594); sobretítulo abaixo dela, y 618–666 (abaixo, não acima, para não virar *kicker*, como no horizontal). Circuito: o **mapa apagado** (anel em `--cor-linha-inativa`, nós sem número, só os dois trechos que tocam a pessoa em teal; diretor sem rótulo); pessoa teal 96 px em (470, 810) com "Você · PESSOA" acima (y 694–742) | Estúdio criativo da Movix · Do pedido / à peça pronta, / o que acontece? · Você | 96 · 40 · 48/32 | Quadro 0 já montado (ver "Capa"). 0,3–4,0 s: aproximação lenta só da camada do circuito (escala 1,00 → 1,04, `power2.inOut`), para o quadro não ficar parado. 4,2–4,5 s: textos saem com desfoque (0,25 s); anel, nós e diretor saem (opacidade → 0, 0,35 s, `power3.in`). **A pessoa fica**, no mesmo lugar: é o fio do filme |
-| **2a · O pedido** | 4,5–9,0 | Indicador "1 Entender". Pessoa (470, 810) com rótulo. **Balão** abaixo dela, centrado no eixo: largura ≤ 600 (x ~170–770), topo y 880, raio 28, padding 36/40, cauda no topo apontando para a pessoa; texto 48 px em 4 linhas (y ~916–1146); selo `EXEMPLO ILUSTRATIVO` **dentro** do balão, última linha, alinhado à direita, mono 32 `--cor-papel-texto-2` (6,98:1). Altura ≈ 346 px (y 880–1226) | 1 Entender · "Quero um carrossel / do Movix Track / no Instagram. / Até sexta." + EXEMPLO ILUSTRATIVO | 48 · 48 · 32 | Balão nasce da pessoa (escala 0,35 → 1 a partir da cauda, 0,8 s `expo.out`) e fica imóvel até a leitura terminar (mínimo do roteiro: 4,1 s) |
-| **2b · O diretor recebe** | 9,0–12,0 | Pessoa e rótulo continuam no alto (470, 810), a 100% (ela é pequena perto do diretor, como pede o roteiro). **Diretor 160 px** (glifo 92) em (470, 1050), brilho atrás; `AGENTE DE IA` acima dele (y ~912–950). O balão vira o cartão 72×90 e desce até o diretor | Cartela: Um diretor de IA / recebe o pedido · Rótulo: AGENTE DE IA | 80 · 32 | **Levar junto:** o balão encolhe para cartão e desce (0,85 s `power2.inOut`, desfoque até 6 px no meio) enquanto o diretor acende (escala 0,88 → 1, `expo.out`) e o brilho cresce. Rótulo entra junto com o diretor |
-| **2c · Perguntas** | 12,0–14,5 | Mesma tela. Pílulas de papel 96×40 sobem do diretor até a pessoa (x 430) e descem com ponto teal (x 510): a troca curta | e pergunta / o que falta. | 80 | 2 subidas e 2 descidas, 0,6 s `power2.inOut` cada, como no horizontal |
-| **3a · Ele escolhe** | 14,5–17,0 | **Tela da equipe.** A pessoa sai para cima (opacidade → 0, 0,35 s). O diretor viaja e encolhe para **112 px em (176, 720)** (x 120–232); `AGENTE DE IA` à direita dele (x 256, y 701–739). Do diretor desce uma **linha-tronco** tracejada (x 176, y 792–1172, `3 12`, 3 px, `--cor-linha-inativa`) com 4 ramos curtos (x 176 → 216) para **4 linhas de grupo, em coluna, na ordem do processo**: centros em **y 872 · 972 · 1072 · 1172**. Cada linha: nome do grupo em x 232 (44 px) e blocos de 80 px a partir de **x 488**, 12 px entre eles. Estratégia (pesquisador, estrategista) · Criação (redator, diretor de arte) · Produção (designer, vídeo, 3D tracejado; termina em x 752) · Qualidade (revisor). É uma árvore: nenhuma linha cruza outra | Ele escolhe / quem participa. · Estratégia · Criação · Produção (Qualidade apagada) | 80 · 44 (aceso `--cor-linha`; apagado `--cor-linha-inativa`, texto grande) · blocos 80/48 | **A etapa se abre:** diretor viaja (0,8 s `power2.inOut`); tronco se desenha para baixo (0,5 s `sine.inOut`); linhas de grupo entram de cima para baixo (`expo.out` 0,7 s, 80 ms entre elas). 15,5–16,5: Estratégia, Criação e Produção acendem; Qualidade fica a 55% |
-| **3b · Especialistas** | 17,0–20,5 | Mesma tela, parada. Indicador "2 Planejar" (17,0). A linha **Estratégia** fica ativa (nome em `--cor-texto`, blocos com borda 3 px); as outras descem a 55% | 2 Planejar · Especialistas / de IA, cada um / com uma função. | 48 · 80 (3 linhas, até y ~640) | Só a troca de cartela e de destaque (0,3 s). "A frase é a única coisa nova na tela" (roteiro) |
-| **3c · Texto e visual** | 20,5–24,0 | Indicador "3 Criar". Criação e Produção ativas. ~20,8: **dois cartões saem dos blocos de Criação** e crescem até **290×362** cada, lado a lado: x 140–430 e 470–760, y 700–1062; a árvore recua para 15%. Rótulos "Texto" e "Visual" centrados sob cada cartão, y 1086–1144. O "Texto" ganha linhas; o "Visual", bloco de imagem e barra de título, **ao mesmo tempo** | 3 Criar · Texto e visual, / ao mesmo tempo. · Texto · Visual | 48 · 80 · 44 | **Levar junto** (os cartões saem dos blocos que os fazem). Montagem em paralelo ~21,3–23,0. ~23,3–24,0: os dois deslizam um para o outro e viram **uma peça** 96×120 em (470, 800) (`power2.inOut`); a árvore some (0,35 s) |
-| **4a · Um revisor** | 24,0–26,5 | **Tela da revisão.** Indicador "4 Revisar". Bloco do revisor 104 px (glifo `revisor`) em (200, 800) (y 748–852) com "Qualidade" acima (x 148, y 676–728). A peça 96×120 em (470, 800) e as **cantoneiras** (caixa 200×236, traço 5, `--cor-linha`) em volta (x 370–570, y 682–918). Embaixo, "quem fez" = blocos de Criação (2 × 96, glifo 56) centrados em x 470, y 1100–1196, com "Criação" à esquerda (alinhado à direita em x 398) | 4 Revisar · Qualidade · Um revisor / confere tudo. | 48 · 44 · 80 | "Qualidade" acende ao entrar (~24,2). **Cantoneiras se fecham** sobre a peça (escala 1,35 → 1, 0,6 s `expo.out`) |
-| **4b · Quem fez corrige** | 26,5–29,5 | Mesma tela. **Alça oval** tracejada (`8 8`, 4 px, `--cor-linha`) entre as cantoneiras e Criação, de y 934 a 1084: desce pela direita (x até ~600), sobe pela esquerda (x até ~340); glifo `volta` 48 px no meio (470, 1009). Sem vermelho, sem ícone de erro, sem número | Se precisar, / quem fez corrige. | 80 | Alça se desenha (0,6 s). A peça desce pela direita (1,0 s), Criação acende, a peça sobe pela esquerda (1,0 s), as cantoneiras fecham de novo e a peça recebe o check (teal escurecido sobre o papel, 40 px) |
-| **5a · A única pessoa** | 29,5–32,9 | **A câmera sai para o mapa:** a tela da revisão recua (desfoque, 0,35 s) e o anel aparece inteiro (geometria do mapa), trechos 1→4 já azuis, nós e diretor a 28%; a pessoa volta **ao mesmo lugar da tela 1** (470, 810). A peça percorre o último trecho (nó 4 → você) e ele **vira teal**; ao chegar, a peça cresce 1,3× (≈ 94×117) e estaciona à esquerda da pessoa, centro ~(330, 830) (y ~772–888: 30 px abaixo do rótulo, 45 px da figura) | A única pessoa / nesta história / é **você**. ("você" em teal) | 80 | **O objeto vira o mundo** (o mapa volta) + viagem final 1,5 s + **inundação de cor** 0,4 s `power2.inOut`. Depois "todo o resto recua": o anel inteiro (inclusive os trechos teal, que já cumpriram o papel), os nós e o diretor descem a 0% (0,35 s); ficam a pessoa e a peça. O teal continua na pessoa, no selo e no "Aprovar" |
-| **5b · E decide** | 32,9–36,1 | Pessoa e peça no alto, como em 5a. **Botões empilhados** abaixo da pessoa, centrados no eixo, mesma largura (~340 px, x ~300–640): "Aprovar" y 960–1048, "Pedir ajuste" y 1064–1152 (pílulas de 88 px, 16 px entre elas). Selo de aprovado 64 px no ombro direito da pessoa | E decide: · [Aprovar] · [Pedir ajuste] | 80 · 44 | Botões entram juntos (`expo.out`, 60 ms entre eles). Toque em "Aprovar" (~34,8): escala 0,96 → 1 + preenchimento teal 0,25 s; selo ~35,05 com `back.out(1.2)` (a única mola do filme) |
-| **5c · Publicar?** | 36,1–38,7 | Os botões saem. No lugar deles, a pílula **"Publicar" apagada** (44 px, contorno `--cor-linha-inativa`, texto `--cor-texto-3`), centrada em (470, 1010). Nada sai da tela | Publicar? / Só com sua / autorização. · Publicar | 80 · 44 | Troca com desfoque no mesmo palco. A pílula entra e **não muda mais** (nunca acende, nunca é tocada) |
-| **6a · A palavra final** | 38,7–41,4 | Palco limpo: só a pessoa (470, 810) com "Você · PESSOA", **no mesmo lugar do quadro 0**; peça, selo e pílula saem. Frase final em 96 px na faixa de texto (x 120, y 300–496, 2 linhas) | A palavra final / é **sua**. ("sua" em teal) | 96 | Frase palavra a palavra (desfoque 6 → 0). É a "rima" com a capa: mesma pessoa, mesmo lugar, a pergunta virou resposta |
-| **6b · Assinatura** | 41,4–45,0 | Frase e pessoa saem (0,35 s). Logo `logo-preto.png` com **540 px** de largura (≈ 93 px de altura), centrado no eixo (x 200–740), y ~820–913. CTA (variável `cta`, só na versão LinkedIn) centrado no eixo, ≥ 47 px abaixo do logo (0,5 × a altura), 2 linhas, y ~960–1060. Parado a partir de ~43,0 s | Logo · Passo a passo completo / no carrossel. (só LinkedIn) | logo 540 · CTA 40 | Logo só com opacidade, desfoque 8 → 0 e escala uniforme 1,03 → 1 (0,5 s `expo.out`). Versão sem CTA (Reels, TikTok, Facebook, LinkedIn antes do carrossel): mesmo tempo, logo sozinho |
-
-Transições usadas (todas com causa visível, as mesmas cinco do horizontal): **levar junto** (balão → cartão; cartões saem dos blocos de Criação), **o objeto vira o mundo** (o mapa volta em 5a), **a etapa se abre / a câmera entra e sai** (diretor → equipe; revisão → mapa), **troca com desfoque no mesmo palco** (todas as cartelas, sempre uma de cada vez: a anterior sai antes de a nova entrar), **inundação de cor** (último trecho vira teal). Sem corte seco, sem *whip*, sem *glitch*, nada em loop.
-
-## Capa (quadro 0 e miniatura)
-
-- O **quadro 0** é a miniatura e o gancho (referência de vídeo vertical: nunca preto, nunca logo, a pergunta já na tela).
-- **Recomendação de tempo (para o copywriter e o CD):** o roteiro faz a pergunta entrar em 0,8 s e o sobretítulo em 0,3 s. Para a miniatura funcionar, os dois devem estar **compostos já no quadro 0** (sem entrada palavra a palavra nesta tela). Isso só aumenta o tempo de leitura da tela 1. Se o CD preferir manter a entrada, exportar a capa a partir de um quadro em ~1,5 s e subir como capa personalizada onde a plataforma deixar.
-- Composição: pergunta em 96 px (x 120, y 300–594) + sobretítulo 40 px (y 618–666) + mapa apagado com a pessoa teal no topo, rotulada, e o diretor no centro (y 694–1240). É o mesmo desenho da capa do carrossel, o que liga as peças.
-- Exportar `motion-vertical-capa-v01.png` (1080×1920, formato `tiktok-capa`) a partir do quadro 0.
-- Teste: reduzir a capa a 390 px de largura e conferir o corte central que as grades de perfil usam (~1080×1440, y ~240–1680): pergunta e pessoa inteiras.
-- **Laço:** como a pessoa está no mesmo lugar no quadro 0 e na tela 6a, quando o vídeo recomeça sozinho no feed a pergunta volta sobre a mesma figura.
-
-## Leitura
-
-Regra do estúdio (0,5 s + 0,3 s por palavra; última imagem ≥ 2 s) e as regras do roteiro (≤ 8 palavras por cartela, ≤ ~18–20 caracteres por linha, uma ideia por tela). As folgas menores, segundo o roteiro, são as telas 2a e 4a: conferir primeiro no teste com o vídeo animado. Se uma frase não couber nas capacidades da tabela "Escala", quebrar em duas telas, nunca diminuir a letra.
-
-## Notas de produção
-
-- **Ferramenta:** HyperFrames + GSAP no projeto (mesma versão do horizontal), em `producao/arquivos-fonte/motion/motion-vertical/`. Reutilizar fontes, glifos (cópia de `producao/recursos/glifos/`), logo e textura de grão do horizontal. O glifo novo `corrige` (carrossel v03) **não** é usado aqui: o "quem fez" é o grupo Criação, como no horizontal.
-- **Estrutura sugerida:** `compositions/mapa.html` (telas 1, 5a–6a), `compositions/diretor-equipe.html` (2a–3c), `compositions/revisao.html` (4a–4b), `compositions/assinatura.html` (6b), com a pessoa e o cartão numa camada que atravessa as cenas (são o fio da história). As passagens entre composições são as transições descritas, não cortes.
-- **Fundo:** `--cor-fundo` + vinheta radial `--cor-fundo-profundo` + brilho atrás do diretor + grão estático de 2% (o mesmo do horizontal, contra faixas no H.264). Nunca gradiente linear de tela inteira.
-- **Validação:** `npx hyperframes check` sem `outside_safe_zone`; `node ferramentas/validar-midia.mjs <arquivo> --formato linkedin-video-vertical` e `--formato instagram-reels`; quadros de inspeção em cada uma das 14 telas, reduzidos a 390 px; conferir que nenhuma letra passa de x 888 (ou 780 abaixo de y 840) nem sai de y 288–1248.
-- **Versões:** `entrega/finais/motion-vertical/motion-vertical-v01.mp4` (versão LinkedIn com CTA) + `motion-vertical-v01-sem-cta.mp4` (Reels, TikTok, Facebook) + `motion-vertical-capa-v01.png`.
-- **Áudio:** nenhum. Se entrar trilha licenciada depois, cortar nas trocas de tela do roteiro.
-
-## Crítica da composição (Impeccable, modo *Persuade*)
-
-| Achado | Risco | Decisão |
-|---|---|---|
-| Encolher o 16:9 para 9:16 deixaria o anel com ~60% do tamanho e o texto minúsculo | Ilegível, "sobra" de vídeo horizontal | Recomposição em telas empilhadas; o anel aparece quando é o assunto (a promessa na capa e a volta para você) |
-| Mostrar anel + 4 grupos + 8 blocos ao mesmo tempo em 768×960 | Amontoado (o problema do horizontal v02, pior) | A equipe vira uma tela própria, em coluna, como árvore: linhas que nunca se cruzam |
-| Faixa inferior vazia (35% da altura) | Parecer composição errada | É a área da legenda da plataforma: fica escura e calma de propósito; o brilho do diretor passa por ela como atmosfera |
-| 14 telas em 45 s | Parecer "slides" | Toda troca nasce de um objeto da tela anterior (pessoa, balão, diretor, cartões, peça); a pessoa atravessa o filme e volta ao mesmo lugar |
-| Botões empilhados embaixo da pessoa | Lembrar tela de aplicativo genérica | Só dois botões, pílulas sem ícone, e o "Publicar" apagado ocupa depois o mesmo lugar: a interface diz "você decide", não "use o app" |
+> Projeto: `2026-001-demo-agents-movix` · Agente: art-director (composição, escala, componentes e movimento) · Skills: `direcao-de-arte`, `impeccable` (critique, layout, craft floor), `hyperframes` (referência de vídeo vertical) · Data: 2026-12-09 · Versão: **v02** (v01 preservada em `criacao/storyboard-motion-vertical-v01.md`)
+> Formato: **1080×1920**, 30 fps, sem áudio · Validar em `linkedin-video-vertical` e `instagram-reels` (serve a `tiktok-video`).
+> Base: `qualidade/critica-impeccable-2026-12-09.md` (decisões do CD: grade, escala, estrutura de motion, 12 cenas), **`criacao/roteiro-motion-vertical.md` v02 (texto e tempos)**, `criacao/art-direction.md` §15 (sistema de componentes), `criacao/tokens.css` (tokens `--v2-*`), `criacao/componentes.css` e `componentes.mjs` (implementação de referência).
+> **Comps estáticos (aprovação do CD antes da produção):** `criacao/comps-vertical-v02/` — HTML + PNG limpo + PNG com grade de cada quadro-chave, `folha.png` e `folha-grade.png` (cada comp a 360 px). Gerados por `node criacao/comps-vertical-v02/montar.mjs`.
+> Status: **RECOMENDAÇÃO (não aprovada)**. Produção: `motion-director` (HyperFrames + GSAP).
 
 ## Histórico
 
 | Versão | Data | Mudança | Origem |
 |---|---|---|---|
-| v01 | 2026-12-08 | Storyboard inicial do motion vertical 1080×1920 (45,0 s, sem áudio), alinhado a `roteiro-motion-vertical.md` v01 (14 telas): zona segura de `formatos.json`, faixa de texto y 288–640 e faixa do circuito y 664–1248, eixo x 470; escala vertical (destaque 96, cartela 80, balão 48, rótulo 44, mono 32); mapa (anel centro 470, 1030, raio 220) na capa e na volta para você; equipe em coluna (árvore); texto e visual; revisão com alça oval; botões empilhados; pessoa no mesmo lugar no quadro 0 e na frase final (laço). Recomendação ao CD: pergunta composta já no quadro 0 | Pedido do usuário (rodada v03) |
+| v01 | 2026-12-08 | Storyboard inicial (14 telas, 45 s): zona segura usada como caixa, eixo x 470, texto à esquerda em x 120, anel como mapa. Texto integral em `storyboard-motion-vertical-v01.md` | Rodada v03 |
+| v02 | 2026-12-09 | **Refeito do zero** a partir da crítica Impeccable: eixo único x 540, margens 150/150, cartela centrada ancorada pela base (y 580), palco y 640–1300, faixa suave 1300–1460 só com o indicador de 4 etapas; trilho vertical fixo com "Você" ancorado (topo y 664) e estação que troca de conteúdo; um objeto viajante (balão → peça); sistema de componentes único (§15 da direção de arte); equipe como versão motion da L3 (organograma de 2 colunas que acende grupo a grupo; conta de espaço abaixo); revisão com checklist, erro concreto, ida à Criação, volta e selo "Revisado"; 15 comps estáticos | Reprovação do v01 pelo usuário; [CR]; roteiro v02 |
+
+## 1. Por que o v01 falhou (resumo da causa raiz)
+
+A zona segura `x 120–888` foi tratada como caixa e virou o eixo (x 470, 70 px à esquerda do centro). Texto à esquerda e objetos centrados criaram dois sistemas, e cinco eixos diferentes em 45 s. A faixa inferior ficou vazia por regra. **No v02 a zona segura é limite; o eixo é o centro do canvas.**
+
+## 2. Grade (px do canvas)
+
+| Zona | Medida | Regra |
+|---|---|---|
+| Eixo | **x 540** | Tudo centrado nele: cartelas, pessoa, estação, rótulos, botões, logo, CTA. Pares simétricos (cartões Texto/Visual, colunas do organograma, revisor ↔ checklist) se equilibram em torno dele |
+| Área viva | **x 150–930** (margens 150/150) | Nenhuma letra fora. Livra o trilho de ações (x ≥ 940) |
+| Interface (HIPÓTESE, conferir nos gabaritos) | topo y 0–250 · trilho x ≥ 940, y ≈ 860–1600 · legenda/conta y ≈ 1460–1800 · barra y 1800–1920 | Só fundo |
+| Faixa de texto | **y 300–590** | Cartela centrada, **ancorada pela base em y 580** (a linha de cima sobe conforme o número de linhas). 88 px, até 3 linhas (3 linhas = y 300–580). Destaque 104 px: 2 linhas = y 368–580; **3 linhas = y 262–580** (só a capa; ver Desvios) |
+| Palco | **y 640–1300**, centro óptico (540, 970) | Pessoa e estação. Primeiro objeto em y 664 (84 px abaixo da base da cartela) |
+| Faixa suave | **y 1300–1460** | Só o indicador de 4 etapas (centro dos nós em y 1356, nomes y 1382–1425) |
+| Ritmo | base 8: 16 / 24 / 40 / 80 / 120 | Rótulo a 20 px do objeto; 40 px entre grupos; conector termina a 8 px do objeto |
+
+Desenhada por cima de cada comp em `*-grade.png` (eixo magenta, margens ciano, faixa de texto amarela, palco e faixa suave verdes, interface em vermelho).
+
+## 3. Estrutura de movimento
+
+- **Trilho fixo no eixo 540.** "Você" ancorado pelo **topo em y 664** o filme inteiro: 160 px (herói, com o rótulo "Você" 52 px teal abaixo, y 844–901) nas telas 1, 2 e 11; **112 px (coadjuvante, sem rótulo, y 664–776)** nas telas 3–10. A troca 160 ↔ 112 escala a partir do topo (`transform-origin: 50% 0`), 0,5 s `power2.inOut`, e o rótulo sai/entra junto (0,25 s). Nunca sai, nunca é substituído.
+- **Estação** abaixo da pessoa, que troca de conteúdo: diretor (telas 1, 3, 4) → equipe (5) → cartões (6) → revisão (7) → peça com você (8–10).
+- **Regra de direção:** o pedido **desce** (você → estação); a peça **sobe** (estação → você). A correção repete a regra em escala menor (desce até a Criação e sobe).
+- **Um objeto viajante:** o balão vira a peça (tela 3), entra no diretor, sai dele em fatias para os grupos (5), renasce como os cartões Texto/Visual (6), vira **uma** peça 320×400 (7) e sobe até você (8). Sem desfoque em objeto que se desloca.
+- **Uma novidade por vez:** o objeto chega, depois o rótulo, depois a cartela; degraus de 0,25–0,35 s; stagger total ≤ 0,5 s.
+- **Curvas:** entradas `expo.out` 0,5–0,8 s · saídas `power3.in` ≤ 0,35 s · deslocamentos `power2.inOut` 0,55–0,9 s · desenho de linha `sine.inOut` · a única mola é a escala do check de aprovação (`back.out(1.2)`).
+- **Texto:** cartela entra por linha (stagger 0,1 s, 0,35 s, `power2.out`, desfoque ≤ 4 px só na entrada); sai em 0,25 s. Quebras de linha = as do roteiro (`/`).
+- **Indicador de 4 etapas** (Entender · Planejar · Criar · Revisar) da tela 3 à 10, parado na faixa suave; só o estado muda (0,3 s). Sai na 11.
+- **Fundo liso** `--fundo-cena` + grão estático 2% neutro (contra faixas no H.264). Sem brilho radial, sem vinheta colorida.
+
+## 4. As 12 telas
+
+Tempos do roteiro v02 (exceto a equipe, ver §5). Posições = comps (`comps-vertical-v02/`). "Entende em < 3 s" = o que o espectador precisa captar ao bater o olho.
+
+| Tela (comp) | Tempo | Composição (px) | Entradas e saídas | Entende em < 3 s |
+|---|---|---|---|---|
+| **1 · Capa** (`01-capa`) | 0,0–5,0 | Cartela destaque 104 px "Do pedido / à peça pronta, / o que acontece?" (y 262–580). Você 160 (y 664–824) + "Você" (844–901). Trilho **tracejado inativo** 909–969. Diretor **240** inativo (fundo, borda e glifo `#4C67A3`), y 977–1217, **sem rótulo** | Quadro 0 já montado (é a capa). 4,7–5,0: cartela sai por linha; o diretor sai (0,3 s `power3.in`); você fica | Uma pergunta e uma pessoa; embaixo dela, alguém esperando |
+| **2 · O pedido** (`02-pedido`) | 4,9–9,6 | Você 160 + rótulo. Balão 680 px (x 200–880), topo y 941, cauda no eixo apontando para você (tip y 919); texto 48 px em 4 linhas do roteiro; selo `EXEMPLO ILUSTRATIVO` (mono 32) dentro, à direita; base ≈ y 1288. Sem cartela, sem indicador | Balão nasce da cauda (escala 0,35 → 1, origem no topo central, 0,7 s `expo.out`). Fica parado | "Essa pessoa pediu isto" |
+| **3 · O diretor recebe** (`03-diretor`) | 9,6–16,2 | Você → 112 (rótulo sai). Conector **sólido azul** 784–969. Peça mínima 160×200 descendo pelo trilho, entrando por trás do diretor. Diretor **240** ativo (preenchimento azul principal), y 977–1217; rótulo "Diretor · agente de IA" 44 px (y 1237–1285). Cartela 88 px "Um diretor de IA / recebe o pedido". Indicador: Entender | 9,6–10,1 indicador; 9,6–10,4 balão encolhe para a peça (0,4 s) e desce (0,55 s `power2.inOut`) enquanto você vai a 112; 10,4–10,7 diretor acende no contato (inativo → ativo, cor sólida 0,3 s); 10,7 rótulo; 11,0 cartela | "O pedido desceu para um diretor, que é IA" |
+| **4 · Perguntas** (`04-perguntas`) | 16,2–21,3 | Diretor passa a **160** (y 1057–1217), rótulo parado no mesmo lugar: abre o corredor 776–1057. Mini-balão do diretor (azul de agente, borda 3) "Para qual público?" + selo, y 800–931; mini-balão seu (papel) "Quem tem carro.", y 949–1029. Conector sólido 784–1049. Cartela "e pergunta / o que falta." | 16,2–16,6 diretor 240 → 160 (escala a partir da base) + cartela; 16,9 pergunta **sai do diretor e sobe** até y 800 (0,5 s); 18,0 resposta **sai de você e desce** até y 949. Os dois ficam | "Ele pergunta; você responde" (cor = quem fala, movimento = direção) |
+| **5 · Equipe** (`05a`, `05b`) | 21,3–≈37 (proposta §5) | Diretor **112** no topo da estação (y 816–928), conector 784–808. Organograma da L3 em 2 colunas simétricas: centros x 335 (Estratégia, Criação) e 745 (Produção, Qualidade); grupos 44 px azul, nomes 40 px; espinha no eixo 540 (y 936–1204) com um ramo por grupo, 16 px antes do título. Estratégia/Produção y 960; Criação y 1132; Qualidade y 1180; base y 1284. Cartelas "Ele escolhe / quem participa." → "Especialistas / de IA, cada um / com uma função." Indicador: Planejar | Ver §5 | "Um diretor distribui o trabalho para quatro grupos de especialistas" |
+| **6 · Texto e visual** (`06-texto-visual`) | ≈37–43 | Dois cartões 320×400 (x 200–520 e 560–880, y 816–1216), rótulos "Texto" e "Visual" 44 px (y 1236–1284). Conector 784–808. Cartela "Texto e visual, / ao mesmo tempo." Indicador: Criar | O organograma sai (0,3 s), menos Redator e Diretor de arte, que viram blocos 112 nos centros dos cartões e **crescem até os cartões** ao mesmo tempo (0,7 s `expo.out`, mesmo instante). Os dois se montam em paralelo (linhas e imagem, 1,2 s) | "Texto e imagem nascem juntos" |
+| **7 · Revisão** (`07a`, `07b`, `07c`) | ≈43–51,5 | Ver §6 | Ver §6 | "Alguém confere, acha um problema, quem fez corrige, e a peça sai revisada" |
+| **8 · Volta para você** (`08-volta`) | ≈51,5–55,5 | Peça 160×200 logo abaixo de você (y 800–1000) com o selo "Revisado" no canto inferior direito; **fio teal** do eixo de 784 a 1240, atrás da peça. Cartela "A única pessoa / nesta história / é **você**." Indicador: Revisar | Revisor e checklist saem (0,3 s); a peça encolhe 320 → 160 e **sobe em linha reta** (0,8 s `power2.inOut`) enquanto o fio teal se desenha de baixo para cima atrás dela | "A peça voltou para você — a única pessoa" |
+| **9 · Você decide** (`09-decisao`) | ≈55,5–61 | Peça igual à 8. Botões 480×112 centrados: "Aprovar" (borda/ texto teal) y 1040–1152; "Pedir ajuste" (borda `#BFCBE2`) y 1176–1288. No toque: "Aprovar" preenche de teal, **anel de toque** 504×136 se abre e some, e o **check teal 64 px** (com anel `--cor-fundo` de 6 px) pousa no centro da peça (540, 900). Fio teal sai. Cartela "E decide:" | Botões entram juntos (`expo.out`, 60 ms); toque 0,25 s; check `back.out(1.2)` 0,4 s | "A decisão é um botão seu; você aprovou" |
+| **10 · Publicar** (`10-publicar`) | ≈61–66,5 | Peça + selo + check iguais. No lugar dos botões, **pílula bloqueada** 480×112 (borda e texto `#4C67A3`, cadeado 48 px) y 1040–1152; linha "aguardando você" 36 px `--cor-texto-2` (y 1172–1212). Cartela "Publicar? / Só com sua / autorização." | Botões saem (0,25 s); a pílula entra no mesmo ponto e **não muda mais** | "Nada é publicado sem você" |
+| **11 · Final** (`11-final`) | ≈66,5–69,5 | Só você 160 + "Você", **igual à capa**. Cartela destaque 104 "A palavra final / é **sua**." (y 368–580) | Peça, pílula e indicador saem (0,3 s); você 112 → 160 a partir do topo; cartela por linha | "A resposta da pergunta da capa" (laço) |
+| **12 · Assinatura** (`12-assinatura`) | ≈69,5–73 | Logo `logo-preto.png` 540 px (x 270–810, y 924–1017). CTA 44 px `--cor-texto-2` "Passo a passo completo / no carrossel." (y 1064–1170), só na versão LinkedIn | Você e cartela saem; logo com opacidade, desfoque 8 → 0 e escala 1,03 → 1 (0,5 s); parado ≥ 2 s | Quem assina |
+
+## 5. Equipe = versão motion da L3 (solução e conta de espaço)
+
+### A conta
+
+Espaço para a equipe com você ancorado (112, y 664–776) e o diretor no topo da estação (112, y 816–928, mais 32 px de conector): **x 150–930 (780 px) × y 960–1296 (336 px)**. Com o rótulo "Diretor · agente de IA" embaixo do diretor (+68 px), sobram **268 px**.
+
+Larguras medidas no navegador com as fontes do projeto (Inter 600 nos nomes, Inter 400 nas funções):
+
+| Texto | 44 px | 40 px | | Função | 34 px | 32 px |
+|---|---:|---:|---|---|---:|---:|
+| Diretor de vídeo | 338 | 308 | | cria cenas em 3D, quando a peça pede | 628 | 591 |
+| Diretor de arte | 305 | 278 | | escreve títulos, legendas e roteiros | 561 | 528 |
+| Pesquisador | 265 | 241 | | define mensagem, público e canal | 551 | 518 |
+| Estrategista | 254 | 231 | | define como a peça vai parecer | 508 | 478 |
+| Artista 3D | 213 | 194 | | monta posts e carrosséis | 404 | 380 |
+| Designer | 191 | 174 | | faz vídeos e animações | 379 | 356 |
+
+1. **Os 8 com nome ≥ 40 e função ≥ 32 ao mesmo tempo:** no arranjo da L3 (2 colunas de 370 px), 6 das 8 funções quebram em 2 linhas; cada coluna mede **≈ 650 px** de altura (título 52 + 4 especialistas × (nome 48 + função 41–82) + espaços). **Precisa de 650, há 336: não cabe** (1,9×). Nenhum outro arranjo resolve: em 4 colunas de 180 px nem os nomes cabem (Pesquisador 241 px a 40).
+2. **Grupo a grupo, com função, um grupo de cada vez na estação:** o maior grupo (Produção, 3 pessoas) mede **375–428 px** com blocos de 112 (em 3 colunas de 244 px "Diretor de vídeo" quebra em 2 linhas e "cria cenas em 3D…" em 3; em linhas, 3 × 112 + título = 428). Só com texto, sem blocos, dá 329–359 px. **Não cabe com folga** (no melhor caso sobram 7 px, sem os blocos que fazem do especialista um agente).
+3. **Visão compacta só com nomes (organograma da L3):** cada coluna mede **324 px** (título 48 + 8 + nomes 44 × n + 4 entre nomes; 28 entre grupos). **Cabe, com 12 px de folga**, desde que o rótulo do diretor e o de "Você" não fiquem embaixo deles nesta cena.
+
+### A sequência desenhada
+
+**Uma estrutura só, parada, que acende grupo a grupo** — a L3 em movimento, sem trocar o desenho cinco vezes:
+
+| Momento | Tempo (proposta) | O que acontece |
+|---|---|---|
+| 5a · Estrutura | 21,3–24,5 | Você 112 fica; o diretor 160 → 112 sobe para y 816 (0,6 s `power2.inOut`) e o rótulo dele sai (0,25 s). A espinha se desenha do diretor para baixo (0,5 s `sine.inOut`) e os quatro grupos entram de uma vez **em cor inativa sólida** (`#4C67A3`, 3,28:1, texto ≥ 40 px), com os nomes já legíveis. Cartela "Ele escolhe / quem participa." |
+| 5b · Estratégia | 24,5–27,0 | O ramo de Estratégia acende (azul, 0,3 s); uma **fatia** (papel 40×50) sai do diretor e corre pela espinha e pelo ramo (0,6 s `power2.inOut`); ao tocar o título, o grupo acende (título azul `#4A7FF3`, nomes `#F4F7FC`, 0,3 s). Comp `05a` |
+| 5c · Criação | 27,0–29,5 | Mesmo gesto, ramo de Criação |
+| 5d · Produção | 29,5–32,3 | A fatia vai **só ao Designer** (roteiro: o pedido é um carrossel). Diretor de vídeo e Artista 3D **continuam inativos** (cor sólida), legíveis: "nem todo pedido usa a equipe toda", mostrado sem cartela |
+| 5e · Qualidade | 32,3–34,5 | Última fatia |
+| 5f · Equipe completa | 34,5–37,4 | Nada se mexe; troca a cartela para "Especialistas / de IA, cada um / com uma função." Organograma completo parado (comp `05b`) |
+
+Duração da equipe: **≈ 16 s** (roteiro v02: 31,5 s). Cada grupo fica ≥ 0,5 s + 0,3 s × (nomes do grupo) depois de acender. **Total do filme com esta equipe: ≈ 73 s** (roteiro: 88,7 s).
+
+**Funções por especialista:** saem do 9:16 (ficam na L3, que é a peça de consulta, e no roteiro como referência). Se o CD quiser a função na tela, a única forma que cabe sem quebrar a grade é **uma cartela por grupo no lugar de "Ele escolhe quem participa."** durante 5b–5e (ex.: o copywriter junta as duas funções de Estratégia numa frase de até 8 palavras a 88 px). Isso dá ao "o que faz" a letra maior do filme e mantém a estrutura parada. Decisão do CD + texto do copywriter.
+
+**Rótulos nesta cena:** "Você" (112) e "Diretor · agente de IA" não aparecem embaixo dos objetos: a pessoa é a única silhueta teal desde a capa; o diretor é o mesmo bloco com o mesmo glifo das telas 3–4 e é o "Ele" da cartela.
+
+## 6. Revisão (tela 7, uma tela, ≈ 8,5 s)
+
+Você 112 (y 664–776); conector 784–808.
+
+| Elemento | Medida / posição |
+|---|---|
+| Peça herói | 320×400, x 380–700, y 816–1216, raio 26. Conteúdo: barra de título (28 px), imagem, 2 linhas |
+| Revisor | bloco **160** ativo, **encostado** à esquerda (x 196–356, 24 px da peça), centro y 872 (altura do título da peça); rótulo "Revisor" 44 px (y 972–1020) |
+| Checklist | à direita (x 724–928, 24 px da peça), topo y 896 (abaixo do título que vaza); itens 40 px, glifo 36 px, 16 px entre itens: **Marca ✓ · Formato ✓ · Texto / ajustar** (✓ azul `#4A7FF3`; "ajustar" com o glifo `volta`, em azul, 36 px na 2ª linha) |
+| Erro ilustrativo | a barra de título **vaza 10% da margem direita** do cartão (texto cortado) e ganha **contorno tracejado azul** (`4 12`, 4 px, 10 px de afastamento) |
+| Selo de exemplo | `EXEMPLO ILUSTRATIVO`, mono 32 `--cor-texto-3`, centrado no eixo, y 1240 (abaixo da peça) |
+| Ida até a Criação (`07b`) | a peça encolhe a 160×200 e **desce pelo eixo** até y 1020–1220, entre **Redator** (112, x 324–436, aceso) e **Diretor de arte** (112, x 644–756, inativo); o trilho azul se desenha de 784 a 1012 atrás dela |
+| Correção visível | só o Redator acende; a barra que vazava encolhe e vira **duas linhas mais curtas dentro da margem** (80% e 52% da largura útil), 0,6 s |
+| Volta e selo (`07c`) | a peça sobe e volta a 320×400 no mesmo lugar; "ajustar" vira **Texto ✓**; o selo azul **"Revisado"** (56 px de altura, texto 36 px `--cor-fundo` sobre `#4A7FF3`) pousa no canto inferior direito da peça (x 664, y 1132; entra 36 px na peça) |
+
+Sequência (tempos relativos ao início da tela): 0,0–0,8 os cartões se juntam numa peça; 0,8–1,2 o revisor encosta (`expo.out`); 1,7 cartela completa; 1,9–2,5 **linha de leitura** (4 px azul, da borda direita do revisor até 16 px além da peça) desce sobre a peça; 2,0 / 2,3 / 2,6 os três itens entram; com o 3º, o contorno "ajustar" e o selo de exemplo; 3,4–4,0 a peça desce até a Criação; 4,0–4,8 correção; 4,8–5,4 a peça sobe; 5,5 Texto ✓; 5,9–6,3 selo Revisado; parado até 8,5.
+
+## 7. Componentes usados (medidas 9:16; sistema completo em `art-direction.md` §15)
+
+Você 160/112 · bloco de agente 240/160/112 (raio 0,27 × lado, borda 3, glifo 0,55 × lado com traço renderizado de 4 px) · peça 320×400 / 220×275 / 160×200 (raio 0,08 × largura) · fatia 40×50 · balão 680 (texto 48) · mini-balão ≥ 360×88 (texto 40) · botão 480×112 (texto 52, gap 24) · pílula bloqueada 480×112 + cadeado 48 + linha 36 · rótulo 44 (+ sub 36), "Você" 52, nome em grupo 40 · linhas 4 px, tracejado `4 12` · check teal 64 só na aprovação e na peça · selo azul "Revisado" 56 · checklist 40 · indicador (nós 20/28, nomes 36).
+
+## 8. Comps gerados (`criacao/comps-vertical-v02/`)
+
+`01-capa` · `02-pedido` · `03-diretor` · `04-perguntas` · `05a-equipe-grupo1` · `05b-equipe-organograma` · `06-texto-visual` · `07a-revisao-ajustar` · `07b-revisao-correcao` (extra) · `07c-revisao-revisado` · `08-volta` · `09-decisao` · `10-publicar` · `11-final` · `12-assinatura` — cada um em `.html`, `.png` e `-grade.png`; `folha.png` e `folha-grade.png` (360 px por comp). `_verificacao.json` registra as fontes carregadas e a checagem automática de caixas de texto (nada fora de x 150–930, nada abaixo de y 1300 além do indicador, nada acima de y 250): **0 ocorrências** nos 15 quadros. Fontes: só "MX Display / MX Texto / MX Mono" dos arquivos do projeto (`@font-face` sem `local()`), conferidas via `document.fonts`.
+
+Detector Impeccable (`impeccable detect --json criacao/comps-vertical-v02`): 1 aviso na primeira passada (`monotonous-spacing` no organograma: 4 px em 71% dos espaços) — real; resolvido com um degrau a mais entre o título do grupo e os nomes (margem de 8 px somada ao entrelinha, contra 4 px entre nomes), que separa título e lista. Segunda passada: **0 achados**.
+
+## 9. Notas de produção
+
+- Reaproveitar `criacao/componentes.css` (classes) e as fórmulas de `componentes.mjs` (medidas). Glifo novo: `cadeado` (desenho em `componentes.mjs`; o `graphic-designer` cria `producao/recursos/glifos/cadeado.svg`). O glifo `corrige` não é usado no vertical.
+- Glifos com `vector-effect: non-scaling-stroke` e `stroke-width: 4` no SVG: traço de 4 px em qualquer tamanho.
+- Estado inativo = cor sólida `#4C67A3` (borda, glifo e texto ≥ 40 px) com preenchimento `--cor-fundo`. Nunca opacidade para dizer "inativo"; opacidade só em entrada/saída.
+- Validação: `npx hyperframes check`; quadros de inspeção em cada tela reduzidos a 360 px e comparados com os comps; `node ferramentas/validar-midia.mjs <arquivo> --formato linkedin-video-vertical` e `--formato instagram-reels`.
+- Versões: `motion-vertical-v02.mp4` (+ `-sem-cta`) e `motion-vertical-capa-v02.png` (quadro 0); v01 preservada.
+
+## 10. Desvios em relação à crítica e ao roteiro (para o CD)
+
+| # | Ponto | Pedido | Feito | Motivo |
+|---|---|---|---|---|
+| 1 | Funções dos especialistas na equipe | Nome + função da L3 para os 8 (roteiro: tudo junto no fim, 44/34 px) | Organograma só com nomes, aceso grupo a grupo; funções ficam na L3 (ou cartela por grupo, se o CD quiser) | Conta do §5: 650 px necessários × 336 disponíveis; nem grupo a grupo cabe com folga |
+| 2 | Rótulos de "Você" (112) e do diretor na equipe | Rótulo sempre abaixo | Sem rótulo nas telas 3–10 para "Você" 112 (regra do componente: rótulo só com a pessoa herói) e sem rótulo do diretor na tela 5 | Altura do palco; os dois já foram nomeados; o diretor é o "Ele" da cartela |
+| 3 | Diretor na tela 4 | 240 | 160 (rótulo parado no lugar) | Os dois mini-balões ficam na tela juntos (roteiro) e precisam de 281 px de corredor; com 240 sobram 201 |
+| 4 | Você na tela 8 | "Você volta a 160" (roteiro) | Fica 112 até a 10; volta a 160 na 11 | Com 160 + rótulo, peça + 2 botões passam de y 1300 na tela 9; crescer na 8 e encolher na 9 seria um vai e vem sem motivo |
+| 5 | Destaque de 3 linhas na capa | Faixa de texto y 300–590 | Pergunta 104 px em y 262–580 | 3 linhas de 104 px (lh 1,02) medem 318 px; a 104 a pergunta não fecha em 2 linhas (17 caracteres por linha). Fica 12 px abaixo da zona da interface (250). Alternativa sem desvio: 96 px |
+| 6 | Mini-balões | Cauda no eixo | Sem cauda; quem fala = cor (azul de agente × papel) + movimento | Com os dois empilhados, a cauda da pergunta atravessaria a resposta |
+| 7 | Cadeado na pílula "Publicar" | Pedido do CD | Feito | Conflita com a nota antiga da L7 ("sem cadeado") e com o Faça/Não faça §11 (cadeado = imaginário de rastreamento). Desenho calmo, cor inativa, sem alerta |

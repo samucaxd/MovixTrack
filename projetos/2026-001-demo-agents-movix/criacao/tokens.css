@@ -312,13 +312,13 @@
   --escala-h4-destaque: 120px; --escala-h4-cartela: 80px;
   --escala-h4-voce: 64px; --escala-h4-rotulo: 52px; --escala-h4-sub: 40px;
   --escala-h4-nome: 44px; --escala-h4-funcao: 36px;
-  --escala-h4-balao: 44px; --escala-h4-mini: 40px; --escala-h4-botao: 48px; --escala-h4-mono: 40px;
+  --escala-h4-balao: 44px; --escala-h4-mini: 40px; --escala-h4-botao: 40px; --escala-h4-mono: 40px;
   --h4-voce-g: 160px; --h4-voce-p: 120px;
   --h4-bloco-g: 168px; --h4-bloco-m: 136px; --h4-bloco-p: 104px;
   --h4-peca-g: 240px; --h4-peca-m: 176px; --h4-peca-p: 160px;  /* revisão nunca abaixo de 160×200 */
   --h4-fatia: 36px;
   --h4-balao-l: 760px; --h4-mini-l: 360px; --h4-mini-a: 88px;
-  --h4-botao-l: 400px; --h4-botao-a: 96px; --h4-botao-gap: 24px;
+  --h4-botao-l: 280px; --h4-botao-a: 80px; --h4-botao-gap: 24px;  /* cabem empilhados dentro do anel (cena 5); ver adendo v04 do horizontal */
   --h4-check: 72px; --h4-selo-a: 56px;
   --h4-gap-rotulo: 20px; --h4-gap-grupo: 40px;
 
