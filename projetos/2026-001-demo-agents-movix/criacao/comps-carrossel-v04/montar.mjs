@@ -16,12 +16,12 @@ const cabeca = (titulo, apoio) => `<header class="abs" style="left:96px;top:112p
 <p style="margin:28px 0 0;font:400 34px/1.42 var(--fonte-texto);color:var(--cor-texto-2);text-wrap:pretty;max-width:888px">${apoio}</p></header>`;
 
 // ---------- L3 · A equipe (lista: bloco à esquerda, nome + função à direita) ----------
-const item = (g, nome, funcao, opt = {}) => `<div style="display:flex;gap:20px;align-items:flex-start">
+const item = (g, nome, funcao, opt = {}) => `<div style="display:flex;gap:16px;align-items:flex-start">
 <div style="position:relative;width:80px;height:80px;flex:none">${C.bloco({ cx: 40, cy: 40, lado: 80, g, tracejado: !!opt.tracejado })}</div>
 <div style="display:flex;flex-direction:column;gap:2px;padding-top:4px;min-width:0">
 <span style="font:600 38px/1.2 var(--fonte-texto);color:var(--cor-texto)">${nome}</span>
 <span style="font:400 30px/1.25 var(--fonte-texto);color:var(--cor-texto-2);text-wrap:pretty">${funcao}</span></div></div>`;
-const grupo = (nome, itens) => `<section style="display:flex;flex-direction:column;gap:16px"><h2 style="margin:0 0 -4px;font:500 48px/1.15 var(--fonte-display);letter-spacing:-0.015em;color:var(--cor-texto-agente)">${nome}</h2>${itens.join("")}</section>`;
+const grupo = (nome, itens) => `<section style="display:flex;flex-direction:column;gap:14px"><h2 style="margin:0 0 -4px;font:500 48px/1.15 var(--fonte-display);letter-spacing:-0.015em;color:var(--cor-texto-agente)">${nome}</h2>${itens.join("")}</section>`;
 const L3 = [
   cabeca("Quem faz o quê.", "O diretor escolhe quem participa de cada pedido. Nem todo pedido usa a equipe toda."),
   `<div class="abs" style="left:96px;top:345px;display:flex;gap:24px;align-items:center;width:888px">
@@ -29,10 +29,10 @@ const L3 = [
 <div style="display:flex;flex-direction:column;gap:2px"><span style="font:600 38px/1.2 var(--fonte-texto)">Diretor<span style="font-weight:400;color:var(--cor-texto-2)"> · agente de IA</span></span>
 <span style="font:400 30px/1.25 var(--fonte-texto);color:var(--cor-texto-2)">seu único contato; distribui o trabalho</span></div></div>`,
   C.linhas([["M152 473V497", "l-ativa"], ["M96 497H984", "l-ativa"]], W, H),
-  `<div class="abs" style="left:96px;top:529px;width:420px;display:flex;flex-direction:column;gap:32px">
+  `<div class="abs" style="left:96px;top:525px;width:428px;display:flex;flex-direction:column;gap:32px">
 ${grupo("Estratégia", [item("pesquisador", "Pesquisador", "levanta os fatos"), item("estrategista", "Estrategista", "define mensagem, público e canal")])}
 ${grupo("Criação", [item("redator", "Redator", "escreve títulos, legendas e roteiros"), item("diretor-arte", "Diretor de arte", "define como a peça vai parecer")])}</div>`,
-  `<div class="abs" style="left:564px;top:529px;width:420px;display:flex;flex-direction:column;gap:32px">
+  `<div class="abs" style="left:556px;top:525px;width:428px;display:flex;flex-direction:column;gap:32px">
 ${grupo("Produção", [item("designer", "Designer", "monta posts e carrosséis"), item("motion", "Diretor de vídeo", "faz vídeos e animações"), item("artista-3d", "Artista 3D", "cria cenas em 3D, quando a peça pede", { tracejado: true })])}
 ${grupo("Qualidade", [item("revisor", "Revisor", "confere tudo e dá nota")])}</div>`,
   icone,
@@ -45,14 +45,14 @@ const L5 = [
   C.peca({ cx: X, y: 500, w: 96 }),
   `<svg class="linhas" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" aria-hidden="true">
 <path d="M${X} 636V680" class="l-ativa"/>${seta(X, 684, 90, "l-ativa")}
-<path d="M612 740H700" class="l-ativa l-tracejada"/>${seta(704, 740, 0, "l-ativa")}
-<path d="M700 772H612" class="l-ativa l-tracejada"/>${seta(608, 772, 180, "l-ativa")}
+<path d="M612 740H728" class="l-ativa l-tracejada"/>${seta(732, 740, 0, "l-ativa")}
+<path d="M728 772H616" class="l-ativa l-tracejada"/>${seta(612, 772, 180, "l-ativa")}
 <path d="M${X} 930V1014" class="l-voce"/>${seta(X, 1018, 90, "l-voce")}</svg>`,
   C.bloco({ cx: X, cy: 756, lado: 112, g: "revisor" }),
   C.rotuloH({ cx: X, y: 828, r: "Revisor", s: "confere e dá nota", tam: 38, tamS: 30 }),
-  C.bloco({ cx: 764, cy: 756, lado: 80, g: "redator" }),
-  C.bloco({ cx: 860, cy: 756, lado: 80, g: "diretor-arte" }),
-  `<div class="rotulo" style="left:812px;top:812px;--r-tam:38px;--s-tam:30px"><span class="r">Não passou:</span><span class="s">quem fez corrige</span><span class="s" style="margin-top:0">(até 2 rodadas)</span></div>`,
+  C.bloco({ cx: 792, cy: 756, lado: 80, g: "redator" }),
+  C.bloco({ cx: 888, cy: 756, lado: 80, g: "diretor-arte" }),
+  `<div class="rotulo" style="left:840px;top:828px;--r-tam:38px;--s-tam:30px"><span class="r">Não passou:</span><span class="s">quem fez corrige</span><span class="s" style="margin-top:0">(até 2 rodadas)</span></div>`,
   `<div class="abs" style="right:${W - 516}px;top:944px;text-align:right;white-space:nowrap"><div style="font:600 30px/1.3 var(--fonte-texto)">Passou: 85 ou mais,</div><div style="font:400 30px/1.3 var(--fonte-texto);color:var(--cor-texto-2)">sem erro grave</div></div>`,
   C.voce({ cx: X, y: 1030, lado: 96, rotulo: true, tamRotulo: 40, gap: 16 }),
   `<div class="abs" style="left:620px;top:1046px;white-space:nowrap"><div style="font:400 30px/1.3 var(--fonte-texto);color:var(--cor-texto-2)">Ainda não passou?</div><div style="font:600 30px/1.3 var(--fonte-texto);color:var(--cor-voce)">Você decide.</div></div>`,
