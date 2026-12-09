@@ -1,7 +1,10 @@
 #!/usr/bin/env node
-// Gera slide-01.html … slide-08.html do carrossel LinkedIn (1080×1350) — v04 (2026-12-09).
+// Gera slide-01.html … slide-08.html do carrossel LinkedIn (1080×1350) — v05 (2026-12-09).
+// v05 = ciclo de correção 1 do CD sobre a v04 (revisão impeccable-finish-reviewer): L5 com as duas saídas
+// do revisor (passou / impasse) e selo "Revisado"; L7 com C6 literal e bloco único; L4 com os 4 rótulos
+// de fase ancorados ao lado do nó. Demais lâminas iguais à v04.
 // Rodada v04: crítica Impeccable de 2026-12-09 (C1–C7 + detector), art-direction.md §15 e §16, copy.md v04.
-// A v03 fica intacta em ../carrossel-linkedin-v03/ (v02 e v01 também, nas pastas delas).
+// A v04 fica intacta em ../carrossel-linkedin-v04/ (v03, v02 e v01 também, nas pastas delas).
 // Uso: node montar.mjs   (a partir de qualquer pasta)
 // - Texto: literal de criacao/copy.md v04 (Peça 1). Não reescrever aqui.
 // - Componentes: criacao/componentes.mjs (geradores) + criacao/componentes.css (classes), importados
@@ -81,8 +84,8 @@ function pagina(n, nome, corpo) {
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<!-- GERADO por montar.mjs (v04) — não edite à mão: edite montar.mjs e rode "node montar.mjs". -->
-<title>Carrossel LinkedIn v04 · lâmina ${n} · ${nome}</title>
+<!-- GERADO por montar.mjs (v05) — não edite à mão: edite montar.mjs e rode "node montar.mjs". -->
+<title>Carrossel LinkedIn v05 · lâmina ${n} · ${nome}</title>
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
@@ -204,6 +207,9 @@ const BLOCO = 80;     // --c4-bloco-p: especialistas (L2, L3, L5)
   const fol = [72, 38, 38, 38, 38];
   const P = [72, 144, 216, 288].map((a) => pt(cx, cy, r, a));
   const [px, py] = pt(cx, cy, r, 0);
+  const fase = ([x, y], nome, funcao, lado) => lado === "esq"
+    ? `<div class="fase" style="left:${f(x + 44)}px;top:${f(y - 23)}px;width:${f(984 - x - 44)}px"><span class="t-nome">${nome}</span><span class="t-funcao">${funcao}</span></div>`
+    : `<div class="fase dir" style="right:${f(W - (x - 44))}px;top:${f(y - 23)}px;width:${f(x - 44 - 96)}px"><span class="t-nome">${nome}</span><span class="t-funcao">${funcao}</span></div>`;
   const DIR4 = 112, cyD = cy - r + 48 + 16 + 48 + 32 + DIR4 / 2;   // M 112: aqui o assunto são as fases; topo 32 px abaixo do rótulo "Você"
   lam[4] = [
     svg(anel({ cx, cy, r, folgas: fol, cls: ["l-voce", "l-ativa", "l-ativa", "l-ativa", "l-voce"] })),
@@ -211,37 +217,54 @@ const BLOCO = 80;     // --c4-bloco-p: especialistas (L2, L3, L5)
     C.voce({ cx: px, y: py - VOCE / 2, lado: VOCE, rotulo: true, tamRotulo: 40, gap: 16 }),
     C.bloco({ cx, cy: cyD, lado: DIR4, g: "diretor", diretor: true }),
     C.rotuloH({ cx, y: cyD + DIR4 / 2 + 16, r: "Diretor", s: "agente de IA", tam: 38, tamS: 30 }),
-    // fases de cima: rótulo acima do nó, para fora; fases de baixo: ao lado do nó, para fora
-    `<div class="fase" style="left:${f(P[0][0])}px;bottom:${f(H - (P[0][1] - 24 - 28))}px;width:${f(984 - P[0][0])}px"><span class="t-nome">Entender</span><span class="t-funcao">o pedido, com você</span></div>`,
-    `<div class="fase" style="left:${f(P[1][0] + 24 + 20)}px;top:${f(P[1][1] - 23)}px;width:${f(984 - P[1][0] - 44)}px"><span class="t-nome">Planejar</span><span class="t-funcao">fatos, mensagem e público</span></div>`,
-    `<div class="fase dir" style="right:${f(W - (P[2][0] - 24 - 20))}px;top:${f(P[2][1] - 23)}px;width:${f(P[2][0] - 44 - 96)}px"><span class="t-nome">Criar</span><span class="t-funcao">texto, visual e produção</span></div>`,
-    `<div class="fase dir" style="right:${f(W - P[3][0])}px;bottom:${f(H - (P[3][1] - 24 - 28))}px;width:${f(P[3][0] - 96)}px"><span class="t-nome">Revisar</span><span class="t-funcao">e entregar para você aprovar</span></div>`,
+    // v05: os 4 rótulos ancorados do mesmo jeito — ao lado do nó, para fora, a 20 px dele, com o nome
+    // centrado na altura do número (topo do rótulo = centro do nó − 23).
+    fase(P[0], "Entender", "o pedido, com você", "esq"),
+    fase(P[1], "Planejar", "fatos, mensagem e público", "esq"),
+    fase(P[2], "Criar", "texto, visual e produção", "dir"),
+    fase(P[3], "Revisar", "e entregar para você aprovar", "dir"),
     cabeca("O caminho, em quatro fases.", "Você participa no começo, no fim e num impasse. Texto e visual nascem ao mesmo tempo."),
     icone(),
   ].join("\n");
 }
 
-// ================================================================ 5 · A revisão (C2) — comp L5
+// ================================================================ 5 · A revisão (C2 + ciclo 1 do CD)
 {
-  // Fluxo vertical no eixo 540, 3 nós (peça → revisor → você), um desvio lateral (quem fez = blocos da
-  // Criação), 5 textos. Geometria do comp aprovado. "A&nbsp;decisão": evita o "A" sozinho no fim da linha.
+  // v05. Eixo 540: peça → Revisor (laço tracejado com os blocos da Criação = "quem fez") → duas saídas
+  // que nascem do MESMO ponto S, logo abaixo do rótulo do Revisor:
+  //   esquerda (teal sólida): "Passou: 85 ou mais, sem erro grave" → a peça com o selo azul "Revisado" → Você;
+  //   direita (teal tracejada 4 12): "Não passou em 2 rodadas? Você decide." → Você.
+  // Seguindo "Você decide" para trás chega-se ao Revisor, nunca à Criação. O rótulo "Não passou: quem fez
+  // corrige (até 2 rodadas)" subiu para cima do laço (x 600–984). Os dois rótulos das saídas ficam
+  // espelhados em torno do eixo, em 3 linhas. Texto do ramo direito = nota da copy reorganizada (registrado).
+  const yPeca = 476, cyR = 712, R = 112;              // conjunto 24 px acima da v04 para caber o par de saídas
+  const S = cyR + R / 2 + 16 + 82 + 32;               // 32 px abaixo do rótulo do Revisor (2 linhas = 82)
+  const xE = 220, xD = 860;                           // colunas das duas saídas (simétricas a 320 px do eixo)
+  const yPecaOk = 1008, yVoce = 1040, yChega = 1068;  // peça revisada; Você; altura de chegada (cabeça)
   lam[5] = [
     cabeca("Nenhuma peça chega a você sem revisão.", "O revisor confere e dá nota. Abaixo de 85 em 100, volta para quem fez. Não passou em duas rodadas? A&nbsp;decisão volta para você."),
-    C.peca({ cx: X, y: 500, w: 96 }),
+    C.peca({ cx: X, y: yPeca, w: 96 }),
     svg(
-      p(`M${X} 636V680`, "l-ativa") + seta(X, 684, 90, "l-ativa") +
-      p("M612 740H728", "l-ativa l-tracejada") + seta(732, 740, 0, "l-ativa") +
-      p("M728 772H616", "l-ativa l-tracejada") + seta(612, 772, 180, "l-ativa") +
-      p(`M${X} 942V1014`, "l-voce") + seta(X, 1018, 90, "l-voce")
+      p(`M${X} ${yPeca + 120 + 12}V${cyR - R / 2 - 12}`, "l-ativa") + seta(X, cyR - R / 2 - 8, 90, "l-ativa") +
+      p(`M612 ${cyR - 16}H728`, "l-ativa l-tracejada") + seta(732, cyR - 16, 0, "l-ativa") +
+      p(`M728 ${cyR + 16}H616`, "l-ativa l-tracejada") + seta(612, cyR + 16, 180, "l-ativa") +
+      // saída aprovada: S → esquerda → desce até a peça revisada → da peça até Você
+      p(`M${X} ${S}H${xE}V${yPecaOk - 12}`, "l-voce") + seta(xE, yPecaOk - 8, 90, "l-voce") +
+      p(`M${xE + 48 + 12} ${yChega}H${X - 48 - 8 - 4}`, "l-voce") + seta(X - 48 + 4 - 8, yChega, 0, "l-voce") +
+      // impasse: mesmo ponto S → direita → desce → Você (tracejada)
+      p(`M${X} ${S}H${xD}V${yChega}H${X + 48 + 12}`, "l-voce l-tracejada") + seta(X + 48 - 4 + 8, yChega, 180, "l-voce")
     ),
-    C.bloco({ cx: X, cy: 756, lado: 112, g: "revisor" }),
-    C.rotuloH({ cx: X, y: 828, r: "Revisor", s: "confere e dá nota", tam: 38, tamS: 30 }),
-    C.bloco({ cx: 792, cy: 756, lado: BLOCO, g: "redator" }),
-    C.bloco({ cx: 888, cy: 756, lado: BLOCO, g: "diretor-arte" }),
-    `<div class="rotulo" style="left:840px;top:828px"><span class="r">Não passou:</span><span class="s">quem fez corrige</span><span class="s" style="margin-top:0">(até 2 rodadas)</span></div>`,
-    `<div class="abs" style="right:${W - 516}px;top:944px;text-align:right"><div class="t-nota forte">Passou: 85 ou mais,</div><div class="t-nota">sem erro grave</div></div>`,
-    C.voce({ cx: X, y: 1030, lado: VOCE, rotulo: true, tamRotulo: 40, gap: 16 }),
-    `<div class="abs" style="left:620px;top:1046px"><div class="t-nota">Ainda não passou?</div><div class="t-nota voce">Você decide.</div></div>`,
+    C.bloco({ cx: X, cy: cyR, lado: R, g: "revisor" }),
+    C.rotuloH({ cx: X, y: cyR + R / 2 + 16, r: "Revisor", s: "confere e dá nota", tam: 38, tamS: 30 }),
+    C.bloco({ cx: 792, cy: cyR, lado: BLOCO, g: "redator" }),
+    C.bloco({ cx: 888, cy: cyR, lado: BLOCO, g: "diretor-arte" }),
+    // rótulo do laço, acima dos blocos da Criação (base 16 px acima deles)
+    `<div class="rotulo" style="left:840px;top:${cyR - BLOCO / 2 - 16 - 118}px"><span class="r">Não passou:</span><span class="s">quem fez corrige</span><span class="s" style="margin-top:0">(até 2 rodadas)</span></div>`,
+    `<div class="abs" style="right:${W - 516}px;top:${S + 16}px;text-align:right"><div class="t-nota forte">Passou:</div><div class="t-nota forte">85 ou mais,</div><div class="t-nota">sem erro grave</div></div>`,
+    `<div class="abs" style="left:564px;top:${S + 16}px"><div class="t-nota forte">Não passou em</div><div class="t-nota forte">2 rodadas?</div><div class="t-nota voce">Você decide.</div></div>`,
+    C.peca({ cx: xE, y: yPecaOk, w: 96 }),
+    C.seloRevisado({ x: xE + 48 - 36, y: yPecaOk + 120 - 24, h: 48, tam: 30 }),
+    C.voce({ cx: X, y: yVoce, lado: VOCE, rotulo: true, tamRotulo: 40, gap: 16 }),
     icone(),
   ].join("\n");
 }
@@ -273,23 +296,29 @@ const BLOCO = 80;     // --c4-bloco-p: especialistas (L2, L3, L5)
   ].join("\n");
 }
 
-// ================================================================ 7 · Regras da casa (C6)
+// ================================================================ 7 · Regras da casa (C6 + ciclo 1 do CD)
 {
-  // Caixa de ilustração 180×180 (--c4-ilustracao) nas duas regras, mesmo alinhamento e mesma escala de
-  // objeto (~0,55 da caixa: Você 96; peça P 96×120). A caixa é medida de layout, não moldura: como ela não
-  // aparece, a caixa é CENTRADA no bloco de texto da regra (2 linhas = 104 px). Com "topo da caixa = topo do
-  // texto" o objeto ficava 37 px abaixo do texto e a lâmina parecia desalinhada (desvio registrado).
-  // Regra 2: a peça com a área que falta marcada em tracejado inativo (4 12): "o que falta fica marcado".
-  const cx = 96 + 90, tx = 96 + 180 + 40, R1 = 430, R2 = 790, TXT = 104, meio = (R) => R + TXT / 2;
-  // Área de imagem da peça P (fórmulas de C.peca com w 96: padding 7, título 8, gaps 5, linhas 6+3+6) = 82×73.
-  const IW = 82, IH = 73;
-  const pecaPendente = C.peca({ cx, y: meio(R2) - 60, w: 96 }).replace(/<div class="img" style="border-radius:(\d+)px"><\/div>/,
+  // v05. C6 literal: caixa de ilustração 180×180 em x 96 (na grade), topo da caixa = topo do texto da regra
+  // nas duas regras; objeto = 0,55 da caixa (~99 px de altura) centrado nela: Você 99; peça 80×100.
+  // Texto das regras em 52/1.2 no x 96 + 180 + 40. As duas regras formam um bloco só: 64 px entre elas,
+  // com o divisor de 4 px #4C67A3 no meio; o bloco fica no centro óptico da zona y 230–1200.
+  const CX = 180, cx = 96 + CX / 2, tx = 96 + CX + 40, OBJ = 99;
+  // Altura de cada regra = a maior entre a caixa (180) e o texto: a regra 1 vai a 3 linhas a 52 px na medida
+  // de 668 px (3 × 62,4 ≈ 188, medido no navegador); a regra 2 fica em 2 linhas (125) e a caixa manda.
+  const H1 = 188, H2 = CX, BLOCO_H = H1 + 64 + H2;    // 432
+  const R1 = Math.round((230 + 1200) / 2 - 24 - BLOCO_H / 2), R2 = R1 + H1 + 64;   // centro óptico: 24 px acima do geométrico
+  const yDiv = R1 + H1 + 30;                           // divisor no meio dos 64 px (30 + 4 + 30)
+  // Área de imagem da peça de 80 px (fórmulas de C.peca: k 0,25 → padding 6, título 7, gaps 4, linhas 6+3+6).
+  const k = 80 / 320, pad = Math.round(24 * k), gap = Math.round(16 * k), tb = Math.round(28 * k);
+  const IW = 80 - 2 * pad, IH = 100 - 2 * pad - tb - 2 * gap - (6 + Math.round(10 * k) + 6);
+  const pecaPendente = C.peca({ cx, y: R2 + (CX - 100) / 2, w: 80 }).replace(/<div class="img" style="border-radius:(\d+)px"><\/div>/,
     (_, r) => `<svg style="flex:none;display:block;overflow:visible" width="${IW}" height="${IH}" viewBox="0 0 ${IW} ${IH}" aria-hidden="true"><rect x="2" y="2" width="${IW - 4}" height="${IH - 4}" rx="${r}" fill="none" stroke="var(--cor-inativo)" stroke-width="4" stroke-dasharray="4 12" stroke-linecap="round"/></svg>`);
   lam[7] = [
-    C.voce({ cx, y: meio(R1) - VOCE / 2, lado: VOCE }),
-    `<p class="abs t-passo" style="left:${tx}px;top:${R1}px;width:${984 - tx}px">Nada é publicado ou agendado sem a sua autorização.</p>`,
+    svg(p(`M96 ${yDiv + 2}H984`, "l-inativa")),
+    C.voce({ cx, y: R1 + (CX - OBJ) / 2, lado: OBJ }),
+    `<p class="abs t-regra" style="left:${tx}px;top:${R1}px;width:${984 - tx}px">Nada é publicado ou agendado sem a sua autorização.</p>`,
     pecaPendente,
-    `<p class="abs t-passo" style="left:${tx}px;top:${R2}px;width:${984 - tx}px">Não inventar. O que falta fica marcado como pendente.</p>`,
+    `<p class="abs t-regra" style="left:${tx}px;top:${R2}px;width:${984 - tx}px">Não inventar. O que falta fica marcado como pendente.</p>`,
     cabeca("Regras da casa."),
     icone(),
   ].join("\n");
@@ -324,4 +353,4 @@ const BLOCO = 80;     // --c4-bloco-p: especialistas (L2, L3, L5)
 
 const nomes = { 1: "Capa", 2: "A ideia", 3: "A equipe", 4: "O caminho", 5: "A revisão", 6: "Sua parte", 7: "Regras da casa", 8: "Fechamento" };
 for (let n = 1; n <= 8; n++) writeFileSync(join(AQUI, `slide-${String(n).padStart(2, "0")}.html`), pagina(n, nomes[n], lam[n]));
-console.log("8 lâminas v04 geradas em", AQUI);
+console.log("8 lâminas v05 geradas em", AQUI);

@@ -617,6 +617,19 @@ Textos: `copy.md` v04. Comps: `criacao/comps-carrossel-v04/` (`L3-equipe-v04.png
 
 Produção: o `graphic-designer` cria `carrossel-linkedin-v04/` sem tocar na v03; reaproveita os componentes da §15. Conferência obrigatória a 390 px.
 
+### 16.1 Carrossel v05 — ciclo de correção 1 do CD (2026-12-09)
+
+Fonte `producao/arquivos-fonte/design/carrossel-linkedin-v05/` (v04 intacta). Substitui as linhas C2 e C6 acima onde divergirem.
+
+| # | Instrução (v05, como produzida) |
+|---|---|
+| **C2 (v05)** | L5: conjunto 24 px acima da v04 (peça topo 476, Revisor 112 centro (540, 712), blocos da Criação no mesmo y). Rótulo "Não passou: / quem fez corrige / (até 2 rodadas)" **acima** dos blocos da Criação (base 16 px acima deles, x 719–961). As **duas saídas nascem do mesmo ponto** S (540, 898), 32 px abaixo do rótulo do Revisor: à esquerda, teal sólida, "Passou: / 85 ou mais, / sem erro grave" → peça P com o **selo azul "Revisado"** (48, texto 30, no canto inferior direito) → seta até Você; à direita, teal tracejada `4 12`, espelhada, "Não passou em / 2 rodadas? / **Você decide.**" → Você. Seguindo "Você decide" para trás chega-se ao Revisor, nunca à Criação. Texto do ramo direito = a nota da copy ("Ainda não passou? Você decide.") reorganizada pelo CD como "Não passou em 2 rodadas? Você decide." (registrar na copy) |
+| **C6 (v05)** | L7: caixa de ilustração 180×180 em x 96; **topo da caixa = topo do texto** nas duas regras; objeto = 0,55 da caixa centrado nela (Você 99; peça 80×100 com a área pendente tracejada). Texto das regras Display 500 **52/1,2** em x 316. As duas regras formam um bloco único (64 px entre elas, divisor 4 px `#4C67A3` no meio), no centro óptico da zona y 230–1200 |
+| **L4 (v05)** | Os 4 rótulos de fase ancorados do mesmo jeito: ao lado do nó, para fora, a 20 px dele, nome na altura do número. "Revisar" fica com a função em 3 linhas (coluna de 181 px à esquerda do nó 4) |
+| **PDF** | `carrossel-linkedin-v05.pdf` com **texto vivo** (impressão direta das lâminas HTML, fontes do projeto embutidas), gerado por `exportar-pdf-vivo.mjs` na pasta da fonte; PNGs pelo `ferramentas/exportar-design.mjs` |
+
+**Desvios aceitos pelo CD (v04 → v05):** capa em 96 px (104 não cabe em 3 linhas); L8 sem diretor, anel r 240; L4 com diretor M 112, rótulo "Diretor" / "agente de IA" em 2 linhas e sem raios tracejados; L6 sem a pessoa no topo e passo 5 tracejado com a pílula abaixo; L2 com nomes dos grupos acima (grupos de cima) e abaixo (grupos de baixo); corpo com entrelinha 1,36; "Deslize" em Inter 30 (sem mono).
+
 ## 17. Motion horizontal v04 (resumo), 2026-12-09
 
 Detalhe com números no adendo v04 de `criacao/storyboard-motion-horizontal.md`. Em uma linha cada:
