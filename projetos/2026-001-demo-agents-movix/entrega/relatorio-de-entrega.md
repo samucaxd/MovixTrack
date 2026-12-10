@@ -1,6 +1,6 @@
 # Relatório de entrega — Demo — Como funcionam os agentes do estúdio Movix
 
-> Projeto: `2026-001-demo-agents-movix` · Atualizado em: 2026-12-10 (rodada final: carrossel v05, horizontal v05, vertical v04) · Status: **AGUARDANDO DECISÃO HUMANA** (ver "Decisão necessária")
+> Projeto: `2026-001-demo-agents-movix` · Atualizado em: 2026-12-10 (rodada final: carrossel v05, horizontal v05, vertical v04) · Status: **LIBERADO PARA O LINKEDIN — AGUARDANDO APROVAÇÃO HUMANA DAS PEÇAS**
 > Nada foi publicado ou agendado.
 
 ## Resumo
@@ -35,7 +35,7 @@ Todos os fatos vêm do próprio repositório. Não há números de tempo, custo 
 | Motion horizontal sem CTA v05 | YouTube, site, apresentações | MP4 16:9 | `entrega/finais/motion-horizontal/motion-horizontal-v05-sem-cta.mp4` | Mesma fonte, variável `cta` vazia |
 | Capa do horizontal v05 | LinkedIn, YouTube | PNG 1920×1080 | `entrega/finais/motion-horizontal/motion-horizontal-capa-v05.png` | — |
 | Motion vertical v04 (74,0 s, sem áudio) | LinkedIn | MP4 9:16 1080×1920, 30 fps | `entrega/finais/motion-vertical/motion-vertical-v04.mp4` | `producao/arquivos-fonte/motion/motion-vertical/` (editar `gerar.mjs` e rodar `node gerar.mjs`) |
-| Motion vertical sem CTA v04 | Reels, TikTok, Facebook, site | MP4 9:16 | `entrega/finais/motion-vertical/motion-vertical-v04-sem-cta.mp4` | Mesma fonte, variável `cta` vazia |
+| Motion vertical sem CTA v04 | Site e apresentações. **Não liberado para Reels/TikTok/Facebook** (decisão de 2026-12-10) | MP4 9:16 | `entrega/finais/motion-vertical/motion-vertical-v04-sem-cta.mp4` | Mesma fonte, variável `cta` vazia |
 | Capa do vertical v04 | Reels, TikTok, LinkedIn | PNG 1080×1920 | `entrega/finais/motion-vertical/motion-vertical-capa-v04.png` | — |
 
 **Roteiros e storyboards:** `criacao/roteiro-motion.md`, `criacao/roteiro-motion-vertical.md`, `criacao/storyboard-motion-horizontal.md` e `criacao/storyboard-motion-vertical.md`. Telas estáticas aprovadas: `criacao/comps-vertical-v02/` e `criacao/comps-carrossel-v04/`.
@@ -68,17 +68,14 @@ Não há `.srt`: os vídeos não têm fala, e o texto na tela conta tudo.
 - O vertical já passou pelos 2 ciclos automáticos de correção; a decisão é humana.
 - **Relatório completo:** `qualidade/qa-report.md`, seção "QA final — pacote v05/v05/v04 — 2026-12-10".
 
-## Decisão necessária
+## Decisão do usuário (2026-12-10)
 
-1. **Usar o vertical só no LinkedIn** por enquanto (libera o pacote sem refazer nada).
-2. **Aceitar a exceção** para Reels/TikTok depois de conferir os gabaritos oficiais atuais, atualizando `ferramentas/formatos.json` e `documentacao/formatos-redes-sociais.md`.
-3. **Recompor o vertical** dentro da zona segura conservadora (novo ciclo, só com autorização).
+**O vertical fica só no LinkedIn.** Com isso a CF-1 deixa de se aplicar ao pacote, que fica liberado para o LinkedIn. Para usar o vertical em Reels/TikTok/Facebook no futuro, é preciso recompor o vídeo dentro da zona segura ou conferir os gabaritos oficiais atuais e atualizar as regras do estúdio.
 
 ## Pendências
 
 | Pendência | Quem resolve |
 |---|---|
-| Decisão sobre o vertical em Reels/TikTok (acima) | Usuário |
 | As peças falam do **estúdio**, mas são assinadas com o logo da **Movix Track**, o único disponível | Usuário |
 | Aprovar a voz: o tom de voz da marca está provisório e a copy é recomendação. Inclui "Tom premium", "o Movix Track" no exemplo e o rótulo novo da L5 | Usuário |
 | Quem publica: a página da Movix (hipótese) ou um perfil pessoal (a legenda tem variação pronta) | Usuário |
