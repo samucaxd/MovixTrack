@@ -2,7 +2,7 @@
 // Motion vertical v04 (1080×1920, 73,7 s) — motion-director, 2026-12-09. Ciclo de correção 2 do CD (último automático):
 // título do grupo centrado no eixo sob o diretor com ramo vertical, título acende antes das linhas, balão encolhe enquanto
 // o texto sai, blocos da tela 6 nascem separados, junção Texto/Visual → peça sem sobreposição.
-// v03 preservada em ../_versoes/motion-vertical-v03/ (v02 em ../_versoes/motion-vertical-v02/).
+// Versão final (v04). Versões anteriores removidas a pedido do usuário (2026-12-10); recuperáveis pelo histórico do git.
 // Gera compositions/historia.html, compositions/assinatura.html e index.html a partir dos componentes
 // compartilhados (criacao/componentes.mjs + componentes.css + tokens.css v04), nas MESMAS coordenadas
 // dos comps aprovados (criacao/comps-vertical-v02/montar.mjs). Tempos: criacao/roteiro-motion-vertical.md v02.
