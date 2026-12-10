@@ -397,3 +397,162 @@ Outras observações:
 **APROVADO**, com nota geral **93/100**: carrossel **93**, motion horizontal **93**, motion vertical **94**. Nenhuma falha crítica.
 
 Todos os pedidos da rodada v03 foram atendidos e a melhora se vê nos quadros e nas lâminas. O exemplo de pedido é coerente entre as três peças, tem o selo legível e não afirma nada além das funções que o usuário confirmou. Todas as validações técnicas passaram: `validar-midia` em todos os arquivos e formatos, `validar-estudio`, `hyperframes check` nos dois projetos e a zona segura vertical em 100% dos quadros. Nenhum apontamento bloqueia. Antes da entrega final, recomendo resolver o V3-1 (registro da produção v03 e dos 14 desvios no storyboard horizontal), porque hoje o documento descreve uma versão que não existe mais. Os demais são opcionais ou documentais. Se o CD aplicar correções visuais (V3-2, V3-5, V3-6, V3-7), elas exigem o ciclo 2 desta rodada, que é o último automático.
+
+---
+
+## QA final — pacote v05/v05/v04 — 2026-12-10
+
+Escopo: QA final das únicas peças que restam no repositório (as versões antigas foram removidas a pedido do usuário, `estado.md` 2026-12-10). São elas: carrossel LinkedIn **v05**, motion horizontal **v05** (61,3 s) e motion vertical **v04** (74,0 s). Conferi os pedidos do usuário das rodadas v03 e v04 e os P2 que a revisão Impeccable deixou em aberto.
+
+Lidos: `estado.md` (histórico completo), `briefing/briefing.md`, `criacao/copy.md`, `criacao/roteiro-motion.md` (v04 + nota de produção v05), `criacao/roteiro-motion-vertical.md` (v02), `criacao/art-direction.md` §15–§17, `qualidade/critica-impeccable-2026-12-09.md`, os ciclos anteriores deste relatório, `producao/recursos/LICENCAS.md`, `entrega/legendas/`, `entrega/relatorio-de-entrega.md`, `ferramentas/formatos.json` e `documentacao/formatos-redes-sociais.md` (zona segura vertical).
+Specs: `formatos.json` com `verificado_em` 2026-12-08 (2 dias, dentro dos 90).
+Inspeção visual (arquivos descartáveis em `/tmp/claude-0/s/748292194660/scratchpad/qa-final/`):
+- as 8 lâminas em tamanho real e o texto do PDF extraído com `pdftotext`;
+- folhas de contato com 1 quadro por segundo dos dois vídeos (61 + 74 quadros);
+- quadros em tamanho real nos pontos críticos: H 0; 17,5; 33,0; 33,1; 34,2; 38,0; 42,4; 44,6; 46,0; 47,0; 51,3; 61,2 s. V 0; 8,15; 26; 36,5; 41,5; 50,5; 51,6–53,2 (6 quadros); 62,5; 73,9 s; e o fim da versão sem CTA;
+- varredura de pixels claros (> 70) a 4 qps nos dois vídeos e a 10 qps no vertical sem CTA.
+
+### Validações automáticas (comando → resultado)
+
+| Arquivo | Comando | Resultado |
+|---|---|---|
+| `carrossel-linkedin-v05.pdf` | `node ferramentas/validar-midia.mjs … --formato linkedin-documento-retrato` | **APROVADO**: 8 páginas, 0,618 MB, 810×1013,04 pt; avisos de tamanho e páginas não verificados. `pdfinfo`: PDF 1.4, sem criptografia, Skia. `pdffonts`: **fontes embutidas** (Inter Display, Inter e JetBrains Mono, subconjuntos). `pdftotext`: texto vivo e igual ao das lâminas. **C2-1/V3-11 resolvidos** |
+| `slide-01…08.png` | `--formato linkedin-imagem-retrato` | **APROVADO** nas 8 (1080×1350, 0,094–0,223 MB) |
+| `motion-horizontal-v05.mp4` e `-v05-sem-cta.mp4` | `--formato video-horizontal-1080p --sem-loudness` | **APROVADO** nos 2: 1920×1080, H.264 High, yuv420p, 30 fps, 61,3 s, 1839 quadros, 12,66 e 12,60 MB; aviso de vídeo sem áudio (intencional). `moov` antes de `mdat`; `ffmpeg -f null` sem erro |
+| `motion-horizontal-capa-v05.png` | `--formato capa-video-horizontal` | **APROVADO** (1920×1080). Diferença média de 1,5 em relação ao quadro 0 |
+| `motion-vertical-v04.mp4` e `-v04-sem-cta.mp4` | `--formato linkedin-video-vertical`, `instagram-reels`, `tiktok-video` (`--sem-loudness`) | **APROVADO** nos 6: 1080×1920, H.264 High, yuv420p, 30 fps, 74,0 s, 2220 quadros, 13,5 MB; avisos: sem áudio, duração e tamanho não verificados. Faststart ok; decodificam sem erro |
+| `motion-vertical-capa-v04.png` | `--formato tiktok-capa` | **APROVADO** (1080×1920); idêntica ao quadro 0 (diferença 0,0) |
+| Composição horizontal | `npx hyperframes@0.10.23 check` | **Check passed**. Lint 0 erros e 2 avisos, já aceitos. Runtime, Layout (9 amostras) e Motion: 0. Contraste: 44/44 AA. Craft: `film_silent` (decisão de projeto) |
+| Composição vertical | `npx hyperframes@0.10.23 check` | **Check passed** com **42 avisos `outside_safe_zone`**: 31 na borda inferior do Reels, 30 no Shorts, 27 na borda inferior do TikTok, 9 na borda direita do TikTok e 5 na borda direita do Shorts (ver CF-1). Contraste 45/45 AA. Craft: `film_silent`; `line_unread` em "cria cenas em 3D, quando a peça pede" (1,77 s, inativo; decisão B do roteiro); `line_unread` em "Você" no fim (0,17 s, ponte do laço) |
+| Estúdio | `node ferramentas/validar-estudio.mjs` | 0 erros, 1 aviso (Blender, não se aplica); segredos: 0 achados |
+| Zona segura / eixo (varredura própria) | Pixels > 70, vertical a 4 qps (296 quadros) e sem CTA a 10 qps | Caixa do conteúdo: **x 154–927, y 323–1434**. **0 quadros** fora das margens 150/930 e de y 250–1460; trilho de ações (x ≥ 940, y 860–1600) livre em 100% dos quadros. **Eixo:** centro da caixa com mediana de **538**, entre 533 e 549 (pedido "alinhado à tela" atendido). Já contra a **zona segura documentada do estúdio** (y ≤ 1248; x ≤ 780 abaixo de y 840), há conteúdo fora em **61,3 s dos 74,0 s** abaixo de y 1248 e em **61,0 s** à direita de x 780 abaixo de y 840 |
+| Horizontal (varredura) | Pixels > 70 a 4 qps | Conteúdo em x 80–1801 e y 114–1024. O único item antes de x 96 é a linha de leitura da revisão (35,75–36,5 s, gráfico). Sem quadro preto, exceto 1 a 2 quadros de corte em 58,6 s antes da assinatura (transição) |
+
+### Pedidos do usuário
+
+| Pedido | Atendido | Evidência |
+|---|---|---|
+| L8 sem a frase de comentário | **Sim** | `slide-08.png`: título, apoio e logo; não há CTA na lâmina. A pergunta continua só em `entrega/legendas/carrossel-linkedin.txt`, idêntica à `copy.md` |
+| L5 menos confusa; "Você decide" sai da conferência | **Sim** | `slide-05.png`: peça → Revisor. O desvio "Não passou: quem fez corrige (até 2 rodadas)" vai e volta da Criação. As **duas saídas nascem do mesmo ponto sob o Revisor**: à esquerda, teal sólida, "Passou: 85 ou mais, sem erro grave" → peça "Revisado" → Você; à direita, teal tracejada, "Não passou em 2 rodadas? **Você decide.**" → Você. Seguindo a seta para trás, chega-se ao Revisor, nunca a "quem fez" (V3-2 resolvido). Não há cruzamento de linhas |
+| L6 com prompt realista + EXEMPLO ILUSTRATIVO | **Sim** | Balão com "Quero um carrossel no Instagram apresentando o Movix Track para quem tem carro. Localização, rotas e bloqueio num só lugar. Tom premium, até sexta.", literal da copy. Selo dentro do balão. Só funções confirmadas no briefing §4 |
+| Motion: espaçamento e visibilidade | **Sim, com P2** | Horizontal: grupos na direção do nó, só o grupo ativo com blocos, revisão na coluna esquerda com peça G, checklist de 44 px, controles sob a pessoa. Os P2 de acabamento estão abaixo (H-1 a H-7) |
+| Vertical didático, intuitivo, alinhado em x 540 | **Sim** | Eixo com mediana de 538. Uma ideia por tela; você fixo no topo; o pedido desce e a peça sobe; indicador de 4 etapas |
+| Revisão da peça clara (vertical) | **Sim, com P2** | Tela 7 (46–56 s): revisor + peça + checklist "Marca ✓ Formato ✓ Texto · ajustar". A peça desce até a Criação, o Redator refaz o título em 2 linhas, a peça volta, aparecem "Texto ✓" e o selo "Revisado". Achado novo: V-1 |
+| Cena do diretor distribuindo tarefas = versão motion da L3 | **Sim** | 20–42 s: estrutura 5a → cartões por grupo com ícone + nome + função (textos da L3) → fatia saindo do diretor → Diretor de vídeo e Artista 3D inativos (tracejado no 3D, como na L3) → organograma completo parado (41–42 s) |
+| Rigor de design e de componentes entre as três peças | **Sim, com desvios menores** | Mesmos componentes: Você teal, bloco 0,27, peça 4:5, balão com selo à direita, pílula "Publicar" com cadeado + "aguardando você", selo azul "Revisado", check teal só na peça. Desvios: rótulo do diretor em 2 linhas na L4 (aceito em §16.1); selo dos mini-balões no horizontal sob o rótulo do diretor (H-4) |
+
+### Marcações, fatos, texto e licenças
+
+- **Marcações:** `EXEMPLO ILUSTRATIVO` aparece em todo exemplo. No carrossel, na L6. No horizontal, no balão (5,8–10 s), nos mini-balões (17–19 s) e no erro da revisão (37–44 s). No vertical, no balão (tela 2), nos mini-balões (tela 4) e na revisão (tela 7). Não há dados de demonstração. As fontes (`copy.md`, roteiros) marcam a voz como RECOMENDAÇÃO e o público como HIPÓTESE.
+- **Fatos:** nenhum número, cliente ou resultado novo. "Para qual público? / Quem tem carro." é ilustrativo, com selo. Diretor de vídeo e Artista 3D inativos num carrossel batem com o roteamento da `orquestracao-criativa`. Os itens do checklist (marca, formato, texto) batem com a skill de QA.
+- **Consistência de texto:** o pedido é o mesmo nas três peças (versão curta nos motions). Os rótulos "Diretor · agente de IA", "Você", "Revisado", "aguardando você", "Aprovar / Pedir ajuste" são iguais nas três. As cartelas diferem entre horizontal e vertical de propósito ("Um revisor confere tudo." × "Um revisor confere."; "Ele escolhe quem participa." + "Especialistas de IA…" × "Ele escolhe os especialistas de IA."), conforme os roteiros.
+- **Ortografia e gramática:** sem erros em títulos, cartelas, rótulos, balões e CTAs. As crases ("à peça pronta", "às perguntas", "à parte") estão corretas.
+- **Licenças:** nenhum asset novo. Fontes OFL/Apache com o texto integral; a OFL permite embutir as fontes no PDF. GSAP local. Glifos e logo oficiais. Nada foi publicado nem agendado.
+
+### Falhas críticas
+
+- [ ] Nenhuma
+- [x] **CF-1 (critério 4: texto essencial fora da zona segura)**: motion vertical v04, nos destinos Instagram/Facebook Reels e TikTok, que são o destino declarado da versão sem CTA (`roteiro-motion-vertical.md`, "Versões de assinatura"; `estado.md` 2026-12-08: "validar em … `instagram-reels` (zona segura)").
+
+**Evidência de CF-1.** A zona segura documentada do estúdio (`ferramentas/formatos.json` `zona_segura_vertical`, usada pelos formatos `instagram-reels`, `tiktok-video` e `tiktok-capa`; `documentacao/formatos-redes-sociais.md`) é y 288–1248, x 120–888 e x ≤ 780 abaixo de y 840, com a regra "**Fora disso, só textura/decoração**". Texto essencial que fica fora dela por tela inteira, conforme o relatório do `hyperframes check` (`motion-vertical/.hyperframes/artifacts/checks/bc060580-…json`):
+- `Diretor · agente de IA`, y 1282–1336 (telas 3–4; é o rótulo que diz que o diretor é IA);
+- o selo `EXEMPLO ILUSTRATIVO` do balão, y 1267–1310 (tela 2), e o da revisão, y 1296–1339 (tela 7). É a marcação obrigatória da regra 3;
+- o botão `Pedir ajuste`, y 1247–1310 (tela 9; é uma das duas decisões);
+- os rótulos `Texto` / `Visual`, y 1281–1335 (tela 6);
+- as funções dos cartões, até y 1436 (5b–5d), e o indicador `Entender · Planejar · Criar · Revisar`, y 1387–1431 (telas 3–10);
+- o checklist `Marca / Formato / Texto` e o selo `Revisado` em x 726–930, abaixo de y 840 (tela 7), na faixa da barra de ações do TikTok segundo a spec.
+
+Em tempo, há conteúdo abaixo de y 1248 em **61,3 de 74,0 s**. O conteúdo respeita as margens 150/930 e y ≤ 1460 da crítica Impeccable, mas essas zonas estão registradas na própria crítica como **HIPÓTESE, "conferir nos gabaritos oficiais"**, e ninguém as conferiu. A decisão do CD de passar da zona (estado 2026-12-09 e 2026-12-10) não muda a spec do estúdio. Pela regra 2, uma hipótese não pode substituir a especificação documentada, e o QA não pode dispensar uma falha crítica. Na versão com CTA para o LinkedIn não há zona segura especificada (`linkedin-video-vertical` sem `zona_segura`): lá o risco é PENDENTE, não falha.
+
+As outras 9 foram verificadas: (1) nenhum fato não confirmado; (2) sem erro em headline, CTA ou marca; (3) dimensões e proporções certas, arquivos íntegros; (5) licenças completas; (6) sem cópia; (7) sem credenciais (`validar-estudio`: segredos 0); (8) todos os entregáveis existem (PDF + 8 PNG, 2 + 2 MP4, 2 capas, legendas do LinkedIn); (9) sem dados de demonstração, exemplos marcados; (10) nada publicado.
+
+### Pontuação — Peça 1 · Carrossel LinkedIn v05
+
+| Critério | Peso | Nota | Justificativa |
+|---|---:|---:|---|
+| Aderência ao briefing | 25 | 24 | Os três pedidos atendidos; os 4 critérios de sucesso claros; 8 lâminas 4:5 |
+| Identidade da marca | 20 | 18 | Sistema de componentes da §15 aplicado, fundo liso, teal só para você, logo oficial. Perde pela voz PROVISÓRIA e pelo logo "Movix Track" sobre o estúdio (decisão do usuário pendente) |
+| Qualidade visual | 20 | 18 | L5 resolvida, L3 com hierarquia 72/48/38/30, L7 com caixas iguais, L8 com um check só. Ressalvas: rótulo do diretor em 2 linhas só na L4 (aceito); L7 com muito vazio acima e abaixo do bloco |
+| Qualidade da comunicação | 15 | 14 | Sem erros; exemplo marcado; CTA só na legenda |
+| Qualidade técnica | 15 | 14 | PDF agora com texto vivo e fontes embutidas; fonte editável presente. Perde pela documentação defasada (C-1, D-2) |
+| Adequação à plataforma | 5 | 5 | Documento 4:5 nativo, tudo em x 96–984 |
+| **Total** | **100** | **93** | Ciclo v03: 93 |
+
+### Pontuação — Peça 2 · Motion horizontal v05 (com e sem CTA)
+
+| Critério | Peso | Nota | Justificativa |
+|---|---:|---:|---|
+| Aderência ao briefing | 25 | 23 | Visão geral completa; perguntas agora visíveis (mini-balões), revisão com correção visível. Perde: 61,3 s contra os ~45 s do briefing (aumento aceito pelo CD, mas pesa na retenção) |
+| Identidade da marca | 20 | 18 | Mesmo sistema; logo oficial; voz provisória |
+| Qualidade visual | 20 | 16 | Espaçamento e leitura melhores que na v03. Os P2 se confirmam nos quadros: H-1 a H-6. Nomes dos especialistas a 36 px (≈ 7 px no celular) |
+| Qualidade da comunicação | 15 | 14 | Cartelas legíveis; atraso de ~2,4 s da cartela "Se precisar, quem fez corrige." enquanto a peça já viaja (H-5) |
+| Qualidade técnica | 15 | 15 | As duas versões válidas e íntegras; `check` aprovado; contraste 44/44 |
+| Adequação à plataforma | 5 | 4 | Versões com e sem CTA; no feed móvel o 16:9 fica pequeno |
+| **Total** | **100** | **90** | Ciclo v03: 93 (v03 era outra composição) |
+
+### Pontuação — Peça 3 · Motion vertical v04 (com e sem CTA)
+
+| Critério | Peso | Nota | Justificativa |
+|---|---:|---:|---|
+| Aderência ao briefing | 25 | 23 | Didático, alinhado em x 540, cena da L3 em motion, revisão clara. Perde: 74 s para Reels/TikTok (retenção; o próprio roteiro registra o risco) |
+| Identidade da marca | 20 | 18 | Componentes idênticos aos do carrossel; voz provisória |
+| Qualidade visual | 20 | 17 | Eixo único e escala generosa. Ressalvas: V-1 (rótulo "Redator" encostado e coberto pela peça), V-2 (texto do balão cortado no encolhimento), revisão apertada entre o revisor e o indicador |
+| Qualidade da comunicação | 15 | 14 | Leitura suficiente na maioria das telas; função do Artista 3D com 1,77 s (decisão B) |
+| Qualidade técnica | 15 | 14 | Arquivos íntegros; `check` passou, mas com 42 avisos de zona segura e 2 de leitura |
+| Adequação à plataforma | 5 | 1 | Texto essencial fora da zona segura do estúdio em ~83% do tempo nos destinos Reels/TikTok (CF-1) |
+| **Total** | **100** | **87** | **Falha crítica CF-1 → REPROVADO** (destinos Reels/TikTok/Facebook) |
+
+### Pontuação — Pacote
+
+| Critério | Peso | Nota | Justificativa |
+|---|---:|---:|---|
+| Aderência ao briefing | 25 | 23 | Todos os entregáveis e pedidos atendidos; durações acima do pedido original |
+| Identidade da marca | 20 | 18 | Um sistema nas três peças; pendências de marca do usuário |
+| Qualidade visual | 20 | 17 | Média das peças |
+| Qualidade da comunicação | 15 | 14 | Mensagem e exemplo coerentes; sem erros |
+| Qualidade técnica | 15 | 14 | Tudo validado; documentação defasada (D-1 a D-5) |
+| Adequação à plataforma | 5 | 3 | CF-1 no vertical |
+| **Total** | **100** | **89** | Ciclo v03: 93 |
+
+### Achados
+
+| # | Peça | Evidência (arquivo · tempo/lâmina · valor) | Severidade | Agente responsável | Bloqueante |
+|---|---|---|---|---|---|
+| CF-1 | Vertical (Reels/TikTok/Facebook) | Ver "Falhas críticas": texto essencial em y 1247–1436 e em x até 930 abaixo de y 840; 61,3 s de 74 s fora da zona `zona_segura_vertical`; 42 avisos `outside_safe_zone` | **CRÍTICA** | motion-director (layout) / art-director (sistema 9:16) — **decisão do usuário** (ver Decisão) | **Sim** |
+| V-1 | Vertical | 51,6–52,6 s: o rótulo "Redator" (x ~260–410, y ~1240–1290) fica a 0 px da peça, que sobe e cobre o "r" final ("Redato…" em 52,3–52,6 s). Viola "rótulo ↔ qualquer outra coisa ≥ 40 px" (§15.2) | MÉDIA | motion-director | Não |
+| V-2 | Vertical | ≈ 8,0–8,3 s: o texto do balão é cortado pela caixa enquanto ela encolhe ("ero um carrossel / Movix Track"), e o selo já saiu (P2 confirmado). O texto do exemplo fica uns quadros sem o selo | BAIXA | motion-director | Não |
+| V-3 | Vertical | Massa dos cartões 5b–5e em x 444–504 com a caixa centrada em 538 (P2 confirmado no quadro de 26 s): o bloco ícone + texto pesa à esquerda do eixo | BAIXA | motion-director | Não |
+| V-4 | Vertical | Bordas finas de ~0,4 s nas trocas de escala da peça (P2; ex.: 52,3→52,6 s, a peça cresce de 220×275 para 320×400 durante a volta) | BAIXA | motion-director | Não |
+| V-5 | Vertical | O último quadro das duas versões é "Você" sem logo (73,6–74,0 s; `line_unread` 0,17 s). É ponte do laço, intencional, mas o quadro final parado de quem não repete o vídeo não traz a marca | BAIXA | motion-director | Não |
+| V-6 | Vertical | 74,0 s para Reels/TikTok; legenda de post dessas redes PENDENTE (= V3-14) | BAIXA | Creative Director → copywriter | Não |
+| H-1 | Horizontal | 34,0–34,4 s e 44,4–44,8 s: o bloco do revisor cobre o nó 4 do anel (quadros de 34,2 e 44,6 s) | BAIXA | motion-director | Não |
+| H-2 | Horizontal | 41,8–43,0 s: contorno tracejado vazio à direita do título já corrigido (quadro de 42,4 s); no mesmo quadro, o bloco do revisor fica sem o rótulo "Revisor" | BAIXA | motion-director | Não |
+| H-3 | Horizontal | 33,0→33,1 s: troca brusca da peça (layout "Visual" → peça com título vazando), sem transição | BAIXA | motion-director | Não |
+| H-4 | Horizontal | 17–19 s: selo `EXEMPLO ILUSTRATIVO` dos mini-balões aparece **abaixo de "Diretor · agente de IA"**, a ~400 px dos balões. Lê-se como rótulo do diretor | MÉDIA | motion-director | Não |
+| H-5 | Horizontal | 39–41 s: a peça vai até a Criação enquanto a cartela ainda diz "Um revisor confere tudo."; "Se precisar, quem fez corrige." chega ~2,4 s depois da ação | BAIXA | motion-director | Não |
+| H-6 | Horizontal | 46→48 s: o empurrão de câmera desloca o eixo do anel em ~+108 px e ele não volta | BAIXA | motion-director | Não |
+| H-7 | Horizontal | 42,4–43,5 s: rótulo "Redator" branco (#F4F7FC) sob um bloco em estado inativo (#4C67A3). Estado inconsistente (§15.3: inativo = texto #4C67A3) | BAIXA | motion-director | Não |
+| C-1 | Documentos | `copy.md`: cabeçalho "Versão v04"; o corpo da L5 (tabela de rótulos, linha 5) ainda traz a nota "Ainda não passou? Você decide." junto ao nó "Você", e não o rótulo v05 do ramo "Não passou em 2 rodadas? / Você decide."; a linha v05 do histórico está acima das v04 | BAIXA | copywriter | Não |
+| D-1 | Documentos (= V3-9, não corrigido) | `copy.md` L8 e `roteiro-motion.md` cena 6: "`logo-branco.png` em fundo escuro" (o certo é `logo-preto`, como as peças usam) | BAIXA | copywriter | Não |
+| D-2 | LICENCAS.md | Linhas do vertical v03 e v04 citam fontes "preservadas em `_versoes/…`", que foram removidas; o horizontal só tem linha da v01 ("Onde é usado: `motion-horizontal-v01.mp4`"); não há linha do carrossel v05 / PDF com fontes embutidas | BAIXA | motion-director e graphic-designer | Não |
+| D-3 | `roteiro-motion-vertical.md` | Diz 72,6 s; o vídeo tem 74,0 s (v04: +1,4 s, registrado só no `estado.md`) | BAIXA | copywriter | Não |
+| D-4 | `entrega/relatorio-de-entrega.md` | Atualizado pela última vez na rodada v03: lista arquivos v01/v03 que **não existem mais** e as versões preservadas que foram removidas; `entrega/legendas/LEIAME.md` cita a copy v02 | MÉDIA | Creative Director | **Sim para a entrega** (não para o QA) |
+| D-5 | `estado.md` | "Situação atual" ainda diz "Etapa 3 … vertical reprovado pelo usuário"; as tabelas "Skills utilizadas" e "Arquivos produzidos" estão vazias | BAIXA | Creative Director | Não |
+| D-6 | Repositório local | `producao/renderizacoes/` ainda guarda renders v01/v02 do carrossel e do horizontal no disco (ignorados pelo git, fora do repositório). Não contraria o pedido ("do repositório"), mas confunde | BAIXA | Creative Director | Não |
+| P-1 | Pacote (= C2-2/V3-13) | Logo "Movix Track" assinando peças sobre o estúdio; logo "Movix" PENDENTE | BAIXA (risco de marca) | Creative Director → usuário | Não |
+
+Correções de ciclos anteriores confirmadas: **C2-1/V3-11** (PDF com texto vivo), **V3-2** (o impasse parte da conferência), **V3-6/V3-7** (revisão do vertical centrada e em escala), **V3-8** (o selo não chega mais a 6 px: o check não acusa `text_below_floor`).
+
+### Decisão
+
+**REPROVADO**: carrossel **93/100**, motion horizontal **90/100**, motion vertical **87/100**, pacote **89/100**. Há **uma falha crítica (CF-1)**, no motion vertical, para os destinos Reels/TikTok/Facebook.
+
+- **Carrossel v05 e motion horizontal v05:** sem falha crítica e acima de 85. Estão **aptos à liberação**. Os achados deles são de acabamento ou de documentação.
+- **Motion vertical v04:** o pedido do usuário foi atendido (eixo 540, didático, revisão clara, versão motion da L3). Mas o layout usa a faixa y 1248–1436 e a direita abaixo de y 840 para texto essencial: o rótulo do diretor de IA, o selo `EXEMPLO ILUSTRATIVO`, "Pedir ajuste", as funções e o checklist. Isso contraria a zona segura documentada do estúdio para Reels/TikTok. As zonas mais amplas que justificaram o layout são HIPÓTESE não conferida.
+
+**Este foi o 2º ciclo de correção do vertical (v03 = ciclo 1, v04 = ciclo 2). Não abro um 3º ciclo automático. Recomendo intervenção humana.** O usuário precisa escolher um caminho:
+1. **Restringir o vertical ao LinkedIn** (a versão com CTA; não há zona segura especificada lá) até conferir os gabaritos oficiais. Nesse caso, a versão sem CTA não vai para Reels/TikTok/Facebook, e o pacote pode ser liberado sem refazer nada.
+2. **Aceitar a exceção explicitamente** para Reels/TikTok, depois de conferir os gabaritos oficiais atuais e registrar a fonte. Se as zonas reais confirmarem o limite y ≈ 1460, atualizar `formatos.json` e `formatos-redes-sociais.md` (regra 11) e reavaliar o CF-1.
+3. **Recompor o vertical** para manter o texto essencial em y ≤ 1248 e x ≤ 780 abaixo de y 840 (ciclo novo, só com autorização do usuário).
+
+Seja qual for o caminho, antes da entrega o CD precisa atualizar `entrega/relatorio-de-entrega.md` (D-4). As correções recomendadas, nenhuma bloqueante: V-1 e H-4 (MÉDIA); depois H-1 a H-7, V-2 a V-6 e C-1, D-1 a D-3, D-5 e D-6.
