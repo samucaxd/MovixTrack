@@ -231,11 +231,12 @@ const TL = String.raw`
 
   // ===== 3 · O diretor recebe — eventos em degraus de >= 0,25 s =====
   // 8,10: o texto do balão sai; você 160 → 112
-  sai("#balao .txt, #balao .selo-exemplo, #balao .cauda", 8.1, 0.15);
+  sai("#balao .txt, #balao .selo-exemplo, #balao .cauda", 8.1, 0.12);
   voce(0.7, 8.1); sai("#voce-rot, #ln-capa", 8.1, 0.25);
   // 8,10–8,50: o próprio balão se recolhe até 160×200 logo abaixo de você ENQUANTO o texto sai (sem caixa vazia parada)
   fromTo("#balao .balao", { clipPath: "inset(-24px 0px 0px 0px round 28px)" }, { clipPath: "inset(0px 260px 148px 260px round 13px)", duration: 0.4, ease: "power2.out" }, 8.1);
-  fromTo("#balao", { y: 0 }, { y: -164, duration: 0.4, ease: "power2.out" }, 8.1);
+  // sobe só depois que o rótulo "Você" já está saindo (não passa por cima dele)
+  fromTo("#balao", { y: 0 }, { y: -164, duration: 0.3, ease: MV }, 8.2);
   // 8,50: vira a peça (o conteúdo aparece)
   set("#peca3", { opacity: 1 }, 8.5); set("#balao", { opacity: 0 }, 8.5);
   to("#peca3 .titulo, #peca3 .ln", { opacity: 1, duration: 0.2, ease: "none" }, 8.5);
@@ -276,17 +277,17 @@ const TL = String.raw`
     set("#card-" + n, { opacity: 1, y: 0 }, t0);
     entra("#t-" + n, t0, { y: 12, d: 0.3 });
     desenha("#ramo-" + n, t0, 0.2);
-    // a fatia desce reta pelo ramo até o título (y 870 → 920)
+    // a fatia desce reta pelo ramo e para acima do título (y 870 → 910; não cobre o texto)
     set("#fatia", { opacity: 0, x: 0, y: 0, scale: 1 }, t0 + 0.09);
     to("#fatia", { opacity: 1, duration: 0.08, ease: "none" }, t0 + 0.1);
-    fromTo("#fatia", { y: 0 }, { y: 50, duration: 0.2, ease: "power2.out" }, t0 + 0.1);
+    fromTo("#fatia", { y: 0 }, { y: 40, duration: 0.2, ease: "power2.out" }, t0 + 0.1);
     // o título ACENDE (cor, 0,25 s, sem passar por opacidade 0); a primeira linha só entra 0,25 s depois de aceso
     to("#t-" + n, { color: "${AGENTE}", duration: 0.25, ease: "power1.inOut" }, t0 + 0.35);
     let tl0 = t0 + 0.85;
     if (n === 2) {
       // Produção: a fatia segue até o Designer pela esquerda do título (sem cruzar o texto); os outros entram inativos
       fromTo("#fatia", { x: 0 }, { x: c.bx - 540, duration: 0.25, ease: MV }, t0 + 0.6);
-      fromTo("#fatia", { y: 50 }, { y: c.by - 870, duration: 0.25, ease: MV }, t0 + 0.85);
+      fromTo("#fatia", { y: 40 }, { y: c.by - 870, duration: 0.25, ease: MV }, t0 + 0.85);
       tl0 = t0 + 1.1;
       to("#fatia", { opacity: 0, scale: 0.6, duration: 0.15, ease: OUT }, t0 + 1.1);
     } else to("#fatia", { opacity: 0, scale: 0.6, duration: 0.15, ease: OUT }, t0 + 0.35);

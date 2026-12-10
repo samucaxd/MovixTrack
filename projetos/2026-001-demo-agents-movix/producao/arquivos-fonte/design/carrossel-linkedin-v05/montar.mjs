@@ -4,7 +4,7 @@
 // do revisor (passou / impasse) e selo "Revisado"; L7 com C6 literal e bloco único; L4 com os 4 rótulos
 // de fase ancorados ao lado do nó. Demais lâminas iguais à v04.
 // Rodada v04: crítica Impeccable de 2026-12-09 (C1–C7 + detector), art-direction.md §15 e §16, copy.md v04.
-// A v04 fica intacta em ../carrossel-linkedin-v04/ (v03, v02 e v01 também, nas pastas delas).
+// Versão final. Versões anteriores removidas do repositório a pedido do usuário (2026-12-10); recuperáveis pelo histórico do git.
 // Uso: node montar.mjs   (a partir de qualquer pasta)
 // - Texto: literal de criacao/copy.md v04 (Peça 1). Não reescrever aqui.
 // - Componentes: criacao/componentes.mjs (geradores) + criacao/componentes.css (classes), importados
