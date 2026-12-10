@@ -19,6 +19,7 @@
 > Projeto: `2026-001-demo-agents-movix` · Agente: copywriter · Skills: `redacao-publicitaria`, `hook-writer`, `short-form-video-script` (base de roteiro sem som) · Data: 2026-12-09 · Versão: **v04** (v01 a v03 registradas no histórico acima)
 > Versão vertical 9:16: `criacao/roteiro-motion-vertical.md` (v02, 12 telas; a revisão usa a mesma linguagem desta cena 4)
 > Formato: MP4 16:9, 1920×1080 (`video-horizontal-1080p`) · Duração-alvo: ~51 s · **Sem áudio** (sem locução, sem trilha): todo o entendimento vem do texto na tela.
+> **Nota de produção (motion-director, 2026-12-09):** duração real do render — v04 **60,6 s**; **v05 61,3 s** (ciclo de correção 1 do horizontal; texto do roteiro sem mudança). A meta de ≈56 s do ciclo não coube: os ~4 s de tempo morto foram cortados, mas as novidades em degraus de 0,25–0,35 s (nomes dos grupos, nomes dos especialistas, ida e volta da peça à Criação, empurrão até 1,3) devolveram o tempo sem baixar nenhuma leitura mínima. Fonte: `producao/arquivos-fonte/motion/motion-horizontal/`.
 > Tom de voz: **PROVISÓRIO** (`marca/tom-de-voz.md`). Texto = **RECOMENDAÇÃO (voz não aprovada)**. A microcopy nova da v04 (checklist, "Revisado", "Diretor · agente de IA") também.
 > Fontes: [RS] `estrategia/research.md` · [ST] `estrategia/strategy.md` (arco de 6 cenas) · [ES] `estado.md` · [CR] `qualidade/critica-impeccable-2026-12-09.md` · [QA] skill `controle-de-qualidade` · Copy do carrossel e legendas: `criacao/copy.md`
 

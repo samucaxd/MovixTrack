@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-// Motion vertical v03 (1080×1920, 73,7 s) — motion-director, 2026-12-09. Ciclo de correção 1 do CD sobre a v02
-// (revisão impeccable-motion-reviewer): cartões centrados no eixo, funções 38 px, revisão legível, laço, indicador +24 px.
-// v02 preservada em ../_versoes/motion-vertical-v02/.
+// Motion vertical v04 (1080×1920, 73,7 s) — motion-director, 2026-12-09. Ciclo de correção 2 do CD (último automático):
+// título do grupo centrado no eixo sob o diretor com ramo vertical, título acende antes das linhas, balão encolhe enquanto
+// o texto sai, blocos da tela 6 nascem separados, junção Texto/Visual → peça sem sobreposição.
+// v03 preservada em ../_versoes/motion-vertical-v03/ (v02 em ../_versoes/motion-vertical-v02/).
 // Gera compositions/historia.html, compositions/assinatura.html e index.html a partir dos componentes
 // compartilhados (criacao/componentes.mjs + componentes.css + tokens.css v04), nas MESMAS coordenadas
 // dos comps aprovados (criacao/comps-vertical-v02/montar.mjs). Tempos: criacao/roteiro-motion-vertical.md v02.
@@ -17,8 +18,8 @@ import * as C from "../../../../criacao/componentes.mjs";
 const AQUI = dirname(fileURLToPath(import.meta.url));
 const CRIACAO = join(AQUI, "../../../../criacao");
 const X = 540;
-const DUR = 73.7;          // duração total (roteiro v02 72,6 s + 1,1 s dos ajustes do ciclo 1)
-const T_ASS = 70.2;        // início da assinatura
+const DUR = 74.0;          // duração total (roteiro v02 72,6 s + 1,1 s do ciclo 1 + 0,3 s na 5d do ciclo 2)
+const T_ASS = 70.5;        // início da assinatura
 const DUR_HIST = DUR;      // a história vai até o fim: "Você" volta no último 0,3 s (laço)
 
 // ---------- CSS: fontes do projeto + tokens v04 + componentes.css ----------
@@ -62,7 +63,7 @@ function organograma(pref, ativo) {
 }
 
 // ---------- Cartões de grupo (5b–5e) ----------
-// v03 (ciclo 1 do CD): cada cartão é CENTRADO no eixo 540 pela sua linha mais larga (bloco + nome + função como conjunto,
+// v03/v04 (ciclos 1–2 do CD): cada cartão é CENTRADO no eixo 540 pela sua linha mais larga (bloco + nome + função como conjunto,
 // alinhado à esquerda por dentro). Substitui a margem fixa x 176 dos comps. Funções a 38 px (antes 32); para a Produção
 // caber até y 1440, bloco 96 e nome 40 em todos os cartões (mesma escala nos quatro). Larguras medidas no navegador
 // com as fontes do projeto (MX Texto 400 38 px / 600 40 px; MX Display 500 56 px).
@@ -73,18 +74,16 @@ const CARTOES = [
   { g: "Qualidade", tw: 252, linhas: [["revisor", "Revisor", ["confere tudo e dá nota"]]], larg: 407.5 },
 ];
 const K = { titulo: 944, tamT: 56, gapT: 24, lado: 96, gapL: 12, gapTx: 24, tamN: 40, tamF: 38 };
-const RAMO_Y = 975; // centro do título (944 + 61,6 / 2)
 const INATIVO = "#4C67A3", AGENTE = "#4A7FF3"; // cores literais no título (a cor é animada; var() não interpola)
 const hNome = Math.round(K.tamN * 1.1), hFun = K.tamF * 1.25;
 CARTOES.forEach((c) => {
   c.x0 = Math.round(X - (K.lado + K.gapTx + c.larg) / 2);
-  c.ramoX = c.x0 + c.tw + 16;
   let y = K.titulo + Math.round(K.tamT * 1.1) + K.gapT;
   c.ys = c.linhas.map((l) => { const y0 = y; y += Math.max(K.lado, hNome + 4 + hFun * l[2].length) + K.gapL; return y0; });
   c.fim = y - K.gapL;
 });
 function cartao(c, n) {
-  let h = `<div id="t-${n}" class="abs cartao-titulo" style="left:${c.x0}px;top:${K.titulo}px;font:500 ${K.tamT}px/1.1 var(--fonte-display);letter-spacing:-0.015em;color:${INATIVO};white-space:nowrap">${c.g}</div>`;
+  let h = `<div id="t-${n}" class="abs cartao-titulo" style="left:${X - c.tw / 2}px;top:${K.titulo}px;font:500 ${K.tamT}px/1.1 var(--fonte-display);letter-spacing:-0.015em;color:${INATIVO};white-space:nowrap">${c.g}</div>`;
   c.linhas.forEach(([gl, nome, fun, estado = "ativo", trac = false], i) => {
     const y = c.ys[i], ina = estado !== "ativo";
     h += `<div id="r-${n}-${i}" class="cam o0">` + C.bloco({ cx: c.x0 + K.lado / 2, cy: y + K.lado / 2, lado: K.lado, g: gl, estado, tracejado: trac })
@@ -92,7 +91,7 @@ function cartao(c, n) {
   });
   return h;
 }
-const ramosCartao = `<svg class="linhas" width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true">${CARTOES.map((c, n) => `<path id="ramo-${n}" class="l-ativa" pathLength="1" style="opacity:0;stroke-dasharray:1 1;stroke-dashoffset:1" d="M540 904V${RAMO_Y}H${c.ramoX}"/>`).join("")}</svg>`;
+const ramosCartao = `<svg class="linhas" width="1080" height="1920" viewBox="0 0 1080 1920" aria-hidden="true">${CARTOES.map((c, n) => `<path id="ramo-${n}" class="l-ativa" pathLength="1" style="opacity:0;stroke-dasharray:1 1;stroke-dashoffset:1" d="M540 904V${K.titulo - 8}"/>`).join("")}</svg>`;
 
 // ---------- Peças ----------
 const PECA_Y = 816;
@@ -174,7 +173,6 @@ L.push(cam("aguarda", C.rotuloH({ cx: X, y: BT.y1 + BT.h + 16, r: '<span class="
 L.push(cam("voce", C.voce({ cx: X, y: 664, lado: 160 })));
 L.push(cam("voce-rot", C.rotuloH({ cx: X, y: 844, r: "Você", tam: 52, voce: true })));
 L.push(cam("balao", C.balao({ cx: X, y: 941, w: 680, texto: "Quero um carrossel<br>do Movix Track<br>no Instagram.<br>Até sexta." }), "o0"));
-L.push(`<div id="papel" class="o0"></div>`);
 L.push(cartela("cc", ["Do pedido", "à peça pronta,", "o que acontece?"], true, true));
 L.push(cartela("cd", ["Um diretor de IA", "recebe o pedido"]));
 L.push(cartela("cp", ["e pergunta", "o que falta."]));
@@ -189,8 +187,8 @@ L.push(cartela("cf", ["A palavra final", 'é <span class="cor-voce">sua</span>.'
 // ---------- Timeline ----------
 // Tempos-base = roteiro v02; v03 desloca +0,6 s a partir da tela 4 (tela 3 com eventos escalonados) e +0,5 s a partir
 // da tela 7 (passagem 5f → 6 em duas etapas). A função S() aplica os deslocamentos.
-const DESL = [[13.8, 0.6], [45.95, 0.5]];
-const CARDS_JS = JSON.stringify(CARTOES.map((c) => ({ ramoX: c.ramoX, bx: c.x0 + K.lado / 2, by: c.ys[0] + K.lado / 2, n: c.linhas.length })));
+const DESL = [[13.8, 0.6], [36.0, 0.3], [45.95, 0.5]];
+const CARDS_JS = JSON.stringify(CARTOES.map((c) => ({ bx: c.x0 + K.lado / 2, by: c.ys[0] + K.lado / 2, n: c.linhas.length })));
 const TL = String.raw`
 (function () {
   const tl = gsap.timeline({ paused: true });
@@ -220,7 +218,6 @@ const TL = String.raw`
   tl.set("#tronco", { scaleY: 0, transformOrigin: "50% 0%" }, 0);
   tl.set("#card-t .titulo, #card-t .ln, #card-v .titulo", { scaleX: 0, transformOrigin: "0% 50%" }, 0);
   tl.set("#card-v .img", { clipPath: "inset(100% 0% 0% 0%)" }, 0);
-  tl.set("#papel", { clipPath: "inset(0px 0px 0px 0px round 28px)" }, 0);
   tl.set("#peca3 .titulo, #peca3 .ln", { opacity: 0 }, 0);
   tl.set("#fio", { scaleY: 0, transformOrigin: "50% 100%" }, 0);
 
@@ -236,12 +233,12 @@ const TL = String.raw`
   // 8,10: o texto do balão sai; você 160 → 112
   sai("#balao .txt, #balao .selo-exemplo, #balao .cauda", 8.1, 0.15);
   voce(0.7, 8.1); sai("#voce-rot, #ln-capa", 8.1, 0.25);
-  // 8,35–8,70: o papel (mesma forma) se recolhe até 160×200 logo abaixo de você
-  set("#papel", { opacity: 1 }, 8.35); set("#balao", { opacity: 0 }, 8.35);
-  fromTo("#papel", { clipPath: "inset(0px 0px 0px 0px round 28px)", y: 0 }, { clipPath: "inset(0px 260px 148px 260px round 13px)", y: -164, duration: 0.35, ease: MV }, 8.35);
-  // 8,70: vira a peça (o conteúdo aparece)
-  set("#peca3", { opacity: 1 }, 8.7); set("#papel", { opacity: 0 }, 8.7);
-  to("#peca3 .titulo, #peca3 .ln", { opacity: 1, duration: 0.2, ease: "none" }, 8.7);
+  // 8,10–8,50: o próprio balão se recolhe até 160×200 logo abaixo de você ENQUANTO o texto sai (sem caixa vazia parada)
+  fromTo("#balao .balao", { clipPath: "inset(-24px 0px 0px 0px round 28px)" }, { clipPath: "inset(0px 260px 148px 260px round 13px)", duration: 0.4, ease: "power2.out" }, 8.1);
+  fromTo("#balao", { y: 0 }, { y: -164, duration: 0.4, ease: "power2.out" }, 8.1);
+  // 8,50: vira a peça (o conteúdo aparece)
+  set("#peca3", { opacity: 1 }, 8.5); set("#balao", { opacity: 0 }, 8.5);
+  to("#peca3 .titulo, #peca3 .ln", { opacity: 1, duration: 0.2, ease: "none" }, 8.5);
   // 8,95: a peça desce e ENTRA no diretor (recortada na borda dele); o diretor acende no contato
   to("#peca3", { y: 200, duration: 0.6, ease: MV }, 8.95);
   liga("#dir240a", 9.0, 0.3);
@@ -278,19 +275,21 @@ const TL = String.raw`
     const c = CARDS[n];
     set("#card-" + n, { opacity: 1, y: 0 }, t0);
     entra("#t-" + n, t0, { y: 12, d: 0.3 });
-    desenha("#ramo-" + n, t0, 0.25);
+    desenha("#ramo-" + n, t0, 0.2);
+    // a fatia desce reta pelo ramo até o título (y 870 → 920)
     set("#fatia", { opacity: 0, x: 0, y: 0, scale: 1 }, t0 + 0.09);
     to("#fatia", { opacity: 1, duration: 0.08, ease: "none" }, t0 + 0.1);
-    fromTo("#fatia", { y: 0 }, { y: 105, duration: 0.14, ease: "power1.in" }, t0 + 0.1);
-    fromTo("#fatia", { x: 0 }, { x: c.ramoX + 14 - 540, duration: 0.26, ease: "power2.out" }, t0 + 0.24);
-    to("#t-" + n, { color: "${AGENTE}", duration: 0.3, ease: "power1.inOut" }, t0 + 0.5);
-    let tl0 = t0 + 0.65;
+    fromTo("#fatia", { y: 0 }, { y: 50, duration: 0.2, ease: "power2.out" }, t0 + 0.1);
+    // o título ACENDE (cor, 0,25 s, sem passar por opacidade 0); a primeira linha só entra 0,25 s depois de aceso
+    to("#t-" + n, { color: "${AGENTE}", duration: 0.25, ease: "power1.inOut" }, t0 + 0.35);
+    let tl0 = t0 + 0.85;
     if (n === 2) {
-      // Produção: a fatia segue até o Designer (o pedido é um carrossel); os outros dois entram inativos
-      fromTo("#fatia", { x: c.ramoX + 14 - 540, y: 105 }, { x: c.bx - 540, y: c.by - 870, duration: 0.3, ease: MV }, t0 + 0.55);
-      tl0 = t0 + 0.85;
-      to("#fatia", { opacity: 0, scale: 0.6, duration: 0.15, ease: OUT }, t0 + 0.85);
-    } else to("#fatia", { opacity: 0, scale: 0.6, duration: 0.15, ease: OUT }, t0 + 0.5);
+      // Produção: a fatia segue até o Designer pela esquerda do título (sem cruzar o texto); os outros entram inativos
+      fromTo("#fatia", { x: 0 }, { x: c.bx - 540, duration: 0.25, ease: MV }, t0 + 0.6);
+      fromTo("#fatia", { y: 50 }, { y: c.by - 870, duration: 0.25, ease: MV }, t0 + 0.85);
+      tl0 = t0 + 1.1;
+      to("#fatia", { opacity: 0, scale: 0.6, duration: 0.15, ease: OUT }, t0 + 1.1);
+    } else to("#fatia", { opacity: 0, scale: 0.6, duration: 0.15, ease: OUT }, t0 + 0.35);
     for (let i = 0; i < c.n; i++) entra("#r-" + n + "-" + i, tl0 + i * 0.12, { y: 16, d: 0.5 });
   };
   const saiCartao = (n, t) => { to("#card-" + n, { y: 24, opacity: 0, duration: 0.25, ease: OUT }, t); sai("#ramo-" + n, t, 0.2); };
@@ -311,7 +310,9 @@ const TL = String.raw`
   sai("#org-a, #dir112", 41.9, 0.25);
   sai("#ind-1", 41.9); liga("#ind-2", 41.9);
   fromTo("#blk-red", { scale: 0.4, x: 335 - 360, y: 1210 - 1016 }, { scale: 1, x: 0, y: 0, duration: 0.45, ease: MV, transformOrigin: "360px 1016px" }, 42.15);
-  fromTo("#blk-arte", { scale: 0.4, x: 335 - 720, y: 1258 - 1016 }, { scale: 1, x: 0, y: 0, duration: 0.45, ease: MV, transformOrigin: "720px 1016px" }, 42.15);
+  // Diretor de arte abre para a direita primeiro (x rápido): os dois blocos já nascem e seguem separados
+  fromTo("#blk-arte", { scale: 0.4, x: 335 - 720 }, { scale: 1, x: 0, duration: 0.45, ease: "power3.out", transformOrigin: "720px 1016px" }, 42.15);
+  fromTo("#blk-arte", { y: 1258 - 1016 }, { y: 0, duration: 0.45, ease: MV }, 42.15);
   fromTo("#blk-red, #blk-arte", { opacity: 0 }, { opacity: 1, duration: 0.06, ease: "none" }, 42.15);
   set("#blk-red, #blk-arte", { opacity: 0 }, 42.6);
   set("#card-t, #card-v", { opacity: 1 }, 42.6);
@@ -326,9 +327,11 @@ const TL = String.raw`
 
   // ===== 7 · Revisão e correção =====
   sai("#ind-2", 46.0); liga("#ind-3", 46.0);
-  to("#card-t", { x: 180, duration: 0.5, ease: MV }, 46.1);
-  to("#card-v", { x: -180, duration: 0.5, ease: MV }, 46.1);
-  set("#peca-a", { opacity: 1 }, 46.6); set("#card-t, #card-v", { opacity: 0 }, 46.6);
+  // junção sem sobreposição: os dois cartões encolhem em direção ao eixo SEM se tocar e saem; depois a peça única entra
+  to("#card-t", { x: 90, scale: 0.5, duration: 0.35, ease: MV, transformOrigin: "360px 1016px" }, 46.1);
+  to("#card-v", { x: -90, scale: 0.5, duration: 0.35, ease: MV, transformOrigin: "720px 1016px" }, 46.1);
+  sai("#card-t, #card-v", 46.2, 0.25);
+  fromTo("#peca-a", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.3, ease: IN, transformOrigin: "540px 1016px" }, 46.47);
   entra("#revisor", 46.7, { x: -48, y: 0, d: 0.5 });
   entra("#rot-rev", 46.95, { y: 8, d: 0.35 });
   cartIn("cr", 47.15);
@@ -411,7 +414,6 @@ ${comp}
 .barra { position: absolute; left: 538px; top: 784px; width: 4px; height: 100px; border-radius: 2px; background: var(--cor-linha); }
 .barra.voce { height: 456px; background: var(--cor-voce); }
 #leitura { position: absolute; left: 356px; top: 836px; width: 360px; height: 4px; border-radius: 2px; background: var(--cor-linha); }
-#papel { position: absolute; left: 200px; top: 941px; width: 680px; height: 348px; border-radius: 28px; background: var(--cor-papel); }
   </style>
   <div id="root" data-composition-id="historia" data-width="1080" data-height="1920">
     <div id="palco" data-layout-allow-overflow data-layout-allow-overlap>
@@ -450,8 +452,8 @@ const index = `<!doctype html>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
-    <title>Do pedido à aprovação · motion vertical 9:16 v03 · 2026-001-demo-agents-movix</title>
-    <!-- GERADO por gerar.mjs (v03). GSAP 3.15.0 local (licença Standard "no charge"); a CDN não é usada -->
+    <title>Do pedido à aprovação · motion vertical 9:16 v04 · 2026-001-demo-agents-movix</title>
+    <!-- GERADO por gerar.mjs (v04). GSAP 3.15.0 local (licença Standard "no charge"); a CDN não é usada -->
     <script src="node_modules/gsap/dist/gsap.min.js"></script>
     <style>
       ${fontFace([["MX Texto", "Inter-Regular.otf", 400]])}
