@@ -232,7 +232,7 @@ const TL = String.raw`
   // ===== 3 · O diretor recebe — eventos em degraus de >= 0,25 s =====
   // 8,10: o texto do balão sai; você 160 → 112
   sai("#balao .txt, #balao .selo-exemplo, #balao .cauda", 8.1, 0.12);
-  voce(0.7, 8.1); sai("#voce-rot, #ln-capa", 8.1, 0.25);
+  voce(0.7, 8.1); sai("#voce-rot, #ln-capa", 8.1, 0.15);
   // 8,10–8,50: o próprio balão se recolhe até 160×200 logo abaixo de você ENQUANTO o texto sai (sem caixa vazia parada)
   fromTo("#balao .balao", { clipPath: "inset(-24px 0px 0px 0px round 28px)" }, { clipPath: "inset(0px 260px 148px 260px round 13px)", duration: 0.4, ease: "power2.out" }, 8.1);
   // sobe só depois que o rótulo "Você" já está saindo (não passa por cima dele)
