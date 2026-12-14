@@ -1,0 +1,186 @@
+/* [DADOS DE DEMONSTRAÇÃO] — carrossel "5 sinais" · 2026-002-teste-tokens-b2-carrossel
+   Estilos compartilhados das 6 lâminas. Tokens (cores, escala, grid, fontes "MX …"
+   sem local()) vêm de criacao/tokens.css. Medidas = art-direction.md §3–§4. */
+@import url("../../../../criacao/tokens.css");
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1350px; overflow: hidden; }
+body {
+  position: relative;
+  background: var(--cor-fundo);
+  color: var(--cor-texto);
+  font-family: var(--fonte-texto);
+  -webkit-font-smoothing: antialiased;
+  font-kerning: normal;
+}
+.abs { position: absolute; }
+.nb { white-space: nowrap; }
+.destaque { color: var(--cor-destaque); }
+
+/* ---------- Trilho de progresso ---------- */
+.trilho {
+  position: absolute; left: var(--c-margem-x); top: var(--c-trilho-y);
+  display: flex; gap: var(--trilho-gap);
+}
+.trilho span {
+  width: var(--trilho-segmento); height: var(--trilho-altura);
+  border-radius: var(--trilho-raio); background: var(--cor-linha-inativa);
+}
+.trilho .passado { background: var(--cor-linha); }
+.trilho .atual, .trilho .resolvido { background: var(--cor-destaque); }
+
+/* ---------- Rótulos mono ---------- */
+.rotulo, .paginacao, .deslize {
+  font-family: var(--fonte-mono); font-weight: 500;
+  font-size: var(--escala-rotulo); line-height: 1.2;
+  letter-spacing: var(--tracking-rotulo); text-transform: uppercase;
+  color: var(--cor-texto-3);
+}
+.rotulo { position: absolute; left: var(--c-margem-x); top: var(--c-rotulo-y); }
+.rotulo-dir { left: auto; right: var(--c-margem-x); }
+
+/* ---------- Rodapé ---------- */
+.icone-rodape {
+  position: absolute; left: var(--c-margem-x); top: var(--c-rodape-y);
+  width: var(--icone-rodape); height: var(--icone-rodape); display: block;
+}
+.paginacao, .deslize {
+  position: absolute; right: var(--c-margem-x); bottom: var(--c-margem-base);
+}
+.deslize { color: var(--cor-texto-2); display: flex; align-items: center; gap: 16px; }
+.seta { position: relative; width: 40px; height: 20px; display: block; }
+.seta::before { content: ""; position: absolute; left: 0; right: 1px; top: 8.5px; height: 3px; border-radius: 2px; background: var(--cor-destaque); }
+.seta::after {
+  content: ""; position: absolute; right: 2px; top: 3px; width: 14px; height: 14px;
+  border-top: 3px solid var(--cor-destaque); border-right: 3px solid var(--cor-destaque);
+  border-radius: 1px; transform: rotate(45deg);
+}
+
+/* ---------- As cinco peças ---------- */
+.peca {
+  position: absolute; width: var(--peca); height: var(--peca);
+  border-radius: var(--raio-peca);
+  display: grid; place-items: center;
+}
+.peca.futura { border: var(--traco-peca) solid var(--cor-linha-inativa); background: transparent; }
+.peca.passada { border: var(--traco-peca) solid var(--cor-linha); background: var(--cor-peca-passada); }
+.peca.atual { background: var(--cor-destaque); color: var(--cor-sobre-destaque); transform: rotate(0deg) !important; }
+.peca.atual svg { width: 72px; height: 72px; display: block; }
+.p1 { left: var(--peca1-x); top: var(--peca1-y); transform: rotate(var(--peca1-r)); }
+.p2 { left: var(--peca2-x); top: var(--peca2-y); transform: rotate(var(--peca2-r)); }
+.p3 { left: var(--peca3-x); top: var(--peca3-y); transform: rotate(var(--peca3-r)); }
+.p4 { left: var(--peca4-x); top: var(--peca4-y); transform: rotate(var(--peca4-r)); }
+.p5 { left: var(--peca5-x); top: var(--peca5-y); transform: rotate(var(--peca5-r)); }
+
+/* Capa */
+.capa .peca {
+  width: var(--peca-capa); height: var(--peca-capa); border-radius: var(--raio-peca-capa);
+  border: var(--traco-peca) solid var(--cor-linha); background: var(--cor-peca-passada);
+}
+.capa .p1 { left: var(--capa-p1-x); top: var(--capa-p1-y); transform: rotate(var(--capa-p1-r)); }
+.capa .p2 { left: var(--capa-p2-x); top: var(--capa-p2-y); transform: rotate(var(--capa-p2-r)); }
+.capa .p3 { left: var(--capa-p3-x); top: var(--capa-p3-y); transform: rotate(var(--capa-p3-r)); }
+.capa .p4 { left: var(--capa-p4-x); top: var(--capa-p4-y); transform: rotate(var(--capa-p4-r)); }
+.capa .p5 { left: var(--capa-p5-x); top: var(--capa-p5-y); transform: rotate(var(--capa-p5-r)); }
+
+/* ---------- Numeral ---------- */
+.numeral {
+  position: absolute; left: var(--c-margem-x); top: var(--c-hero-y);
+  font-family: var(--fonte-mono); font-weight: 500;
+  font-size: var(--escala-numeral); line-height: 0.9;
+  letter-spacing: var(--tracking-numeral); color: var(--cor-destaque);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Bloco de texto ancorado embaixo ---------- */
+.texto {
+  position: absolute; left: var(--c-margem-x);
+  bottom: calc(var(--c-altura) - var(--c-texto-fim));
+  width: var(--medida-titulo);
+}
+.titulo {
+  font-family: var(--fonte-display); font-weight: 600;
+  font-size: var(--escala-titulo); line-height: var(--entrelinha-titulo);
+  letter-spacing: var(--tracking-titulo); text-wrap: balance;
+}
+.titulo-capa {
+  font-family: var(--fonte-display); font-weight: 600;
+  font-size: var(--escala-capa); line-height: var(--entrelinha-capa);
+  letter-spacing: var(--tracking-capa);
+}
+.titulo-capa strong { font-weight: 700; }
+.apoio {
+  margin-top: var(--esp-4); max-width: var(--medida-apoio);
+  font-family: var(--fonte-texto); font-weight: 400;
+  font-size: var(--escala-apoio); line-height: var(--entrelinha-apoio);
+  color: var(--cor-texto-2); text-wrap: pretty;
+}
+
+/* ---------- L6 ---------- */
+.l6-numeral {
+  position: absolute; left: var(--c-margem-x); top: var(--l6-sinal-y);
+  font-family: var(--fonte-mono); font-weight: 500;
+  font-size: var(--escala-numeral-l6); line-height: 0.9;
+  letter-spacing: var(--tracking-numeral); color: var(--cor-destaque);
+}
+.l6-sinal { position: absolute; left: var(--l6-sinal-x); top: var(--l6-sinal-y); width: 738px; }
+.l6-sinal-titulo {
+  font-family: var(--fonte-display); font-weight: 600;
+  font-size: var(--escala-sinal5); line-height: var(--entrelinha-cta);
+  letter-spacing: -0.015em;
+}
+.l6-sinal-apoio {
+  margin-top: 6px; font-size: 32px; line-height: 1.3; color: var(--cor-texto-2);
+}
+.divisoria {
+  position: absolute; left: var(--c-margem-x); top: var(--l6-divisoria-y);
+  width: var(--medida-titulo); height: 2px; background: var(--cor-linha);
+  opacity: var(--l6-divisoria-opacidade);
+}
+.virada {
+  position: absolute; left: var(--c-margem-x); top: var(--l6-virada-y); width: var(--medida-titulo);
+  font-family: var(--fonte-display); font-weight: 600;
+  font-size: var(--escala-virada); line-height: var(--entrelinha-virada);
+  letter-spacing: var(--tracking-virada);
+}
+.cartao {
+  position: absolute; left: var(--c-margem-x); top: var(--l6-cartao-y);
+  width: var(--medida-titulo); height: calc(var(--l6-cartao-fim) - var(--l6-cartao-y));
+  background: var(--cor-superficie); border-radius: var(--raio-cartao); padding: var(--esp-4);
+}
+.cartao-topo { display: flex; align-items: center; gap: 32px; height: var(--peca-l6); }
+.fila { display: flex; gap: var(--esp-2); }
+.fila span {
+  width: var(--peca-l6); height: var(--peca-l6); border-radius: var(--raio-peca-l6);
+  background: var(--cor-destaque); display: block;
+}
+.um-lugar {
+  font-family: var(--fonte-display); font-weight: 600; font-size: 38px;
+  line-height: 1; letter-spacing: -0.01em; color: var(--cor-texto);
+}
+.chips {
+  margin-top: var(--esp-3);
+  display: grid; grid-template-columns: var(--l6-chip-coluna) var(--l6-chip-coluna);
+  gap: var(--l6-chip-gap); column-gap: var(--l6-chip-gap);
+}
+.chip {
+  height: var(--l6-chip-altura); border: var(--traco-chip) solid var(--cor-linha);
+  border-radius: var(--raio-pilula); padding: 0 var(--esp-3);
+  display: flex; align-items: center; justify-self: start;
+  font-family: var(--fonte-texto); font-weight: 500; font-size: var(--escala-chip);
+  line-height: 1; color: var(--cor-texto); white-space: nowrap;
+}
+.cta {
+  position: absolute; left: var(--c-margem-x); top: var(--l6-cta-y); width: var(--medida-titulo);
+  padding-left: 30px;
+  font-family: var(--fonte-display); font-weight: 600;
+  font-size: var(--escala-cta); line-height: var(--entrelinha-cta); letter-spacing: -0.01em;
+}
+.cta::before {
+  content: ""; position: absolute; left: 0; top: 4px; bottom: 4px;
+  width: var(--barra-cta); border-radius: 3px; background: var(--cor-destaque);
+}
+.logo {
+  position: absolute; left: var(--c-margem-x); bottom: var(--c-margem-base);
+  width: var(--logo-l6); height: auto; display: block;
+}

@@ -1,0 +1,141 @@
+/* =====================================================================
+   [DADOS DE DEMONSTRAÇÃO]
+   tokens.css — 2026-002-teste-tokens-b2-carrossel
+   Conceito "Cinco peças, um lugar" — carrossel LinkedIn 4:5 (1080×1350), 6 lâminas
+   Dono: art-director · 2026-12-14 · Documentação: criacao/art-direction.md
+   Status: RECOMENDAÇÃO (não aprovada). Cores-base CONFIRMADAS (usuário,
+   2026-12-08); papéis, neutras, escalas e geometria são proposta.
+
+   Fontes: arquivos versionados em ../producao/recursos/fontes/ (cópia byte a
+   byte da biblioteca do projeto 2026-001; licenças ao lado). SEM local().
+   Famílias com nome próprio ("MX …") para não colidir com Inter/JetBrains
+   Mono instaladas no sistema. Lufga PENDENTE → Inter Display a substitui.
+   Todas as medidas em px reais do canvas 1080×1350.
+   ===================================================================== */
+
+/* ---------- Fontes ---------- */
+@font-face { font-family: "MX Display"; src: url("../producao/recursos/fontes/InterDisplay-SemiBold.otf") format("opentype"); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: "MX Display"; src: url("../producao/recursos/fontes/InterDisplay-Bold.otf") format("opentype"); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: "MX Texto"; src: url("../producao/recursos/fontes/Inter-Regular.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "MX Texto"; src: url("../producao/recursos/fontes/Inter-Medium.otf") format("opentype"); font-weight: 500; font-style: normal; font-display: block; }
+@font-face { font-family: "MX Texto"; src: url("../producao/recursos/fontes/Inter-SemiBold.otf") format("opentype"); font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: "MX Mono"; src: url("../producao/recursos/fontes/JetBrainsMono-Medium.ttf") format("truetype"); font-weight: 500; font-style: normal; font-display: block; }
+
+:root {
+  /* ---------- Cores: primitivos da marca (CONFIRMADO) ---------- */
+  --marca-azul-principal: #0E2D8C;   /* oklch(34.9% 0.161 264.7) */
+  --marca-azul-secundario: #4A7FF3;  /* oklch(62.1% 0.183 263.5) */
+  --marca-teal: #2DD4BF;             /* oklch(78.5% 0.133 181.9) */
+
+  /* ---------- Cores: papéis (RECOMENDAÇÃO) — contraste WCAG 2.x calculado ---------- */
+  --cor-fundo: #061335;              /* oklch(20.0% 0.070 264.4) · fundo único das 6 lâminas */
+  --cor-superficie: #0B1D4C;         /* oklch(25.0% 0.090 264.7) · cartão "um lugar" (L6) */
+  --cor-peca-passada: var(--marca-azul-principal); /* preenchimento das peças já vistas */
+  --cor-linha: var(--marca-azul-secundario);       /* contornos ativos, trilho passado, chips · 4,88:1 no fundo */
+  --cor-linha-inativa: #4C67A3;      /* oklch(52.0% 0.101 264.8) · peças/trilho futuros · 3,28:1 (só não-texto) */
+
+  --cor-texto: #F4F7FC;              /* oklch(97.5% 0.007 260.7) · 16,97:1 fundo · 15,11:1 superfície */
+  --cor-texto-2: #BFCBE2;            /* oklch(84.0% 0.035 263.6) · apoio · 11,16:1 fundo · 9,93:1 superfície */
+  --cor-texto-3: #95A5C5;            /* oklch(72.0% 0.050 264.2) · rótulos mono, paginação · 7,35:1 fundo */
+
+  --cor-destaque: var(--marca-teal); /* RESERVADO ao "controle": numeral do sinal, peça atual, trilho atual, palavra "controle" do CTA · 9,79:1 fundo */
+  --cor-sobre-destaque: #061335;     /* glifo sobre a peça teal · 9,79:1 */
+
+  /* ---------- Tipografia ---------- */
+  --fonte-display: "MX Display", system-ui, sans-serif;
+  --fonte-texto: "MX Texto", system-ui, sans-serif;
+  --fonte-mono: "MX Mono", ui-monospace, monospace;
+
+  /* Escala (px no canvas 1080; ≈ ÷3 na miniatura mobile do feed) */
+  --escala-capa: 96px;          /* Display 600 · lh 1.04 · -0.03em · máx. 4 linhas */
+  --escala-titulo: 80px;        /* Display 600 · lh 1.06 · -0.025em · máx. 3 linhas (L2–L5) */
+  --escala-titulo-min: 72px;    /* fallback se o título passar de 3 linhas a 80px */
+  --escala-virada: 64px;        /* Display 600 · lh 1.08 · -0.02em · L6, máx. 2 linhas */
+  --escala-sinal5: 48px;        /* Display 600 · lh 1.12 · -0.015em · L6, máx. 2 linhas */
+  --escala-cta: 44px;           /* Display 600 · lh 1.16 · -0.01em · L6 */
+  --escala-apoio: 38px;         /* Texto 400 · lh 1.42 · 0 · máx. 4 linhas */
+  --escala-chip: 30px;          /* Texto 500 · lh 1 · 0 */
+  --escala-numeral: 220px;      /* Mono 500 · lh 0.9 · -0.04em · "01"…"04" (L2–L5) */
+  --escala-numeral-l6: 112px;   /* Mono 500 · "05" na L6 */
+  --escala-rotulo: 26px;        /* Mono 500 · lh 1.2 · 0.08em · caixa alta · MÍNIMO ABSOLUTO */
+
+  --entrelinha-capa: 1.04;  --entrelinha-titulo: 1.06; --entrelinha-virada: 1.08;
+  --entrelinha-apoio: 1.42; --entrelinha-cta: 1.16;
+  --tracking-capa: -0.03em; --tracking-titulo: -0.025em; --tracking-virada: -0.02em;
+  --tracking-numeral: -0.04em; --tracking-rotulo: 0.08em;
+  --medida-titulo: 904px;   /* largura total da área útil */
+  --medida-apoio: 820px;    /* ≈ 48 caracteres por linha a 38px */
+
+  /* ---------- Espaço (base 8) ---------- */
+  --esp-1: 8px; --esp-2: 16px; --esp-3: 24px; --esp-4: 32px;
+  --esp-5: 48px; --esp-6: 64px; --esp-7: 96px;
+
+  /* ---------- Grid 1080×1350 ---------- */
+  --c-largura: 1080px; --c-altura: 1350px;
+  --c-margem-x: 88px;            /* área útil x 88–992 (904px) */
+  --c-margem-topo: 104px;
+  --c-margem-base: 96px;         /* área útil y 104–1254 */
+  --c-colunas: 6; --c-gutter: 24px; /* coluna ≈ 130,7px */
+  --c-trilho-y: 104px;           /* topo do trilho de progresso */
+  --c-rotulo-y: 134px;           /* rótulo mono abaixo do trilho */
+  --c-hero-y: 200px;             /* zona herói: y 200–560 */
+  --c-hero-fim: 560px;
+  --c-texto-fim: 1150px;         /* base do bloco título+apoio (ancorado embaixo) */
+  --c-rodape-y: 1206px;          /* rodapé: y 1206–1254 */
+
+  /* ---------- Trilho de progresso (5 segmentos) ---------- */
+  --trilho-segmento: 171.2px;    /* (904 − 4×12) / 5 */
+  --trilho-gap: 12px;
+  --trilho-altura: 6px;
+  --trilho-raio: 3px;
+
+  /* ---------- As cinco peças (motivo central) ---------- */
+  --peca: 120px;                 /* lado, L2–L5 */
+  --peca-capa: 152px;            /* lado, L1 */
+  --peca-l6: 56px;               /* lado, alinhadas no cartão da L6 */
+  --raio-peca: 28px;             /* ≈ 23% do lado — eco do quadrado do ícone, sem redesenhá-lo */
+  --raio-peca-l6: 14px;
+  --traco-peca: 3px;             /* contorno das peças futuras/passadas */
+  --traco-glifo: 4px;            /* glifos na grade 48×48, escalados ×1,5 (72px) dentro da peça */
+  /* Posições fixas (canto sup. esq., rotação) — iguais em L2–L5 */
+  --peca1-x: 560px; --peca1-y: 220px; --peca1-r: -6deg;
+  --peca2-x: 736px; --peca2-y: 196px; --peca2-r: 4deg;
+  --peca3-x: 872px; --peca3-y: 300px; --peca3-r: -3deg;
+  --peca4-x: 600px; --peca4-y: 400px; --peca4-r: 7deg;
+  --peca5-x: 776px; --peca5-y: 444px; --peca5-r: -4deg;
+  /* Capa (L1): peças de 152px, raio 36px, nenhuma acesa */
+  --raio-peca-capa: 36px;
+  --capa-p1-x: 120px; --capa-p1-y: 232px; --capa-p1-r: -8deg;
+  --capa-p2-x: 360px; --capa-p2-y: 196px; --capa-p2-r: 5deg;
+  --capa-p3-x: 610px; --capa-p3-y: 260px; --capa-p3-r: -4deg;
+  --capa-p4-x: 820px; --capa-p4-y: 200px; --capa-p4-r: 9deg;
+  --capa-p5-x: 470px; --capa-p5-y: 430px; --capa-p5-r: -6deg;
+  --capa-titulo-fim: 1110px;     /* base do título da capa */
+  /* L6: faixas verticais (topo de cada bloco) */
+  --l6-sinal-y: 190px; --l6-sinal-x: 254px; --l6-divisoria-y: 334px;
+  --l6-virada-y: 366px; --l6-cartao-y: 544px; --l6-cartao-fim: 892px;
+  --l6-cta-y: 940px; --l6-tagline-y: 1074px;
+  --l6-chip-altura: 60px; --l6-chip-coluna: 410px; --l6-chip-gap: 12px;
+  --l6-divisoria-opacidade: 0.4;
+
+  /* ---------- Forma ---------- */
+  --raio-cartao: 32px;
+  --raio-pilula: 999px;
+  --traco-chip: 2px;
+  --barra-cta: 6px;              /* barra teal à esquerda do CTA */
+
+  /* ---------- Logo (arquivos oficiais, sem recolorir) ---------- */
+  --logo-proporcao: 5.791;       /* 10285×1776 */
+  --logo-l6: 360px;              /* logo-preto.png na L6 (≈ 62px de altura) */
+  --logo-min: 240px;
+  --icone-rodape: 48px;          /* icon-preto.png no rodapé L1–L5 */
+  --logo-respiro: 0.5;           /* × altura do logo, todos os lados */
+
+  /* ---------- Motion (só se houver versão animada; não há neste projeto) ---------- */
+  --easing-chegada: cubic-bezier(0.16, 1, 0.3, 1);    /* GSAP "expo.out" */
+  --easing-encaixe: cubic-bezier(0.65, 0, 0.35, 1);   /* GSAP "power3.inOut" — peças se alinhando */
+  --easing-saida: cubic-bezier(0.32, 0, 0.67, 0);     /* GSAP "power3.in" */
+  --dur-chegada: 600ms;
+  --dur-encaixe: 900ms;
+  --dur-saida: 300ms;
+}

@@ -1,0 +1,16 @@
+{
+  "_aviso": "[DADOS DE DEMONSTRAÇÃO] Projeto de teste B2 — nada é publicado.",
+  "nome": "carrossel-5-sinais",
+  "formato": "linkedin-documento-retrato",
+  "largura": 1080,
+  "altura": 1350,
+  "versao": "v01",
+  "paginas": [
+    "slide-01.html",
+    "slide-02.html",
+    "slide-03.html",
+    "slide-04.html",
+    "slide-05.html",
+    "slide-06.html"
+  ]
+}
