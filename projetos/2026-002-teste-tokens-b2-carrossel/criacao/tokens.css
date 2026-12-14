@@ -1,0 +1,108 @@
+/* =====================================================================
+   [DADOS DE DEMONSTRAÇÃO]
+   tokens.css — 2026-002-teste-tokens-b2-carrossel · v01 · 2026-12-14
+   Conceito "Pontos soltos, um lugar só" · dono: art-director
+   Documentação: criacao/art-direction.md
+   Status: RECOMENDAÇÃO (não aprovada). Cores-base CONFIRMADO (usuário,
+   2026-12-08); papéis, derivadas e escalas são proposta. Neutras e fundos
+   reutilizados do projeto 2026-001 para coerência entre campanhas.
+
+   Fontes: arquivos versionados em ../producao/recursos/fontes/ (licenças
+   ao lado, ver producao/recursos/LICENCAS.md). SEM local(). Nomes de
+   família próprios ("MX …") para não colidir com cópias instaladas.
+   Lufga (títulos da marca) PENDENTE: Inter Display a substitui.
+   ===================================================================== */
+
+@font-face { font-family: "MX Display"; /* Inter Display — substituta da Lufga */
+  src: url("../producao/recursos/fontes/InterDisplay-Medium.otf") format("opentype");
+  font-weight: 500; font-style: normal; font-display: block; }
+@font-face { font-family: "MX Display";
+  src: url("../producao/recursos/fontes/InterDisplay-SemiBold.otf") format("opentype");
+  font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: "MX Texto"; /* Inter */
+  src: url("../producao/recursos/fontes/Inter-Regular.otf") format("opentype");
+  font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "MX Texto";
+  src: url("../producao/recursos/fontes/Inter-Medium.otf") format("opentype");
+  font-weight: 500; font-style: normal; font-display: block; }
+@font-face { font-family: "MX Texto";
+  src: url("../producao/recursos/fontes/Inter-SemiBold.otf") format("opentype");
+  font-weight: 600; font-style: normal; font-display: block; }
+@font-face { font-family: "MX Mono"; /* JetBrains Mono */
+  src: url("../producao/recursos/fontes/JetBrainsMono-Medium.ttf") format("truetype");
+  font-weight: 500; font-style: normal; font-display: block; }
+
+:root {
+  /* ---------- Primitivos da marca (CONFIRMADO) ---------- */
+  --marca-azul-principal: #0E2D8C;   /* oklch(34.9% 0.161 264.7) */
+  --marca-azul-secundario: #4A7FF3;  /* oklch(62.1% 0.183 263.5) */
+  --marca-teal: #2DD4BF;             /* oklch(78.5% 0.133 181.9) */
+
+  /* ---------- Papéis (RECOMENDAÇÃO) · contraste em art-direction.md §1 ---------- */
+  --cor-fundo-capa: var(--marca-azul-principal); /* só L1 */
+  --cor-fundo: #061335;              /* azul-noite oklch(20% 0.070 264.4) · L2–L6 */
+  --cor-texto: #F4F7FC;              /* oklch(97.5% 0.007 260.7) · títulos */
+  --cor-texto-2: #BFCBE2;            /* oklch(84% 0.035 263.6) · apoio */
+  --cor-numeral: var(--marca-azul-secundario); /* numerais 01–05, só sobre --cor-fundo */
+  --cor-ponto: var(--marca-azul-secundario);   /* ponto ativo / pontos da capa */
+  --cor-ponto-inativo: #4C67A3;      /* oklch(52% 0.101 264.8) · 3,28:1 no fundo */
+  --cor-linha: #4C67A3;              /* divisor da L6 */
+  --cor-controle: var(--marca-teal); /* RESERVADO: pílula e CTA da L6. Nada mais. */
+
+  /* ---------- Tipografia ---------- */
+  --fonte-display: "MX Display", system-ui, sans-serif;
+  --fonte-texto: "MX Texto", system-ui, sans-serif;
+  --fonte-mono: "MX Mono", ui-monospace, monospace;
+
+  /* Escala 1080×1350 (px do canvas) */
+  --escala-capa: 88px;        /* Display 600 · lh 1.04 · -0.03em */
+  --escala-titulo: 72px;      /* Display 600 · lh 1.08 · -0.025em · L2–L5 */
+  --escala-titulo-l6: 64px;   /* Display 600 · lh 1.08 · -0.025em · sinal 5 */
+  --escala-virada: 52px;      /* Display 600 · lh 1.10 · -0.02em · L6 */
+  --escala-apoio: 40px;       /* Texto 400 · lh 1.35 · L1–L5 */
+  --escala-apoio-l6: 34px;    /* Texto 400 · lh 1.40 · mínimo absoluto de texto */
+  --escala-cta: 36px;         /* Texto 600 · lh 1.30 · L6 */
+  --escala-numeral: 160px;    /* Mono 500 · lh 1 · -0.02em · L2–L5 */
+  --escala-numeral-l6: 96px;  /* Mono 500 · lh 1 · -0.02em */
+
+  --entrelinha-capa: 1.04;
+  --entrelinha-titulo: 1.08;
+  --entrelinha-virada: 1.10;
+  --entrelinha-apoio: 1.35;
+  --entrelinha-apoio-l6: 1.40;
+  --entrelinha-cta: 1.30;
+  --tracking-capa: -0.03em;
+  --tracking-titulo: -0.025em;
+  --tracking-virada: -0.02em;
+  --tracking-numeral: -0.02em;
+
+  /* ---------- Espaço (base 8) ---------- */
+  --esp-1: 8px; --esp-2: 16px; --esp-3: 24px; --esp-4: 32px;
+  --esp-5: 40px; --esp-6: 48px; --esp-7: 64px; --esp-8: 96px;
+
+  /* ---------- Grade 1080×1350 ---------- */
+  --c-largura: 1080px; --c-altura: 1350px;
+  --c-margem-x: 96px;          /* coluna útil 888px */
+  --c-margem-topo: 112px;
+  --c-margem-base: 96px;       /* nada abaixo de y = 1254 */
+  --c-coluna: 888px;
+
+  /* ---------- Pontos (elemento-assinatura) ---------- */
+  --ponto: 16px;               /* barra de progresso L2–L5 */
+  --ponto-gap: 16px;           /* barra = 144 × 16 px, alinhada à direita */
+  --ponto-capa: 24px;          /* pontos espalhados da L1 */
+  --pilula-l: 144px; --pilula-a: 16px; /* L6: os 5 pontos fundidos */
+
+  /* ---------- Raios e traços ---------- */
+  --raio-ponto: 999px;
+  --traco-seta: 4px;           /* seta de swipe da capa, ponta redonda */
+  --traco-divisor: 2px;
+
+  /* ---------- Logo ---------- */
+  --logo-l6-largura: 400px;    /* logo-preto.png, altura automática ≈ 69px */
+
+  /* ---------- Motion (só para desdobramentos futuros) ---------- */
+  --easing-padrao: cubic-bezier(0.22, 1, 0.36, 1);   /* "assentar" */
+  --easing-fusao: cubic-bezier(0.65, 0, 0.35, 1);    /* pontos se juntando */
+  --duracao-transicao: 600ms;
+}

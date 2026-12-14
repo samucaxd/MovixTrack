@@ -1,0 +1,46 @@
+/* [DADOS DE DEMONSTRAÇÃO] Carrossel "5 sinais" v01 — estilos compartilhados.
+   Tokens: ../../../criacao/tokens.css (fontes locais "MX …", sem local()). */
+@import url("../../../criacao/tokens.css");
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1350px; overflow: hidden; }
+body { position: relative; background: var(--cor-fundo); color: var(--cor-texto);
+  font-family: var(--fonte-texto); -webkit-font-smoothing: antialiased; }
+body.capa { background: var(--cor-fundo-capa); }
+
+.abs { position: absolute; }
+.titulo { font-family: var(--fonte-display); font-weight: 600; font-size: var(--escala-titulo);
+  line-height: var(--entrelinha-titulo); letter-spacing: var(--tracking-titulo); color: var(--cor-texto); text-wrap: balance; }
+.apoio { font-family: var(--fonte-texto); font-weight: 400; font-size: var(--escala-apoio);
+  line-height: var(--entrelinha-apoio); color: var(--cor-texto-2); text-wrap: balance; }
+
+/* Barra de progresso: 5 pontos de 16 px, gap 16, alinhada à direita (x 840–984, y 112) */
+.barra { left: 840px; top: 112px; width: 144px; height: 16px; display: flex; gap: var(--ponto-gap); }
+.barra i { display: block; width: var(--ponto); height: var(--ponto); border-radius: var(--raio-ponto); background: var(--cor-ponto-inativo); }
+.barra i.on { background: var(--cor-ponto); }
+.pilula { left: 840px; top: 112px; width: var(--pilula-l); height: var(--pilula-a); border-radius: var(--raio-ponto); background: var(--cor-controle); }
+
+/* Capa */
+.ponto-capa { width: var(--ponto-capa); height: var(--ponto-capa); border-radius: var(--raio-ponto); background: var(--cor-ponto); transform: translate(-50%, -50%); }
+.capa-bloco { left: 96px; top: 640px; width: 888px; }
+.capa-bloco .titulo { font-size: var(--escala-capa); line-height: var(--entrelinha-capa); letter-spacing: var(--tracking-capa); }
+.capa-bloco .apoio { margin-top: 40px; }
+.seta { left: 928px; top: 1198px; width: 56px; height: 56px; }
+
+/* Conteúdo L2–L5 */
+.numeral { left: 96px; top: 224px; font-family: var(--fonte-mono); font-weight: 500; font-size: var(--escala-numeral);
+  line-height: 1; letter-spacing: var(--tracking-numeral); color: var(--cor-numeral); }
+.base { left: 96px; bottom: 96px; width: 888px; }
+.base .apoio { margin-top: 40px; }
+
+/* Final L6 */
+.numeral.l6 { top: 208px; font-size: var(--escala-numeral-l6); }
+.titulo-l6 { left: 96px; top: 336px; width: 888px; font-size: var(--escala-titulo-l6); }
+.divisor { left: 96px; top: 624px; width: 888px; height: var(--traco-divisor); background: var(--cor-linha); }
+.logo { left: 96px; top: 688px; width: var(--logo-l6-largura); height: auto; display: block; }
+.fecho { left: 96px; top: 805px; width: 888px; }
+.virada { font-family: var(--fonte-display); font-weight: 600; font-size: var(--escala-virada);
+  line-height: var(--entrelinha-virada); letter-spacing: var(--tracking-virada); color: var(--cor-texto); text-wrap: balance; }
+.apoio-l6 { margin-top: 32px; font-size: var(--escala-apoio-l6); line-height: var(--entrelinha-apoio-l6); }
+.cta { margin-top: 48px; font-family: var(--fonte-texto); font-weight: 600; font-size: var(--escala-cta);
+  line-height: var(--entrelinha-cta); color: var(--cor-controle); text-wrap: balance; }

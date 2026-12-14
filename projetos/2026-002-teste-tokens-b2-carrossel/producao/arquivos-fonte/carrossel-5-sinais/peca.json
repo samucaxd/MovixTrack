@@ -1,0 +1,8 @@
+{
+  "_comentario": "[DADOS DE DEMONSTRAÇÃO] Carrossel '5 sinais' v01 — projeto 2026-002-teste-tokens-b2-carrossel",
+  "nome": "carrossel-5-sinais-v01",
+  "formato": "linkedin-documento-retrato",
+  "largura": 1080,
+  "altura": 1350,
+  "paginas": ["slide-01.html","slide-02.html","slide-03.html","slide-04.html","slide-05.html","slide-06.html"]
+}
