@@ -1,0 +1,102 @@
+/* [DADOS DE DEMONSTRAÇÃO] Tokens visuais: 2026-002-teste-tokens-b3-reels (Reels 15 s + capa)
+ * Autor: art-director, 2026-12-14, v02 (QA ciclo 1: itens 1a e 2; v01 em _versoes/tokens-v01.css). Status: RECOMENDAÇÃO (não aprovada).
+ * As cores da marca são CONFIRMADAS. --cor-noite e --cor-nevoa são neutras propostas (o brandbook ainda as tem como PENDENTE).
+ * Inter (SIL OFL 1.1) substitui a Lufga, cuja licença está PENDENTE. Arquivos e licença ficam em fonts/.
+ * Sem local(): o render usa só os arquivos do projeto.
+ * Cópia de criacao/tokens.css (v02) para o projeto de motion: url() ajustado para fonts/ (relativo a assets/tokens.css).
+ */
+
+@font-face {
+  font-family: "Inter MT";
+  src: url("fonts/Inter-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Inter MT";
+  src: url("fonts/Inter-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  /* Cor: marca (CONFIRMADO) */
+  --cor-azul: #0E2D8C;        /* oklch(34.9% 0.161 264.7): objeto, gradientes */
+  --cor-azul-claro: #4A7FF3;  /* oklch(62.1% 0.183 263.5): concha de luz, traços. Não usar como texto. */
+  --cor-teal: #2DD4BF;        /* oklch(78.5% 0.133 181.9): acento único, "a resposta" */
+  /* Cor: neutras propostas (RECOMENDAÇÃO) */
+  --cor-noite: #061440;       /* oklch(21.4% 0.086 265.4): fundo da peça inteira */
+  --cor-nevoa: #C9D6F5;       /* oklch(87.6% 0.045 267.4): traços do objeto, 2ª linha de texto */
+  --cor-branco: #FFFFFF;      /* texto principal */
+
+  /* Contraste medido (WCAG 2.x) sobre --cor-noite: branco 17,8:1 · teal 9,6:1 · nevoa 12,2:1 · azul-claro 4,8:1 (logo) */
+  --cor-fundo: var(--cor-noite);
+  --cor-texto: var(--cor-branco);
+  --cor-texto-2: var(--cor-nevoa);
+  --cor-destaque: var(--cor-teal);
+
+  /* Gradientes */
+  --grad-fundo: radial-gradient(120% 70% at 50% 62%, #0B1F63 0%, var(--cor-noite) 60%);
+  --grad-objeto: linear-gradient(180deg, var(--cor-azul) 0%, var(--cor-noite) 100%);
+  --grad-concha: radial-gradient(50% 50% at 50% 50%, rgb(74 127 243 / 0.45) 0%, rgb(74 127 243 / 0.12) 45%, rgb(74 127 243 / 0) 72%);
+  --brilho-teal: 0 0 24px rgb(45 212 191 / 0.55), 0 0 64px rgb(45 212 191 / 0.25);
+
+  /* Tipografia */
+  --fonte-display: "Inter MT", sans-serif;
+  --fonte-texto: "Inter MT", sans-serif;
+  --peso-display: 700;
+  --peso-texto: 400;
+  --escala-hook: 88px;        /* cena 1 e capa. Era 96 (vazava até x 893). Medido no Chrome com Inter-700 do projeto e tracking -0,025em:
+                               "Onde está o seu" caixa 656 / tinta 649 px; "carro agora?" 518 px. Limite do hook: 680 px (útil centrado 696) */
+  --escala-cartela: 80px;     /* cenas 2–4 */
+  --escala-cta: 72px;         /* cena 6 */
+  --escala-tagline: 56px;     /* cena 5 */
+  --entrelinha-display: 1.04;
+  --entrelinha-texto: 1.15;
+  --tracking-display: -0.025em;
+  --tracking-texto: -0.01em;
+
+  /* Grade 1080×1920 */
+  --canvas-l: 1080px;
+  --canvas-a: 1920px;
+  --seguro-x0: 120px;
+  --seguro-x1: 888px;         /* zona 768px, mas a zona é assimétrica em torno de x 540:
+                               bloco centrado em x 540 tem largura útil 2×(888−540) = 696px */
+  --seguro-y0: 288px;
+  --seguro-y1: 1248px;        /* altura útil 960px; centro óptico y=768 */
+  --texto-max: 696px;         /* largura máxima de bloco de texto centrado em x 540 (era 768) */
+  --logo-l: 360px;            /* logo-preto.png 10285×1776, altura aprox. 62px */
+  --logo-l-capa: 280px;
+
+  /* Objeto e elementos */
+  --objeto-l: 300px;
+  --objeto-a: 600px;
+  --raio-objeto: 56px;
+  --traco-objeto: 2px;
+  --ponto: 28px;              /* ponto teal: círculo, sem cauda, sem anéis */
+  --pill-l: 168px;
+  --pill-a: 84px;
+  --raio-pill: 42px;
+  /* Capa: o ponto não fica sozinho. Interruptor ligado (estado final da cena 3) em escala 0,6, centrado em (540, 860) */
+  --pill-capa-l: 100px;
+  --pill-capa-a: 50px;
+  --raio-pill-capa: 25px;
+  --ponto-capa: 18px;         /* centro em (565, 860): lado direito da pílula, "ligado" */
+  --brilho-teal-capa: 0 0 14px rgb(45 212 191 / 0.45); /* brilho curto, sem halo largo */
+  --horizonte-l: 480px;
+  --horizonte-a: 3px;
+
+  /* Motion: CSS e equivalente GSAP no comentário */
+  --easing-assenta: cubic-bezier(0.16, 1, 0.3, 1);    /* GSAP "expo.out": entradas */
+  --easing-transicao: cubic-bezier(0.65, 0, 0.35, 1); /* GSAP "power3.inOut": deslocamentos e morph */
+  --easing-respira: cubic-bezier(0.37, 0, 0.63, 1);   /* GSAP "sine.inOut": câmera e brilho */
+  --easing-sai: cubic-bezier(0.32, 0, 0.67, 0);       /* GSAP "power2.in": saídas */
+  --dur-hook: 0.3s;
+  --dur-entrada: 0.4s;
+  --dur-entrada-lenta: 0.7s;
+  --dur-saida: 0.2s;
+  --dur-objeto: 0.8s;
+  --desloc-entrada: 24px;
+}

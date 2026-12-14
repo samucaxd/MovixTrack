@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<link rel="stylesheet" href="assets/tokens.css" />
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:1080px; height:1920px; overflow:hidden; background:var(--cor-noite); }
+  #capa { position:relative; width:1080px; height:1920px; background:var(--grad-fundo); font-family:var(--fonte-display); color:var(--cor-branco); }
+  #hook { position:absolute; left:0; top:420px; width:1080px; text-align:center; font-weight:700; font-size:var(--escala-hook); letter-spacing:var(--tracking-display); line-height:var(--entrelinha-display); }
+  #hook div { white-space:nowrap; } .teal { color:var(--cor-teal); }
+  #concha { position:absolute; left:270px; top:872px; width:540px; height:312px; background:var(--grad-concha); }
+  #objeto { position:absolute; left:450px; top:680px; width:180px; height:360px; border-radius:34px; background:var(--grad-objeto); border:2px solid rgb(201 214 245 / .35); }
+  #pill { position:absolute; left:490px; top:835px; width:var(--pill-capa-l); height:var(--pill-capa-a); border-radius:var(--raio-pill-capa); border:2px solid rgb(201 214 245 / .5); background:rgb(45 212 191 / .18); }
+  #ponto { position:absolute; left:556px; top:851px; width:var(--ponto-capa); height:var(--ponto-capa); border-radius:9px; background:var(--cor-teal); box-shadow:var(--brilho-teal-capa); }
+  #logo { position:absolute; left:400px; top:1126px; width:280px; }
+</style>
+</head>
+<body>
+<!-- Capa: still da mesma linguagem/tokens da composição index.html (frame estático, sem timeline). -->
+<div id="capa">
+  <div id="hook"><div>Onde está o seu</div><div>carro agora<span class="teal">?</span></div></div>
+  <div id="concha"></div><div id="objeto"></div><div id="pill"></div><div id="ponto"></div>
+  <img id="logo" src="assets/logo-preto.png" alt="Movix Track" />
+</div>
+</body></html>

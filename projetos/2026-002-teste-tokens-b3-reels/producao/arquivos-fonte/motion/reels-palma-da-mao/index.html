@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="node_modules/gsap/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/tokens.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--cor-noite); }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--grad-fundo); font-family: var(--fonte-display); color: var(--cor-branco); }
+      .txt { position: absolute; left: 0; width: 1080px; text-align: center; font-weight: 700; letter-spacing: var(--tracking-display); line-height: var(--entrelinha-display); }
+      .txt div { white-space: nowrap; }
+      .teal { color: var(--cor-teal); }
+      .nevoa { color: var(--cor-nevoa); }
+      #hook { top: 668px; font-size: var(--escala-hook); }
+      #t2 { top: 320px; font-size: var(--escala-cartela); }
+      #t3 { top: 320px; font-size: 78px; } /* QA ciclo 1: 80 px ficava a 6 px de x 888; 78 px dá folga >= 8 px */
+      #t4 { top: 560px; font-size: var(--escala-cartela); }
+      #t5 { top: 740px; font-size: var(--escala-tagline); }
+      #t6 { top: 740px; font-size: var(--escala-cta); }
+      #palco { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      #concha { position: absolute; left: 90px; top: 920px; width: 900px; height: 520px; background: var(--grad-concha); opacity: 0; }
+      #objeto { position: absolute; left: 390px; top: 600px; width: 300px; height: 600px; border-radius: var(--raio-objeto); background: var(--grad-objeto); border: var(--traco-objeto) solid rgb(201 214 245 / 0.35); opacity: 0; }
+      #pill { position: absolute; left: 456px; top: 858px; width: 168px; height: 84px; border-radius: 42px; border: 2px solid rgb(201 214 245 / 0.5); background: rgb(45 212 191 / 0); opacity: 0; }
+      #ponto { position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 14px; background: var(--cor-teal); box-shadow: var(--brilho-teal); opacity: 0; }
+      #logo { position: absolute; left: 360px; top: 589px; width: 360px; height: auto; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920">
+
+      <div id="palco" class="clip" data-start="0" data-duration="15" data-track-index="0">
+        <div id="concha"></div>
+        <div id="objeto"></div>
+        <div id="pill"></div>
+        <div id="ponto"></div>
+      </div>
+
+      <img id="logo" class="clip" data-start="10.1" data-duration="4.9" data-track-index="1" src="assets/logo-preto.png" alt="Movix Track" />
+
+      <div id="hook" class="txt clip" data-start="0" data-duration="2.5" data-track-index="2"><div>Onde está o seu</div><div>carro agora<span class="teal">?</span></div></div>
+      <div id="t2" class="txt clip" data-start="2.5" data-duration="2.5" data-track-index="2"><div>A resposta cabe</div><div>na palma da mão.</div></div>
+      <div id="t3" class="txt clip" data-start="5" data-duration="2.5" data-track-index="2"><div>Você no comando.</div></div>
+      <div id="t4" class="txt clip" data-start="7.5" data-duration="2.5" data-track-index="2"><div>A calma</div><div>de quem sabe.</div></div>
+      <div id="t5" class="txt clip" data-start="10" data-duration="2.5" data-track-index="2"><div>Seu veículo, seu controle.</div><div class="nevoa">Nossa tecnologia.</div></div>
+      <div id="t6" class="txt clip" data-start="12.5" data-duration="2.5" data-track-index="2"><div>Conheça o</div><div>Movix Track</div></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const IN = "expo.out", MOV = "power3.inOut", RESP = "sine.inOut", SAI = "power2.in";
+
+      // texto: entra opacidade + y 24->0, sai opacidade + y -16
+      const entra = (id, t, dur, soY = true) =>
+        tl.fromTo(id, soY ? { opacity: 0, y: 24 } : { opacity: 0, y: 0 }, { opacity: 1, y: 0, duration: dur, ease: soY ? IN : RESP }, t);
+      const sai = (id, t) => tl.to(id, { opacity: 0, y: -16, duration: 0.2, ease: SAI }, t);
+
+      // Cena 1
+      entra("#hook", 0, 0.3); sai("#hook", 2.25);
+      // Cena 2
+      entra("#t2", 2.5, 0.4); sai("#t2", 4.75);
+      // Cena 3
+      entra("#t3", 5.0, 0.4); sai("#t3", 7.25);
+      // Cena 4 (so opacidade)
+      entra("#t4", 7.7, 0.7, false); sai("#t4", 9.75);
+      // Cena 5
+      entra("#t5", 10.3, 0.4); sai("#t5", 12.25);
+      // Cena 6
+      entra("#t6", 12.5, 0.4);
+
+      // Objetos
+      gsap.set("#ponto", { x: 540, y: 900, xPercent: -50, yPercent: -50, scale: 0 });
+      gsap.set("#palco", { transformOrigin: "540px 900px" });
+      tl.fromTo("#objeto", { opacity: 0, y: 240 }, { opacity: 1, y: 0, duration: 0.8, ease: IN }, 2.45);
+      tl.fromTo("#concha", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.9, ease: RESP }, 2.6);
+      tl.to("#ponto", { opacity: 1, scale: 1, duration: 0.5, ease: IN }, 3.6);
+      // Cena 3: interruptor
+      tl.fromTo("#pill", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4, ease: IN }, 5.1);
+      tl.to("#ponto", { x: 498, duration: 0.4, ease: MOV }, 5.1);
+      tl.to("#ponto", { x: 582, duration: 0.6, ease: MOV }, 5.8);
+      tl.to("#pill", { backgroundColor: "rgba(45,212,191,0.18)", duration: 0.4, ease: RESP }, 6.0);
+      // Cena 4: sumir objeto e esticar o ponto em horizonte
+      tl.to(["#objeto", "#concha", "#pill"], { opacity: 0, duration: 0.6, ease: RESP }, 7.5);
+      tl.to("#ponto", { x: 540, y: 880, duration: 0.6, ease: MOV }, 7.5);
+      tl.to("#ponto", { width: 480, height: 3, borderRadius: 2, duration: 1.0, ease: MOV }, 8.1);
+      // Cena 5: horizonte vira traco de 96x3 em y 930
+      tl.to("#ponto", { width: 96, y: 930, duration: 0.5, ease: MOV }, 10.0);
+      // Camera
+      tl.to("#palco", { scale: 1.06, duration: 5, ease: RESP }, 2.5);
+      tl.to("#palco", { scale: 1, duration: 1, ease: RESP }, 7.5);
+      // Logo
+      tl.fromTo("#logo", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.5, ease: IN }, 10.1);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
