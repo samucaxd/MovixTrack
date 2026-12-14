@@ -1,0 +1,224 @@
+<template>
+  <!--
+    [DADOS DE DEMONSTRAÇÃO] — projeto 2026-002-teste-tokens-b3-reels (teste, briefing B3). Não publicar.
+    Reels "Onde está o seu carro agora?" · conceito "O ponto" · motion-director · v01 · 2026-12-14
+    Uma cena contínua (objetos persistentes: o ponto teal e o celular). Tempos e técnica: criacao/storyboard-reels-onde-esta.md
+    Tokens: criacao/tokens.css (valores copiados abaixo, no #root). Mapa: gerado por gerar-mapa.mjs (semente fixa) entre os marcadores MAPA.
+  -->
+  <style>
+    @font-face { font-family: "MX Display"; src: url("assets/fontes/InterDisplay-SemiBold.otf") format("opentype"); font-weight: 600; font-style: normal; font-display: block; }
+    @font-face { font-family: "MX Texto"; src: url("assets/fontes/Inter-SemiBold.otf") format("opentype"); font-weight: 600; font-style: normal; font-display: block; }
+
+    #root {
+      position: absolute; inset: 0; overflow: hidden;
+      --cor-fundo: #061335; --cor-fundo-profundo: #030A26; --cor-superficie: #0B1D4C; --cor-superficie-2: #16285E;
+      --cor-linha: #4A7FF3; --cor-linha-inativa: #4C67A3; --cor-texto: #F4F7FC; --cor-texto-2: #BFCBE2; --cor-ponto: #2DD4BF;
+      --cor-brilho: rgb(14 45 140 / 0.55); --cor-halo: rgb(45 212 191 / 0.22); --cor-vinheta: rgb(3 10 38 / 0.85);
+      background: var(--cor-fundo);
+    }
+
+    /* P0 — brilho central (540, 768), raio ~720 */
+    #c-brilho { position: absolute; inset: 0; background: radial-gradient(circle 720px at 540px 768px, var(--cor-brilho), rgb(14 45 140 / 0) 100%); }
+
+    /* Câmera 2.5D: perspectiva no palco; o celular é o grupo transformado */
+    #c-palco { position: absolute; inset: 0; perspective: 1800px; perspective-origin: 540px 950px; }
+    /* celular em escala 1: 420×860, centro (540, 950) — GSAP aplica x/y/scale/rotação/z */
+    #c-aparelho {
+      position: absolute; left: 330px; top: 520px; width: 420px; height: 860px;
+      border-radius: 64px; background: var(--cor-fundo-profundo);
+      border: 1.5px solid rgb(74 127 243 / 0.40);
+      box-shadow: 0 40px 120px rgb(3 10 38 / 0.6);
+    }
+    #c-tela {
+      position: absolute; left: 10.5px; top: 10.5px; width: 396px; height: 836px; border-radius: 52px; overflow: hidden;
+      background: radial-gradient(circle 360px at 198px 340px, rgb(14 45 140 / 0.55), rgb(14 45 140 / 0) 100%), var(--cor-fundo);
+    }
+    #c-mapas { position: absolute; inset: 0; }
+    #c-mapas svg { position: absolute; left: 0; top: 0; width: 396px; height: 836px; overflow: visible; }
+
+    /* painel inferior do app (genérico, sem dados) */
+    #c-painel {
+      position: absolute; left: 0; bottom: 0; width: 396px; height: 200px;
+      background: rgb(11 29 76 / 0.94); border-radius: 32px 32px 0 0;
+      border-top: 1px solid rgb(74 127 243 / 0.22);
+    }
+    #c-alca { position: absolute; left: 174px; top: 14px; width: 48px; height: 6px; border-radius: 999px; background: var(--cor-superficie-2); }
+    #c-mini { position: absolute; left: 40px; top: 62px; width: 20px; height: 20px; border-radius: 50%; border: 3px solid var(--cor-texto-2); }
+    #c-rotulo { position: absolute; left: 76px; top: 44px; font: 600 42px/1.2 "MX Texto", sans-serif; color: var(--cor-texto); letter-spacing: -0.005em; white-space: nowrap; }
+    .c-esq { position: absolute; left: 40px; height: 12px; border-radius: 6px; background: var(--cor-superficie-2); }
+    #c-esq-1 { top: 120px; width: 190px; }
+    #c-esq-2 { top: 146px; width: 120px; }
+
+    /* Vinheta (bordas), acima do palco e abaixo do texto */
+    #c-vinheta { position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse 760px 1240px at 540px 900px, rgb(3 10 38 / 0) 60%, var(--cor-vinheta) 100%); }
+
+    /* O ponto (teal) — objeto persistente no plano da tela; centro posicionado por GSAP (x, y) */
+    #c-halo { position: absolute; left: -96px; top: -96px; width: 192px; height: 192px; border-radius: 50%;
+      background: radial-gradient(circle, var(--cor-halo) 0%, rgb(45 212 191 / 0.10) 45%, rgb(45 212 191 / 0) 70%); opacity: 0; }
+    #c-ponto { position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; border-radius: 50%; background: var(--cor-ponto); }
+
+    /* Texto: plano da tela, centrado no eixo x 540, coluna 192–888 */
+    .c-cartela { position: absolute; left: 192px; width: 696px; text-align: center; color: var(--cor-texto);
+      font-family: "MX Display", sans-serif; font-weight: 600; }
+    .c-linha { display: block; overflow: hidden; padding: 0.14em 0 0.22em; margin: -0.14em 0 -0.22em; }
+    .c-linha > span { display: inline-block; }
+    #c-gancho { top: 441px; font-size: 104px; line-height: 1.02; letter-spacing: -0.03em; }
+    /* "?" do gancho: o ponto do glifo é recortado; o #c-ponto ocupa o lugar dele */
+    #c-interrogacao { clip-path: inset(0 0 44px 0); }
+    .c-uma { top: 470px; font-size: 88px; line-height: 1.06; letter-spacing: -0.025em; }
+    #c-tagline { top: 300px; font-size: 88px; line-height: 1.06; letter-spacing: -0.025em; }
+
+    /* Assinatura: logo oficial 520 px (y ≈ 470–560) + CTA 60 px (y ≈ 628–694) */
+    #c-logo { position: absolute; left: 280px; top: 470px; width: 520px; height: auto; opacity: 0; }
+    #c-cta { top: 628px; font-size: 60px; line-height: 1.1; letter-spacing: -0.015em; }
+  </style>
+
+  <div id="root" data-composition-id="cena" data-width="1080" data-height="1920" data-layout-allow-overflow data-layout-allow-overlap>
+    <div id="c-brilho"></div>
+
+    <div id="c-palco">
+      <div id="c-aparelho">
+        <div id="c-tela">
+          <div id="c-mapas">
+<!-- MAPA:INICIO -->
+            <svg id="c-svg-malha" viewBox="0 0 396 836" aria-hidden="true">
+              <g id="c-malha" fill="none" stroke="#4C67A3" stroke-opacity="0.18" stroke-width="0.6" transform="rotate(8 198 418)"><path d="M-300 -300V1140M-182 -300V1140M-64 -300V1140M54 -300V1140M172 -300V1140M290 -300V1140M408 -300V1140M526 -300V1140M644 -300V1140M-300 -300H700M-300 -182H700M-300 -64H700M-300 54H700M-300 172H700M-300 290H700M-300 408H700M-300 526H700M-300 644H700M-300 762H700M-300 880H700M-300 998H700M-300 1116H700"/></g>
+            </svg>
+            <svg id="c-svg-mapa" viewBox="0 0 396 836" aria-hidden="true">
+              <g id="c-mapa-mov">
+                <g id="c-parques" fill="#0B1D4C"><rect x="236" y="470" width="150" height="112" rx="14"/><rect x="8" y="112" width="118" height="86" rx="14"/><rect x="250" y="-90" width="210" height="120" rx="18"/><path d="M-120 700 C -40 690, 60 720, 110 780 S 150 900, 160 976 L -120 976 Z"/></g>
+                <g id="c-ruas" fill="none" stroke="#4C67A3" stroke-opacity="0.35" stroke-width="0.65" stroke-linecap="round"><path d="M-125.7 -146.4V-96.9M-125.7 -96.9V-26.2M-125.7 -26.2V20.8M-125.7 20.8V65.4M-125.7 65.4V138.6M-125.7 138.6V207.3M-125.7 207.3V264.8M-125.7 310.5V354.3M-125.7 354.3V418M-125.7 418V489.5M-125.7 489.5V557.8M-125.7 557.8V617.6M-125.7 659.9V715.8M-125.7 776V820.4M-125.7 820.4V870.4M-125.7 870.4V921M-125.7 921V975.7M-125.7 975.7V1030.6M-73.2 -146.4V-96.9M-73.2 -96.9V-26.2M-73.2 -26.2V20.8M-73.2 20.8V65.4M-73.2 65.4V138.6M-73.2 138.6V207.3M-73.2 207.3V264.8M-73.2 264.8V310.5M-73.2 310.5V354.3M-73.2 354.3V418M-73.2 418V489.5M-73.2 557.8V617.6M-73.2 659.9V715.8M-73.2 715.8V776M-73.2 776V820.4M-73.2 820.4V870.4M-73.2 870.4V921M-73.2 975.7V1030.6M-20.6 -146.4V-96.9M-20.6 -96.9V-26.2M-20.6 20.8V65.4M-20.6 65.4V138.6M-20.6 138.6V207.3M-20.6 207.3V264.8M-20.6 264.8V310.5M-20.6 354.3V418M-20.6 418V489.5M-20.6 557.8V617.6M-20.6 617.6V659.9M-20.6 659.9V715.8M-20.6 715.8V776M-20.6 776V820.4M-20.6 820.4V870.4M-20.6 975.7V1030.6M38.8 -146.4V-96.9M38.8 -96.9V-26.2M38.8 -26.2V20.8M38.8 20.8V65.4M38.8 65.4V138.6M38.8 207.3V264.8M38.8 264.8V310.5M38.8 310.5V354.3M38.8 354.3V418M38.8 418V489.5M38.8 489.5V557.8M38.8 557.8V617.6M38.8 617.6V659.9M38.8 659.9V715.8M38.8 715.8V776M38.8 870.4V921M38.8 921V975.7M93.9 -146.4V-96.9M93.9 -26.2V20.8M93.9 20.8V65.4M93.9 65.4V138.6M93.9 207.3V264.8M93.9 264.8V310.5M93.9 310.5V354.3M93.9 418V489.5M93.9 489.5V557.8M93.9 557.8V617.6M93.9 617.6V659.9M93.9 659.9V715.8M93.9 715.8V776M93.9 820.4V870.4M93.9 870.4V921M93.9 921V975.7M149.1 -146.4V-96.9M149.1 -96.9V-26.2M149.1 -26.2V20.8M149.1 20.8V65.4M149.1 65.4V138.6M149.1 138.6V207.3M149.1 207.3V264.8M149.1 264.8V310.5M149.1 310.5V354.3M149.1 354.3V418M149.1 418V489.5M149.1 489.5V557.8M149.1 617.6V659.9M149.1 659.9V715.8M149.1 715.8V776M149.1 776V820.4M149.1 820.4V870.4M149.1 870.4V921M149.1 921V975.7M149.1 975.7V1030.6M198 -146.4V-96.9M198 -96.9V-26.2M198 -26.2V20.8M198 20.8V65.4M198 65.4V138.6M198 138.6V207.3M198 207.3V264.8M198 310.5V354.3M198 354.3V418M198 418V489.5M198 489.5V557.8M198 557.8V617.6M198 617.6V659.9M198 659.9V715.8M198 715.8V776M198 776V820.4M198 820.4V870.4M198 870.4V921M198 921V975.7M249.6 -146.4V-96.9M249.6 20.8V65.4M249.6 65.4V138.6M249.6 207.3V264.8M249.6 264.8V310.5M249.6 310.5V354.3M249.6 354.3V418M249.6 418V489.5M249.6 557.8V617.6M249.6 617.6V659.9M249.6 659.9V715.8M249.6 715.8V776M249.6 776V820.4M249.6 820.4V870.4M249.6 921V975.7M249.6 975.7V1030.6M290.6 -146.4V-96.9M290.6 20.8V65.4M290.6 65.4V138.6M290.6 138.6V207.3M290.6 207.3V264.8M290.6 310.5V354.3M290.6 354.3V418M290.6 418V489.5M290.6 557.8V617.6M290.6 617.6V659.9M290.6 659.9V715.8M290.6 715.8V776M290.6 776V820.4M290.6 870.4V921M290.6 921V975.7M290.6 975.7V1030.6M344 -146.4V-96.9M344 20.8V65.4M344 65.4V138.6M344 138.6V207.3M344 207.3V264.8M344 264.8V310.5M344 310.5V354.3M344 354.3V418M344 418V489.5M344 557.8V617.6M344 659.9V715.8M344 715.8V776M344 776V820.4M344 820.4V870.4M344 870.4V921M344 975.7V1030.6M395.9 -146.4V-96.9M395.9 20.8V65.4M395.9 65.4V138.6M395.9 207.3V264.8M395.9 264.8V310.5M395.9 310.5V354.3M395.9 354.3V418M395.9 418V489.5M395.9 489.5V557.8M395.9 617.6V659.9M395.9 659.9V715.8M395.9 715.8V776M395.9 776V820.4M395.9 820.4V870.4M395.9 921V975.7M395.9 975.7V1030.6M433.7 -146.4V-96.9M433.7 20.8V65.4M433.7 65.4V138.6M433.7 138.6V207.3M433.7 207.3V264.8M433.7 264.8V310.5M433.7 310.5V354.3M433.7 354.3V418M433.7 418V489.5M433.7 489.5V557.8M433.7 557.8V617.6M433.7 617.6V659.9M433.7 659.9V715.8M433.7 715.8V776M433.7 776V820.4M433.7 820.4V870.4M433.7 870.4V921M433.7 921V975.7M433.7 975.7V1030.6M483.5 -146.4V-96.9M483.5 -96.9V-26.2M483.5 20.8V65.4M483.5 65.4V138.6M483.5 138.6V207.3M483.5 207.3V264.8M483.5 264.8V310.5M483.5 310.5V354.3M483.5 418V489.5M483.5 489.5V557.8M483.5 557.8V617.6M483.5 617.6V659.9M483.5 659.9V715.8M483.5 715.8V776M483.5 776V820.4M483.5 820.4V870.4M483.5 870.4V921M483.5 921V975.7M483.5 975.7V1030.6M524.1 -146.4V-96.9M524.1 -96.9V-26.2M524.1 -26.2V20.8M524.1 65.4V138.6M524.1 138.6V207.3M524.1 207.3V264.8M524.1 264.8V310.5M524.1 310.5V354.3M524.1 354.3V418M524.1 489.5V557.8M524.1 557.8V617.6M524.1 617.6V659.9M524.1 659.9V715.8M524.1 776V820.4M524.1 820.4V870.4M524.1 921V975.7M524.1 975.7V1030.6M-125.7 -146.4H-73.2M-20.6 -146.4H38.8M38.8 -146.4H93.9M93.9 -146.4H149.1M149.1 -146.4H198M198 -146.4H249.6M249.6 -146.4H290.6M290.6 -146.4H344M344 -146.4H395.9M395.9 -146.4H433.7M433.7 -146.4H483.5M483.5 -146.4H524.1M-125.7 -96.9H-73.2M-73.2 -96.9H-20.6M38.8 -96.9H93.9M93.9 -96.9H149.1M149.1 -96.9H198M198 -96.9H249.6M249.6 -96.9H290.6M290.6 -96.9H344M433.7 -96.9H483.5M483.5 -96.9H524.1M-125.7 -26.2H-73.2M-73.2 -26.2H-20.6M-20.6 -26.2H38.8M38.8 -26.2H93.9M93.9 -26.2H149.1M149.1 -26.2H198M198 -26.2H249.6M483.5 -26.2H524.1M-125.7 20.8H-73.2M-73.2 20.8H-20.6M-20.6 20.8H38.8M38.8 20.8H93.9M93.9 20.8H149.1M149.1 20.8H198M198 20.8H249.6M-125.7 65.4H-73.2M-20.6 65.4H38.8M38.8 65.4H93.9M93.9 65.4H149.1M149.1 65.4H198M198 65.4H249.6M249.6 65.4H290.6M290.6 65.4H344M344 65.4H395.9M395.9 65.4H433.7M433.7 65.4H483.5M483.5 65.4H524.1M-125.7 138.6H-73.2M-73.2 138.6H-20.6M149.1 138.6H198M249.6 138.6H290.6M290.6 138.6H344M344 138.6H395.9M395.9 138.6H433.7M433.7 138.6H483.5M483.5 138.6H524.1M-125.7 207.3H-73.2M-73.2 207.3H-20.6M-20.6 207.3H38.8M93.9 207.3H149.1M149.1 207.3H198M198 207.3H249.6M249.6 207.3H290.6M290.6 207.3H344M344 207.3H395.9M395.9 207.3H433.7M433.7 207.3H483.5M-125.7 264.8H-73.2M-73.2 264.8H-20.6M-20.6 264.8H38.8M38.8 264.8H93.9M93.9 264.8H149.1M149.1 264.8H198M198 264.8H249.6M249.6 264.8H290.6M344 264.8H395.9M395.9 264.8H433.7M433.7 264.8H483.5M483.5 264.8H524.1M-73.2 310.5H-20.6M-20.6 310.5H38.8M93.9 310.5H149.1M249.6 310.5H290.6M290.6 310.5H344M344 310.5H395.9M395.9 310.5H433.7M433.7 310.5H483.5M483.5 310.5H524.1M-125.7 354.3H-73.2M-73.2 354.3H-20.6M-20.6 354.3H38.8M38.8 354.3H93.9M93.9 354.3H149.1M149.1 354.3H198M198 354.3H249.6M249.6 354.3H290.6M290.6 354.3H344M344 354.3H395.9M395.9 354.3H433.7M433.7 354.3H483.5M483.5 354.3H524.1M-125.7 418H-73.2M-20.6 418H38.8M38.8 418H93.9M93.9 418H149.1M149.1 418H198M198 418H249.6M249.6 418H290.6M290.6 418H344M344 418H395.9M395.9 418H433.7M433.7 418H483.5M483.5 418H524.1M-73.2 489.5H-20.6M-20.6 489.5H38.8M38.8 489.5H93.9M149.1 489.5H198M198 489.5H249.6M395.9 489.5H433.7M433.7 489.5H483.5M483.5 489.5H524.1M-73.2 557.8H-20.6M-20.6 557.8H38.8M38.8 557.8H93.9M93.9 557.8H149.1M198 557.8H249.6M395.9 557.8H433.7M483.5 557.8H524.1M-125.7 617.6H-73.2M-20.6 617.6H38.8M38.8 617.6H93.9M93.9 617.6H149.1M149.1 617.6H198M198 617.6H249.6M249.6 617.6H290.6M290.6 617.6H344M344 617.6H395.9M395.9 617.6H433.7M433.7 617.6H483.5M483.5 617.6H524.1M-73.2 659.9H-20.6M-20.6 659.9H38.8M198 659.9H249.6M249.6 659.9H290.6M290.6 659.9H344M344 659.9H395.9M395.9 659.9H433.7M483.5 659.9H524.1M-125.7 715.8H-73.2M-73.2 715.8H-20.6M-20.6 715.8H38.8M38.8 715.8H93.9M93.9 715.8H149.1M249.6 715.8H290.6M344 715.8H395.9M433.7 715.8H483.5M483.5 715.8H524.1M-125.7 776H-73.2M-73.2 776H-20.6M38.8 776H93.9M93.9 776H149.1M149.1 776H198M198 776H249.6M249.6 776H290.6M290.6 776H344M344 776H395.9M395.9 776H433.7M433.7 776H483.5M483.5 776H524.1M-125.7 820.4H-73.2M-73.2 820.4H-20.6M-20.6 820.4H38.8M38.8 820.4H93.9M93.9 820.4H149.1M149.1 820.4H198M198 820.4H249.6M249.6 820.4H290.6M290.6 820.4H344M344 820.4H395.9M395.9 820.4H433.7M433.7 820.4H483.5M483.5 820.4H524.1M-125.7 870.4H-73.2M-73.2 870.4H-20.6M-20.6 870.4H38.8M38.8 870.4H93.9M93.9 870.4H149.1M149.1 870.4H198M198 870.4H249.6M249.6 870.4H290.6M344 870.4H395.9M395.9 870.4H433.7M433.7 870.4H483.5M483.5 870.4H524.1M-125.7 921H-73.2M-73.2 921H-20.6M-20.6 921H38.8M38.8 921H93.9M93.9 921H149.1M149.1 921H198M249.6 921H290.6M290.6 921H344M344 921H395.9M395.9 921H433.7M433.7 921H483.5M483.5 921H524.1M-125.7 975.7H-73.2M-73.2 975.7H-20.6M-20.6 975.7H38.8M38.8 975.7H93.9M149.1 975.7H198M249.6 975.7H290.6M290.6 975.7H344M344 975.7H395.9M395.9 975.7H433.7M433.7 975.7H483.5M-125.7 1030.6H-73.2M-73.2 1030.6H-20.6M-20.6 1030.6H38.8M38.8 1030.6H93.9M93.9 1030.6H149.1M149.1 1030.6H198M198 1030.6H249.6M249.6 1030.6H290.6M290.6 1030.6H344M344 1030.6H395.9M395.9 1030.6H433.7M433.7 1030.6H483.5M483.5 1030.6H524.1"/></g>
+                <g id="c-avenidas" fill="none" stroke="#4A7FF3" stroke-opacity="0.55" stroke-width="1.9" stroke-linecap="round"><path d="M-120 900 L 516 200"/><path d="M-120 170 C 80 110, 250 250, 516 200"/><path d="M-120 660 L 516 612"/></g>
+              </g>
+            </svg>
+<!-- MAPA:FIM -->
+          </div>
+          <div id="c-painel">
+            <div id="c-alca"></div>
+            <div id="c-mini"></div>
+            <div id="c-rotulo" data-layout-allow-occlusion data-layout-allow-safe-zone>Seu carro</div>
+            <div id="c-esq-1" class="c-esq"></div>
+            <div id="c-esq-2" class="c-esq"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="c-vinheta"></div>
+
+    <!-- 1 · gancho (CONFIRMADO) -->
+    <div id="c-gancho" class="c-cartela">
+      <span class="c-linha"><span id="c-g1">Onde está o</span></span>
+      <span class="c-linha"><span id="c-g2">seu carro</span></span>
+      <span class="c-linha"><span id="c-g3">agora<span id="c-interrogacao" data-layout-allow-occlusion>?</span></span></span>
+    </div>
+    <!-- 2 · dúvida -->
+    <div id="c-duvida" class="c-cartela c-uma"><span class="c-linha"><span id="c-d1">Bateu a dúvida?</span></span></div>
+    <!-- 3 · virada -->
+    <div id="c-resposta" class="c-cartela c-uma"><span class="c-linha"><span id="c-r1">A resposta</span></span></div>
+    <!-- 4 · payoff -->
+    <div id="c-palma" class="c-cartela c-uma"><span class="c-linha"><span id="c-p1">na palma da mão.</span></span></div>
+    <!-- 5 · tagline (texto CONFIRMADO; uso nesta peça: decisão do Creative Director) -->
+    <div id="c-tagline" class="c-cartela">
+      <span class="c-linha"><span id="c-t1">Seu carro.</span></span>
+      <span class="c-linha"><span id="c-t2">Seu controle.</span></span>
+      <span class="c-linha"><span id="c-t3">Sempre.</span></span>
+    </div>
+
+    <!-- O ponto -->
+    <div id="c-halo"></div>
+    <div id="c-ponto"></div>
+
+    <!-- 6 · assinatura -->
+    <img id="c-logo" src="assets/logo/logo-preto.png" alt="Movix Track" />
+    <div id="c-cta" class="c-cartela"><span class="c-linha"><span id="c-cta-t">Conheça o Movix Track</span></span></div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const CHEGA = "expo.out", SAI = "power3.in", CAM = "power3.inOut", DERIVA = "sine.inOut";
+
+      // linha de texto: máscara + subida de 24 px, 600 ms, stagger 80 ms
+      const entra = (sel, t, st = 0.08) => tl.fromTo(sel, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: CHEGA, stagger: st, immediateRender: false }, t);
+      const sai = (sel, t, d = 0.35) => tl.to(sel, { y: -12, opacity: 0, duration: d, ease: SAI }, t);
+
+      // ---------- estados iniciais (quadro 0): gsap.set imediato, fora da timeline ----------
+      // ponto do "?" medido em Inter Display SemiBold 104 px: centro (666.5, 764.5) medido no render, Ø 15–16 px (+12 px do assentamento)
+      const PX = 666.5, PY = 764.5;
+      gsap.set("#c-ponto", { x: PX, y: PY + 12, scale: 15 / 28 });
+      gsap.set("#c-halo", { x: 540, y: 1000, scale: 0.6, opacity: 0 });
+      // celular começa com a tela cobrindo o quadro (escala 3,2, centro em (540, 1000)): o "mapa de fundo" já é a tela
+      gsap.set("#c-aparelho", { x: 0, y: 50, z: 0, scale: 3.2, rotationX: 0, rotationY: 0, rotation: 0, opacity: 1, transformOrigin: "50% 50%" });
+      gsap.set(["#c-duvida .c-linha > span", "#c-resposta .c-linha > span", "#c-palma .c-linha > span", "#c-tagline .c-linha > span", "#c-cta-t"], { opacity: 0, y: 24 });
+      gsap.set("#c-painel", { y: 220 });
+      gsap.set("#c-ruas", { attr: { "stroke-width": 0.65 } });
+      gsap.set("#c-avenidas", { attr: { "stroke-width": 1.9 } });
+      gsap.set("#c-malha", { attr: { "stroke-width": 0.6 } });
+
+      // ---------- 1 · Pergunta (0,0–2,8 s) ----------
+      // legível desde o quadro 0: opacidade 0,85 → 1 e assentamento de 12 px
+      tl.fromTo("#c-gancho", { y: 12, opacity: 0.85 }, { y: 0, opacity: 1, duration: 0.5, ease: CHEGA, immediateRender: false }, 0);
+      tl.to("#c-ponto", { y: PY, duration: 0.5, ease: CHEGA }, 0);
+      // mapa entra de 0,35 → 1 (o último quadro do vídeo não tem mapa: o laço fica suave)
+      tl.fromTo("#c-mapas", { opacity: 0.35 }, { opacity: 1, duration: 0.9, ease: DERIVA, immediateRender: false }, 0);
+      // respiração do mapa: escala 1,00 → 1,04 em torno do ponto de pouso (o cruzamento não se move)
+      tl.fromTo("#c-mapa-mov", { scale: 1 }, { scale: 1.04, svgOrigin: "198 418", duration: 4.6, ease: DERIVA, immediateRender: false }, 0);
+      // paralaxe: malha distante deriva devagar o vídeo inteiro
+      tl.fromTo("#c-malha", { x: 0, y: 0 }, { x: -6, y: -22, duration: 11.6, ease: DERIVA, immediateRender: false }, 0);
+
+      // ---------- 2 · Dúvida leve (2,6–4,6 s) ----------
+      // o ponto se solta ANTES de a pergunta sair: solta (power2.in) → pousa (expo.out), em arco
+      tl.to("#c-ponto", { y: PY + 34, duration: 0.35, ease: "power2.in" }, 2.6);
+      tl.to("#c-ponto", { y: 1000, duration: 0.75, ease: "expo.out" }, 2.95);
+      tl.to("#c-ponto", { x: 540, duration: 1.1, ease: "power2.inOut" }, 2.6);
+      tl.to("#c-ponto", { scale: 1, duration: 1.1, ease: "power2.inOut" }, 2.6);
+      // câmera acompanha a queda: tilt leve em X
+      tl.to("#c-aparelho", { rotationX: 6, duration: 1.1, ease: DERIVA }, 2.6);
+      sai("#c-gancho", 2.8, 0.35);
+      entra("#c-d1", 3.2); // entra só depois que a pergunta saiu (uma novidade por vez)
+
+      // ---------- 3 · Virada (4,6–6,2 s) ----------
+      sai("#c-d1", 4.55, 0.3);
+      tl.to("#c-halo", { scale: 1, opacity: 1, duration: 0.9, ease: CHEGA }, 4.6);
+      entra("#c-r1", 4.85);
+      // recuo de câmera: a tela do celular encolhe até 0,66 e o celular se endireita de frente (sem mão)
+      tl.to("#c-aparelho", { scale: 0.66, y: 0, rotationX: 0, duration: 2.0, ease: CAM }, 5.0);
+      tl.to("#c-aparelho", { rotationY: -10, rotation: -1.5, duration: 1.0, ease: "sine.inOut" }, 5.0);
+      tl.to("#c-aparelho", { rotationY: 0, rotation: 0, duration: 1.0, ease: "power3.out" }, 6.0);
+      // traços do mapa compensam a escala (espessura aparente estável)
+      tl.to("#c-ruas", { attr: { "stroke-width": 2.2 }, duration: 2.0, ease: CAM }, 5.0);
+      tl.to("#c-avenidas", { attr: { "stroke-width": 4.5 }, duration: 2.0, ease: CAM }, 5.0);
+      tl.to("#c-malha", { attr: { "stroke-width": 2.0 }, duration: 2.0, ease: CAM }, 5.0);
+      // o ponto acompanha o centro da tela (540, 1000 → 950) e diminui com a câmera
+      tl.to("#c-ponto", { y: 950, scale: 0.64, duration: 2.0, ease: CAM }, 5.0);
+      tl.to("#c-halo", { y: 950, duration: 2.0, ease: CAM }, 5.0);
+      tl.to("#c-halo", { scale: 0.55, duration: 1.5, ease: "power2.inOut" }, 5.5);
+
+      // ---------- 4 · Payoff (6,2–9,0 s) ----------
+      sai("#c-r1", 6.2, 0.3);
+      entra("#c-p1", 6.45);
+      tl.to("#c-painel", { y: 0, duration: 0.9, ease: CHEGA }, 6.9);
+      // respiração do celular parado (≤ 6 px)
+      tl.to("#c-aparelho", { y: -6, duration: 4.7, ease: DERIVA }, 7.0);
+      tl.to(["#c-ponto", "#c-halo"], { y: 944, duration: 4.7, ease: DERIVA }, 7.0);
+
+      // ---------- 5 · Reforço — tagline (9,0–11,6 s) ----------
+      sai("#c-p1", 8.95, 0.3);
+      entra("#c-t1", 9.2); entra("#c-t2", 9.65); entra("#c-t3", 10.1);
+      sai(["#c-t1", "#c-t2", "#c-t3"], 11.65, 0.35);
+
+      // ---------- 6 · CTA + assinatura (11,6–15,0 s) ----------
+      tl.to("#c-aparelho", { z: -400, opacity: 0, duration: 0.6, ease: SAI }, 11.7);
+      tl.to("#c-halo", { opacity: 0, duration: 0.4, ease: SAI }, 11.9);
+      tl.to("#c-ponto", { scale: 0.3, opacity: 0, duration: 0.4, ease: SAI }, 12.2); // o ponto é o último a apagar
+      tl.fromTo("#c-logo", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: CHEGA, immediateRender: false }, 12.3);
+      entra("#c-cta-t", 12.6);
+      // logo e CTA ficam até o último quadro (sem fade-out); laço corta direto para a pergunta
+      tl.set({}, {}, 15.0);
+
+      window.__timelines["cena"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,182 @@
+/* =====================================================================
+   [DADOS DE DEMONSTRAÇÃO] — projeto de teste (briefing B3). Não publicar.
+
+   tokens.css — 2026-002-teste-tokens-b3-reels
+   Reels 9:16 "Onde está o seu carro agora?" · Conceito "O ponto"
+   Dono: art-director · 2026-12-14 · Documentação: criacao/art-direction.md
+   Status: RECOMENDAÇÃO (não aprovada). Cores-base da marca CONFIRMADO
+   (brandbook 02); papéis, neutras derivadas, escalas e motion são proposta.
+   Neutras reaproveitadas do sistema 2026-001 (coerência de marca).
+
+   Fontes: os caminhos abaixo são relativos a ESTE arquivo e apontam para
+   ../producao/recursos/fontes/ (PENDENTE: copiar de
+   projetos/2026-001-demo-agents-movix/producao/recursos/fontes/ junto com
+   os textos de licença OFL e registrar em producao/recursos/LICENCAS.md).
+   Se a composição embutir este CSS em outro diretório, ajustar as URLs.
+   SEM local(): o render tem de usar os arquivos do projeto. Nomes de
+   família próprios ("MX …") evitam colisão com fontes instaladas.
+   Lufga e Iconsax: BLOQUEADOS (licença PENDENTE).
+   ===================================================================== */
+
+/* ---------- Fontes (SIL OFL 1.1) ---------- */
+@font-face {
+  font-family: "MX Display"; /* Inter Display — substituta da Lufga */
+  src: url("../producao/recursos/fontes/InterDisplay-Medium.otf") format("opentype");
+  font-weight: 500; font-style: normal; font-display: block;
+}
+@font-face {
+  font-family: "MX Display";
+  src: url("../producao/recursos/fontes/InterDisplay-SemiBold.otf") format("opentype");
+  font-weight: 600; font-style: normal; font-display: block;
+}
+@font-face {
+  font-family: "MX Texto"; /* Inter */
+  src: url("../producao/recursos/fontes/Inter-Medium.otf") format("opentype");
+  font-weight: 500; font-style: normal; font-display: block;
+}
+@font-face {
+  font-family: "MX Texto";
+  src: url("../producao/recursos/fontes/Inter-SemiBold.otf") format("opentype");
+  font-weight: 600; font-style: normal; font-display: block;
+}
+@font-face {
+  font-family: "MX Mono"; /* JetBrains Mono */
+  src: url("../producao/recursos/fontes/JetBrainsMono-Medium.ttf") format("truetype");
+  font-weight: 500; font-style: normal; font-display: block;
+}
+
+:root {
+  /* ---------- Cores: primitivos da marca (CONFIRMADO) ---------- */
+  --marca-azul-principal: #0E2D8C;   /* oklch(34.9% 0.161 264.7) */
+  --marca-azul-secundario: #4A7FF3;  /* oklch(62.1% 0.183 263.5) */
+  --marca-teal: #2DD4BF;             /* oklch(78.5% 0.133 181.9) */
+
+  /* ---------- Cores: papéis (RECOMENDAÇÃO) ----------
+     Contraste WCAG calculado em art-direction.md §2. */
+  --cor-fundo: #061335;              /* oklch(20.0% 0.070 264.4) · azul-noite, chão de tudo */
+  --cor-fundo-profundo: #030A26;     /* oklch(15.9% 0.060 265.6) · vinheta, moldura do celular */
+  --cor-superficie: #0B1D4C;         /* oklch(25.0% 0.090 264.7) · quarteirões/parque/água, painel do app */
+  --cor-superficie-2: #16285E;       /* oklch(29.7% 0.099 266.4) · barras-esqueleto, alça */
+  --cor-linha: var(--marca-azul-secundario);  /* avenidas (op. .55), borda do celular (op. .40) — 4,88:1 no fundo */
+  --cor-linha-inativa: #4C67A3;      /* oklch(52.0% 0.101 264.8) · ruas (op. .35) — só decorativo, 3,28:1 */
+  --cor-texto: #F4F7FC;              /* oklch(97.5% 0.007 260.7) · 16,97:1 no fundo */
+  --cor-texto-2: #BFCBE2;            /* oklch(84.0% 0.035 263.6) · apoio/tagline · 11,16:1 */
+  --cor-texto-3: #95A5C5;            /* oklch(72.0% 0.050 264.2) · rótulo mono ≥ 32px · 7,35:1 */
+  --cor-ponto: var(--marca-teal);    /* RESERVADO: o ponto (? → carro) e seu halo · 9,79:1 */
+  --cor-sobre-ponto: #061335;        /* qualquer glifo sobre preenchimento teal */
+
+  --cor-brilho: rgb(14 45 140 / 0.55);       /* radial atrás do eixo central; nunca linear */
+  --cor-halo: rgb(45 212 191 / 0.22);        /* centro do halo do ponto → 0 */
+  --cor-vinheta: rgb(3 10 38 / 0.85);        /* bordas, a partir de 60% do raio */
+  --sombra-aparelho: 0 40px 120px rgb(3 10 38 / 0.6);
+
+  --opacidade-avenida: 0.55;
+  --opacidade-rua: 0.35;
+  --opacidade-malha-fundo: 0.18;
+  --opacidade-borda-aparelho: 0.40;
+
+  /* ---------- Tipografia ---------- */
+  --fonte-display: "MX Display", sans-serif;
+  --fonte-texto: "MX Texto", sans-serif;
+  --fonte-mono: "MX Mono", monospace;
+
+  /* Vídeo 1080×1920 (px reais do canvas) */
+  --escala-v-gancho: 104px;      /* Display 600 · lh 1.02 · -0.03em · "Onde está o / seu carro / agora?" */
+  --escala-v-payoff: 88px;       /* Display 600 · lh 1.06 · -0.025em · cartelas 2–5 (tagline: 1 frase/linha) */
+  --escala-v-cta: 60px;          /* Display 600 · lh 1.1 · -0.015em */
+  --escala-v-apoio: 40px;        /* Texto 500 · lh 1.3 · reserva para texto secundário */
+  --escala-v-ui-rotulo: 34px;    /* Texto 600 · lh 1.2 · rótulo do painel (celular em escala 1) */
+  --escala-v-mono: 32px;         /* Mono 500 · caixa alta · +0.06em · mínimo; nunca com números */
+
+  /* Capa 1080×1920 */
+  --escala-capa-pergunta: 112px; /* Display 600 · lh 1.0 · -0.03em */
+
+  --entrelinha-gancho: 1.02;
+  --entrelinha-payoff: 1.06;
+  --entrelinha-cta: 1.1;
+  --entrelinha-apoio: 1.3;
+  --tracking-gancho: -0.03em;
+  --tracking-payoff: -0.025em;
+  --tracking-cta: -0.015em;
+  --tracking-mono: 0.06em;
+
+  /* ---------- Espaço (base 8) ---------- */
+  --esp-1: 8px;  --esp-2: 16px; --esp-3: 24px; --esp-4: 32px;
+  --esp-5: 48px; --esp-6: 64px; --esp-7: 96px; --esp-8: 128px;
+
+  /* ---------- Canvas e zona segura (ferramentas/formatos.json) ---------- */
+  --v-largura: 1080px; --v-altura: 1920px;
+  --zs-y-min: 288px; --zs-y-max: 1248px;
+  --zs-x-min: 120px; --zs-x-max: 888px; --zs-x-max-baixo: 780px; /* abaixo de y 840 */
+  --zs-y-quebra: 840px;
+
+  /* Eixo centralizado (x = 540) e colunas críticas simétricas */
+  --eixo-x: 540px;
+  --eixo-y: 768px;                   /* meio vertical da zona segura */
+  --coluna-alta-x: 192px; --coluna-alta-largura: 696px;   /* y 288–840 · textos */
+  --coluna-baixa-x: 300px; --coluna-baixa-largura: 480px; /* y 840–1248 · celular/ponto */
+
+  /* Miolo da capa (∩ recorte 1:1 do grid e zona segura) */
+  --capa-miolo-y-min: 420px; --capa-miolo-y-max: 1248px;
+
+  /* ---------- Objetos ---------- */
+  --ponto-diametro: 28px;
+  --ponto-diametro-inicial: 14px;    /* ponto do "?" a 104px */
+  --ponto-halo: 96px;                /* raio do halo */
+  --ponto-pouso-x: 540px; --ponto-pouso-y: 1000px;
+
+  --aparelho-largura: 420px; --aparelho-altura: 860px;  /* escala 1: x 330–750, y 338–1198 */
+  --aparelho-moldura: 12px;
+  --aparelho-borda: 1.5px;
+  --aparelho-escala-payoff: 0.66;    /* escala em que o celular pousa após o recuo (blocos 3–5), centro (540, 950) */
+  --painel-altura: 200px;
+  --painel-alca: 48px 6px;
+  --esqueleto-altura: 12px;
+
+  --traco-rua: 2px;
+  --traco-avenida: 6px;
+
+  /* ---------- Forma ---------- */
+  --raio-aparelho: 64px;
+  --raio-tela: 52px;
+  --raio-painel: 32px;               /* só cantos superiores */
+  --raio-mancha-mapa: 40px;          /* mínimo */
+  --raio-esqueleto: 6px;
+  --raio-pilula: 999px;
+
+  /* ---------- Logo (arquivo oficial logo-preto.png, sem recolorir) ---------- */
+  --logo-proporcao: 5.791;           /* 10285×1776 */
+  --logo-v-largura: 520px;           /* bloco 5 */
+  --logo-capa-largura: 360px;        /* capa */
+
+  /* ---------- Câmera 2.5D ---------- */
+  --camera-perspectiva: 1800px;
+  --z-brilho: -900px;
+  --z-mapa-fundo: -450px;
+  --z-mapa: 0px;
+  --z-ponto: 24px;
+  --z-aparelho-entrada: 600px;       /* celular entra de +600 → 0 no recuo */
+  --rot-max: 12deg;                  /* limite em X/Y */
+  --roll-max: 2deg;
+
+  /* ---------- Motion: curvas (equivalentes GSAP) ---------- */
+  --easing-chegada: cubic-bezier(0.16, 1, 0.3, 1);     /* expo.out — texto, halo, painel */
+  --easing-camera: cubic-bezier(0.65, 0, 0.35, 1);     /* power3.inOut — recuo, endireitar celular */
+  --easing-movimento: cubic-bezier(0.45, 0, 0.55, 1);  /* power2.inOut — reposicionamentos */
+  --easing-queda-solta: cubic-bezier(0.11, 0, 0.5, 0); /* power2.in — ponto se soltando */
+  --easing-queda-pouso: cubic-bezier(0.16, 1, 0.3, 1); /* expo.out — ponto pousando, sem quique */
+  --easing-deriva: cubic-bezier(0.37, 0, 0.63, 1);     /* sine.inOut — respiração do fundo */
+  --easing-saida: cubic-bezier(0.32, 0, 0.67, 0);      /* power3.in — saídas */
+  /* Proibidos nesta peça: back, elastic, bounce. */
+
+  /* ---------- Motion: durações ---------- */
+  --dur-entrada: 600ms;
+  --dur-stagger: 80ms;
+  --dur-saida: 400ms;
+  --dur-transicao: 900ms;
+  --dur-queda: 1100ms;               /* ≈ 350ms soltando + 750ms pousando */
+  --dur-camera: 2000ms;
+  --texto-subida: 24px;              /* deslocamento de entrada por linha */
+  --deriva-max: 10px;                /* px/s no fundo */
+  --fps: 30;
+}

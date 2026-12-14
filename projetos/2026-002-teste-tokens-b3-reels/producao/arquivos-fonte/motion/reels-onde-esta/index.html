@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Onde está o seu carro agora? · Reels 15 s v01 · 2026-002-teste-tokens-b3-reels</title>
+    <!--
+      [DADOS DE DEMONSTRAÇÃO] — projeto de teste (briefing B3). Não publicar.
+      Reels Instagram 9:16 · 1080×1920 · 30 fps · 15 s · conceito "O ponto" · motion-director v01 (2026-12-14)
+      GSAP 3.15.0 local (node_modules, licença Standard "no charge"); sem CDN.
+      Áudio: som sintetizado localmente com FFmpeg (produção própria) — ver producao/recursos/LICENCAS.md.
+      Interface e mapa genéricos: sem dígitos, endereços ou placas.
+    -->
+    <script src="node_modules/gsap/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #061335; }
+      #root { position: relative; width: 100%; height: 100%; }
+      #fundo { position: absolute; inset: 0; background: #061335; }
+      #cena { z-index: 1; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920">
+      <div id="fundo"></div>
+      <div id="cena" data-composition-id="cena" data-composition-src="compositions/cena.html" data-start="0" data-duration="15" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <audio id="som" src="assets/audio/som-reels-onde-esta-v01.wav" data-start="0" data-duration="15" data-track-index="1" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
