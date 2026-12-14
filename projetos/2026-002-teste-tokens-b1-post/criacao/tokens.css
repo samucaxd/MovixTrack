@@ -1,0 +1,104 @@
+/* =====================================================================
+   [DADOS DE DEMONSTRAÇÃO]
+   tokens.css — 2026-002-teste-tokens-b1-post · v01 · 2026-12-14
+   Conceito "Do ponto de vista da sua mão" · Dono: art-director
+   Documentação: criacao/art-direction.md · Brief: criacao/brief-producao.md
+
+   Status: cores-base CONFIRMADO (usuário, 2026-12-08). Papéis, neutras
+   derivadas, escala e grade: RECOMENDAÇÃO (não aprovada), herdadas do
+   sistema do projeto 2026-001 para manter coerência entre campanhas.
+
+   Fontes: arquivos versionados em ../producao/recursos/fontes/ com o texto
+   integral da licença (SIL OFL 1.1). SEM local(): o render usa só estes
+   arquivos. Famílias com nome próprio ("MX …") para não colidir com Inter
+   instalada no sistema; fallback genérico de propósito (falha aparece).
+   Lufga (títulos da marca) está PENDENTE → Inter Display a substitui.
+   ===================================================================== */
+
+/* ---------- Fontes ---------- */
+@font-face {
+  font-family: "MX Display"; /* Inter Display SemiBold — substituta da Lufga */
+  src: url("../producao/recursos/fontes/InterDisplay-SemiBold.otf") format("opentype");
+  font-weight: 600; font-style: normal; font-display: block;
+}
+@font-face {
+  font-family: "MX Texto"; /* Inter Regular */
+  src: url("../producao/recursos/fontes/Inter-Regular.otf") format("opentype");
+  font-weight: 400; font-style: normal; font-display: block;
+}
+@font-face {
+  font-family: "MX Texto"; /* Inter Medium */
+  src: url("../producao/recursos/fontes/Inter-Medium.otf") format("opentype");
+  font-weight: 500; font-style: normal; font-display: block;
+}
+
+:root {
+  /* ---------- Cores: primitivos da marca (CONFIRMADO) ---------- */
+  --marca-azul-principal: #0E2D8C;   /* oklch(34.9% 0.161 264.7) */
+  --marca-azul-secundario: #4A7FF3;  /* oklch(62.1% 0.183 263.5) */
+  --marca-teal: #2DD4BF;             /* oklch(78.5% 0.133 181.9) */
+
+  /* ---------- Cores: papéis (RECOMENDAÇÃO) ----------
+     Contraste WCAG 2.x sobre --cor-fundo entre parênteses. */
+  --cor-fundo: #061335;              /* azul-noite · oklch(20% 0.070 264.4) */
+  --cor-fundo-profundo: #030A26;     /* oklch(15.9% 0.060 265.6) · corpo do celular */
+  --cor-superficie-sutil: #0B1D4C;   /* oklch(25% 0.090 264.7) · cartões da tela */
+  --cor-tela: #071740;               /* oklch(22.2% 0.081 264.3) · vidro da tela */
+  --cor-texto: #F4F7FC;              /* (16,97:1) headline linha 1, CTA */
+  --cor-texto-2: #BFCBE2;            /* (11,16:1) texto de apoio */
+  --cor-linha: var(--marca-azul-secundario); /* (4,88:1) contorno do CTA, curva de rota, timeline */
+  --cor-voce: var(--marca-teal);     /* (9,79:1) RESERVADO: a pessoa — "na palma da mão.", ponto do veículo */
+  --cor-esqueleto: rgb(191 203 226 / 0.22);  /* linhas-fantasma de texto na tela (decorativo, sem texto real) */
+  --cor-borda-celular: rgb(74 127 243 / 0.35);
+  --cor-brilho: rgb(14 45 140 / 0.55);       /* brilho radial atrás do celular (nunca gradiente linear de tela inteira) */
+  --cor-halo-voce: rgb(45 212 191 / 0.40);   /* halo do ponto teal */
+
+  /* ---------- Tipografia ---------- */
+  --fonte-display: "MX Display", sans-serif;
+  --fonte-texto: "MX Texto", sans-serif;
+
+  /* Post 1080×1350 (px reais do canvas) */
+  --escala-headline: 104px;   /* Display 600 · lh 1.02 · -0.03em · 2 linhas (linha 2 ≈ 776px) */
+  --escala-apoio: 40px;       /* Texto 400 · lh 1.35 · 0 · 2 linhas (linha 1 ≈ 553px) */
+  --escala-cta: 30px;         /* Texto 500 · lh 1 · 0 (≈ 353px) */
+  --entrelinha-headline: 1.02;
+  --entrelinha-apoio: 1.35;
+  --tracking-headline: -0.03em;
+
+  /* ---------- Espaço (base 8) ---------- */
+  --esp-1: 8px;  --esp-2: 16px; --esp-3: 24px; --esp-4: 32px;
+  --esp-5: 48px; --esp-6: 64px; --esp-7: 96px; --esp-8: 128px;
+
+  /* ---------- Grade do post (instagram-feed-retrato) ---------- */
+  --p-largura: 1080px; --p-altura: 1350px;
+  --p-margem: 96px;                 /* x, topo e base; área útil 888×1158 */
+  --p-colunas: 6; --p-gutter: 24px; /* coluna = 128px */
+
+  /* Posições (topo-esquerda de cada bloco) */
+  --p-logo-x: 96px;     --p-logo-y: 96px;     --p-logo-largura: 264px;   /* altura ≈ 45.6px (proporção 5,79:1) */
+  --p-headline-y: 232px;                       /* bloco ≈ 212px → termina ≈ 444 */
+  --p-apoio-y: 484px;                          /* bloco ≈ 108px → termina ≈ 592 */
+  --p-cta-x: 96px;      --p-cta-y: 1182px;    --p-cta-altura: 72px;      /* base em 1254 */
+  --p-cta-padding-x: 32px; --p-cta-borda: 2px;
+
+  /* Celular (ilustração HTML/CSS, sai pela borda inferior) */
+  --cel-x: 624px;       --cel-y: 656px;
+  --cel-largura: 360px; --cel-altura: 744px;  /* termina em y 1400: 50px cortados pela borda */
+  --cel-raio: 64px;     --cel-borda: 2px;
+  --tela-inset: 12px;   --tela-raio: 52px;    --tela-padding: 24px;
+  --cartao-raio: 28px;  --cartao-altura: 184px; --cartao-gap: 16px;
+  --cartao-1-y: 716px;  --cartao-2-y: 916px;  --cartao-3-y: 1116px; /* cartão 3: 260px, cortado pela borda */
+  --esqueleto-altura: 10px; --esqueleto-raio: 5px;
+  --ponto-voce: 28px;   --ponto-timeline: 12px; --traco-rota: 4px;
+
+  /* Brilho radial */
+  --brilho-cx: 804px; --brilho-cy: 1040px; --brilho-raio: 560px;
+
+  /* ---------- Forma ---------- */
+  --raio-pill: 36px;
+
+  /* ---------- Motion (só para desdobramentos futuros; o post é estático) ---------- */
+  --easing-suave: cubic-bezier(0.22, 1, 0.36, 1);   /* entradas: desacelera longo, sem rebote */
+  --easing-preciso: cubic-bezier(0.65, 0, 0.35, 1); /* deslocamentos de UI */
+  --dur-entrada: 600ms; --dur-transicao: 400ms;
+}

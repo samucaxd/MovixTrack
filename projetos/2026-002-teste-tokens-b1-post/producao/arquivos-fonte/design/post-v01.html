@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- [DADOS DE DEMONSTRAÇÃO] post-v01 · Movix Track "Seu veículo na palma da mão" · instagram-feed-retrato 1080x1350 · graphic-designer · 2026-12-14 -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>post-v01</title>
+<link rel="stylesheet" href="../../../criacao/tokens.css">
+<style>
+  html, body { margin: 0; padding: 0; width: var(--p-largura); height: var(--p-altura); overflow: hidden; background: var(--cor-fundo); }
+  .canvas { position: relative; width: var(--p-largura); height: var(--p-altura); overflow: hidden; background: var(--cor-fundo); font-family: var(--fonte-texto); }
+  .brilho { position: absolute; inset: 0; background: radial-gradient(circle var(--brilho-raio) at var(--brilho-cx) var(--brilho-cy), var(--cor-brilho), transparent); }
+  .logo { position: absolute; left: var(--p-logo-x); top: var(--p-logo-y); width: var(--p-logo-largura); height: auto; display: block; }
+  h1 { position: absolute; left: var(--p-margem); top: var(--p-headline-y); margin: 0; font-family: var(--fonte-display); font-weight: 600; font-size: var(--escala-headline); line-height: var(--entrelinha-headline); letter-spacing: var(--tracking-headline); color: var(--cor-texto); white-space: nowrap; }
+  h1 span { display: block; }
+  h1 .voce { color: var(--cor-voce); }
+  .apoio { position: absolute; left: var(--p-margem); top: var(--p-apoio-y); margin: 0; font-weight: 400; font-size: var(--escala-apoio); line-height: var(--entrelinha-apoio); color: var(--cor-texto-2); white-space: nowrap; }
+  .cta { position: absolute; left: var(--p-cta-x); top: var(--p-cta-y); height: var(--p-cta-altura); box-sizing: border-box; padding: 0 var(--p-cta-padding-x); border: var(--p-cta-borda) solid var(--cor-linha); border-radius: var(--raio-pill); display: flex; align-items: center; font-weight: 500; font-size: var(--escala-cta); line-height: 1; color: var(--cor-texto); white-space: nowrap; }
+  .celular { position: absolute; left: var(--cel-x); top: var(--cel-y); width: var(--cel-largura); height: var(--cel-altura); border-radius: var(--cel-raio); background: var(--cor-fundo-profundo); box-shadow: inset 0 0 0 var(--cel-borda) var(--cor-borda-celular); }
+  .tela { position: absolute; left: var(--tela-inset); top: var(--tela-inset); right: var(--tela-inset); bottom: var(--tela-inset); border-radius: var(--tela-raio); background: var(--cor-tela); overflow: hidden; }
+  .cartao { position: absolute; left: var(--tela-padding); width: 288px; border-radius: var(--cartao-raio); background: var(--cor-superficie-sutil); height: var(--cartao-altura); }
+  /* y do cartão relativo à tela (origem da tela = cel-y + inset = 668) */
+  .c1 { top: calc(var(--cartao-1-y) - var(--cel-y) - var(--tela-inset)); }
+  .c2 { top: calc(var(--cartao-2-y) - var(--cel-y) - var(--tela-inset)); }
+  .c3 { top: calc(var(--cartao-3-y) - var(--cel-y) - var(--tela-inset)); height: 260px; }
+  .esq { position: absolute; height: var(--esqueleto-altura); border-radius: var(--esqueleto-raio); background: var(--cor-esqueleto); }
+  .ponto-voce { position: absolute; width: var(--ponto-voce); height: var(--ponto-voce); border-radius: 50%; background: var(--cor-voce); box-shadow: 0 0 40px var(--cor-halo-voce); }
+  .pt { position: absolute; left: 24px; width: var(--ponto-timeline); height: var(--ponto-timeline); border-radius: 50%; background: var(--cor-linha); opacity: .6; }
+  .pt.teal { background: var(--cor-voce); opacity: 1; }
+  .trilho { position: absolute; left: 29px; top: 32px; width: 2px; height: 120px; background: var(--cor-linha); }
+  .c3 svg { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="brilho"></div>
+  <img class="logo" src="../../../../../marca/logotipos/movix-track/logo-preto.png" alt="Movix Track">
+  <h1><span>Seu veículo</span><span class="voce">na palma da mão.</span></h1>
+  <p class="apoio">Localização, histórico e rotas<br>num só app.</p>
+  <div class="cta">Saiba mais no link da bio</div>
+
+  <div class="celular"><div class="tela">
+    <div class="cartao c1">
+      <div class="ponto-voce" style="left:24px; top:78px"></div>
+      <div class="esq" style="left:76px; top:70px; width:160px"></div>
+      <div class="esq" style="left:76px; top:104px; width:112px"></div>
+    </div>
+    <div class="cartao c2">
+      <div class="trilho"></div>
+      <div class="pt teal" style="top:26px"></div><div class="esq" style="left:56px; top:27px; width:168px"></div>
+      <div class="pt" style="top:66px"></div><div class="esq" style="left:56px; top:67px; width:120px"></div>
+      <div class="pt" style="top:106px"></div><div class="esq" style="left:56px; top:107px; width:144px"></div>
+      <div class="pt" style="top:146px"></div><div class="esq" style="left:56px; top:147px; width:96px"></div>
+    </div>
+    <div class="cartao c3">
+      <svg width="288" height="260" viewBox="0 0 288 260" fill="none">
+        <path d="M52 44 C 170 44, 110 120, 144 128 S 236 140, 236 196" stroke="var(--cor-linha)" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="52" cy="44" r="6" stroke="var(--cor-linha)" stroke-width="3" fill="var(--cor-superficie-sutil)"/>
+        <circle cx="236" cy="196" r="8" fill="var(--cor-voce)"/>
+      </svg>
+    </div>
+  </div></div>
+</div>
+</body>
+</html>
