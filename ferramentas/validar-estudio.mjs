@@ -173,6 +173,8 @@ const conhecidas = new Set([...skillsLocais, ...skillsBlender]);
 const G5 = "agentes";
 const esperados = { "creative-director": "orquestracao", "brand-researcher": "estrategia", "marketing-strategist": "estrategia", copywriter: "criacao", "art-director": "criacao", "graphic-designer": "producao", "motion-director": "producao", "3d-artist": "producao", "creative-qa": "qualidade" };
 const nomes = new Map();
+const politicaModelo = { copywriter: "opus", "art-director": "opus", "creative-qa": "opus", "brand-researcher": "sonnet", "marketing-strategist": "sonnet", "graphic-designer": "sonnet", "motion-director": "sonnet", "3d-artist": "sonnet" };
+const esforcosValidos = new Set(["low", "medium", "high", "xhigh", "max"]);
 const ferramentasValidas = new Set(["Read", "Write", "Edit", "Glob", "Grep", "Bash", "WebSearch", "WebFetch", "Skill", "Agent", "NotebookEdit", "TodoWrite"]);
 for (const arq of listarMd(p(".claude/agents"))) {
   const rel = relative(raiz, arq);
@@ -197,6 +199,13 @@ for (const arq of listarMd(p(".claude/agents"))) {
     }
     if (fm.name === "creative-qa" && tools.includes("Edit")) erro(G5, "creative-qa não deve ter Edit (QA não corrige)");
     for (const s of fm.skills || []) conhecidas.has(s) ? null : erro(G5, `${fm.name}: skill pré-carregada inexistente "${s}"`);
+    // Modelo e esforço por agente (economia de tokens; ver documentacao/economia-de-tokens.md)
+    if (fm.name !== "creative-director") {
+      if (!fm.model || fm.model === "inherit") aviso(G5, `${fm.name}: sem model próprio (herda o modelo da conversa principal; ver economia-de-tokens.md)`);
+      else if (politicaModelo[fm.name] && fm.model !== politicaModelo[fm.name]) aviso(G5, `${fm.name}: model "${fm.model}" difere da política (${politicaModelo[fm.name]}); registre a medição que justifica`);
+      if (fm.effort && !esforcosValidos.has(fm.effort)) erro(G5, `${fm.name}: effort inválido "${fm.effort}"`);
+      if (!fm.effort) aviso(G5, `${fm.name}: sem effort definido`);
+    }
     if (!faltam.length) ok(G5, `${fm.name} OK (${rel})`);
   }
 }

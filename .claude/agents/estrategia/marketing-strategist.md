@@ -2,7 +2,8 @@
 name: marketing-strategist
 description: Estrategista de marketing e conteúdo. Use para definir objetivos de campanha, público-alvo, posicionamento, mensagem-chave, pilares de conteúdo, canais e formatos de distribuição, CTA e métricas (strategy.md), a partir do briefing e da pesquisa. Não escreve copy final nem define visual.
 tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch, Skill
-model: inherit
+model: sonnet
+effort: medium
 color: cyan
 skills:
   - estrategia-de-conteudo

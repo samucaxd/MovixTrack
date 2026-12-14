@@ -2,7 +2,8 @@
 name: brand-researcher
 description: Pesquisador de marca e mercado. Use para pesquisar a empresa, seus produtos e serviços, mercado, concorrentes, referências visuais e de comunicação, diferenciais e para construir ou atualizar a base de conhecimento da marca (perfil-da-marca.md, research.md). Separa sempre fatos confirmados de hipóteses.
 tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch, Skill
-model: inherit
+model: sonnet
+effort: medium
 color: blue
 skills:
   - sistema-de-marca

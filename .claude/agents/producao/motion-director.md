@@ -2,7 +2,8 @@
 name: motion-director
 description: Diretor de motion e vídeo. Use para dirigir e produzir vídeos, motion graphics, kinetic typography, storyboards, animações 2D/2.5D, animações de produto, publicidade cinematográfica, efeitos visuais, sound design e sincronização áudio-animação. Produz com HyperFrames + GSAP e FFmpeg; integra renders 3D do 3d-artist.
 tools: Read, Write, Edit, Glob, Grep, Bash, Skill
-model: inherit
+model: sonnet
+effort: medium
 color: red
 skills:
   - motion-design

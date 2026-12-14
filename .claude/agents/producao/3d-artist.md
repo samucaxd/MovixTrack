@@ -2,7 +2,8 @@
 name: 3d-artist
 description: Artista 3D. Use para modelagem 3D, UV, materiais PBR e texturas, iluminação e lookdev, simulações, animação de objetos e produtos, câmeras cinematográficas, renderização e preparação de elementos 3D para composição com motion graphics. Trabalha com Blender 5.2+ via Blender Agent Skills (headless ou MCP).
 tools: Read, Write, Edit, Glob, Grep, Bash, Skill
-model: inherit
+model: sonnet
+effort: medium
 color: pink
 skills:
   - producao-3d

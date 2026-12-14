@@ -2,7 +2,8 @@
 name: art-director
 description: Diretor de arte. Use para definir conceito criativo visual, moodboard, composição, paleta, tipografia, estilo de imagem, motion e 3D, seleção de referências e abordagem visual de cada peça (creative-concept.md, art-direction.md). Também traduz a pesquisa de marca em identidade visual no Brand Discovery. Usa a skill Impeccable para sistema visual e crítica.
 tools: Read, Write, Edit, Glob, Grep, Bash, WebSearch, WebFetch, Skill
-model: inherit
+model: opus
+effort: medium
 color: orange
 skills:
   - direcao-de-arte

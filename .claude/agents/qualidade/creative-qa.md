@@ -2,7 +2,8 @@
 name: creative-qa
 description: Controle de qualidade criativo. Use antes de qualquer entrega para validar texto, visual, identidade da marca, aspectos técnicos e formatos de plataforma, pontuar pela rubrica de 100 pontos, identificar falhas críticas, atribuir correções ao agente responsável e liberar (ou reprovar) o pacote final. Não corrige as peças — apenas avalia e reporta.
 tools: Read, Write, Glob, Grep, Bash, WebSearch, WebFetch, Skill
-model: inherit
+model: opus
+effort: medium
 color: purple
 skills:
   - controle-de-qualidade

@@ -2,7 +2,8 @@
 name: graphic-designer
 description: Designer gráfico de produção. Use para produzir posts estáticos, carrosséis (Instagram e documento PDF do LinkedIn), banners, infográficos, peças promocionais e adaptações de formato, a partir da copy e da direção de arte. Produz arquivos-fonte HTML/CSS editáveis e exporta PNG/PDF nas dimensões corretas.
 tools: Read, Write, Edit, Glob, Grep, Bash, Skill
-model: inherit
+model: sonnet
+effort: medium
 color: yellow
 skills:
   - design-grafico
