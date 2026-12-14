@@ -47,7 +47,7 @@ O hook do Impeccable em `.claude/settings.local.json` roda a cada Edit/Write e d
 
 ## 4. Medir antes e depois
 
-1. **Conjunto fixo**: 3 briefings padrão (post estático, carrossel LinkedIn, Reels vertical), marcados `[DADOS DE DEMONSTRAÇÃO]`.
+1. **Conjunto fixo**: 3 briefings padrão (post estático, carrossel LinkedIn, Reels vertical), marcados `[DADOS DE DEMONSTRAÇÃO]`, em `documentacao/testes-tokens/briefings-padrao.md`. Não altere o texto entre rodadas.
 2. **Rodada**: cada briefing numa sessão nova do Claude Code, do briefing à entrega.
 3. **Consumo**: `node ferramentas/medir-tokens.mjs --sessao <id>` (ou `--desde/--ate`). Mostra tokens e custo estimado por agente e por modelo, lidos das transcrições locais em `~/.claude/projects/`.
 4. **Métrica de custo**: custo por publicação **aprovada**, somando os ciclos de correção.
@@ -58,4 +58,7 @@ Registre cada rodada abaixo.
 
 | Data | Configuração | Peça | Tokens | Custo est. | Nota QA | Ciclos | Observação |
 |---|---|---|---:|---:|---:|---:|---|
-| | linha de base (antes) | | | | | | |
+| 2026-12-14 | linha de base (main, todos os agentes no modelo da sessão) | B1 post estático | 5.679.611 | US$ 5,40 | 87 | 1 | ~12 min · branch `claude/teste-tokens-b1-linha-de-base` |
+| 2026-12-14 | linha de base (main, todos os agentes no modelo da sessão) | B2 carrossel LinkedIn | 7.124.038 | US$ 6,07 | 92 | 1 | ~15 min · branch `claude/teste-tokens-b2-linha-de-base` |
+| 2026-12-14 | linha de base (main, todos os agentes no modelo da sessão) | B3 Reels 15 s | 13.462.897 | US$ 8,85 | 89 | 1 | ~27 min · motion-director 35% do custo · branch `claude/teste-tokens-b3-reels` |
+| 2026-12-14 | linha de base — média | 3 peças | 8.755.515 | US$ 6,77 | 89,3 | 1 | Aceite do "depois": nota média ≥ 87,3, 1 ciclo, 0 falha crítica |
