@@ -62,3 +62,7 @@ Registre cada rodada abaixo.
 | 2026-12-14 | linha de base (main, todos os agentes no modelo da sessão) | B2 carrossel LinkedIn | 7.124.038 | US$ 6,07 | 92 | 1 | ~15 min · branch `claude/teste-tokens-b2-linha-de-base` |
 | 2026-12-14 | linha de base (main, todos os agentes no modelo da sessão) | B3 Reels 15 s | 13.462.897 | US$ 8,85 | 89 | 1 | ~27 min · motion-director 35% do custo · branch `claude/teste-tokens-b3-reels` |
 | 2026-12-14 | linha de base — média | 3 peças | 8.755.515 | US$ 6,77 | 89,3 | 1 | Aceite do "depois": nota média ≥ 87,3, 1 ciclo, 0 falha crítica |
+| 2026-12-14 | depois (PR #4) | B1 post estático | 3.917.048 | US$ 3,22 | 92 | 1 | Modo expresso · −40% custo · branch `claude/teste-tokens-b1-depois-1797282952` |
+| 2026-12-14 | depois (PR #4) | B2 carrossel LinkedIn | 4.489.106 | US$ 3,44 | 88 | 1 | Modo expresso · −43% custo · branch `claude/medicao-tokens-b2-depois-1797282445` |
+| 2026-12-14 | depois (PR #4) | B3 Reels 15 s | 9.575.226 | US$ 6,02 | 96 | 2 | Sem modo expresso · −32% custo · ciclo 1 reprovado (89) por falha crítica: hook 5 px fora da zona segura (motion-director em Sonnet) · branch `claude/teste-tokens-b3-depois-1797282448` |
+| 2026-12-14 | depois — média | 3 peças | 5.993.793 | US$ 4,23 | 92,0 | 1,33 | −38% custo · nota +2,7 · **aceite falha em "nenhum ciclo extra" (B3)** · comparação cega pendente |
