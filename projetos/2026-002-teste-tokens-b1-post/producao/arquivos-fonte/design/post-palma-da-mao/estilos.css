@@ -1,0 +1,83 @@
+/* [DADOS DE DEMONSTRAÇÃO] — post "Na palma da mão" v01 · graphic-designer · 2026-12-14
+   Tokens e @font-face (sem local()) vêm de criacao/tokens.css. Coordenadas: art-direction.md §3. */
+@import url("../../../../criacao/tokens.css");
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  width: var(--canvas-largura);
+  height: var(--canvas-altura);
+  overflow: hidden;
+}
+body {
+  position: relative;
+  background: var(--brilho-produto), var(--cor-fundo);
+  color: var(--cor-texto);
+  -webkit-font-smoothing: antialiased;
+  font-kerning: normal;
+}
+
+/* Camada do aparelho (SVG em coordenadas do canvas) — atrás do texto */
+.aparelho { position: absolute; inset: 0; width: 1080px; height: 1350px; }
+
+/* Z1 Assinatura */
+.logo { position: absolute; left: var(--margem-x); top: var(--z1-logo-y); height: var(--z1-logo-altura); width: auto; display: block; }
+
+/* Z2 Headline */
+.headline {
+  position: absolute; left: var(--margem-x); top: var(--z2-headline-y);
+  width: var(--z2-headline-largura);
+  font-family: var(--fonte-display); font-weight: var(--peso-headline);
+  font-size: var(--escala-headline); line-height: var(--entrelinha-headline);
+  letter-spacing: var(--tracking-headline);
+  text-wrap: balance;
+}
+
+/* Z3 Subtítulo (topo = base da headline + 32 px; headline de 2 linhas = 188 px) */
+.subtitulo {
+  position: absolute; left: var(--margem-x); top: 436px;
+  width: var(--z3-subtitulo-largura);
+  font-family: var(--fonte-texto); font-weight: var(--peso-subtitulo);
+  font-size: var(--escala-subtitulo); line-height: var(--entrelinha-subtitulo);
+  color: var(--cor-texto-2);
+}
+
+/* Z5 Legenda: linhas de 48 px centradas em y 792 · 888 · 984 */
+.legenda { position: absolute; left: var(--margem-x); top: 0; list-style: none; }
+.legenda li {
+  position: absolute; left: 0; height: var(--z5-glifo);
+  display: flex; align-items: center; gap: 24px; white-space: nowrap;
+  font-family: var(--fonte-texto); font-weight: var(--peso-rotulo);
+  font-size: var(--escala-rotulo); line-height: var(--entrelinha-rotulo);
+  letter-spacing: var(--tracking-rotulo);
+}
+.legenda li:nth-child(1) { top: calc(var(--z5-linha-1-centro) - 24px); }
+.legenda li:nth-child(2) { top: calc(var(--z5-linha-2-centro) - 24px); }
+.legenda li:nth-child(3) { top: calc(var(--z5-linha-3-centro) - 24px); }
+.glifo { width: var(--z5-glifo); height: var(--z5-glifo); flex: none; overflow: visible; }
+
+/* Z6 CTA: centro da linha em y 1164 */
+.cta {
+  position: absolute; left: var(--margem-x); top: calc(var(--z6-cta-centro) - 20px); height: 40px;
+  display: flex; align-items: center; gap: var(--z6-seta-gap); white-space: nowrap;
+  font-family: var(--fonte-texto); font-weight: var(--peso-cta);
+  font-size: var(--escala-cta); line-height: var(--entrelinha-cta);
+}
+.cta .glifo { width: var(--z6-seta); height: var(--z6-seta); }
+
+/* Z7 Nota: base em y 1254 */
+.nota {
+  position: absolute; left: var(--margem-x); bottom: calc(var(--canvas-altura) - var(--z7-nota-base));
+  font-family: var(--fonte-mono); font-weight: var(--peso-nota);
+  font-size: var(--escala-nota); line-height: 1; letter-spacing: var(--tracking-nota);
+  text-transform: uppercase; color: var(--cor-texto-3);
+}
+
+/* Traços (SVG) */
+.t-mapa { fill: none; stroke: var(--cor-mapa); stroke-width: var(--traco-mapa); stroke-linecap: round; }
+.t-historico { fill: none; stroke: var(--cor-historico); stroke-width: var(--traco-tela); stroke-linecap: round; stroke-dasharray: var(--historico-dash); }
+.t-rota { fill: none; stroke: var(--cor-rota); stroke-width: var(--traco-tela); stroke-linecap: round; stroke-linejoin: round; }
+.t-destino { fill: none; stroke: var(--cor-rota); stroke-width: var(--traco-destino); }
+/* Ajuste v01: a 3,5 px / 0 7.5 (§4) os pontos sumiam a 48 px; usa o traço da tela (5 px) com passo 9 */
+.g-historico { fill: none; stroke: var(--cor-historico); stroke-width: var(--traco-tela); stroke-linecap: round; stroke-dasharray: 0 9; }
+.g-rota { fill: none; stroke: var(--cor-rota); stroke-width: var(--traco-glifo); stroke-linecap: round; stroke-linejoin: round; }
+.g-anel { fill: none; stroke: var(--cor-agora-anel); stroke-width: var(--traco-glifo); }

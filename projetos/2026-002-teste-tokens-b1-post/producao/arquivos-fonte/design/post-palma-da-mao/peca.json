@@ -1,0 +1,11 @@
+{
+  "nota": "[DADOS DE DEMONSTRAÇÃO] Projeto de teste; nada é publicado. Interface 100% ilustrativa.",
+  "formato": "instagram-feed-retrato",
+  "nome": "post-palma-da-mao",
+  "largura": 1080,
+  "altura": 1350,
+  "paginas": ["post-palma-da-mao-v01.html"],
+  "versao": "v01",
+  "fonte": "criacao/copy.md (Copy final recomendada), criacao/art-direction.md §3–§6, criacao/tokens.css",
+  "exportar": "node ferramentas/exportar-design.mjs projetos/2026-002-teste-tokens-b1-post/producao/arquivos-fonte/design/post-palma-da-mao --saida projetos/2026-002-teste-tokens-b1-post/producao/renderizacoes/"
+}

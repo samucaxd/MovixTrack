@@ -1,0 +1,153 @@
+/* =====================================================================
+   [DADOS DE DEMONSTRAÇÃO] — projeto de teste, nada é publicado.
+   tokens.css — 2026-002-teste-tokens-b1-post
+   Conceito "Antes, agora, depois" · Post instagram-feed-retrato 1080×1350
+   Dono: art-director · 2026-12-14 · Documentação: criacao/art-direction.md
+   Status: RECOMENDAÇÃO (não aprovada). Cores-base da marca, Inter e
+   JetBrains Mono CONFIRMADAS (usuário, 2026-12-08); papéis, derivadas,
+   escalas e grid são proposta.
+
+   Fontes: arquivos em ../producao/recursos/fontes/ (licenças ao lado;
+   ver producao/recursos/LICENCAS.md). SEM local(): o render tem de usar
+   estes arquivos. Nomes de família próprios ("MX …") para não colidir
+   com cópias instaladas no sistema; fallback genérico de propósito.
+   "MX Display" = Inter Display, substituta da Lufga — HIPÓTESE (a Lufga
+   segue sem arquivo nem licença).
+   ===================================================================== */
+
+/* ---------- Fontes ---------- */
+@font-face {
+  font-family: "MX Display"; /* Inter Display SemiBold — substituta da Lufga (HIPÓTESE) */
+  src: url("../producao/recursos/fontes/InterDisplay-SemiBold.otf") format("opentype");
+  font-weight: 600; font-style: normal; font-display: block;
+}
+@font-face {
+  font-family: "MX Display"; /* reserva: headline longa em peso 500 */
+  src: url("../producao/recursos/fontes/InterDisplay-Medium.otf") format("opentype");
+  font-weight: 500; font-style: normal; font-display: block;
+}
+@font-face {
+  font-family: "MX Texto"; /* Inter */
+  src: url("../producao/recursos/fontes/Inter-Regular.otf") format("opentype");
+  font-weight: 400; font-style: normal; font-display: block;
+}
+@font-face {
+  font-family: "MX Texto";
+  src: url("../producao/recursos/fontes/Inter-SemiBold.otf") format("opentype");
+  font-weight: 600; font-style: normal; font-display: block;
+}
+@font-face {
+  font-family: "MX Mono"; /* JetBrains Mono */
+  src: url("../producao/recursos/fontes/JetBrainsMono-Medium.ttf") format("truetype");
+  font-weight: 500; font-style: normal; font-display: block;
+}
+
+:root {
+  /* ---------- Cores: primitivos da marca (CONFIRMADO) ---------- */
+  --marca-azul-principal: #0E2D8C;   /* oklch(34.9% 0.161 264.7) */
+  --marca-azul-secundario: #4A7FF3;  /* oklch(62.1% 0.183 263.5) */
+  --marca-teal: #2DD4BF;             /* oklch(78.5% 0.133 181.9) */
+
+  /* ---------- Cores: papéis (RECOMENDAÇÃO) — contraste em art-direction.md §1 ---------- */
+  --cor-fundo: #061335;              /* oklch(20.0% 0.070 264.4) · fundo da peça */
+  --cor-tela: #081840;               /* oklch(22.5% 0.079 264.3) · tela do app ilustrativo */
+  --cor-superficie: #0B1D4C;         /* oklch(25.0% 0.090 264.7) · painel inferior da tela */
+  --cor-mapa: #13265C;               /* oklch(28.9% 0.100 265.7) · linhas do mapa (decorativo) */
+  --cor-moldura: #030A26;            /* oklch(15.9% 0.060 265.6) · corpo do aparelho */
+  --cor-moldura-borda: rgb(244 247 252 / 0.16);
+
+  --cor-texto: #F4F7FC;              /* oklch(97.5% 0.007 260.7) · 16,97:1 no fundo */
+  --cor-texto-2: #BFCBE2;            /* oklch(84.0% 0.035 263.6) · 11,16:1 · subtítulo */
+  --cor-texto-3: #95A5C5;            /* oklch(72.0% 0.050 264.2) · 7,35:1 · nota mono */
+  --cor-simulado-1: rgb(149 165 197 / 0.35); /* barras de texto simulado */
+  --cor-simulado-2: rgb(149 165 197 / 0.20);
+
+  /* Código de traço do conceito */
+  --cor-historico: var(--marca-azul-secundario); /* o que passou · 4,88:1 fundo / 4,63:1 tela */
+  --cor-agora: var(--marca-teal);                /* localização · 9,79:1 fundo / 9,28:1 tela */
+  --cor-rota: var(--marca-teal);                 /* o que vem */
+  --cor-agora-anel: var(--cor-texto);
+  --cor-agora-halo: rgb(45 212 191 / 0.18);
+  --cor-cta-seta: var(--marca-teal);
+
+  --brilho-produto: radial-gradient(circle 520px at 768px 980px, rgb(14 45 140 / 0.55), transparent);
+
+  /* ---------- Tipografia ---------- */
+  --fonte-display: "MX Display", sans-serif;
+  --fonte-texto: "MX Texto", sans-serif;
+  --fonte-mono: "MX Mono", monospace;
+
+  --escala-headline: 92px;           /* Display 600 · mínimo 80px */
+  --escala-headline-min: 80px;
+  --escala-subtitulo: 34px;          /* Texto 400 */
+  --escala-rotulo: 36px;             /* Texto 600 */
+  --escala-cta: 32px;                /* Texto 600 */
+  --escala-nota: 24px;               /* Mono 500 · caixa alta */
+
+  --peso-headline: 600;
+  --peso-subtitulo: 400;
+  --peso-rotulo: 600;
+  --peso-cta: 600;
+  --peso-nota: 500;
+
+  --entrelinha-headline: 1.02;
+  --entrelinha-subtitulo: 1.35;
+  --entrelinha-rotulo: 1.2;
+  --entrelinha-cta: 1.2;
+  --entrelinha-nota: 1.2;
+  --tracking-headline: -0.03em;
+  --tracking-rotulo: -0.01em;
+  --tracking-nota: 0.06em;
+
+  /* ---------- Espaço (base 8) ---------- */
+  --esp-1: 8px;  --esp-2: 16px; --esp-3: 24px; --esp-4: 32px;
+  --esp-5: 48px; --esp-6: 64px; --esp-7: 96px; --esp-8: 128px;
+
+  /* ---------- Grid 1080×1350 (instagram-feed-retrato) ---------- */
+  --canvas-largura: 1080px;
+  --canvas-altura: 1350px;
+  --margem-x: 96px;
+  --margem-topo: 96px;
+  --margem-base: 96px;
+  --colunas: 6;
+  --coluna: 128px;
+  --calha: 24px;
+
+  /* Zonas (coordenadas absolutas; ver art-direction.md §3) */
+  --z1-logo-y: 96px;          --z1-logo-altura: 44px;
+  --z2-headline-y: 216px;     --z2-headline-largura: 888px;
+  --z3-subtitulo-gap: 32px;   --z3-subtitulo-largura: 736px;
+  --z5-legenda-x-texto: 168px;
+  --z5-linha-1-centro: 792px; --z5-linha-2-centro: 888px; --z5-linha-3-centro: 984px;
+  --z5-glifo: 48px;
+  --z6-cta-centro: 1164px;    --z6-seta: 32px; --z6-seta-gap: 12px;
+  --z7-nota-base: 1254px;
+
+  /* Aparelho (desenho próprio, genérico) */
+  --aparelho-x: 552px;
+  --aparelho-y: 616px;
+  --aparelho-largura: 432px;
+  --aparelho-altura: 888px;   /* sangra 154px pela base */
+  --aparelho-recuo-tela: 12px;
+  --raio-aparelho: 72px;
+  --raio-tela: 60px;
+  --raio-painel: 36px;
+  --raio-seletor: 20px;
+  --raio-simulado: 7px;
+
+  /* Traços */
+  --traco-tela: 5px;
+  --traco-glifo: 3.5px;
+  --traco-mapa: 2px;
+  --traco-destino: 4px;
+  --historico-dash: 0 14;     /* stroke-dasharray na tela */
+  --historico-dash-glifo: 0 7.5;
+
+  /* ---------- Motion (registro para peças futuras; RECOMENDAÇÃO) ---------- */
+  --easing-entrada: cubic-bezier(0.16, 1, 0.3, 1);
+  --easing-traco: cubic-bezier(0.65, 0, 0.35, 1);
+  --easing-saida: cubic-bezier(0.7, 0, 0.84, 0);
+  --duracao-texto: 600ms;
+  --duracao-traco: 1000ms;
+  --intervalo-camadas: 120ms;
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<!-- [DADOS DE DEMONSTRAÇÃO] Projeto 2026-002-teste-tokens-b1-post · post "Na palma da mão" v01 · instagram-feed-retrato 1080×1350.
+     Copy literal de criacao/copy.md ("Copy final recomendada"). Tagline fora da arte (decisão do Creative Director).
+     Interface 100% ilustrativa: sem texto, número, horário ou endereço de tela. Aparelho, mapa e glifos: desenho próprio
+     (art-direction.md §4), sem ícones de biblioteca, sem imagens externas, sem CDN. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Movix Track · Seu veículo na palma da mão. [DADOS DE DEMONSTRAÇÃO]</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<!-- Glifos próprios (grade 48×48, traço 3,5, pontas redondas) — art-direction.md §4 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="glifo-localizacao" viewBox="0 0 48 48">
+      <circle class="g-anel" cx="24" cy="24" r="13"/>
+      <circle cx="24" cy="24" r="7" fill="var(--cor-agora)"/>
+    </symbol>
+    <symbol id="glifo-historico" viewBox="0 0 48 48">
+      <path class="g-historico" d="M9 39 C 16 28, 28 28, 39 9"/>
+    </symbol>
+    <symbol id="glifo-rota" viewBox="0 0 48 48">
+      <circle cx="10" cy="38" r="4" fill="var(--cor-rota)"/>
+      <path class="g-rota" d="M10 38 H26 A6 6 0 0 0 32 32 V19"/>
+      <rect class="g-rota" x="27" y="7" width="10" height="10" rx="2"/>
+    </symbol>
+    <symbol id="glifo-seta" viewBox="0 0 48 48">
+      <path class="g-rota" d="M8 24 H38 M28 14 L38 24 L28 34"/>
+    </symbol>
+    <clipPath id="recorte-tela"><rect x="564" y="628" width="408" height="864" rx="60"/></clipPath>
+    <clipPath id="recorte-mapa"><rect x="564" y="716" width="408" height="368"/></clipPath>
+  </defs>
+</svg>
+
+<!-- Z4 Produto: aparelho genérico + interface ilustrativa (coordenadas do canvas; sangra pela base) -->
+<svg class="aparelho" viewBox="0 0 1080 1350" aria-hidden="true">
+  <rect x="553" y="617" width="430" height="886" rx="71" fill="var(--cor-moldura)" stroke="var(--cor-moldura-borda)" stroke-width="2"/>
+  <g clip-path="url(#recorte-tela)">
+    <rect x="564" y="628" width="408" height="864" fill="var(--cor-tela)"/>
+    <!-- barra superior simulada: sem horário, sem bateria -->
+    <rect x="596" y="664" width="120" height="14" rx="7" fill="var(--cor-simulado-1)"/>
+    <circle cx="930" cy="671" r="14" fill="var(--cor-superficie)"/>
+    <!-- mapa abstrato: curvas sem nomes nem números -->
+    <g clip-path="url(#recorte-mapa)">
+      <path class="t-mapa" d="M540 752 C 640 732, 720 792, 820 764 S 960 724, 1000 744"/>
+      <path class="t-mapa" d="M540 828 C 610 812, 660 846, 760 832 S 930 800, 1000 820"/>
+      <path class="t-mapa" d="M540 936 C 650 916, 730 976, 840 950 S 960 912, 1000 930"/>
+      <path class="t-mapa" d="M540 1028 C 630 1004, 760 1062, 880 1026 S 980 1006, 1000 1014"/>
+      <path class="t-mapa" d="M648 700 C 672 800, 618 920, 662 1100"/>
+      <path class="t-mapa" d="M792 700 C 812 770, 770 880, 806 980 S 780 1060, 790 1100"/>
+      <path class="t-mapa" d="M912 700 C 884 820, 948 930, 900 1100"/>
+    </g>
+    <!-- Histórico (o que passou): pontilhado -->
+    <path class="t-historico" d="M600 1060 C 636 1012, 604 956, 650 918 S 702 884, 716 860"/>
+    <!-- Rota (o que vem): linha contínua até o destino -->
+    <path class="t-rota" d="M716 860 H836 A24 24 0 0 0 860 836 V772"/>
+    <rect class="t-destino" x="850" y="750" width="20" height="20" rx="4"/>
+    <!-- Localização (agora): halo estático único + disco + anel -->
+    <circle cx="716" cy="860" r="28" fill="var(--cor-agora-halo)"/>
+    <circle cx="716" cy="860" r="14" fill="none" stroke="var(--cor-agora-anel)" stroke-width="4"/>
+    <circle cx="716" cy="860" r="10" fill="var(--cor-agora)"/>
+    <!-- Painel inferior -->
+    <path d="M564 1146 A36 36 0 0 1 600 1110 H936 A36 36 0 0 1 972 1146 V1500 H564 Z" fill="var(--cor-superficie)"/>
+    <rect x="744" y="1123" width="48" height="6" rx="3" fill="var(--cor-simulado-1)"/>
+    <rect x="588" y="1156" width="360" height="64" rx="20" fill="var(--cor-fundo)"/>
+    <use href="#glifo-localizacao" x="634" y="1174" width="28" height="28"/>
+    <use href="#glifo-historico" x="754" y="1174" width="28" height="28"/>
+    <use href="#glifo-rota" x="874" y="1174" width="28" height="28"/>
+    <rect x="588" y="1248" width="240" height="14" rx="7" fill="var(--cor-simulado-1)"/>
+    <rect x="588" y="1276" width="160" height="14" rx="7" fill="var(--cor-simulado-2)"/>
+  </g>
+</svg>
+
+<!-- Z1 Assinatura -->
+<img class="logo" src="../../../recursos/logotipos/logo-preto.png" alt="Movix Track">
+
+<!-- Z2 Headline -->
+<h1 class="headline">Seu veículo na palma da mão.</h1>
+
+<!-- Z3 Subtítulo -->
+<p class="subtitulo">O Movix Track reúne num só app:</p>
+
+<!-- Z5 Legenda (mesmos glifos da tela) -->
+<ul class="legenda">
+  <li><svg class="glifo" viewBox="0 0 48 48" aria-hidden="true"><use href="#glifo-localizacao"/></svg>Localização</li>
+  <li><svg class="glifo" viewBox="0 0 48 48" aria-hidden="true"><use href="#glifo-historico"/></svg>Histórico</li>
+  <li><svg class="glifo" viewBox="0 0 48 48" aria-hidden="true"><use href="#glifo-rota"/></svg>Rotas</li>
+</ul>
+
+<!-- Z6 CTA -->
+<p class="cta">Saiba mais no link da bio<svg class="glifo" viewBox="0 0 48 48" aria-hidden="true"><use href="#glifo-seta"/></svg></p>
+
+<!-- Z7 Nota -->
+<p class="nota">Interface ilustrativa</p>
+
+</body>
+</html>
