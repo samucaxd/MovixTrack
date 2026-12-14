@@ -6,13 +6,15 @@
 | `brand-researcher` | `.claude/agents/estrategia/brand-researcher.md` | Estratégia | `sistema-de-marca` | Read, Write, Edit, Glob, Grep, WebSearch, WebFetch, Skill | `estrategia/research.md`, `marca/perfil-da-marca.md`, `marca/brandbook/01-*` |
 | `marketing-strategist` | `.claude/agents/estrategia/marketing-strategist.md` | Estratégia | `estrategia-de-conteudo` | Read, Write, Edit, Glob, Grep, WebSearch, WebFetch, Skill | `estrategia/strategy.md` |
 | `copywriter` | `.claude/agents/criacao/copywriter.md` | Criação | `redacao-publicitaria` | Read, Write, Edit, Glob, Grep, WebSearch, WebFetch, Skill | `criacao/copy.md`, roteiros, `entrega/legendas/`, `marca/tom-de-voz.md` |
-| `art-director` | `.claude/agents/criacao/art-director.md` | Criação | `direcao-de-arte` | + Bash | `criacao/creative-concept.md`, `art-direction.md`, `tokens.css`, `marca/brandbook/` (02, 04, 05) |
+| `art-director` | `.claude/agents/criacao/art-director.md` | Criação | `direcao-de-arte` | + Bash | `criacao/creative-concept.md`, `art-direction.md`, `tokens.css`, `brief-producao.md`, `marca/brandbook/` (02, 04, 05) |
 | `graphic-designer` | `.claude/agents/producao/graphic-designer.md` | Produção | `design-grafico` | Read, Write, Edit, Glob, Grep, Bash, Skill | `producao/arquivos-fonte/design/`, `producao/renderizacoes/` |
 | `motion-director` | `.claude/agents/producao/motion-director.md` | Produção | `motion-design`, `producao-de-video` | Read, Write, Edit, Glob, Grep, Bash, Skill | `criacao/storyboard-*`, `producao/arquivos-fonte/motion/`, renders |
 | `3d-artist` | `.claude/agents/producao/3d-artist.md` | Produção | `producao-3d` | Read, Write, Edit, Glob, Grep, Bash, Skill | `producao/arquivos-fonte/3d/`, `producao/renderizacoes/3d/` |
 | `creative-qa` | `.claude/agents/qualidade/creative-qa.md` | Qualidade | `controle-de-qualidade` | Read, Write, Glob, Grep, Bash, WebSearch, WebFetch, Skill (**sem Edit**) | `qualidade/qa-report.md` |
 
-Agentes auxiliares pré-existentes do Impeccable (não alterados): `impeccable-asset-producer`, `impeccable-documenter`, `impeccable-finish-reviewer`, `impeccable-manual-edit-applier`, `impeccable-motion-reviewer`. São usados pela skill `impeccable` quando o art-director ou o graphic-designer a invocam.
+Modelo e esforço de cada agente: ver [`economia-de-tokens.md`](economia-de-tokens.md) (Opus em copy, arte e QA; Sonnet na execução).
+
+Agentes auxiliares pré-existentes do Impeccable (só `model`/`effort` ajustados para Sonnet/medium): `impeccable-asset-producer`, `impeccable-documenter`, `impeccable-finish-reviewer`, `impeccable-manual-edit-applier`, `impeccable-motion-reviewer`. São usados pela skill `impeccable` quando o art-director ou o graphic-designer a invocam.
 
 ## Regras de colaboração
 

@@ -72,7 +72,7 @@ const G1 = "estrutura";
 const obrigatorios = [
   "CLAUDE.md", "README.md", ".gitignore", ".claude/settings.json", "skills-lock.json",
   "marca/perfil-da-marca.md", "marca/tom-de-voz.md", "marca/brandbook/00-indice-e-status.md",
-  "documentacao/diagnostico.md", "documentacao/arquitetura.md", "documentacao/agentes.md",
+  "documentacao/diagnostico.md", "documentacao/arquitetura.md", "documentacao/agentes.md", "documentacao/economia-de-tokens.md",
   "documentacao/catalogo-de-skills.md", "documentacao/diretrizes-de-producao.md", "documentacao/guia-de-instalacao.md",
   "documentacao/formatos-redes-sociais.md",
   "ferramentas/formatos.json", "ferramentas/novo-projeto.mjs", "ferramentas/exportar-design.mjs", "ferramentas/validar-midia.mjs",
@@ -91,7 +91,7 @@ for (const d of diretorios) existsSync(p(d)) && statSync(p(d)).isDirectory() ? o
 for (const f of ["post-social", "carrossel", "campanha", "motion-graphics", "publicidade-3d", "video-institucional"]) {
   existsSync(p("fluxos", f, "README.md")) ? ok(G1, `fluxo ${f}`) : erro(G1, `fluxo sem README: ${f}`);
 }
-const modelosObrig = ["briefing/briefing.md", "briefing/research.md", "briefing/strategy.md", "briefing-criativo/copy.md", "briefing-criativo/creative-concept.md", "briefing-criativo/art-direction.md", "briefing-criativo/production-plan.md", "storyboard/storyboard.md", "checklist-qualidade/qa-report.md", "checklist-qualidade/checklist.md", "entrega/relatorio-de-entrega.md", "estado-do-projeto/estado.md"];
+const modelosObrig = ["briefing/briefing.md", "briefing/research.md", "briefing/strategy.md", "briefing-criativo/copy.md", "briefing-criativo/creative-concept.md", "briefing-criativo/art-direction.md", "briefing-criativo/brief-producao.md", "briefing-criativo/production-plan.md", "storyboard/storyboard.md", "checklist-qualidade/qa-report.md", "checklist-qualidade/checklist.md", "entrega/relatorio-de-entrega.md", "estado-do-projeto/estado.md"];
 for (const m of modelosObrig) existsSync(p("modelos", m)) ? ok(G1, `modelo ${m}`) : erro(G1, `modelo ausente: modelos/${m}`);
 
 // Nomes de diretórios criados pelo estúdio: pt-BR, kebab-case, sem acento

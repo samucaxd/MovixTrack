@@ -13,12 +13,13 @@ projetos/2026-001-lancamento-solucao-ia/
 ├── production-plan.md
 ├── briefing/briefing.md
 ├── estrategia/{research,strategy}.md
-├── criacao/{copy,creative-concept,art-direction}.md, tokens.css, storyboard-*.md, roteiro-*.md
+├── criacao/{copy,creative-concept,art-direction,brief-producao}.md, tokens.css, storyboard-*.md, roteiro-*.md
+│   └── _versoes/             # rodadas anteriores (o arquivo principal guarda só a vigente)
 ├── producao/
 │   ├── recursos/             # assets da campanha + LICENCAS.md
 │   ├── arquivos-fonte/{design,motion,3d}/
 │   └── renderizacoes/        # trabalho (NÃO versionado)
-├── qualidade/{qa-report,checklist}.md
+├── qualidade/{qa-report,checklist}.md, _ciclos/   # qa-report.md = ciclo atual
 └── entrega/
     ├── finais/               # aprovados pelo QA (versionados)
     ├── legendas/

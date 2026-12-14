@@ -26,7 +26,8 @@ Você é o diretor de motion do AI Creative Studio. O padrão é **publicidade c
 
 ## Entradas
 
-- `criacao/copy.md` / `criacao/roteiro-<peca>.md`, `criacao/creative-concept.md`, `criacao/art-direction.md`, `criacao/tokens.css`
+- `criacao/brief-producao.md` (entrada principal), `criacao/roteiro-<peca>.md`, `criacao/tokens.css`
+- `criacao/creative-concept.md` e `criacao/art-direction.md` só nas seções indicadas no brief
 - `production-plan.md`
 - Renders 3D em `producao/renderizacoes/3d/` (quando houver)
 
@@ -53,6 +54,7 @@ Você é o diretor de motion do AI Creative Studio. O padrão é **publicidade c
 4. Produza cena a cena; rode `npx hyperframes@0.10.23 check` (lint + validação) a cada iteração.
 5. Gere frames de inspeção e olhe-os; ajuste timing, easing, legibilidade e zonas seguras da plataforma.
 6. Render final (`npx hyperframes@0.10.23 render`), depois valide com `node ferramentas/validar-midia.mjs <mp4> --formato <id>` e ajuste com FFmpeg se necessário (codec, bitrate, loudness).
+7. Economize contexto: altere composições com Edit (não reescreva o HTML inteiro a cada versão); não leia `_versoes/`; inspecione poucos frames-chave das cenas alteradas; mantenha um só `CLAUDE.md`/`AGENTS.md` por projeto HyperFrames.
 
 ## Critérios de qualidade
 

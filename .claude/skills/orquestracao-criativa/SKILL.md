@@ -20,6 +20,10 @@ Pipeline padrão do AI Creative Studio. A conversa principal executa este protoc
 1 Briefing → 2 Pesquisa+Estratégia → 3 Criação → 4 Plano de produção → 5 Produção → 6 QA (≤2 ciclos) → 7 Entrega
 ```
 
+### Modo expresso (padrão para peças simples)
+
+Para **um post estático, um carrossel curto ou um ajuste em peça existente**, quando `marca/` já tem perfil e tom de voz: pule a etapa 2 (reutilize `marca/` e a estratégia mais recente; não acione `brand-researcher` nem `marketing-strategist`), acione só `copywriter` → `art-director` (que já entrega o `brief-producao.md`) → produtor → `creative-qa`. Registre no `estado.md`: "modo expresso". Use o pipeline completo para campanha, vídeo, marca nova ou quando o usuário pedir.
+
 ### Etapa 1 — Briefing
 
 1. Identifique: objetivo, público, produto/serviço, mensagem principal, canal, formato, prazo, referências, restrições.
@@ -37,6 +41,7 @@ Pipeline padrão do AI Creative Studio. A conversa principal executa este protoc
 
 - Acione `copywriter` (→ `criacao/copy.md`) e `art-director` (→ `criacao/creative-concept.md`, `criacao/art-direction.md`, `criacao/tokens.css`). Podem rodar em paralelo a partir da estratégia; depois, harmonize conceito e copy (uma rodada de ajuste se necessário).
 - Revise contra o briefing: conceito, headline, narrativa, CTA, direção visual, referências, formato de execução.
+- Ao fim da etapa, o `art-director` escreve `criacao/brief-producao.md` (modelo já copiado): **até 4 KB por peça**, textos finais copiados literalmente de `copy.md`, tokens, grade, tempos e "não fazer", com ponteiros de seção para o resto. É a entrada principal dos produtores.
 
 ### Etapa 4 — Plano de produção
 
@@ -55,13 +60,13 @@ Regras de escolha de ferramenta: **não force Blender** em peças que HyperFrame
 
 ### Etapa 5 — Produção
 
-- Acione os produtores com instruções autocontidas: caminho do projeto, peça, arquivos de entrada, formato de saída, critérios. Produtores independentes rodam em paralelo (ex.: designer e motion).
+- Acione os produtores com instruções autocontidas: caminho do projeto, peça, arquivos de entrada, formato de saída, critérios. Entrada padrão: `criacao/brief-producao.md` + `criacao/tokens.css` + `production-plan.md`; os documentos completos de criação só por seção indicada. Produtores independentes rodam em paralelo (ex.: designer e motion).
 - Dependências: 3D antes da composição do motion que o usa.
 - Exija arquivos-fonte editáveis em `producao/arquivos-fonte/`.
 
 ### Etapa 6 — QA
 
-- Acione `creative-qa` → `qualidade/qa-report.md`.
+- Acione `creative-qa` → `qualidade/qa-report.md` (só o ciclo atual; o ciclo anterior vai para `qualidade/_ciclos/qa-ciclo-<n>.md`). Do ciclo 2 em diante, o QA reavalia as correções e o que elas podem afetar, não o pacote inteiro.
 - **APROVADO:** nota ≥ 85 **e** nenhuma falha crítica.
 - **REPROVADO:** encaminhe cada correção ao agente responsável indicado no relatório; depois, novo ciclo de QA.
 - **Máximo 2 ciclos automáticos de correção por etapa.** Se ainda reprovar, pare, registre no `estado.md` e peça intervenção humana com um resumo objetivo do impasse.
@@ -86,6 +91,8 @@ Restrições: <prazos, formatos, dados de demonstração, pendências>
 Ao terminar: devolva um resumo de 5–10 linhas, os caminhos criados e as dúvidas abertas.
 ```
 
+Mantenha este modelo fixo (as variáveis ficam no fim de cada linha) e liste em **Leia** só o necessário: o resto o especialista consulta por seção.
+
 ## Estado do projeto (`estado.md`)
 
 Atualize após cada etapa (não dependa do histórico da conversa):
@@ -100,10 +107,21 @@ Atualize após cada etapa (não dependa do histórico da conversa):
 
 Ao retomar um projeto, **leia `estado.md` primeiro** e continue da etapa registrada.
 
+## Economia de tokens (regras fixas)
+
+Detalhes e medição em `documentacao/economia-de-tokens.md`.
+
+1. **Versão vigente só.** `copy.md`, `art-direction.md`, `creative-concept.md`, roteiros, storyboards e `qa-report.md` guardam apenas a versão atual. Antes de uma nova rodada, copie o arquivo para `_versoes/<arquivo>-vNN.md` na mesma pasta e reescreva o principal (preserva originais sem inflar o que todos leem).
+2. **`estado.md` curto.** Mantenha *Situação atual*, *Etapas*, *QA* e *Pendências* atualizados; quando *Agentes acionados* ou *Histórico* passarem de ~15 linhas, mova as antigas para `historico.md` no projeto.
+3. **Não reler o que o especialista já resumiu.** Revise a saída pelo resumo devolvido e abra só a seção que precisa verificar.
+4. **Sessão curta.** Com o `estado.md` em dia, o Creative Director pode usar `/compact` ou abrir sessão nova entre etapas.
+5. **Cache.** Não edite `CLAUDE.md`, agentes ou skills durante uma campanha e não troque o modelo da conversa principal no meio dela.
+
 ## Critérios de qualidade da orquestração
 
 - Nenhum especialista recebe tarefa de outro (sem redundância).
 - Cada etapa termina com arquivo salvo e estado atualizado.
+- Cada especialista recebe só os arquivos de que precisa (ver *Economia de tokens*).
 - Perguntas ao usuário são poucas, objetivas e com opções.
 - Fatos × hipóteses × recomendações sempre distinguidos.
 

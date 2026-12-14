@@ -63,7 +63,7 @@ As especificações ficam em `ferramentas/formatos.json` e `documentacao/formato
 
 ## Processo e ciclos
 
-1. Ciclo 1: avaliação completa → `qa-report.md` (seção "Ciclo 1").
+1. Ciclo 1: avaliação completa → `qa-report.md` (seção "Ciclo 1"). O `qa-report.md` guarda só o ciclo atual: antes do ciclo seguinte, mova o anterior para `qualidade/_ciclos/qa-ciclo-<n>.md`.
 2. Se reprovado: cada problema com **evidência**, **severidade** e **agente responsável**:
    - texto/fato → `copywriter` (ou `brand-researcher` se for fato de pesquisa)
    - conceito/sistema visual → `art-director`
@@ -71,7 +71,7 @@ As especificações ficam em `ferramentas/formatos.json` e `documentacao/formato
    - motion/vídeo/áudio → `motion-director`
    - 3D → `3d-artist`
    - estratégia/canal → `marketing-strategist`
-3. Ciclo 2: verificar correções + regressões.
+3. Ciclo 2: verificar correções + regressões nas peças afetadas; peças que não mudaram mantêm a nota anterior (cite-a).
 4. Reprovado no ciclo 2 → **parar** e recomendar intervenção humana. Sem ciclo 3 automático.
 
 ## Critérios de qualidade do QA

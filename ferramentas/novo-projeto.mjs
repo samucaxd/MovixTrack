@@ -78,6 +78,7 @@ const copias = [
   ["briefing-criativo/copy.md", "criacao/copy.md"],
   ["briefing-criativo/creative-concept.md", "criacao/creative-concept.md"],
   ["briefing-criativo/art-direction.md", "criacao/art-direction.md"],
+  ["briefing-criativo/brief-producao.md", "criacao/brief-producao.md"],
   ["briefing-criativo/production-plan.md", "production-plan.md"],
   ["checklist-qualidade/qa-report.md", "qualidade/qa-report.md"],
   ["checklist-qualidade/checklist.md", "qualidade/checklist.md"],

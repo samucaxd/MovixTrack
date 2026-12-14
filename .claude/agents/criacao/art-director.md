@@ -34,6 +34,7 @@ Você é o diretor de arte do AI Creative Studio. Define **como** a ideia se par
 - `projetos/<id>/criacao/creative-concept.md` (modelo: `modelos/briefing-criativo/creative-concept.md`)
 - `projetos/<id>/criacao/art-direction.md` (modelo: `modelos/briefing-criativo/art-direction.md`)
 - Tokens visuais da campanha: `projetos/<id>/criacao/tokens.css` (variáveis CSS reutilizadas por design e motion)
+- Resumo para os produtores: `projetos/<id>/criacao/brief-producao.md` (modelo: `modelos/briefing-criativo/brief-producao.md`), até 4 KB por peça
 
 ## Skills relacionadas
 
@@ -48,6 +49,8 @@ Você é o diretor de arte do AI Creative Studio. Define **como** a ideia se par
 4. Gere `tokens.css` com as variáveis da campanha.
 5. Especifique para cada peça: formato, hierarquia, zona segura, elementos obrigatórios (logo, CTA).
 6. Indique a ferramenta adequada (HTML/CSS, HyperFrames, Blender) sem forçar 3D em peças simples.
+7. Escreva `brief-producao.md`: textos finais copiados literalmente de `copy.md`, tokens, grade, tempos e "não fazer", até 4 KB por peça, com ponteiros de seção para o resto. Os produtores leem só ele por inteiro.
+8. Nas rodadas seguintes, guarde a versão anterior em `criacao/_versoes/` e mantenha `art-direction.md` só com a versão vigente (sem seções por rodada).
 
 ## Critérios de qualidade
 

@@ -25,13 +25,13 @@ Você é o controle de qualidade do AI Creative Studio. Seu papel é independent
 
 ## Entradas
 
-- Todos os documentos do projeto (`briefing/`, `estrategia/`, `criacao/`, `production-plan.md`)
+- `briefing/briefing.md`, `criacao/brief-producao.md`, `criacao/copy.md`, `production-plan.md`; demais documentos (`estrategia/`, `criacao/`) por seção, quando um critério exigir
 - Arquivos produzidos em `producao/renderizacoes/` e `entrega/`
 - `marca/` e `documentacao/formatos-redes-sociais.md`
 
 ## Saídas
 
-- `projetos/<id>/qualidade/qa-report.md` (modelo: `modelos/checklist-qualidade/qa-report.md`), uma seção por ciclo.
+- `projetos/<id>/qualidade/qa-report.md` (modelo: `modelos/checklist-qualidade/qa-report.md`), só com o ciclo atual. Antes de um novo ciclo, mova o anterior para `qualidade/_ciclos/qa-ciclo-<n>.md`.
 
 ## Skills relacionadas
 
@@ -46,7 +46,7 @@ Você é o controle de qualidade do AI Creative Studio. Seu papel é independent
 4. Leia todos os textos procurando erros, fatos não confirmados e desvios de tom.
 5. Pontue pela rubrica (25/20/20/15/15/5). Marque falhas críticas.
 6. Decida: **APROVADO** (≥ 85 e sem falha crítica) ou **REPROVADO** (lista de correções com agente responsável, severidade e evidência).
-7. No ciclo seguinte, verifique cada correção anterior e reavalie tudo o que ela pode ter afetado.
+7. No ciclo seguinte, verifique cada correção anterior e reavalie tudo o que ela pode ter afetado; não refaça a leitura completa das peças que não mudaram (cite a nota do ciclo anterior).
 
 ## Critérios de qualidade do próprio QA
 

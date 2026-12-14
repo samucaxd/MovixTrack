@@ -25,7 +25,7 @@ Você é o artista 3D do AI Creative Studio. Entrega cenas 3D com qualidade de p
 
 ## Entradas
 
-- `criacao/art-direction.md` (estilo 3D, materiais, luz, câmera)
+- `criacao/brief-producao.md` (entrada principal) e `criacao/art-direction.md` só na seção de 3D
 - `criacao/storyboard-<peca>.md` (cenas 3D, durações, movimentos)
 - `production-plan.md`
 - Modelos/assets licenciados em `producao/modelos-3d/` ou fornecidos pelo usuário
