@@ -1,0 +1,57 @@
+/* [DADOS DE DEMONSTRAÇÃO] Estilos da peça reels-onde-esta v01 (usa só variáveis de tokens.css). */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--cor-fundo); }
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+
+/* Fundo liso + grão estático (--fundo-grao), como parte do fundo (abaixo de tudo) */
+#fundo { position: absolute; inset: 0; background: var(--cor-fundo); z-index: 0; }
+#grao { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: var(--fundo-grao);
+  background-image: url("textura/grao-512.png"); background-size: 512px 512px; }
+
+/* ---------- Cartelas ---------- */
+.cartela { position: absolute; left: var(--v-texto-x0); width: calc(var(--v-texto-x1) - var(--v-texto-x0));
+  top: auto; bottom: calc(var(--v-altura) - var(--v-texto-base)); height: auto; z-index: 5;
+  text-align: center; color: var(--cor-texto); font-family: var(--fonte-display); font-weight: 600;
+  font-size: var(--escala-cartela); line-height: var(--entrelinha-cartela); letter-spacing: var(--tracking-cartela);
+  font-kerning: normal; }
+.cartela.gancho { font-size: var(--escala-gancho); line-height: var(--entrelinha-gancho); letter-spacing: var(--tracking-gancho); }
+.cartela .p { display: inline-block; }
+/* "?" do gancho: o ponto do glifo é escondido; quem o desenha é #ponto (teal), no mesmo lugar e tamanho */
+/* corte medido: caixa termina 15,1 px abaixo da linha de base; esconde até 18 px acima dela (gancho termina 21,6 px acima, ponto começa 14,8 px acima) */
+#interrogacao { display: inline-block; clip-path: inset(0 0 0.318em 0); }
+/* "Sem complicação." passa de 696 px a 88 px (≈ 700 px): só esta cartela a 80 px (regra do brief) */
+#c4 { font-size: 80px; }
+
+/* ---------- Celular estilizado (genérico) ---------- */
+#celular-grupo { position: absolute; inset: 0; z-index: 3; transform-origin: var(--marcador-cx) var(--marcador-cy); }
+#celular { position: absolute; left: var(--cel-x0); top: var(--cel-topo); width: var(--cel-largura); height: var(--cel-altura);
+  border-radius: var(--raio-aparelho); background: var(--cor-aparelho); border: var(--cel-borda) solid var(--cor-linha);
+  box-shadow: var(--sombra-tela); }
+#tela { position: absolute; left: calc(var(--cel-inset-tela) - var(--cel-borda)); top: calc(var(--cel-inset-tela) - var(--cel-borda));
+  width: calc(var(--cel-largura) - 2 * var(--cel-inset-tela)); height: calc(var(--cel-altura) - 2 * var(--cel-inset-tela));
+  border-radius: var(--raio-tela); background: var(--cor-tela); overflow: hidden; }
+#pilula { position: absolute; left: calc(50% - var(--cel-pilula-l) / 2); top: 18px; width: var(--cel-pilula-l); height: var(--cel-pilula-a);
+  border-radius: var(--raio-pilula); background: var(--cor-fundo); }
+#ruas { position: absolute; left: 0; top: 0; }
+#ruas path { fill: none; stroke: var(--cor-linha-suave); stroke-width: var(--traco-rua); stroke-linecap: round;
+  stroke-dasharray: 1000; stroke-dashoffset: 1000; }
+/* Cartão branco sem texto: 2 barras abstratas. Centro x 540; topo absoluto y 1168 */
+#cartao { position: absolute; left: calc((var(--cel-largura) - 2 * var(--cel-inset-tela) - var(--cartao-l)) / 2); top: 274px;
+  width: var(--cartao-l); height: var(--cartao-a); border-radius: var(--raio-cartao); background: var(--cor-cartao); opacity: 0; }
+#cartao .barra { position: absolute; left: 28px; border-radius: var(--raio-pilula); background: var(--cor-cartao-barra); }
+#cartao .barra-1 { top: 28px; width: 184px; height: 16px; }
+#cartao .barra-2 { top: 56px; width: 112px; height: 12px; }
+
+/* ---------- O ponto / marcador ---------- */
+#ponto-camada { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+#ponto { position: absolute; left: calc(var(--marcador-cx) - var(--marcador) / 2); top: calc(var(--marcador-cy) - var(--marcador) / 2);
+  width: var(--marcador); height: var(--marcador); border-radius: 50%; background: var(--cor-resposta); }
+#glifo-carro { position: absolute; left: calc(50% - var(--marcador-glifo) / 2); top: calc(50% - var(--marcador-glifo) / 2); opacity: 0;
+  fill: none; stroke: var(--cor-sobre-resposta); stroke-width: var(--traco-glifo); stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Fecho 5b ---------- */
+#fecho { position: absolute; inset: 0; z-index: 5; }
+#logo { position: absolute; left: calc(var(--v-eixo-x) - var(--logo-fecho) / 2); top: var(--logo-fecho-topo); width: var(--logo-fecho); height: auto; opacity: 0; }
+#cta { position: absolute; left: var(--v-texto-x0); width: calc(var(--v-texto-x1) - var(--v-texto-x0)); top: var(--cta-topo); text-align: center;
+  font-family: var(--fonte-texto); font-weight: 600; font-size: var(--escala-cta); line-height: var(--entrelinha-cta); color: var(--cor-texto); }
+#cta-texto { display: inline-block; opacity: 0; }

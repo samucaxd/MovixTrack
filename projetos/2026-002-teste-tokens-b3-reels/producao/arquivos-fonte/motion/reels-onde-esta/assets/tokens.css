@@ -1,0 +1,123 @@
+/* =====================================================================
+   tokens.css — 2026-002-teste-tokens-b3-reels  [DADOS DE DEMONSTRAÇÃO]
+   Conceito "O ponto da pergunta" · Dono: art-director · 2026-12-15
+   Documentação: criacao/art-direction.md
+   Status: RECOMENDAÇÃO (não aprovada). Cores-base, Inter, JetBrains Mono
+   e logo: CONFIRMADO (marca/perfil-da-marca.md).
+
+   Fontes: arquivos a copiar de projetos/2026-001-demo-agents-movix/
+   producao/recursos/fontes/ para ../producao/recursos/fontes/ (com os
+   textos de licença) e registrar em producao/recursos/LICENCAS.md.
+   SEM local(). Lufga PENDENTE → Inter Display ("MX Display").
+   ===================================================================== */
+
+/* Cópia de criacao/tokens.css para o projeto HyperFrames (motion-director, 2026-12-15).
+   Única mudança: @font-face apontando para assets/fontes/ (cópias de producao/recursos/fontes/),
+   sem local(); JetBrains Mono removida (não usada nesta peça). --ponto medido: ver nota abaixo. */
+@font-face {
+  font-family: "MX Display"; /* Inter Display, substituta da Lufga */
+  src: url("fontes/InterDisplay-SemiBold.otf") format("opentype");
+  font-weight: 600; font-style: normal; font-display: block;
+}
+@font-face {
+  font-family: "MX Texto"; /* Inter */
+  src: url("fontes/Inter-SemiBold.otf") format("opentype");
+  font-weight: 600; font-style: normal; font-display: block;
+}
+
+:root {
+  /* ---------- Cores: primitivos da marca (CONFIRMADO) ---------- */
+  --marca-azul-principal: #0E2D8C;   /* oklch(34.9% 0.161 264.7) */
+  --marca-azul-secundario: #4A7FF3;  /* oklch(62.1% 0.183 263.5) */
+  --marca-teal: #2DD4BF;             /* oklch(78.5% 0.133 181.9) */
+
+  /* ---------- Cores: papéis (RECOMENDAÇÃO) ---------- */
+  --cor-fundo: #061335;              /* oklch(20% 0.070 264.4) · liso */
+  --cor-tela: var(--marca-azul-principal);   /* tela do celular */
+  --cor-aparelho: #0B1D4C;           /* oklch(25% 0.090 264.7) · corpo */
+  --cor-linha: var(--marca-azul-secundario); /* borda do aparelho */
+  --cor-linha-suave: #4C67A3;        /* oklch(52% 0.101 264.8) · ruas (só decorativo) */
+  --cor-texto: #F4F7FC;              /* 16,97:1 no fundo · 11,03:1 na tela */
+  --cor-texto-2: #BFCBE2;            /* 11,16:1 no fundo */
+  --cor-resposta: var(--marca-teal); /* RESERVADO: ponto do "?" e marcador */
+  --cor-sobre-resposta: #061335;     /* glifo sobre teal · 9,79:1 */
+  --cor-cartao: #F4F7FC;             /* cartão da tela */
+  --cor-cartao-barra: #D1D8E5;       /* barras abstratas, sem texto */
+
+  --sombra-tela: 0 0 120px rgb(74 127 243 / 0.22); /* luz da tela, única */
+  --fundo-grao: 0.02;
+
+  /* ---------- Tipografia ---------- */
+  --fonte-display: "MX Display", sans-serif;
+  --fonte-texto: "MX Texto", sans-serif;
+  --fonte-mono: "MX Mono", monospace;
+
+  --escala-gancho: 104px;      /* Display 600 · lh 1.02 · -0.03em */
+  --escala-capa: 120px;        /* Display 600 · lh 1.02 · -0.03em */
+  --escala-cartela: 88px;      /* Display 600 · lh 1.06 · -0.025em · ≤ 3 linhas */
+  --escala-cta: 56px;          /* Texto 600 · lh 1.2 */
+  --escala-selo: 28px;         /* Mono 500 · caixa alta · 0.04em (mínimo) */
+  --entrelinha-gancho: 1.02;
+  --entrelinha-cartela: 1.06;
+  --entrelinha-cta: 1.2;
+  --tracking-gancho: -0.03em;
+  --tracking-cartela: -0.025em;
+  --tracking-mono: 0.04em;
+
+  /* ---------- Grade 1080×1920 ---------- */
+  --v-largura: 1080px; --v-altura: 1920px;
+  --v-seguro-x0: 120px; --v-seguro-x1: 888px;  /* formatos.json */
+  --v-seguro-y0: 288px; --v-seguro-y1: 1248px;
+  --v-seguro-x1-baixo: 780px;                  /* abaixo de y 840 */
+  --v-eixo-x: 540px;
+  --v-texto-x0: 192px; --v-texto-x1: 888px;    /* 696px, simétrico em 540 */
+  --v-texto-y0: 300px; --v-texto-base: 760px;  /* cartela ancorada pela base */
+  --v-texto-y-max: 800px;                      /* nenhum texto abaixo de 840 */
+
+  /* Celular estilizado */
+  --cel-largura: 400px; --cel-altura: 820px;
+  --cel-x0: 340px; --cel-topo: 880px;
+  --cel-borda: 3px; --cel-inset-tela: 14px;
+  --cel-pilula-l: 96px; --cel-pilula-a: 24px;
+  --marcador-cx: 540px; --marcador-cy: 1080px;
+  --marcador: 120px; --marcador-glifo: 64px;
+  --ponto: 16px;                     /* MEDIDO (motion-director): ponto do "?" na Inter Display 600 = 15,6 px a 104 px (0,15em), centro 7,0 px acima da linha de base */
+  --ponto-capa: 18px;                /* MEDIDO: 18 px a 120 px */
+  --cartao-l: 320px; --cartao-a: 96px;
+  --traco-rua: 6px; --traco-glifo: 3.5px;
+
+  /* Logo (arquivo oficial logo-preto.png, sem recolorir) */
+  --logo-proporcao: 5.791;           /* 10285×1776 */
+  --logo-fecho: 600px;  --logo-fecho-topo: 600px;
+  --cta-topo: 752px;
+  --logo-capa: 360px;   --logo-capa-topo: 1300px;
+  --logo-respiro: 0.5;               /* × altura do logo */
+
+  /* Capa: recorte 3:4 */
+  --capa-crop-y0: 240px; --capa-crop-y1: 1680px;
+
+  /* ---------- Forma ---------- */
+  --raio-aparelho: 64px;
+  --raio-tela: 52px;
+  --raio-cartao: 24px;
+  --raio-pilula: 999px;
+
+  /* ---------- Motion ---------- */
+  --easing-chegada: cubic-bezier(0.16, 1, 0.3, 1);     /* GSAP expo.out */
+  --easing-movimento: cubic-bezier(0.45, 0, 0.55, 1);  /* GSAP power2.inOut */
+  --easing-saida: cubic-bezier(0.32, 0, 0.67, 0);      /* GSAP power3.in */
+  --easing-queda: cubic-bezier(0.55, 0, 1, 0.45);      /* GSAP power2.in */
+  --easing-traco: cubic-bezier(0.37, 0, 0.63, 1);      /* GSAP sine.inOut */
+
+  --dur-chegada: 600ms;
+  --dur-saida: 300ms;
+  --dur-palavra: 120ms;
+  --dur-intervalo-palavra: 60ms;
+  --dur-queda: 2300ms;
+  --dur-celular: 900ms;
+  --dur-ruas: 1200ms;
+  --aproximacao: 1.04;               /* escala máx. na cena 4 */
+  --leitura-base: 500ms;
+  --leitura-por-palavra: 300ms;
+  --fecho-parado: 1500ms;
+}

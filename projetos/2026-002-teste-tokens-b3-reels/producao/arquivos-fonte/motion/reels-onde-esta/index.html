@@ -1,0 +1,157 @@
+<!doctype html>
+<!-- [DADOS DE DEMONSTRAÇÃO] Reels "Onde está o seu carro agora?" v01 · 2026-002-teste-tokens-b3-reels · motion-director · 2026-12-15
+     Conceito "O ponto da pergunta". Textos literais de criacao/brief-producao.md. Tokens: assets/tokens.css (cópia de criacao/tokens.css).
+     GSAP 3.15.0 local (node_modules), sem CDN. Sem áudio na composição (faixa AAC de silêncio é acrescentada no export). -->
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Reels "Onde está o seu carro agora?" v01</title>
+    <script src="node_modules/gsap/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="assets/tokens.css" />
+    <link rel="stylesheet" href="assets/peca.css" />
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920">
+      <div id="fundo"></div>
+      <div id="grao"></div>
+
+      <!-- Celular estilizado (genérico, sem botões/câmeras). Grupo inteiro: sobe da base (5,5 s) e aproxima 4% (cena 4) -->
+      <div id="celular-grupo" class="clip" data-start="5.5" data-duration="9.5" data-track-index="1">
+        <div id="celular">
+          <div id="tela">
+            <svg id="ruas" data-layout-allow-overflow width="372" height="792" viewBox="0 0 372 792" aria-hidden="true">
+              <path id="rua-1" d="M -20 262 C 70 246, 128 170, 214 132 S 340 58, 392 30" />
+              <path id="rua-2" d="M 58 -20 C 84 130, 196 214, 206 336 S 122 560, 172 812" />
+              <path id="rua-3" d="M -20 540 C 110 520, 196 420, 392 392" />
+              <path id="rua-4" d="M 392 612 C 296 646, 236 724, 252 812" />
+              <path id="rua-5" d="M 296 -20 C 312 92, 348 150, 392 188" />
+            </svg>
+            <div id="cartao">
+              <div class="barra barra-1"></div>
+              <div class="barra barra-2"></div>
+            </div>
+          </div>
+          <div id="pilula"></div>
+        </div>
+      </div>
+
+      <!-- Cartelas: eixo x 540, faixa x 192–888, ancoradas pela base em y 760 -->
+      <div id="c1" class="cartela gancho clip" data-start="0" data-duration="3.4" data-track-index="2">
+        <span class="p">Onde</span> <span class="p">está</span><br /><span class="p" id="c1-o">o</span> <span class="p">seu</span> <span class="p">carro</span><br /><span class="p" id="c1-agora">agora<span id="interrogacao">?</span></span>
+      </div>
+      <div id="c2" class="cartela clip" data-start="3.6" data-duration="2.55" data-track-index="3">
+        <span class="p">A</span> <span class="p">resposta</span><br /><span class="p">está</span> <span class="p">com</span> <span class="p" id="c2-voce">você.</span>
+      </div>
+      <div id="c3" class="cartela clip" data-start="6.15" data-duration="2.25" data-track-index="2">
+        <span class="p">Na</span> <span class="p">palma</span> <span class="p">da</span> <span class="p">mão.</span>
+      </div>
+      <div id="c4" class="cartela clip" data-start="8.3" data-duration="2.7" data-track-index="3">
+        <span class="p">Sem</span> <span class="p">adivinhar.</span><br /><span class="p">Sem</span> <span class="p">complicação.</span>
+      </div>
+      <div id="c5a" class="cartela clip" data-start="10.9" data-duration="1.9" data-track-index="2">
+        <span class="p">Seu</span> <span class="p">carro.</span><br /><span class="p">Seu</span> <span class="p">controle.</span><br /><span class="p">Sempre.</span>
+      </div>
+
+      <!-- Fecho 5b: logo oficial (sem alteração) + CTA -->
+      <div id="fecho" class="clip" data-start="12.7" data-duration="2.3" data-track-index="3">
+        <img id="logo" src="assets/logo/logo-preto.png" alt="Movix Track" />
+        <div id="cta"><span id="cta-texto">Conheça o Movix Track</span></div>
+      </div>
+
+      <!-- O ponto: único elemento que viaja. Nasce como o ponto do "?" e termina como o marcador do carro -->
+      <div id="ponto-camada" class="clip" data-layout-allow-occlusion data-start="0" data-duration="15" data-track-index="4">
+        <div id="ponto">
+          <svg id="glifo-carro" width="64" height="64" viewBox="0 0 48 48" aria-hidden="true">
+            <rect x="14" y="5" width="20" height="38" rx="8" />
+            <path d="M 18 18 Q 24 14.5 30 18" />
+            <path d="M 18 34 Q 24 36.5 30 34" />
+            <path d="M 14 21 H 10.5" />
+            <path d="M 34 21 H 37.5" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      (function () {
+        // ---- Medidas (px). Ponto do "?" medido no navegador (ver README): centro do ponto do glifo a 104 px
+        const PONTO_X = 666.7, PONTO_Y = 737.9;   // "?" em x 639,4 + 27,3; linha de base y 744,9 − 7,0
+        const PONTO_D = 15.6;                     // diâmetro real do ponto (Inter Display 600, 104 px)
+        const MARCADOR = 120;                     // --marcador
+        const CX = 540, CY = 1080;                // --marcador-cx / --marcador-cy
+        // Celular: sobe 1040 px (de fora do quadro) em 0,9 s com expo.out a partir de 5,5 s.
+        const SUBIDA = 1040, T_CEL = 5.5, DUR_CEL = 0.9, T_POUSO = 5.9;
+        // Resto da subida no instante do pouso: o ponto pousa onde a tela está e acompanha o celular até assentar.
+        const U0 = (T_POUSO - T_CEL) / DUR_CEL;
+        const RESTO = SUBIDA * Math.pow(2, -10 * U0);
+        const K = 10 * (1 - U0);
+        const caudaExpo = (s) => (1 - Math.pow(2, -K * s)) / (1 - Math.pow(2, -K));
+
+        // Curvas (tokens): chegada expo.out · saída power3.in · queda power2.in · traço sine.inOut · movimento power2.inOut
+        const PAL = { dur: 0.12, passo: 0.16, y: 24, blur: 6 };
+        const tl = gsap.timeline({ paused: true });
+
+        const entrarPalavras = (sel, t0) => {
+          tl.fromTo(sel + " .p", { opacity: 0, y: PAL.y, filter: "blur(" + PAL.blur + "px)" },
+            { opacity: 1, y: 0, filter: "blur(0px)", duration: PAL.dur, ease: "power2.out", stagger: PAL.passo, immediateRender: false }, t0);
+        };
+        const sair = (sel, t0) => {
+          tl.to(sel, { opacity: 0, y: -48, duration: 0.3, ease: "power3.in" }, t0);
+        };
+
+        // ---- Cena 1 (0–3,0): "Onde está" já no quadro 0; pergunta inteira até 0,6 s
+        tl.fromTo(["#c1-o", "#c1 .p:nth-child(5)", "#c1 .p:nth-child(6)", "#c1-agora"],
+          { opacity: 0, y: PAL.y, filter: "blur(" + PAL.blur + "px)" },
+          { opacity: 1, y: 0, filter: "blur(0px)", duration: PAL.dur, ease: "power2.out", stagger: PAL.passo, immediateRender: true }, 0);
+        sair("#c1", 3.0);
+
+        // ---- O ponto: no quadro 0 já está no lugar do ponto do "?"
+        tl.set("#ponto", { x: PONTO_X - CX, y: PONTO_Y - CY, scale: PONTO_D / MARCADOR }, 0);
+        // Cena 2: fica (3,0–3,6), se solta e cai (3,6–5,9) até onde a tela estará no pouso
+        tl.to("#ponto", { x: 0, duration: T_POUSO - 3.6, ease: "sine.inOut" }, 3.6);
+        tl.to("#ponto", { y: RESTO, duration: T_POUSO - 3.6, ease: "power2.in" }, 3.6);
+        // Pousa e acompanha o fim da subida do celular (mesma curva)
+        tl.fromTo("#ponto-camada", { y: 0 }, { y: -RESTO, duration: T_CEL + DUR_CEL - T_POUSO, ease: caudaExpo, immediateRender: false }, T_POUSO);
+        // Cena 3: cresce até o marcador 120 px; glifo do carro aparece depois
+        tl.to("#ponto", { scale: 1, duration: 0.6, ease: "expo.out" }, 6.0);
+        tl.fromTo("#glifo-carro", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, 6.35);
+
+        // ---- Cena 2 texto
+        // entra junto com a queda; "você." espera até 4,7 s (power2.in do GSAP é cúbica), quando o ponto já desceu ~40 px abaixo da linha de base (sem encostar no "v")
+        tl.fromTo(["#c2 .p:nth-child(1)", "#c2 .p:nth-child(2)", "#c2 .p:nth-child(4)", "#c2 .p:nth-child(5)"],
+          { opacity: 0, y: PAL.y, filter: "blur(" + PAL.blur + "px)" },
+          { opacity: 1, y: 0, filter: "blur(0px)", duration: PAL.dur, ease: "power2.out", stagger: PAL.passo, immediateRender: true }, 3.6);
+        tl.fromTo("#c2-voce", { opacity: 0, y: PAL.y, filter: "blur(" + PAL.blur + "px)" },
+          { opacity: 1, y: 0, filter: "blur(0px)", duration: PAL.dur, ease: "power2.out", immediateRender: true }, 4.7);
+        sair("#c2", 5.85);
+
+        // ---- Celular sobe da base
+        tl.fromTo("#celular", { y: SUBIDA }, { y: 0, duration: DUR_CEL, ease: "expo.out", immediateRender: true }, T_CEL);
+
+        // ---- Cena 3 texto
+        entrarPalavras("#c3", 6.15);
+        sair("#c3", 8.0);
+
+        // ---- Cena 4: ruas se desenham, cartão sobe, aproximação lenta de 4%
+        tl.fromTo("#ruas path", { strokeDashoffset: 1000 }, { strokeDashoffset: 0, duration: 1.2, ease: "sine.inOut", stagger: 0.08, immediateRender: true }, 8.0);
+        entrarPalavras("#c4", 8.35);
+        tl.fromTo("#cartao", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out", immediateRender: true }, 9.4);
+        tl.to("#celular-grupo", { scale: 1.04, duration: 3.0, ease: "power2.inOut" }, 8.0);
+        tl.to("#ponto-camada", { scale: 1.04, duration: 3.0, ease: "power2.inOut" }, 8.0);
+        sair("#c4", 10.6);
+
+        // ---- Cena 5a
+        entrarPalavras("#c5a", 10.9);
+        sair("#c5a", 12.4);
+
+        // ---- Cena 5b: logo, depois CTA; parado a partir de 13,5 s
+        tl.fromTo("#logo", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out", immediateRender: true }, 12.7);
+        tl.fromTo("#cta-texto", { opacity: 0, y: 24, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "expo.out", immediateRender: true }, 12.93);
+
+        window.__timelines["main"] = tl;
+      })();
+    </script>
+  </body>
+</html>
