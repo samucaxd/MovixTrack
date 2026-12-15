@@ -17,7 +17,7 @@ when_to_use: >-
 | Critério | Peso | O que avalia |
 |---|---:|---|
 | Aderência ao briefing | 25 | Objetivo, público, mensagem, formato e entregáveis pedidos |
-| Identidade da marca | 20 | Tom de voz, paleta, tipografia, estilo, logo — segundo `marca/` (só `CONFIRMADO`/`APROVADO` são regra) |
+| Identidade da marca | 20 | Tom de voz, paleta, tipografia, estilo, logo — segundo `marca/` (só `CONFIRMADO`/`APROVADO` são regra; `APROVADO (provisório)` vale como regra e não gera desconto por ser provisório) |
 | Qualidade visual | 20 | Hierarquia, composição, legibilidade, contraste, acabamento, movimento |
 | Qualidade da comunicação | 15 | Clareza, hook, CTA, ortografia, gramática, veracidade |
 | Qualidade técnica | 15 | Dimensões, codec, fps, duração, tamanho, áudio, integridade, fontes editáveis |

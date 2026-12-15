@@ -41,7 +41,7 @@ Cálculo manual de razão de contraste WCAG feito pelo brand-researcher; **o art
 | Papel | Família | Licença | Status |
 |---|---|---|---|
 | Identidade / títulos | **Lufga** | **PENDENTE** — não há arquivo nem licença no repositório | Escolha: CONFIRMADO (Usuário, 2026-12-08) · uso em produção: **bloqueado** até o usuário fornecer arquivos + licença |
-| Substituta provisória de títulos | Inter Display (corte de tamanho óptico da família Inter) | SIL OFL 1.1 (família Inter) — arquivos do corte Display **não estão no repositório**; obter na fonte oficial (github.com/rsms/inter) e versionar com o texto da licença | RECOMENDAÇÃO (não aprovada) — definida no briefing do projeto 2026-001 |
+| Substituta provisória de títulos | Inter Display (corte de tamanho óptico da família Inter) | SIL OFL 1.1 (família Inter) — arquivos do corte Display **não estão no repositório**; obter na fonte oficial (github.com/rsms/inter) e versionar com o texto da licença | APROVADO (provisório) — Usuário, 2026-12-15, até a Lufga ser fornecida com licença. O QA não desconta por essa substituição |
 | Texto / interface | **Inter** | SIL OFL 1.1 — texto da licença em `.claude/skills/hyperframes/assets/frame-presets/code-editorial/fonts/OFL-inter.txt` (arquivos `Inter-400.woff2`, `Inter-700.woff2` na mesma pasta) | CONFIRMADO (Usuário, 2026-12-08) · licença verificada no repositório |
 | Técnico / números / informações de sistema | **JetBrains Mono** | SIL OFL 1.1 — texto da licença em `.claude/skills/hyperframes/assets/frame-presets/code-editorial/fonts/OFL-jetbrains-mono.txt` (arquivos `JetBrainsMono-400.woff2`, `JetBrainsMono-700.woff2`) | CONFIRMADO (Usuário, 2026-12-08) · licença verificada no repositório |
 
