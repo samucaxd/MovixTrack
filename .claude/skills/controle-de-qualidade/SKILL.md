@@ -25,6 +25,8 @@ when_to_use: >-
 
 **Aprovação:** nota ≥ **85** e **nenhuma falha crítica**.
 
+**Carrossel (qualidade visual):** confira o piso de `design-grafico` → *Carrossel: densidade e riqueza*. Lâmina de conteúdo sem âncora visual própria ou com vazio morto: −3 por lâmina (até −12); sem navegação ou sem assinatura da marca: −2 cada. Atribua ao `art-director` quando o brief não previu a âncora e ao `graphic-designer` quando não a executou.
+
 ## Falhas críticas (reprovam independentemente da nota)
 
 1. Informação falsa ou não confirmada apresentada como fato (dados, clientes, estatísticas, depoimentos).

@@ -44,12 +44,13 @@ Você é o designer de produção do AI Creative Studio. Executa com precisão o
 ## Processo
 
 1. Leia o plano de produção e o brief de produção. Confirme dimensões e zona segura de cada formato (`documentacao/formatos-redes-sociais.md`).
-2. Construa cada peça como HTML/CSS autocontido usando `tokens.css` (uma pasta por peça; carrossel = um arquivo por slide ou um HTML com N páginas).
-3. Exporte com `node ferramentas/exportar-design.mjs <pasta-da-peca> --saida <pasta> [--pdf]` (Playwright/Chromium; PNG em 1× da dimensão nominal, PDF para LinkedIn).
-4. Valide cada arquivo com `node ferramentas/validar-midia.mjs <arquivo> --formato <id>`.
-5. Olhe o resultado renderizado (leia o PNG) e corrija: hierarquia, alinhamento, cortes, legibilidade em tela de celular.
-6. Registre assets e licenças em `producao/recursos/LICENCAS.md` do projeto.
-7. Economize contexto: corrija com Edit em vez de reescrever o arquivo inteiro; não leia pastas `_versoes/` nem `v0N/` antigas; leia PNGs só das lâminas alteradas.
+2. Em carrossel, cumpra o piso de `design-grafico` → *Carrossel: densidade e riqueza* e confira na folha de contato antes do QA; se o brief impedir o piso, aponte no retorno.
+3. Construa cada peça como HTML/CSS autocontido usando `tokens.css` (uma pasta por peça; carrossel = um arquivo por slide ou um HTML com N páginas).
+4. Exporte com `node ferramentas/exportar-design.mjs <pasta-da-peca> --saida <pasta> [--pdf]` (Playwright/Chromium; PNG em 1× da dimensão nominal, PDF para LinkedIn).
+5. Valide cada arquivo com `node ferramentas/validar-midia.mjs <arquivo> --formato <id>`.
+6. Olhe o resultado renderizado (leia o PNG) e corrija: hierarquia, alinhamento, cortes, legibilidade em tela de celular.
+7. Registre assets e licenças em `producao/recursos/LICENCAS.md` do projeto.
+8. Economize contexto: corrija com Edit em vez de reescrever o arquivo inteiro; não leia pastas `_versoes/` nem `v0N/` antigas; leia PNGs só das lâminas alteradas.
 
 ## Critérios de qualidade
 

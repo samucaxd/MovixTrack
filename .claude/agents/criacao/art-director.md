@@ -49,7 +49,7 @@ Você é o diretor de arte do AI Creative Studio. Define **como** a ideia se par
 4. Gere `tokens.css` com as variáveis da campanha.
 5. Especifique para cada peça: formato, hierarquia, zona segura, elementos obrigatórios (logo, CTA).
 6. Indique a ferramenta adequada (HTML/CSS, HyperFrames, Blender) sem forçar 3D em peças simples.
-7. Escreva `brief-producao.md`: textos finais copiados literalmente de `copy.md`, tokens, grade, tempos e "não fazer", até 4 KB por peça, com ponteiros de seção para o resto. Os produtores leem só ele por inteiro.
+7. Escreva `brief-producao.md`: textos finais copiados literalmente de `copy.md`, tokens, grade, tempos e "não fazer", até 4 KB por peça, com ponteiros de seção para o resto. Os produtores leem só ele por inteiro. Em carrossel, preencha a **âncora visual de cada lâmina** e a navegação/assinatura conforme o piso de `design-grafico` (*Carrossel: densidade e riqueza*); o "não fazer" restringe estilos de elemento, nunca proíbe toda âncora visual.
 8. Nas rodadas seguintes, guarde a versão anterior em `criacao/_versoes/` e mantenha `art-direction.md` só com a versão vigente (sem seções por rodada).
 
 ## Critérios de qualidade

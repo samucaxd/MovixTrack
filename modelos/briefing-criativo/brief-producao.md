@@ -17,6 +17,14 @@
 
 **Hierarquia e composição:**
 
+**Âncora visual por lâmina / cena** (obrigatório em carrossel; piso em `design-grafico` → *Carrossel: densidade e riqueza*): o que aparece em cada uma além do texto, como evolui e onde fecha:
+
+| Lâmina / cena | Âncora visual | Posição / área |
+|---|---|---|
+| | | |
+
+**Navegação e assinatura:** progresso, posição (`n/N`), marca em cada lâmina:
+
 **Motion (se houver):** duração total, tempos por cena, curvas (tokens), transições:
 
 **Assets obrigatórios** (com licença em `producao/recursos/LICENCAS.md`):

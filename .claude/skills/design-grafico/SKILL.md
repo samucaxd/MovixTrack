@@ -50,7 +50,20 @@ Cada HTML: `<html>` com `width`/`height` fixos em px iguais ao formato, `overflo
 - Verticais 1080×1920 (Stories, capas de Reels/TikTok): texto e produto dentro da zona segura comum documentada pelo HyperFrames — **y 288–1248 px, x 120–888 px** (estreitando para 780 px abaixo de y 840 por causa da barra de ações do TikTok). Fora dela, só textura/decoração. Ver `documentacao/formatos-redes-sociais.md`. A zona é **limite**, não caixa para centralizar: o eixo da composição é o centro do canvas (x 540), com margens simétricas.
 - Hierarquia: 1 mensagem dominante por peça/slide.
 - Corpo ≥ 28 px; headline 64–120 px em 1080 px de largura.
-- Carrossel: capa promete; slides com numeração/progressão; último slide com CTA e marca.
+- Carrossel: capa promete; slides com numeração/progressão; último slide com CTA e marca. Detalhe na seção abaixo.
+
+## Carrossel: densidade e riqueza (piso obrigatório)
+
+Minimalismo é poucos elementos bem resolvidos, não lâmina vazia. Todo carrossel cumpre:
+
+1. **Âncora visual em toda lâmina**, além do texto: ilustração, glifo, diagrama, mockup de interface ou composição gráfica própria que **represente a ideia daquela lâmina** (não um enfeite repetido). Numeral sozinho não conta.
+2. **Sem vazio morto:** nenhuma faixa vazia maior que ~35% da altura sem função na composição (respiro intencional é declarado no brief).
+3. **Três níveis de hierarquia** por lâmina de conteúdo: rótulo/numeral, título, apoio.
+4. **Navegação:** barra ou indicador de progresso + posição (ex.: `2/6`); "deslize" ou seta na capa.
+5. **Assinatura discreta da marca** em todas as lâminas (símbolo ou nome no rodapé); logo completo na última.
+6. **Progressão visual:** a âncora evolui de lâmina a lâmina e fecha a ideia na última (ex.: peças soltas que se juntam).
+
+Antes de mandar ao QA, monte uma folha de contato com todas as lâminas lado a lado e confira os 6 itens. Se o brief de produção levar a uma lâmina que não cumpre o piso (ex.: proíbe qualquer elemento visual), não invente: produza a versão do brief **e** aponte a lacuna no retorno, para o CD acionar o `art-director`.
 - Logo: somente arquivos de `marca/logotipos/`; sem logo → nome em texto + pendência.
 
 ## Critérios de qualidade

@@ -53,6 +53,8 @@ Todo asset de terceiros (fonte, imagem, ícone, áudio, vídeo, modelo 3D, HDRI,
 | Produto 3D, materiais, simulação | Blender 5.2+ | Luz e materiais físicos |
 | Conversão, loudness, cortes, capas | FFmpeg | Padrão da indústria |
 
+Carrossel tem piso de densidade e riqueza (âncora visual em toda lâmina, navegação, assinatura da marca, apoio com cena concreta): regra em `design-grafico`, campo no `brief-producao.md` e desconto na rubrica do QA.
+
 Não force Blender em peças simples; não force HyperFrames em simulações 3D complexas.
 
 ## 6. Padrões técnicos
