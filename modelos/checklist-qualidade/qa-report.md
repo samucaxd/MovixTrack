@@ -28,9 +28,9 @@
 
 ### Problemas encontrados
 
-| # | Peça | Evidência (arquivo · slide/frame/tempo · valor) | Severidade | Agente responsável | Correção pedida |
-|---|---|---|---|---|---|
-| | | | | | |
+| # | Peça | Evidência (arquivo · slide/frame/tempo · valor) | Severidade | Agente responsável | Correção pedida | Lição (regra geral de 1 linha, `[checagem]` se um script puder verificar, ou —) |
+|---|---|---|---|---|---|---|
+| | | | | | | |
 
 ### Decisão
 

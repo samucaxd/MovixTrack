@@ -39,7 +39,7 @@ Não force Blender em peças simples; não force HyperFrames em simulações 3D 
 | 7 | Assets (fontes, ícones, áudio, renders 3D — com licença; fontes copiadas para `assets/fontes/` com o texto da licença e declaradas **sem `local()`**) | `producao/recursos/` + `LICENCAS.md` |
 | 8 | Produção (composição HyperFrames) | `producao/arquivos-fonte/motion/<peca>/` |
 | 9 | Preview (frames-chave e `hyperframes preview`) | frames de inspeção (não versionados) |
-| 10 | Validação (`hyperframes check`, leitura dos frames) | notas no `estado.md` |
+| 10 | Validação (`hyperframes check`, `node ferramentas/verificar-motion.mjs <pasta>` para tempo de leitura, leitura dos frames) | notas no `estado.md` |
 | 11 | Correções | nova versão |
 | 12 | Render final (`hyperframes render`) | `producao/renderizacoes/<peca>/<peca>-vNN.mp4` |
 | 13 | QA audiovisual (`creative-qa` + `validar-midia.mjs`) | `qualidade/qa-report.md` |

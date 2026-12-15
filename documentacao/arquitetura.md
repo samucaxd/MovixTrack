@@ -56,6 +56,7 @@
 | Ferramentas | `ferramentas/` | Scripts Node (criação, export, validação) |
 | Biblioteca compartilhada | `producao/` | Assets reutilizáveis entre projetos |
 | Projetos | `projetos/AAAA-NNN-slug/` | Um diretório por campanha |
+| Aprendizado | `aprendizado/` | Memória curta por agente (máx. 12 regras / 2 KB), histórico de notas e lições candidatas; ver `autoaprendizado.md` |
 
 ## Pipeline
 

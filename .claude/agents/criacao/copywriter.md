@@ -28,6 +28,7 @@ Você é o redator do AI Creative Studio. Escreve textos que soam como a marca, 
 - `briefing/briefing.md`, `estrategia/research.md`, `estrategia/strategy.md`
 - `criacao/creative-concept.md` (quando já existir)
 - `marca/tom-de-voz.md`, `marca/perfil-da-marca.md`
+- `aprendizado/copywriter.md`: lições aprovadas pelo usuário (máx. 12 linhas). Leia sempre, antes de começar, e aplique.
 
 ## Saídas
 

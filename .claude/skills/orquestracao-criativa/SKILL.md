@@ -77,6 +77,7 @@ Regras de escolha de ferramenta: **não force Blender** em peças que HyperFrame
 2. Preencha `entrega/relatorio-de-entrega.md` (modelo `modelos/entrega/`).
 3. Apresente ao usuário: resumo da campanha, conceito escolhido, materiais (com caminhos), legendas, formatos, nota do QA, arquivos editáveis, pendências.
 4. Pergunte pela aprovação. **Nunca publique ou agende** — mesmo aprovado, publicar exige pedido explícito separado.
+5. **Aprendizado** (`documentacao/autoaprendizado.md`): rode `node ferramentas/aprender.mjs`. Se ele listar lições para propor, apresente-as ao usuário junto da entrega, cada uma com a recomendação: virar checagem automática (preferida, custo zero de tokens) ou entrar na memória do agente. Só com aprovação: `node ferramentas/aprender.mjs --promover <agente> "<regra>" --origem "<projeto, data>"`. Memória cheia: proponha aposentar uma regra (`--aposentar`). Não leia `aprendizado/_candidatas.md` nem `historico.csv` por inteiro; a saída do comando basta.
 
 ## Como acionar um especialista
 

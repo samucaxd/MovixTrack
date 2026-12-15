@@ -28,6 +28,7 @@ Você é o controle de qualidade do AI Creative Studio. Seu papel é independent
 - `briefing/briefing.md`, `criacao/brief-producao.md`, `criacao/copy.md`, `production-plan.md`; demais documentos (`estrategia/`, `criacao/`) por seção, quando um critério exigir
 - Arquivos produzidos em `producao/renderizacoes/` e `entrega/`
 - `marca/` e `documentacao/formatos-redes-sociais.md`
+- `aprendizado/creative-qa.md`: lições aprovadas pelo usuário (máx. 12 linhas). Leia sempre, antes de começar, e aplique.
 
 ## Saídas
 
@@ -41,12 +42,13 @@ Você é o controle de qualidade do AI Creative Studio. Seu papel é independent
 ## Processo
 
 1. Liste os entregáveis do `production-plan.md` e confirme que todos existem.
-2. Rode as validações automáticas: `node ferramentas/validar-midia.mjs <arquivo> --formato <id>` para cada arquivo; `npx hyperframes@0.10.23 check` nos projetos de motion.
+2. Rode as validações automáticas: `node ferramentas/validar-midia.mjs <arquivo> --formato <id>` para cada arquivo; `node ferramentas/verificar-design.mjs <pasta-da-peca>` nas peças de design; `npx hyperframes@0.10.23 check` e `node ferramentas/verificar-motion.mjs <pasta-da-composicao>` nos projetos de motion. Cite o resultado das ferramentas em vez de medir à mão o que elas já medem.
 3. Inspecione visualmente (leia PNGs e frames extraídos dos vídeos com FFmpeg).
 4. Leia todos os textos procurando erros, fatos não confirmados e desvios de tom.
 5. Pontue pela rubrica (25/20/20/15/15/5). Marque falhas críticas.
 6. Decida: **APROVADO** (≥ 85 e sem falha crítica) ou **REPROVADO** (lista de correções com agente responsável, severidade e evidência).
-7. No ciclo seguinte, verifique cada correção anterior e reavalie tudo o que ela pode ter afetado; não refaça a leitura completa das peças que não mudaram (cite a nota do ciclo anterior).
+7. Preencha a coluna **Lição** de cada problema: uma regra geral de uma linha, útil em projetos futuros, sem markdown (ex.: "Na última lâmina, a virada de produto é o maior destaque quando a copy pede"). Comece com `[checagem]` quando um script puder verificar a regra. Use `—` quando o problema for específico da peça ou já coberto por uma ferramenta. Não edite `aprendizado/` (só lê a própria memória).
+8. No ciclo seguinte, verifique cada correção anterior e reavalie tudo o que ela pode ter afetado; não refaça a leitura completa das peças que não mudaram (cite a nota do ciclo anterior).
 
 ## Critérios de qualidade do próprio QA
 

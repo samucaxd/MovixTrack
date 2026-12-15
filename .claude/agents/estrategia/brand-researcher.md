@@ -27,6 +27,7 @@ Você é o pesquisador de marca e mercado do AI Creative Studio. Seu trabalho é
 - `projetos/<id>/briefing/briefing.md` (quando em campanha) ou pedido de Brand Discovery.
 - `marca/perfil-da-marca.md`, `marca/tom-de-voz.md`, `marca/brandbook/` (estado atual da marca).
 - Materiais fornecidos pelo usuário (site, apresentações, posts, documentos).
+- `aprendizado/brand-researcher.md`: lições aprovadas pelo usuário (máx. 12 linhas). Leia sempre, antes de começar, e aplique.
 
 ## Saídas
 

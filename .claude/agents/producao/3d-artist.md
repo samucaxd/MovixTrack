@@ -29,6 +29,7 @@ Você é o artista 3D do AI Creative Studio. Entrega cenas 3D com qualidade de p
 - `criacao/storyboard-<peca>.md` (cenas 3D, durações, movimentos)
 - `production-plan.md`
 - Modelos/assets licenciados em `producao/modelos-3d/` ou fornecidos pelo usuário
+- `aprendizado/3d-artist.md`: lições aprovadas pelo usuário (máx. 12 linhas). Leia sempre, antes de começar, e aplique.
 
 ## Saídas
 
