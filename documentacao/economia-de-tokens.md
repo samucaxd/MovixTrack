@@ -15,7 +15,7 @@ Definidos no frontmatter de cada agente (`model`, `effort`). O validador avisa q
 | `brand-researcher` | sonnet | medium | Leitura e síntese de fontes |
 | `marketing-strategist` | sonnet | medium | Estrutura a partir do briefing e da pesquisa |
 | `graphic-designer` | sonnet | medium | Executa direção já decidida |
-| `motion-director` | sonnet | medium | Executa storyboard aprovado; é o maior consumidor |
+| `motion-director` | opus | medium | Voltou para Opus em 2026-12-14: em Sonnet gerou ciclo extra de QA no Reels (falha crítica de zona segura); decisão do usuário |
 | `3d-artist` | sonnet | medium | Executa cena especificada |
 | `impeccable-*` | sonnet | medium | Revisões e documentação de acabamento |
 

@@ -173,7 +173,7 @@ const conhecidas = new Set([...skillsLocais, ...skillsBlender]);
 const G5 = "agentes";
 const esperados = { "creative-director": "orquestracao", "brand-researcher": "estrategia", "marketing-strategist": "estrategia", copywriter: "criacao", "art-director": "criacao", "graphic-designer": "producao", "motion-director": "producao", "3d-artist": "producao", "creative-qa": "qualidade" };
 const nomes = new Map();
-const politicaModelo = { copywriter: "opus", "art-director": "opus", "creative-qa": "opus", "brand-researcher": "sonnet", "marketing-strategist": "sonnet", "graphic-designer": "sonnet", "motion-director": "sonnet", "3d-artist": "sonnet" };
+const politicaModelo = { copywriter: "opus", "art-director": "opus", "creative-qa": "opus", "brand-researcher": "sonnet", "marketing-strategist": "sonnet", "graphic-designer": "sonnet", "motion-director": "opus", "3d-artist": "sonnet" };
 const esforcosValidos = new Set(["low", "medium", "high", "xhigh", "max"]);
 const ferramentasValidas = new Set(["Read", "Write", "Edit", "Glob", "Grep", "Bash", "WebSearch", "WebFetch", "Skill", "Agent", "NotebookEdit", "TodoWrite"]);
 for (const arq of listarMd(p(".claude/agents"))) {
