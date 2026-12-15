@@ -1,0 +1,67 @@
+/* [DADOS DE DEMONSTRAÇÃO] — projeto de teste B2 (medição de tokens)
+   Tokens da campanha 2026-002 · art-director · 2026-12-15
+   Cores de marca CONFIRMADAS: --cor-azul-principal, --cor-azul-secundario, --cor-teal.
+   Neutras (--cor-fundo, --cor-texto*, --cor-linha): RECOMENDAÇÃO (não aprovada) — neutras da marca PENDENTES.
+   Fontes: Inter e JetBrains Mono, SIL OFL 1.1, arquivos em producao/recursos/fontes/ (sem local()).
+   Lufga: licença PENDENTE — não usar. */
+
+@font-face { font-family: "Inter"; src: url("../producao/recursos/fontes/Inter-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "Inter"; src: url("../producao/recursos/fontes/Inter-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: "JetBrains Mono"; src: url("../producao/recursos/fontes/JetBrainsMono-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: "JetBrains Mono"; src: url("../producao/recursos/fontes/JetBrainsMono-700.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: block; }
+
+:root {
+  /* Cor — marca (CONFIRMADO) */
+  --cor-azul-principal: #0E2D8C;   /* oklch(34.9% 0.161 264.7) superfície dos módulos encaixados */
+  --cor-azul-secundario: #4A7FF3;  /* oklch(62.1% 0.183 263.5) traço dos glifos, rótulos — 5,05:1 sobre fundo */
+  --cor-teal: #2DD4BF;             /* oklch(78.5% 0.133 181.9) "controle": progresso, tagline, CTA — 10,14:1 sobre fundo */
+
+  /* Cor — neutras (RECOMENDAÇÃO não aprovada) */
+  --cor-fundo: #070F2B;            /* oklch(18.1% 0.058 267.7) navy quase preto, matiz do azul principal */
+  --cor-texto: #F4F6FB;            /* oklch(97.3% 0.007 268.5) 17,46:1 sobre fundo */
+  --cor-texto-apoio: #B4BEDA;      /* oklch(80.3% 0.041 269.9) 10,18:1 sobre fundo */
+  --cor-linha: #24345F;            /* oklch(33.5% 0.079 266.8) só decorativo (grade de pontos, trilho da barra) */
+
+  /* Papéis */
+  --cor-rotulo: var(--cor-azul-secundario);
+  --cor-destaque: var(--cor-teal);
+  --cor-modulo-solto: var(--cor-azul-secundario);
+  --cor-modulo-encaixado: var(--cor-azul-principal);
+
+  /* Tipografia */
+  --fonte-texto: "Inter", sans-serif;
+  --fonte-tecnica: "JetBrains Mono", monospace;
+  --escala-capa: 80px;        /* Inter 700, lh 1.05, ls -0.025em, máx. 4 linhas */
+  --escala-titulo: 64px;      /* Inter 700, lh 1.08, ls -0.02em, lâminas 2–5 */
+  --escala-titulo-final: 56px;/* Inter 700, lâmina 6 */
+  --escala-virada: 36px;      /* Inter 700, lh 1.3 */
+  --escala-apoio: 32px;       /* Inter 400, lh 1.4 */
+  --escala-apoio-final: 30px; /* Inter 400, lâmina 6 */
+  --escala-tagline: 30px;     /* Inter 700 */
+  --escala-cta: 28px;         /* Inter 400 */
+  --escala-rotulo: 24px;      /* JetBrains Mono 400, ls 0.04em */
+  --escala-navegacao: 22px;   /* JetBrains Mono 400 */
+  --entrelinha-titulo: 1.08;
+  --entrelinha-texto: 1.4;
+
+  /* Grade 1080×1350 */
+  --margem-x: 96px;
+  --margem-topo: 88px;
+  --margem-base: 88px;
+  --colunas: 6;
+  --calha: 24px;
+  --largura-util: 888px;
+
+  /* Forma */
+  --raio-modulo: 28px;
+  --raio-pilula: 999px;
+  --traco-glifo: 3px;
+  --traco-tracejado: 10 8;    /* stroke-dasharray do estado "solto" */
+  --rotacao-solto: -4deg;
+
+  /* Motion (referência para adaptações futuras) */
+  --easing-encaixe: cubic-bezier(0.22, 1, 0.36, 1);  /* expo-out: peça que assenta */
+  --easing-saida: cubic-bezier(0.55, 0, 1, 0.45);
+  --duracao-encaixe: 600ms;
+  --duracao-transicao: 400ms;
+}
