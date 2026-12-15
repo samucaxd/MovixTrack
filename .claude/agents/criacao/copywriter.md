@@ -2,7 +2,8 @@
 name: copywriter
 description: Redator publicitário. Use para escrever headlines, hooks, legendas, storytelling, textos de carrossel, roteiros de vídeo (Reels, TikTok, institucional, motion), CTAs e para adaptar a linguagem a cada plataforma (copy.md). Também define tom de voz, vocabulário e mensagens institucionais no Brand Discovery.
 tools: Read, Write, Edit, Glob, Grep, WebSearch, WebFetch, Skill
-model: inherit
+model: opus
+effort: medium
 color: green
 skills:
   - redacao-publicitaria

@@ -25,6 +25,8 @@ when_to_use: >-
 
 **Aprovação:** nota ≥ **85** e **nenhuma falha crítica**.
 
+**Carrossel (qualidade visual):** confira o piso de `design-grafico` → *Carrossel: densidade e riqueza*. Lâmina de conteúdo sem âncora visual própria ou com vazio morto: −3 por lâmina (até −12); sem navegação ou sem assinatura da marca: −2 cada. Atribua ao `art-director` quando o brief não previu a âncora e ao `graphic-designer` quando não a executou.
+
 ## Falhas críticas (reprovam independentemente da nota)
 
 1. Informação falsa ou não confirmada apresentada como fato (dados, clientes, estatísticas, depoimentos).
@@ -63,7 +65,7 @@ As especificações ficam em `ferramentas/formatos.json` e `documentacao/formato
 
 ## Processo e ciclos
 
-1. Ciclo 1: avaliação completa → `qa-report.md` (seção "Ciclo 1").
+1. Ciclo 1: avaliação completa → `qa-report.md` (seção "Ciclo 1"). O `qa-report.md` guarda só o ciclo atual: antes do ciclo seguinte, mova o anterior para `qualidade/_ciclos/qa-ciclo-<n>.md`.
 2. Se reprovado: cada problema com **evidência**, **severidade** e **agente responsável**:
    - texto/fato → `copywriter` (ou `brand-researcher` se for fato de pesquisa)
    - conceito/sistema visual → `art-director`
@@ -71,7 +73,7 @@ As especificações ficam em `ferramentas/formatos.json` e `documentacao/formato
    - motion/vídeo/áudio → `motion-director`
    - 3D → `3d-artist`
    - estratégia/canal → `marketing-strategist`
-3. Ciclo 2: verificar correções + regressões.
+3. Ciclo 2: verificar correções + regressões nas peças afetadas; peças que não mudaram mantêm a nota anterior (cite-a).
 4. Reprovado no ciclo 2 → **parar** e recomendar intervenção humana. Sem ciclo 3 automático.
 
 ## Critérios de qualidade do QA

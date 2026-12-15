@@ -20,7 +20,7 @@ when_to_use: >-
 4. **Corpo por formato**:
    - Legenda Instagram/Facebook → `caption-writer`
    - Post LinkedIn → `linkedin-post-writer` (links no primeiro comentário quando for estratégia de alcance)
-   - Carrossel → `carousel-writer` (capa promete o swipe; 1 ideia por slide; último slide com CTA)
+   - Carrossel → `carousel-writer` (capa promete o swipe; 1 ideia por slide; último slide com CTA). Cada slide de conteúdo tem título curto **e** apoio de 15–35 palavras com uma cena concreta e reconhecível (lugar, momento, gesto); apoio de uma frase abstrata não basta.
    - Reels → `reels-script`; TikTok → `tiktok-script`; base comum → `short-form-video-script`
    - Motion publicitário / institucional → roteiro em tabela (cena · tempo · texto na tela · locução · som)
 5. **Adaptação** (`cross-platform-repurposing`): mesma ideia, forma nativa por plataforma.

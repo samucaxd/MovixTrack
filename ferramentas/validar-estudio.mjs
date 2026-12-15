@@ -72,7 +72,7 @@ const G1 = "estrutura";
 const obrigatorios = [
   "CLAUDE.md", "README.md", ".gitignore", ".claude/settings.json", "skills-lock.json",
   "marca/perfil-da-marca.md", "marca/tom-de-voz.md", "marca/brandbook/00-indice-e-status.md",
-  "documentacao/diagnostico.md", "documentacao/arquitetura.md", "documentacao/agentes.md",
+  "documentacao/diagnostico.md", "documentacao/arquitetura.md", "documentacao/agentes.md", "documentacao/economia-de-tokens.md",
   "documentacao/catalogo-de-skills.md", "documentacao/diretrizes-de-producao.md", "documentacao/guia-de-instalacao.md",
   "documentacao/formatos-redes-sociais.md",
   "ferramentas/formatos.json", "ferramentas/novo-projeto.mjs", "ferramentas/exportar-design.mjs", "ferramentas/validar-midia.mjs",
@@ -91,7 +91,7 @@ for (const d of diretorios) existsSync(p(d)) && statSync(p(d)).isDirectory() ? o
 for (const f of ["post-social", "carrossel", "campanha", "motion-graphics", "publicidade-3d", "video-institucional"]) {
   existsSync(p("fluxos", f, "README.md")) ? ok(G1, `fluxo ${f}`) : erro(G1, `fluxo sem README: ${f}`);
 }
-const modelosObrig = ["briefing/briefing.md", "briefing/research.md", "briefing/strategy.md", "briefing-criativo/copy.md", "briefing-criativo/creative-concept.md", "briefing-criativo/art-direction.md", "briefing-criativo/production-plan.md", "storyboard/storyboard.md", "checklist-qualidade/qa-report.md", "checklist-qualidade/checklist.md", "entrega/relatorio-de-entrega.md", "estado-do-projeto/estado.md"];
+const modelosObrig = ["briefing/briefing.md", "briefing/research.md", "briefing/strategy.md", "briefing-criativo/copy.md", "briefing-criativo/creative-concept.md", "briefing-criativo/art-direction.md", "briefing-criativo/brief-producao.md", "briefing-criativo/production-plan.md", "storyboard/storyboard.md", "checklist-qualidade/qa-report.md", "checklist-qualidade/checklist.md", "entrega/relatorio-de-entrega.md", "estado-do-projeto/estado.md"];
 for (const m of modelosObrig) existsSync(p("modelos", m)) ? ok(G1, `modelo ${m}`) : erro(G1, `modelo ausente: modelos/${m}`);
 
 // Nomes de diretórios criados pelo estúdio: pt-BR, kebab-case, sem acento
@@ -173,6 +173,8 @@ const conhecidas = new Set([...skillsLocais, ...skillsBlender]);
 const G5 = "agentes";
 const esperados = { "creative-director": "orquestracao", "brand-researcher": "estrategia", "marketing-strategist": "estrategia", copywriter: "criacao", "art-director": "criacao", "graphic-designer": "producao", "motion-director": "producao", "3d-artist": "producao", "creative-qa": "qualidade" };
 const nomes = new Map();
+const politicaModelo = { copywriter: "opus", "art-director": "opus", "creative-qa": "opus", "brand-researcher": "sonnet", "marketing-strategist": "sonnet", "graphic-designer": "sonnet", "motion-director": "opus", "3d-artist": "sonnet" };
+const esforcosValidos = new Set(["low", "medium", "high", "xhigh", "max"]);
 const ferramentasValidas = new Set(["Read", "Write", "Edit", "Glob", "Grep", "Bash", "WebSearch", "WebFetch", "Skill", "Agent", "NotebookEdit", "TodoWrite"]);
 for (const arq of listarMd(p(".claude/agents"))) {
   const rel = relative(raiz, arq);
@@ -197,6 +199,13 @@ for (const arq of listarMd(p(".claude/agents"))) {
     }
     if (fm.name === "creative-qa" && tools.includes("Edit")) erro(G5, "creative-qa não deve ter Edit (QA não corrige)");
     for (const s of fm.skills || []) conhecidas.has(s) ? null : erro(G5, `${fm.name}: skill pré-carregada inexistente "${s}"`);
+    // Modelo e esforço por agente (economia de tokens; ver documentacao/economia-de-tokens.md)
+    if (fm.name !== "creative-director") {
+      if (!fm.model || fm.model === "inherit") aviso(G5, `${fm.name}: sem model próprio (herda o modelo da conversa principal; ver economia-de-tokens.md)`);
+      else if (politicaModelo[fm.name] && fm.model !== politicaModelo[fm.name]) aviso(G5, `${fm.name}: model "${fm.model}" difere da política (${politicaModelo[fm.name]}); registre a medição que justifica`);
+      if (fm.effort && !esforcosValidos.has(fm.effort)) erro(G5, `${fm.name}: effort inválido "${fm.effort}"`);
+      if (!fm.effort) aviso(G5, `${fm.name}: sem effort definido`);
+    }
     if (!faltam.length) ok(G5, `${fm.name} OK (${rel})`);
   }
 }

@@ -13,12 +13,13 @@ projetos/2026-001-lancamento-solucao-ia/
 ├── production-plan.md
 ├── briefing/briefing.md
 ├── estrategia/{research,strategy}.md
-├── criacao/{copy,creative-concept,art-direction}.md, tokens.css, storyboard-*.md, roteiro-*.md
+├── criacao/{copy,creative-concept,art-direction,brief-producao}.md, tokens.css, storyboard-*.md, roteiro-*.md
+│   └── _versoes/             # rodadas anteriores (o arquivo principal guarda só a vigente)
 ├── producao/
 │   ├── recursos/             # assets da campanha + LICENCAS.md
 │   ├── arquivos-fonte/{design,motion,3d}/
 │   └── renderizacoes/        # trabalho (NÃO versionado)
-├── qualidade/{qa-report,checklist}.md
+├── qualidade/{qa-report,checklist}.md, _ciclos/   # qa-report.md = ciclo atual
 └── entrega/
     ├── finais/               # aprovados pelo QA (versionados)
     ├── legendas/
@@ -51,6 +52,8 @@ Todo asset de terceiros (fonte, imagem, ícone, áudio, vídeo, modelo 3D, HDRI,
 | Motion 2D/2.5D, kinetic type, Reels/TikTok animado | HyperFrames + GSAP | Timeline programática, render MP4 determinístico |
 | Produto 3D, materiais, simulação | Blender 5.2+ | Luz e materiais físicos |
 | Conversão, loudness, cortes, capas | FFmpeg | Padrão da indústria |
+
+Carrossel tem piso de densidade e riqueza (âncora visual em toda lâmina, navegação, assinatura da marca, apoio com cena concreta): regra em `design-grafico`, campo no `brief-producao.md` e desconto na rubrica do QA.
 
 Não force Blender em peças simples; não force HyperFrames em simulações 3D complexas.
 

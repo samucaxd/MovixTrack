@@ -126,6 +126,7 @@ Blender só entra quando há produto 3D, materiais/luz física ou simulação �
 node ferramentas/validar-midia.mjs --listar                                   # formatos disponíveis
 node ferramentas/validar-midia.mjs <arquivo> --formato instagram-reels         # imagem, PDF ou vídeo
 node ferramentas/validar-estudio.mjs                                           # integridade do estúdio
+node ferramentas/medir-tokens.mjs --sessao <id>                               # tokens e custo por agente
 ```
 
 O QA usa a rubrica: briefing 25 · marca 20 · visual 20 · comunicação 15 · técnica 15 · plataforma 5. Aprovação com **≥ 85 e nenhuma falha crítica**. Especificações de plataforma ficam em [`ferramentas/formatos.json`](ferramentas/formatos.json) e [`documentacao/formatos-redes-sociais.md`](documentacao/formatos-redes-sociais.md) e **devem ser reverificadas** a cada 90 dias.
@@ -166,6 +167,7 @@ documentacao/             diagnóstico, arquitetura, agentes, catálogo, diretri
 | [formatos-redes-sociais.md](documentacao/formatos-redes-sociais.md) | Specs por plataforma e zonas seguras |
 | [guia-de-instalacao.md](documentacao/guia-de-instalacao.md) | Pré-requisitos e instalação |
 | [relatorio-final.md](documentacao/relatorio-final.md) | Resultado da implementação e testes |
+| [economia-de-tokens.md](documentacao/economia-de-tokens.md) | Modelo por agente, regras de contexto e como medir consumo |
 
 ## Regras que nunca mudam
 
