@@ -6,7 +6,7 @@
 |---|---|---|---|
 | 01 | [Pesquisa de marca](01-pesquisa-de-marca.md) | brand-researcher | PARCIAL — dados do usuário registrados; história, público detalhado, concorrentes e provas PENDENTES |
 | 02 | [Identidade visual](02-identidade-visual.md) | art-director | PARCIAL — cores, famílias tipográficas, ícones e direção estética CONFIRMADOS; logo, arquivos/licença Lufga, licença Iconsax, neutras e escala PENDENTES |
-| 03 | [Identidade verbal](03-identidade-verbal.md) | copywriter | PARCIAL — taglines, descritor e regra "não é rastreador" CONFIRMADOS; voz detalhada provisória (HIPÓTESE) |
+| 03 | [Identidade verbal](03-identidade-verbal.md) | copywriter | PARCIAL — taglines, descritor e regra "não é rastreador" CONFIRMADOS; voz detalhada APROVADA (provisório), Usuário, 2026-12-15 |
 | 04 | [Motion e 3D](04-motion-e-3d.md) | art-director (+ motion-director, 3d-artist) | PENDENTE — só "animações suaves" CONFIRMADO |
 | 05 | [Aplicações](05-aplicacoes.md) | art-director + graphic-designer | PENDENTE |
 
@@ -17,7 +17,7 @@
 | Pendência | Quem fornece / resolve | Enquanto isso |
 |---|---|---|
 | Logotipos em SVG; logo "Movix" sem "Track" | Usuário | PNGs da Movix Track recebidos em 2026-12-08 |
-| Arquivos e licença da fonte Lufga | Usuário | Substituta licenciada (proposta: Inter Display, OFL) — RECOMENDAÇÃO (não aprovada) |
+| Arquivos e licença da fonte Lufga | Usuário | Inter Display (OFL) — APROVADO (provisório), Usuário, 2026-12-15 |
 | Verificação da licença e origem dos arquivos do Iconsax | art-director | Ícones geométricos próprios |
 | OKLCH, contraste verificado, neutras e semânticas | art-director | Estimativa preliminar de contraste em `02-identidade-visual.md` (HIPÓTESE) |
 

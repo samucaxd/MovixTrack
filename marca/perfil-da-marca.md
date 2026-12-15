@@ -95,7 +95,7 @@ Etiquetas: `CONFIRMADO` (com fonte) · `HIPÓTESE` · `PENDENTE` · `RECOMENDAÇ
 |---|---|---|
 | Premium, minimalista, tecnológica (direção estética declarada) | CONFIRMADO | Usuário (2026-12-08) |
 | Moderna | CONFIRMADO | Usuário (2026-12-08) — "proposta mais premium, moderna e tecnológica" |
-| Atributos de voz com "é / não é" | PENDENTE (proposta provisória em `marca/tom-de-voz.md`, como HIPÓTESE) | — |
+| Atributos de voz com "é / não é" | Os de `marca/tom-de-voz.md` | APROVADO (provisório) — Usuário, 2026-12-15 |
 
 ## Referências declaradas
 
@@ -135,6 +135,7 @@ Etiquetas: `CONFIRMADO` (com fonte) · `HIPÓTESE` · `PENDENTE` · `RECOMENDAÇ
 | Azul secundário | `#4A7FF3` | CONFIRMADO | Usuário (2026-12-08) |
 | Verde/teal de destaque | `#2DD4BF` | CONFIRMADO | Usuário (2026-12-08) |
 | Tipografia de identidade/títulos | Lufga (arquivos e licença: PENDENTE) | CONFIRMADO (escolha) | Usuário (2026-12-08) |
+| Tipografia de títulos em uso até a Lufga chegar | Inter Display | APROVADO (provisório) | Usuário (2026-12-15) |
 | Tipografia de texto/interface | Inter | CONFIRMADO | Usuário (2026-12-08) |
 | Tipografia técnica (números, informações de sistema) | JetBrains Mono | CONFIRMADO | Usuário (2026-12-08) |
 | Ícones | Iconsax (licença: PENDENTE de verificação) | CONFIRMADO (escolha) | Usuário (2026-12-08) |
@@ -161,4 +162,5 @@ Etiquetas: `CONFIRMADO` (com fonte) · `HIPÓTESE` · `PENDENTE` · `RECOMENDAÇ
 | Data | Alteração | Por |
 |---|---|---|
 | 2026-12-08 | Estrutura criada; apenas segmento e canais confirmados | Estúdio |
+| 2026-12-15 | Inter Display aprovada provisoriamente para títulos (no lugar da Lufga) e tom de voz aprovado provisoriamente | Creative Director (decisão do usuário) |
 | 2026-12-08 | Registro dos dados de marca enviados pelo usuário: nome, descritor, posicionamento, essência, taglines, arquitetura (Movix / Movix Track / Movix Fleet futura), proposta, regra "não apresentar como rastreador", referências e identidade visual básica. Status geral: PENDENTE → PARCIAL | brand-researcher |

@@ -69,6 +69,7 @@ Antes de mandar ao QA, monte uma folha de contato com todas as lâminas lado a l
 ## Critérios de qualidade
 
 - Dimensão exata e proporção correta (validador sem erro).
+- `node ferramentas/verificar-design.mjs <pasta-da-peca>` sem erro (logo × fundo, `peca.json`); avisos de aspas, palavras soltas e corpo mínimo resolvidos ou justificados.
 - Contraste AA; nada cortado; alinhamento ao grid.
 - Fonte e imagens licenciadas; sem dependência de rede no export.
 - Reexport reproduz o mesmo resultado.

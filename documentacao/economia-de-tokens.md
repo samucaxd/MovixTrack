@@ -45,6 +45,10 @@ Ele continua habilitado por padrão (o validador exige), porque o `3d-artist` de
 
 O hook do Impeccable em `.claude/settings.local.json` roda a cada Edit/Write e devolve texto ao contexto; mantenha-o, mas evite reescrever arquivos inteiros para não disparar verificações longas sem necessidade.
 
+## 3b. Aprendizado sem custo extra
+
+As lições do QA viram primeiro checagem automática (zero tokens) e, só quando não dá, uma linha na memória do agente, com teto de 12 regras / 2 KB por agente cobrado pelo validador. Ver `autoaprendizado.md`.
+
 ## 4. Medir antes e depois
 
 1. **Conjunto fixo**: 3 briefings padrão (post estático, carrossel LinkedIn, Reels vertical), marcados `[DADOS DE DEMONSTRAÇÃO]`, em `documentacao/testes-tokens/briefings-padrao.md`. Não altere o texto entre rodadas.

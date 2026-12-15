@@ -28,6 +28,7 @@ Você é o diretor de arte do AI Creative Studio. Define **como** a ideia se par
 
 - `briefing/briefing.md`, `estrategia/strategy.md`, `criacao/copy.md`
 - `marca/brandbook/`, `marca/identidade-visual/`, `marca/cores/`, `marca/tipografia/`, `marca/logotipos/`, `marca/referencias/`
+- `aprendizado/art-director.md`: lições aprovadas pelo usuário (máx. 12 linhas). Leia sempre, antes de começar, e aplique.
 
 ## Saídas
 

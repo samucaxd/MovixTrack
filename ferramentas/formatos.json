@@ -5,7 +5,10 @@
     "smskills": "Social Media Skills (carousel-writer/references/platform-specs.md, image-prompt) — commit f28cef2b",
     "hyperframes": "HyperFrames skill (references/types/vertical.md, presets de resolução do CLI 0.10.23)",
     "estudio": "Padrão interno do estúdio (decisão técnica, não limite de plataforma)",
-    "referencia": "Valor de referência amplamente usado; CONFIRMAR na fonte oficial da plataforma antes da exportação final"
+    "referencia": "Valor de referência amplamente usado; CONFIRMAR na fonte oficial da plataforma antes da exportação final",
+    "linkedin-ajuda": "Central de Ajuda do LinkedIn, verificado em 2026-12-15: documentos https://www.linkedin.com/help/linkedin/answer/a518909 · vídeo https://www.linkedin.com/help/linkedin/answer/a548372",
+    "meta-api": "Meta for Developers, IG User Media e Content Publishing, verificado em 2026-12-15: https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media/ · https://developers.facebook.com/docs/instagram-platform/content-publishing/",
+    "tiktok-api": "TikTok for Developers, verificado em 2026-12-15: https://developers.tiktok.com/docs/en/content-posting-api-media-transfer-guide · https://developers.tiktok.com/docs/en/web-video-kit-with-web"
   },
   "zona_segura_vertical": {
     "fonte": "hyperframes",
@@ -22,25 +25,28 @@
       "tipo": "imagem",
       "largura": 1080, "altura": 1350, "proporcao": "4:5",
       "extensoes": ["png", "jpg", "jpeg"],
-      "tamanho_max_mb": null,
-      "fonte": "smskills"
+      "tamanho_max_mb": 8,
+      "fonte": "smskills",
+      "fonte_limites": "meta-api", "observacao_limites": "Publicação via API aceita só JPEG (sRGB), até 8 MB; PNG serve para publicação manual no app."
     },
     "instagram-feed-quadrado": {
       "rotulo": "Instagram feed / carrossel 1:1",
       "tipo": "imagem",
       "largura": 1080, "altura": 1080, "proporcao": "1:1",
       "extensoes": ["png", "jpg", "jpeg"],
-      "tamanho_max_mb": null,
-      "fonte": "smskills"
+      "tamanho_max_mb": 8,
+      "fonte": "smskills",
+      "fonte_limites": "meta-api", "observacao_limites": "Publicação via API aceita só JPEG (sRGB), até 8 MB; PNG serve para publicação manual no app."
     },
     "instagram-stories": {
       "rotulo": "Instagram / Facebook Stories 9:16 (imagem)",
       "tipo": "imagem",
       "largura": 1080, "altura": 1920, "proporcao": "9:16",
       "extensoes": ["png", "jpg", "jpeg"],
-      "tamanho_max_mb": null,
+      "tamanho_max_mb": 8,
       "zona_segura": "zona_segura_vertical",
-      "fonte": "hyperframes"
+      "fonte": "hyperframes",
+      "fonte_limites": "meta-api", "observacao_limites": "Limite da API para imagem de story (JPEG)."
     },
     "instagram-reels": {
       "rotulo": "Instagram Reels / Facebook Reels 9:16",
@@ -49,10 +55,11 @@
       "extensoes": ["mp4"],
       "codec_video": ["h264"], "codec_audio": ["aac"], "pix_fmt": ["yuv420p"],
       "fps": [23.976, 24, 25, 29.97, 30, 60],
-      "duracao_min_s": null, "duracao_max_s": null,
-      "tamanho_max_mb": null,
+      "duracao_min_s": 3, "duracao_max_s": 900,
+      "tamanho_max_mb": 300,
       "zona_segura": "zona_segura_vertical",
       "fonte": "hyperframes",
+      "fonte_limites": "meta-api", "observacao_limites": "Limites da API de publicação (3 s a 15 min, 300 MB). No app o Reels pode ter até 20 min, mas acima de 3 min não é recomendado a quem não segue.",
       "observacao": "Codec/pix_fmt = padrão de entrega do estúdio (estudio). Limites de duração e tamanho: referencia — verificar."
     },
     "tiktok-video": {
@@ -62,19 +69,21 @@
       "extensoes": ["mp4"],
       "codec_video": ["h264"], "codec_audio": ["aac"], "pix_fmt": ["yuv420p"],
       "fps": [23.976, 24, 25, 29.97, 30, 60],
-      "duracao_min_s": null, "duracao_max_s": null,
-      "tamanho_max_mb": null,
+      "duracao_min_s": 3, "duracao_max_s": 600,
+      "tamanho_max_mb": 4096,
       "zona_segura": "zona_segura_vertical",
-      "fonte": "hyperframes"
+      "fonte": "hyperframes",
+      "fonte_limites": "tiktok-api", "observacao_limites": "Limites da API: até 10 min e 4 GB por upload; mínimo de 3 s (Share Video API). No app o upload vai até 60 min."
     },
     "tiktok-capa": {
       "rotulo": "Capa de vídeo vertical (TikTok/Reels)",
       "tipo": "imagem",
       "largura": 1080, "altura": 1920, "proporcao": "9:16",
       "extensoes": ["png", "jpg", "jpeg"],
-      "tamanho_max_mb": null,
+      "tamanho_max_mb": 8,
       "zona_segura": "zona_segura_vertical",
-      "fonte": "hyperframes"
+      "fonte": "hyperframes",
+      "fonte_limites": "meta-api", "observacao_limites": "8 MB = limite da capa de Reels na API do Instagram (JPEG); o TikTok não publica limite próprio de capa."
     },
     "capa-video-horizontal": {
       "rotulo": "Capa/miniatura de vídeo horizontal 16:9 (YouTube, LinkedIn, site)",
@@ -113,18 +122,20 @@
       "tipo": "pdf",
       "largura": 1080, "altura": 1080, "proporcao": "1:1",
       "extensoes": ["pdf"],
-      "paginas_max": null,
-      "tamanho_max_mb": null,
-      "fonte": "smskills"
+      "paginas_max": 300,
+      "tamanho_max_mb": 100,
+      "fonte": "smskills",
+      "fonte_limites": "linkedin-ajuda"
     },
     "linkedin-documento-retrato": {
       "rotulo": "LinkedIn carrossel/documento PDF 4:5",
       "tipo": "pdf",
       "largura": 1080, "altura": 1350, "proporcao": "4:5",
       "extensoes": ["pdf"],
-      "paginas_max": null,
-      "tamanho_max_mb": null,
-      "fonte": "smskills"
+      "paginas_max": 300,
+      "tamanho_max_mb": 100,
+      "fonte": "smskills",
+      "fonte_limites": "linkedin-ajuda"
     },
     "linkedin-video-quadrado": {
       "rotulo": "LinkedIn vídeo 1:1",
@@ -133,9 +144,10 @@
       "extensoes": ["mp4"],
       "codec_video": ["h264"], "codec_audio": ["aac"], "pix_fmt": ["yuv420p"],
       "fps": [23.976, 24, 25, 29.97, 30, 60],
-      "duracao_min_s": null, "duracao_max_s": null,
-      "tamanho_max_mb": null,
-      "fonte": "referencia"
+      "duracao_min_s": 3, "duracao_max_s": 600,
+      "tamanho_max_mb": 5120,
+      "fonte": "referencia",
+      "fonte_limites": "linkedin-ajuda", "observacao_limites": "10 min = limite do app no celular (no desktop, 15 min)."
     },
     "linkedin-video-vertical": {
       "rotulo": "LinkedIn vídeo vertical 9:16",
@@ -144,9 +156,10 @@
       "extensoes": ["mp4"],
       "codec_video": ["h264"], "codec_audio": ["aac"], "pix_fmt": ["yuv420p"],
       "fps": [23.976, 24, 25, 29.97, 30, 60],
-      "duracao_min_s": null, "duracao_max_s": null,
-      "tamanho_max_mb": null,
-      "fonte": "referencia"
+      "duracao_min_s": 3, "duracao_max_s": 600,
+      "tamanho_max_mb": 5120,
+      "fonte": "referencia",
+      "fonte_limites": "linkedin-ajuda", "observacao_limites": "10 min = limite do app no celular (no desktop, 15 min)."
     },
     "facebook-feed-retrato": {
       "rotulo": "Facebook feed 4:5",

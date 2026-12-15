@@ -127,6 +127,9 @@ node ferramentas/validar-midia.mjs --listar                                   # 
 node ferramentas/validar-midia.mjs <arquivo> --formato instagram-reels         # imagem, PDF ou vídeo
 node ferramentas/validar-estudio.mjs                                           # integridade do estúdio
 node ferramentas/medir-tokens.mjs --sessao <id>                               # tokens e custo por agente
+node ferramentas/verificar-design.mjs <pasta-da-peca>                         # logo × fundo, aspas, quebras, corpo mínimo
+node ferramentas/verificar-motion.mjs <pasta-da-composicao>                   # tempo de leitura das cartelas
+node ferramentas/aprender.mjs                                                 # lições do QA e histórico de notas
 ```
 
 O QA usa a rubrica: briefing 25 · marca 20 · visual 20 · comunicação 15 · técnica 15 · plataforma 5. Aprovação com **≥ 85 e nenhuma falha crítica**. Especificações de plataforma ficam em [`ferramentas/formatos.json`](ferramentas/formatos.json) e [`documentacao/formatos-redes-sociais.md`](documentacao/formatos-redes-sociais.md) e **devem ser reverificadas** a cada 90 dias.
@@ -151,7 +154,8 @@ fluxos/                   post-social, carrossel, campanha, motion-graphics, pub
 modelos/                  briefing, briefing-criativo, storyboard, checklist-qualidade, entrega, estado-do-projeto
 producao/                 biblioteca compartilhada de assets do estúdio
 projetos/                 uma pasta por campanha (AAAA-NNN-slug)
-ferramentas/              novo-projeto, exportar-design, validar-midia, validar-estudio, formatos.json, testes/
+ferramentas/              novo-projeto, exportar-design, validar-midia, verificar-design, verificar-motion, aprender, medir-tokens, validar-estudio, formatos.json, testes/
+aprendizado/              memória curta de cada agente (lições aprovadas do QA) + histórico de notas
 documentacao/             diagnóstico, arquitetura, agentes, catálogo, diretrizes, formatos, instalação, relatório final
 ```
 
@@ -168,6 +172,7 @@ documentacao/             diagnóstico, arquitetura, agentes, catálogo, diretri
 | [guia-de-instalacao.md](documentacao/guia-de-instalacao.md) | Pré-requisitos e instalação |
 | [relatorio-final.md](documentacao/relatorio-final.md) | Resultado da implementação e testes |
 | [economia-de-tokens.md](documentacao/economia-de-tokens.md) | Modelo por agente, regras de contexto e como medir consumo |
+| [autoaprendizado.md](documentacao/autoaprendizado.md) | Como os agentes aprendem com o QA sem inflar tokens |
 
 ## Regras que nunca mudam
 

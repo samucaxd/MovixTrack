@@ -74,8 +74,9 @@ const obrigatorios = [
   "marca/perfil-da-marca.md", "marca/tom-de-voz.md", "marca/brandbook/00-indice-e-status.md",
   "documentacao/diagnostico.md", "documentacao/arquitetura.md", "documentacao/agentes.md", "documentacao/economia-de-tokens.md",
   "documentacao/catalogo-de-skills.md", "documentacao/diretrizes-de-producao.md", "documentacao/guia-de-instalacao.md",
-  "documentacao/formatos-redes-sociais.md",
+  "documentacao/formatos-redes-sociais.md", "documentacao/autoaprendizado.md",
   "ferramentas/formatos.json", "ferramentas/novo-projeto.mjs", "ferramentas/exportar-design.mjs", "ferramentas/validar-midia.mjs",
+  "ferramentas/verificar-design.mjs", "ferramentas/verificar-motion.mjs", "ferramentas/aprender.mjs",
   "projetos/.gitkeep",
 ];
 const diretorios = [
@@ -84,7 +85,7 @@ const diretorios = [
   "fluxos/post-social", "fluxos/carrossel", "fluxos/campanha", "fluxos/motion-graphics", "fluxos/publicidade-3d", "fluxos/video-institucional",
   "modelos/briefing", "modelos/briefing-criativo", "modelos/storyboard", "modelos/checklist-qualidade", "modelos/entrega", "modelos/estado-do-projeto",
   "producao/recursos", "producao/imagens", "producao/audio", "producao/videos", "producao/modelos-3d", "producao/renderizacoes",
-  "projetos", "documentacao", "ferramentas",
+  "projetos", "documentacao", "ferramentas", "aprendizado",
 ];
 for (const f of obrigatorios) existsSync(p(f)) ? ok(G1, `arquivo ${f}`) : erro(G1, `arquivo obrigatório ausente: ${f}`);
 for (const d of diretorios) existsSync(p(d)) && statSync(p(d)).isDirectory() ? ok(G1, `diretório ${d}`) : erro(G1, `diretório ausente: ${d}`);
@@ -283,6 +284,22 @@ for (const f of rastreados) {
   if (/(^|\/)\.env(\.|$)/.test(f) && !f.endsWith(".env.exemplo")) { erro(G9, `arquivo de ambiente rastreável: ${f}`); achados++; }
 }
 if (!achados) ok(G9, `${rastreados.length} arquivos varridos, nenhuma credencial encontrada`);
+
+// ---------- 5b. Aprendizado (memória curta dos agentes) ----------
+// Orçamento fixo para o aprendizado não inflar tokens: ver documentacao/autoaprendizado.md.
+const G11 = "aprendizado";
+const MAX_REGRAS = 12, MAX_BYTES = 2048;
+for (const a of ["brand-researcher", "marketing-strategist", "copywriter", "art-director", "graphic-designer", "motion-director", "3d-artist", "creative-qa"]) {
+  const f = `aprendizado/${a}.md`;
+  if (!existsSync(p(f))) { erro(G11, `memória ausente: ${f}`); continue; }
+  const txt = ler(f);
+  const n = txt.split("\n").filter((l) => l.startsWith("- ")).length;
+  const bytes = Buffer.byteLength(txt);
+  if (n > MAX_REGRAS || bytes > MAX_BYTES) erro(G11, `${f}: ${n} regras, ${bytes} bytes (limite ${MAX_REGRAS} regras / ${MAX_BYTES} bytes). Aposente ou automatize regras.`);
+  else ok(G11, `${f}: ${n}/${MAX_REGRAS} regras, ${bytes}/${MAX_BYTES} bytes`);
+  const agente = listarMd(p(".claude/agents")).find((x) => x.endsWith(`/${a}.md`));
+  if (agente && !readFileSync(agente, "utf8").includes(f)) erro(G11, `${a}: o agente não lê ${f} (seção Entradas)`);
+}
 
 // ---------- 6. Dependências ----------
 const G10 = "dependencias";

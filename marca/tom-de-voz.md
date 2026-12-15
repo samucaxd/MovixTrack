@@ -1,7 +1,8 @@
 # Tom de voz
 
 > Equivale ao `voice.md` das Social Media Skills. Mantido por: copywriter · Skill: `sistema-de-marca` / `voice-builder`
-> **Status: PROVISÓRIO** — ainda não há textos reais da empresa (posts, site, apresentações) nem voz aprovada. O que está abaixo foi **deduzido** do material de marca enviado pelo usuário em 2026-12-08 (posicionamento, essência, taglines, direção estética) e está marcado como `HIPÓTESE` ou `RECOMENDAÇÃO (não aprovada)`. Só os itens `CONFIRMADO` são regra para o QA.
+> **Status: APROVADO (provisório)** — o usuário aprovou esta voz provisoriamente em 2026-12-15, até revisá-la com textos reais da empresa. Enquanto isso, **tudo o que está neste arquivo é regra** para o copywriter e o QA (inclusive os itens marcados `HIPÓTESE` / `RECOMENDAÇÃO` abaixo, que valem como aprovados provisoriamente). O QA não desconta pontos por a voz ser provisória.
+> Origem: deduzida em 2026-12-08 do material de marca enviado pelo usuário (posicionamento, essência, taglines, direção estética).
 > Registro inicial: brand-researcher (2026-12-08), a pedido do Creative Director. A construção completa da voz é do copywriter (fase 3 do Brand Discovery).
 
 **Base confirmada (Usuário, 2026-12-08 — ver `marca/perfil-da-marca.md`):**
@@ -75,3 +76,4 @@
 |---|---|---|
 | 2026-12-08 | Estrutura criada (PENDENTE) | Estúdio |
 | 2026-12-08 | Base confirmada (essência, posicionamento, taglines, regra "não é rastreador") e voz provisória deduzida (HIPÓTESE / RECOMENDAÇÃO). Status: PENDENTE → PROVISÓRIO | brand-researcher |
+| 2026-12-15 | Voz aprovada provisoriamente pelo usuário, até revisão com textos reais. Status: PROVISÓRIO → APROVADO (provisório) | Creative Director (decisão do usuário) |

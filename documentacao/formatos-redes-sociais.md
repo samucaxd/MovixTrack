@@ -12,7 +12,18 @@
 | (referência) | Valor de uso comum — **confirmar** na fonte oficial antes de exportar |
 | (estúdio) | Padrão interno de entrega, não exigência da plataforma |
 
-Limites de tamanho de arquivo, duração máxima e número máximo de páginas/slides **não foram verificados** nesta data e estão `null` no JSON: o validador emite aviso em vez de reprovar. Preencha-os ao verificar.
+Limites de tamanho, duração e páginas **verificados em 2026-12-15** nas fontes oficiais (links em `formatos.json` → `fontes`; cada formato indica `fonte_limites`):
+
+| Formato | Limite | Fonte |
+|---|---|---|
+| Instagram feed / stories (imagem) | 8 MB; publicação via API só em JPEG sRGB | Meta for Developers (IG User Media) |
+| Instagram Reels | 3 s a 15 min, 300 MB (API); no app até 20 min, recomendado ≤ 3 min | Meta for Developers |
+| Capa de vídeo vertical | 8 MB (limite da capa de Reels; JPEG via API) | Meta for Developers |
+| TikTok vídeo | 3 s a 10 min, 4 GB (API); no app até 60 min | TikTok for Developers |
+| LinkedIn documento (PDF) | 100 MB, 300 páginas | Ajuda do LinkedIn |
+| LinkedIn vídeo | 3 s a 10 min (celular; 15 min no desktop), 5 GB | Ajuda do LinkedIn |
+
+Os demais formatos (imagens do LinkedIn e do Facebook, vídeo horizontal) seguem com `null`: o validador avisa em vez de reprovar. Preencha ao verificar, sempre com a fonte.
 
 ## Instagram
 

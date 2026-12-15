@@ -12,7 +12,7 @@
 | `3d-artist` | `.claude/agents/producao/3d-artist.md` | Produção | `producao-3d` | Read, Write, Edit, Glob, Grep, Bash, Skill | `producao/arquivos-fonte/3d/`, `producao/renderizacoes/3d/` |
 | `creative-qa` | `.claude/agents/qualidade/creative-qa.md` | Qualidade | `controle-de-qualidade` | Read, Write, Glob, Grep, Bash, WebSearch, WebFetch, Skill (**sem Edit**) | `qualidade/qa-report.md` |
 
-Modelo e esforço de cada agente: ver [`economia-de-tokens.md`](economia-de-tokens.md) (Opus em copy, arte e QA; Sonnet na execução).
+Modelo e esforço de cada agente: ver [`economia-de-tokens.md`](economia-de-tokens.md) (Opus em copy, arte, motion e QA; Sonnet em pesquisa, estratégia, design e 3D). Cada especialista lê a própria memória curta em `aprendizado/<agente>.md` (ver [`autoaprendizado.md`](autoaprendizado.md)).
 
 Agentes auxiliares pré-existentes do Impeccable (só `model`/`effort` ajustados para Sonnet/medium): `impeccable-asset-producer`, `impeccable-documenter`, `impeccable-finish-reviewer`, `impeccable-manual-edit-applier`, `impeccable-motion-reviewer`. São usados pela skill `impeccable` quando o art-director ou o graphic-designer a invocam.
 

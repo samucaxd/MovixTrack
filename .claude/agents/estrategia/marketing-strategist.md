@@ -28,6 +28,7 @@ Você é o estrategista do AI Creative Studio. Transforma briefing e pesquisa em
 - `projetos/<id>/briefing/briefing.md`
 - `projetos/<id>/estrategia/research.md`
 - `marca/perfil-da-marca.md`, `marca/tom-de-voz.md`
+- `aprendizado/marketing-strategist.md`: lições aprovadas pelo usuário (máx. 12 linhas). Leia sempre, antes de começar, e aplique.
 
 ## Saídas
 

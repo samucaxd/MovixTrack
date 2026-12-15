@@ -17,13 +17,15 @@ when_to_use: >-
 | Critério | Peso | O que avalia |
 |---|---:|---|
 | Aderência ao briefing | 25 | Objetivo, público, mensagem, formato e entregáveis pedidos |
-| Identidade da marca | 20 | Tom de voz, paleta, tipografia, estilo, logo — segundo `marca/` (só `CONFIRMADO`/`APROVADO` são regra) |
+| Identidade da marca | 20 | Tom de voz, paleta, tipografia, estilo, logo — segundo `marca/` (só `CONFIRMADO`/`APROVADO` são regra; `APROVADO (provisório)` vale como regra e não gera desconto por ser provisório) |
 | Qualidade visual | 20 | Hierarquia, composição, legibilidade, contraste, acabamento, movimento |
 | Qualidade da comunicação | 15 | Clareza, hook, CTA, ortografia, gramática, veracidade |
 | Qualidade técnica | 15 | Dimensões, codec, fps, duração, tamanho, áudio, integridade, fontes editáveis |
 | Adequação à plataforma | 5 | Specs atuais, zonas seguras, limites de texto, práticas nativas |
 
 **Aprovação:** nota ≥ **85** e **nenhuma falha crítica**.
+
+**Checagens automáticas:** `verificar-design.mjs` (design) e `verificar-motion.mjs` (motion) rodam antes da pontuação; os erros delas descontam no critério correspondente. Cada problema do relatório leva uma **Lição** de uma linha (ver `documentacao/autoaprendizado.md`).
 
 **Carrossel (qualidade visual):** confira o piso de `design-grafico` → *Carrossel: densidade e riqueza*. Lâmina de conteúdo sem âncora visual própria ou com vazio morto: −3 por lâmina (até −12); sem navegação ou sem assinatura da marca: −2 cada. Atribua ao `art-director` quando o brief não previu a âncora e ao `graphic-designer` quando não a executou.
 
